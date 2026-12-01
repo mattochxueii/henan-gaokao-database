@@ -4,7 +4,8 @@ import re
 from gaokao import require
 
 CHINESE_BANDS = [(20,16),(15,11),(10,6),(5,0)]
-PENALTIES = "缺标题扣2分。不足800字，每少50字扣1分。每1个错别字扣1分。"
+PENALTIES = ("缺标题扣2分。不足800字，每少50字扣1分。每1个错别字扣1分，重复的不计，最多扣3分。"
+             "不足400字的残篇总分不超过20分，不再扣字数分。明显偏题的作文内容项按四等给分，最高5分。")
 ENGLISH_BANDS = {15: [(13,15),(10,12),(7,9),(4,6),(1,3)],
                  25: [(21,25),(16,20),(11,15),(6,10),(1,5)]}
 LANGUAGE_WEIGHT = 40
@@ -33,20 +34,29 @@ def science_equivalence(subject):
     return SCIENCE_EQUIVALENCE_BY_SUBJECT.get(subject, SCIENCE_EQUIVALENCE)
 
 
-def language_template(subject, number, points):
+def open_recitation(question):
+    stem = question.get("stem", "")
+    return bool(re.search(r"(?:任(?:写|举|选|意)|自选|另(?:写|举))[^。；\n]{0,30}(?:诗|文|句)"
+                          r"|不限(?:作者|篇目)|开放(?:式)?默写|(?:古诗文|古诗词|古代诗歌)中[^。；\n]{0,30}(?:两句|诗句)", stem))
+
+
+def language_template(subject, number, points, *, question=None):
     if subject == "chinese":
         if number == 22:
             bands = " / ".join(f"{a}～{b}" for a,b in CHINESE_BANDS)
             return [f"作文评分。内容、表达、发展各20分。四等区间为{bands}。",
                     "综合判断题意、论证或叙述、篇章结构、语言及发展表现，各维度独立定档。",
                     PENALTIES]
+        if number == 17:
+            rule = "每空1分。有错字、漏字、添字，该空不给分。"
+            return [rule + ("不得照抄本卷诗句。" if open_recitation(question or {}) else "")]
         return {
-            9: ["综合评分。7～8分：紧扣人物与语境，举动、心理及衔接自然。5～6分：衔接基本自然，举动与心理较完整。",
-                "3～4分：部分承接原文，举动或心理缺失。0～2分：与材料脱节或表达难以理解。",
+            9: ["综合评分。7～8分：原文物象得到呼应，人物举动与心理相符，结尾自然触发下文。",
+                "5～6分：承接主要情境，举动与心理基本连贯，物象呼应或衔接稍弱。",
+                "3～4分：只承接部分情境，举动或心理失据，未能引出下文。0～2分：与原文脱节或难以理解。",
                 "根据完成质量先整体定档。不足60字或超过100字，每相差满10字扣1分，扣至0分为止。"],
-            10: ["每个正确断点1分。写出超过三处不给分。"],
+            10: ["每个正确断点1分。涂黑超过三处不给分。"],
             16: ["结合诗句说明艺术手法及其表达效果。合理的不同手法维度可等价给分。"],
-            17: ["每空1分。有错字、漏字、添字，该空不给分。不得照抄本卷诗句。"],
         }.get(number, [])
     if subject == "english" and number in (66,67):
         return ["按五档整体评分。综合考查内容完成、语言丰富性与准确性（权重40%）以及连贯与得体。题面预印格式不计分。",
@@ -79,7 +89,7 @@ def science_note(subject, question):
     return ""
 
 
-def grading_findings(subject, questions, reviews, rendered):
+def grading_findings(subject, questions, reviews, rendered, *, strict=False):
     """Audit old or newly rendered keys. The new renderers do not accept a custom writing rubric."""
     for n,q in enumerate(questions,1):
         row = reviews.get(n,{})
@@ -93,8 +103,13 @@ def grading_findings(subject, questions, reviews, rendered):
                 yield n,"chinese_essay_bands","作文四等区间缺失或分界有误"
         if subject == "chinese" and n in (9,10,16,17,22) and text:
             required = {9:("综合评分","60字","100字","扣"),10:("超过三处不给分",),
-                        16:("手法","等价"),17:("错字","漏字","添字","不得照抄"),
+                        16:("手法","等价"),17:("错字","漏字","添字"),
                         22:("缺标题扣2分","每少50字扣1分","每1个错别字扣1分")}[n]
+            if n == 17 and open_recitation(q):
+                required += ("不得照抄",)
+            if strict:
+                required += {9:("物象", "举动", "心理", "下文"), 10:("涂黑超过三处不给分",),
+                             22:("重复的不计", "最多扣3分", "残篇", "偏题", "四等")}.get(n, ())
             if not all(s in text for s in required):
                 yield n,"marking_template","评分参考未完整采用本题的印刷规则"
         if subject == "english" and n in (66,67) and (rules or text):

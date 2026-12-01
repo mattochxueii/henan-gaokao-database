@@ -189,8 +189,8 @@ def review(folder, doc):
             require(not result.get("rubric"),f"第{label}题使用程序评分模板，不接受自拟评分档位")
         if q["kind"] not in OBJECTIVE and not managed:
             rubric=result.get("rubric") or []
-            require(rubric and all(type(r["points"]) in (int,float) and r["points"]>0 and r["step"].strip() for r in rubric)
-                    and sum(r["points"] for r in rubric)==q["points"],f"第{label}题缺评分步骤")
+            require(rubric and all(type(r["points"]) is int and r["points"]>0 and r["step"].strip() for r in rubric)
+                    and sum(r["points"] for r in rubric)==q["points"],f"第{label}题须有正整数分值的评分步骤，合计须与题分一致")
         if q["kind"]=="writing":
             sample=result.get("sample","")
             if public["subject"]=="english":

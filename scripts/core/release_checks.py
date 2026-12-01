@@ -221,6 +221,45 @@ def chinese_checks(paper, rows, texts, metrics):
                 {rows[n-1].get("material") for n in (1,6,18,22)}]
         if len(themes)!=4 or any(not t for t in themes) or len(set(themes))!=4:
             yield 1,"chinese_theme_overlap","四组原创材料需登记各自不同的核心冲突主题"
+        question = rows[10]
+        if re.search(r"加点|加點", question["stem"]):
+            text = materials.get(question.get("material"), {}).get("text", "").split("【注】", 1)[0]
+            marks = re.findall(r"<dot>[\u3400-\u9fff，。；、！？：]+</dot>", text)
+            if len(marks) < 4:
+                yield 11, "chinese_missing_dots", f"文言词语题要求辨析加点词，材料只有{len(marks)}处有效着重号，应至少有4处"
+        for name, material in materials.items():
+            body, heading, notes = material["text"].partition("【注】")
+            if not heading:
+                continue
+            marks = set(re.findall(r"[①-⑳]", notes))
+            missing = sorted(marks.difference(body))
+            if missing:
+                number = next((n for n, q in enumerate(rows, 1) if q.get("material") == name), 0)
+                yield number, "chinese_missing_note_refs", "材料正文缺少注释标记："+"、".join(missing)
+
+
+def chinese_warnings(paper, student_text):
+    from core.chinese_corpus import plain
+    from core.language_corridor import student_fields
+
+    if not student_text:
+        student_text = "\n".join(text for _, text in student_fields(paper))
+    count = len(plain(student_text))
+    if count < 8300:
+        yield 0, "chinese_total_length", f"学生卷约{count}个汉字，低于8300字，建议核对阅读和题面体量"
+    rows = paper["questions"]
+    if len(rows) < 17:
+        return
+    poetry = paper.get("materials", {}).get(rows[14].get("material"), {})
+    poem_text = poetry.get("title", "") + "\n" + poetry.get("text", "")
+    dictation = rows[16]["stem"]
+    for pattern in (r"金陵|建康|六朝|石头城|台城", r"长安|关中|咸阳", r"洛阳|洛邑",
+                    r"汴京|汴梁|汴州", r"临安|钱塘", r"姑苏|吴门", r"怀古|咏史|吊古"):
+        poem = re.search(pattern, poem_text)
+        memory = re.search(pattern, dictation)
+        if poem and memory:
+            yield 17, "chinese_poetry_recitation_overlap", f"第15题古诗与第17题默写的地点或题材重叠（{poem[0]}／{memory[0]}）"
+            break
 
 
 def english_checks(paper, rows, answers, listening):
@@ -721,6 +760,106 @@ def leaked_blanks(q, keys):
                         yield CIRCLE[i],key
 
 
+_FORMULA_GAP = re.compile(
+    r"从[ \t\u3000]{2,}经(?!理|济)|从[ \t\u3000]+经(?:过|绝热|等温|等压|等容)"
+    r"|(?:由|代入)[ \t\u3000]+(?:可)?得"
+    r"|到[ \t\u3000]{2,}再(?!生)|到[ \t\u3000]+再(?=[，。；]|从|经|代入|得|求|取|进|压|释)"
+    r"|(?<!条件)(?<!已)(?<!均)(?<!都)(?<!也)满足[ \t\u3000]+(?=[，。；])"
+)
+
+
+def solution_formula_findings(number, text):
+    if gap := _FORMULA_GAP.search(text):
+        yield number, "solution_missing_formula", f"解析“{gap[0]}”中疑似漏印公式、初末状态或代入量，请补全再发布"
+
+
+def physics_rubric_warnings(rows, reviews):
+    for n, q in enumerate(rows, 1):
+        if not (13 <= n <= 15 and q["kind"] == "constructed_response" and q["points"] >= 10):
+            continue
+        rubric = reviews.get(n, {}).get("rubric", [])
+        for i, step in enumerate(rubric, 1):
+            text = step["step"]
+            result = re.search(r"解得|代入得|代入后得|求得|算得", text)
+            if step["points"] >= 2 and result and re.search(r"[=＝]", text[:result.start()]):
+                yield n, "physics_bundled_rubric", (f"第{i}步（{step['points']}分）将规律方程与结果捆绑给分。"
+                        "建议分别给方程和计算结果赋分，并注明等价解法给分")
+
+
+_ALTITUDE_LEVEL = re.compile(r"山麓|山腰|山顶|山脚|亚高山|高海拔|低海拔")
+_ALTITUDE_GRADIENT = re.compile(r"(?:不同|各|随|随着)海拔|海拔(?:变化|升高|降低)|垂直地带|海拔梯度")
+_ALTITUDE_ZONE = re.compile(r"植被带|群落类型|森林|草甸|灌丛|针叶林|针阔混交林|阔叶林|苔原")
+_HORIZONTAL_ASSERTION = re.compile(r"(?<!不)(?<!非)(?:属于|表现为|体现了?|反映了?|具有|呈现|构成|称为|是|为)\s*(?:该|同一)?群落(?:的)?水平结构")
+_NOT_HORIZONTAL = re.compile(r"(?:而非|并非|不[是属]|不能|不反映|不体现|不表现为|不宜|有别于|区别于|不同于|误把|误判|误称|误认为|误作|不应把)[^，,。；\n]{0,50}$")
+_BIOLOGY_BLANK = re.compile(r"([①-⑳])_{3,}")
+_ABBREVIATION = re.compile(r"[（(]\s*填(物质简称|中文简称)\s*[）)]")
+
+
+def altitude_distribution(text):
+    return _ALTITUDE_ZONE.search(text) and (
+        _ALTITUDE_GRADIENT.search(text) or len(set(_ALTITUDE_LEVEL.findall(text))) >= 2
+        or len(set(re.findall(r"海拔\s*(\d+)", text))) >= 2
+    )
+
+
+def biology_term_findings(number, text, *, stem=""):
+    for old, current in (("交叉互换", "互换或染色体互换"), ("染色体畸变", "染色体变异")):
+        if old in text:
+            yield number, "biology_curriculum_terms", f"“{old}”须改为课标术语“{current}”"
+    previous = stem
+    for sentence in re.split(r"[。；！？\n]+", text):
+        context = altitude_distribution(sentence) or (
+            re.search(r"该分布|该现象|这种分布|上述分布|这些植被带", sentence) and altitude_distribution(previous)
+        )
+        if context and any(not _NOT_HORIZONTAL.search(sentence[:match.start()])
+                           for match in _HORIZONTAL_ASSERTION.finditer(sentence)):
+            yield number, "biology_altitude_structure", "不同海拔的植被带是群落类型随海拔的分布，不能判作同一群落的水平结构"
+            break
+        previous = sentence
+
+
+def biology_blank_findings(number, q, answer, review):
+    slots = {}
+    for text in (q["stem"], *(part["text"] for part in q.get("parts", []))):
+        for match in _BIOLOGY_BLANK.finditer(text):
+            after = text[match.end():]
+            qualifier = _ABBREVIATION.match(after.lstrip())
+            if qualifier is None:
+                before = text[:match.start()].rstrip()
+                qualifier = next((item for item in _ABBREVIATION.finditer(before) if item.end() == len(before)), None)
+            slots[match[1]] = qualifier[1] if qualifier else None
+    keys = review.get("blank_answers") or review.get("independent_blank_answers") or answer
+    if isinstance(keys, list) and len(keys) == len(slots):
+        keys = dict(zip(slots, keys, strict=True))
+    if isinstance(keys, str):
+        keys = dict.fromkeys(slots if len(slots) == 1 else ("",), keys)
+    if not isinstance(keys, dict):
+        return
+    for slot, key in keys.items():
+        if not isinstance(key, str):
+            continue
+        if re.search(r"前者|后者|後者", key):
+            yield number, "biology_ambiguous_pronoun", f"空{slot}的标准答案用“前者/后者”指代，请写出具体生物学对象"
+        if not slots.get(slot):
+            continue
+        for match in re.finditer(r"[（(]([^（）()]*)[）)]|(?:或|也可写作)\s*([^；。/、]+)", key):
+            alias = (match[1] or match[2]).strip().removeprefix("或").strip()
+            name = re.sub(r"^(?:即|也可写作|也可填|全称[为是]?)\s*", "", alias)
+            if (re.search(r"[\u3400-\u9fff]{3,}", name) and
+                    (slots[slot] == "物质简称" or alias != name or
+                     len(re.findall(r"[\u3400-\u9fff]", name)) > len(re.findall(r"[\u3400-\u9fff]", key[:match.start()])))):
+                yield number, "biology_blank_format", f"空{slot}限定填{slots[slot]}，答案夹带全称“{name}”"
+                break
+
+
+def biology_fermentation_warnings(rows):
+    texts = [item_text(q, options=True) for q in rows]
+    engineering = re.compile(TOPICS["bioengineering"] + r"|细胞工程|动物细胞融合|单克隆抗体")
+    evidence = next((n for n, text in enumerate(texts, 1) if engineering.search(text)), None)
+    if evidence and not any(re.search(r"发酵|培养基|无菌|菌落|稀释涂布|平板划线|微生物培养", text) for text in texts):
+        yield evidence, "biology_fermentation_coverage", "全卷有基因或细胞工程，未涉及发酵、微生物培养或平板计数"
+
+
 PHYSICS_PROSE_SYMBOL = re.compile(
     r"(?:周期|板长|磁感应强度|质量|速度|重力加速度|引力常量|电流|电压|电阻|长度|位移|半径|间距)"
     r"(?:分别|大小)?(?:为|是|取|记为|等于)?\s*([a-zA-Z])(?![A-Za-z0-9_])"
@@ -1060,12 +1199,21 @@ def chemistry_overlap_findings(rows, texts, rendered=None):
 def science_checks(subject, paper, rows, texts, answers, rendered, artifacts):
     def hits(pattern):
         return [n for n,t in enumerate(texts,1) if re.search(pattern,t)]
+    strict = paper.get("release_rules") == VERSION
+    reviews = artifacts.get("reviews", {})
     for n,q in enumerate(rows,1):
+        review = reviews.get(n, {})
         if q["kind"] not in ("single_choice","multiple_choice"):
-            review=artifacts["reviews"].get(n,{})
             keys=review.get("independent_blank_answers") or list(review.get("blank_answers",{}).values())
             for symbol,answer in sorted(set(leaked_blanks(q,keys))):
                 yield n,"answer_leak",f"题干已给出空{symbol}的答案线索“{answer}”"
+            if strict and subject == "biology":
+                yield from biology_blank_findings(n, q, answers[n-1], review)
+        if strict and subject == "biology":
+            options = "\n".join(q.get("options", {}).values())
+            yield from biology_term_findings(n, "\n".join((texts[n-1], options)))
+            explanation = "\n".join(filter(None, (review.get("reasoning"), rendered.get(n))))
+            yield from biology_term_findings(n, explanation, stem=texts[n-1])
     if subject=="physics":
         dc=[n for n in hits(r"光伏|欧姆定律|伏安法|内阻|直流|电压表.{0,60}电流表|供电导线.{0,45}电阻")
             if rows[n-1].get("physics_module","electrostatics_circuits")=="electrostatics_circuits"]
@@ -1159,7 +1307,8 @@ def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
     texts=[item_text(q) for q in rows]
     yield from choice_findings(rows,answers,subject)
     review_map=artifacts.get("reviews",{})
-    yield from marking.grading_findings(subject,rows,review_map,rendered)
+    strict = paper.get("release_rules") == VERSION
+    yield from marking.grading_findings(subject,rows,review_map,rendered,strict=strict)
     for n,t in enumerate(texts,1):
         q=rows[n-1]
         combined="\n".join((t,*q.get("options",{}).values(),rendered.get(n,"")))
@@ -1170,6 +1319,9 @@ def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
             yield from math_notation_findings(n,combined)
             if q.get("kind")=="constructed_response":
                 yield from math_chi_square_findings(n,q,rendered.get(n,""))
+        if strict and subject in SCIENCE | {"math"} and q.get("kind") == "constructed_response":
+            explanation = "\n".join(filter(None, (review_map.get(n, {}).get("reasoning"), rendered.get(n))))
+            yield from solution_formula_findings(n, explanation)
     answer_titles = [line for line in artifacts.get("solutions_md","").splitlines() if line.startswith("# ")]
     if any("项目自拟评分" in title for title in answer_titles):
         yield 1,"terminology","答案标题含内部模板用语：项目自拟评分"

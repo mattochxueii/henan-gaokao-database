@@ -15,7 +15,7 @@ from core.exam_policy import listening_notes, parameters
 NUMBERED_BLANK = re.compile(r"(\[\d+\])[ \t]+(_{2,})")
 
 # Extend ReportLab's CJK line-breaking set with the full-width punctuation used in these papers.
-CHINESE_CLOSING = "，；：！？）》”’"
+CHINESE_CLOSING = "，。；：、！？）》”’"
 textsplit.ALL_CANNOT_START += CHINESE_CLOSING
 paragraph.ALL_CANNOT_START += CHINESE_CLOSING
 
@@ -117,6 +117,7 @@ def export_tts(listening,path):
 
 def render(paper, output, answers=None, *, listening=None):
     from mathgen.export import chinese_font
+    from mathgen.cjk_layout import ExamParagraph
     from mathgen.student_pdf import LinedWritingSpace, answer_height
     from core.marking_standards import generated_only, language_template
     from core.release_checks import CARD
@@ -127,6 +128,7 @@ def render(paper, output, answers=None, *, listening=None):
     title=paper["title"]+(" · 听力朗读稿" if listening else " · 答案与评分参考" if answers else "")
     font=chinese_font()
     english=paper["subject"]=="english"
+    paragraph_type = Paragraph if english else ExamParagraph
     roman=english_font(strict=bool(paper.get("release_rules"))) if english else None
     styles={
         "h1":ParagraphStyle("ExamTitle",fontName=font,fontSize=19,leading=28,alignment=1,spaceAfter=13,keepWithNext=True),
@@ -157,7 +159,7 @@ def render(paper, output, answers=None, *, listening=None):
                 styled="".join(fragment if fragment.startswith("<") else re.sub(
                     r"[\x20-\x7e]+",lambda m:f'<font name="{roman}">{m[0]}</font>',fragment)
                     for fragment in re.split(r"(<[^>]+>)",styled))
-            target.append(Paragraph(styled,styles[kind]))
+            target.append(paragraph_type(styled,styles[kind]))
             marker={"h1":"# ","h2":"## ","h3":"### ","text":""}[kind]
             md.append(marker+line)
     put(title,"h1")
@@ -209,7 +211,7 @@ def render(paper, output, answers=None, *, listening=None):
                     for item in response.get("rubric",[]):
                         put(f'{item["points"]:g}分　{item["step"]}')
                 if paper.get("release_rules"):
-                    for line in language_template(paper["subject"],n,q["points"]):
+                    for line in language_template(paper["subject"],n,q["points"],question=q):
                         put(line)
                 if sample:=response.get("sample"):
                     example = [] if paper["subject"]=="english" else flow
