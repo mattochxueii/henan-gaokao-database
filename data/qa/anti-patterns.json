@@ -504,6 +504,97 @@
       "severity": "major",
       "check": "有机合成路线限定纯无机试剂时慎用冰醋酸等有机酸",
       "counterexample": "题干限定原料和无机试剂任选，参考合成路线却使用冰醋酸"
+    },
+    {
+      "id": "chinese.sentence-revision",
+      "subject": "chinese",
+      "severity": "major",
+      "check": "把修改示例逐句代回材料，核对搭配、主语和因果句式",
+      "counterexample": "把“之所以……”与“……的结果”拼成杂糅句"
+    },
+    {
+      "id": "chinese.dictionary-gloss",
+      "subject": "chinese",
+      "severity": "major",
+      "check": "释义要说清词义范围、用法和语境，避免循环解释",
+      "counterexample": "只用“掌握”解释“把握”，无法区分两者的用法"
+    },
+    {
+      "id": "chinese.continuation-props",
+      "subject": "chinese",
+      "severity": "major",
+      "check": "续写和微写作核对道具尺寸、人物动作和空间关系",
+      "counterexample": "人物把多本硬壳笔记本一齐塞进衣兜"
+    },
+    {
+      "id": "chinese.essay-source",
+      "subject": "chinese",
+      "severity": "major",
+      "check": "范文用具体内容推进，引用古籍时核对书名、人名与出处",
+      "counterexample": "用套话排比代替论证，或引用《水经注》时误写作者"
+    },
+    {
+      "id": "physics.scale-overlay",
+      "subject": "physics",
+      "severity": "major",
+      "check": "检查局部放大图上的彩色参考线是否遮住读数刻度",
+      "counterexample": "红色标线压在量尺短刻度上，黑白复印后无法读数"
+    },
+    {
+      "id": "physics.tick-spacing",
+      "subject": "physics",
+      "severity": "major",
+      "check": "纸带打点间距要与给定运动规律相符，线性坐标轴主刻度应等距",
+      "counterexample": "等时间纸带点等距却标为匀加速，或线性横轴相同增量距离不等"
+    },
+    {
+      "id": "physics.instrument-range",
+      "subject": "physics",
+      "severity": "fatal",
+      "check": "凭已知条件估计最坏边界，再选量程及器材",
+      "counterexample": "借后续实测数据倒推应选的电表量程"
+    },
+    {
+      "id": "biology.control-reagents",
+      "subject": "biology",
+      "severity": "fatal",
+      "check": "核对对照试剂是否给出、各组终体积和非自变量终浓度是否一致。省略抑制剂单加组时须写明可忽略的基础影响",
+      "counterexample": "有一组额外加入抑制剂却未补齐其他组体积，且使用材料表中没有的缓冲液"
+    },
+    {
+      "id": "biology.blank-point-steps",
+      "subject": "biology",
+      "severity": "major",
+      "check": "两分及以上的空分解到1分，给出可接受的等价答案和明确的零分条件",
+      "counterexample": "用［H］代替题目要求的具体载体且仍给满分，或遗漏耐高温条件、倒置双酶切顺序"
+    },
+    {
+      "id": "biology.diagram-answer-leak",
+      "subject": "biology",
+      "severity": "fatal",
+      "check": "图中提供必要证据，留出需要考生推导的结论",
+      "counterexample": "机理图把设问要求解释的因果结论原句印在图上"
+    },
+    {
+      "id": "chinese.annotation-binding",
+      "subject": "chinese",
+      "severity": "fatal",
+      "check": "文言加点词在材料中逐一标记，正文的编号与注释对应",
+      "counterexample": "要求辨析加点词但无着重号，或注①在正文中没有对应标记"
+    },
+    {
+      "id": "science.solution-formula-gap",
+      "subject": "all",
+      "severity": "fatal",
+      "check": "数学和理科的解答题解析须保留所引方程、过程状态及代入量",
+      "counterexample": "解析中印成“从   经绝热压缩”或“由  得”"
+    },
+    {
+      "id": "biology.answer-reference",
+      "subject": "biology",
+      "severity": "fatal",
+      "check": "逐空写明具体研究对象，简称按题面限定给分",
+      "counterexample": "标准答案用“后者”指代实验组，或要求 C₃ 却同时把物质全称写为标准答案"
     }
   ]
 }

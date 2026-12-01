@@ -17,6 +17,8 @@ python3 scripts/install_skill.py
 
 Codex 在项目目录可读取默认安装的 **.agents/skills/gaokao-platform**。Claude Code 可用 **python scripts/install_skill.py --destination .claude/skills**，Gemini CLI 可指定 **.gemini/skills**。Antigravity 等宿主用 **--destination** 指定它实际扫描的技能目录。若宿主版本无法自动识别，在对话中让助手先读取 **skills/gaokao-platform/SKILL.md**。移动仓库后重新运行安装。
 
+每次 `git pull` 后再运行一次 `python scripts/install_skill.py`。装到自定义目录的，沿用原来的 `--destination`。下表的物理实测没有拉取新版，实际跑的还是 v1.0.1，排查前先确认代码和 Skill 副本都已更新。
+
 ## 一句话出卷
 
 “用 gaokao-platform 给我出一套 2027 河南新高考数学卷，考场版，学生卷与答案分开，按流程做完盲审。”
@@ -62,9 +64,9 @@ python scripts/gaokao_platform.py import-external-review output/paper external-f
 - 常规强模型也能跑通链路，但单跑质量不够稳，需要配合异构盲审，不要直接凭自审分数发卷。
 - 轻量或免费快速模型：更适合 `research` 查题、`assemble` 拼真题和 `train` 做专项练习。
 
-### 七次整卷异构外审记录
+### 11 次整卷异构外审记录
 
-下面是数学、化学共七份实测样卷的异构模型外审记录。外审按 6 维 10 分制打分，P0 指必须修复的硬伤，表里的时间均为审稿估时。括号内注明仓库版本，有计时记录的标了出卷耗时。
+记录覆盖语文、数学、物理、化学、生物学，英语待测。外审按六项 10 分制打分，P0 指必须修复的硬伤。括号内注明实际使用的仓库版本和有记录的出卷耗时，作答时间为审稿估时。
 
 | 模型、学科与版本 | 实际流程 | 外审均分 | P0、估时与实测情况 |
 | --- | --- | ---: | --- |
@@ -75,19 +77,20 @@ python scripts/gaokao_platform.py import-external-review output/paper external-f
 | Gemini 4 Neon XHigh｜数学（`v1.0.0`） | 原创 + 3 轮隔离盲审 | 7.2 / 10 | 0 P0。尖子生估时 74–95 分钟。 |
 | Gemini 4 Neon XHigh｜数学（`v1.0.1`） | 原创 + 盲审 | 7.8 / 10 | 0 P0，答案与评分 9.0。尖子生估时 73–91 分钟。 |
 | Gemini 4 Neon XHigh｜化学（`v1.0.1`） | 2 轮盲审真实退回返工（自审 86 分） | 7.2 / 10 | 1 处解析“4 个面心”措辞 P0；全部 18 题终答和复杂平衡、异构体计算零算错。中等生估时 75–77 分钟，尖子生 55 分钟。 |
+| GLM 5.3-Max｜数学（`v1.0.2`） | 绕开 Skill，手写 XeLaTeX | 5.0 / 10 | 2 处 P0。多选计分与第 9 题两选答案 AD 矛盾，第 9 题 B 项把 n⊂α 解作直线与平面相交。77 分解答题没有评分细则，缺导数压轴和概率统计。尖子生估时不到 60 分钟。 |
+| Gemini 4 Neon XHigh｜物理（实际 `v1.0.1`） | 工作区未拉取 v1.0.2 | 7.4 / 10 | 0 P0。15 题的数值与推导均核对准确，含第 15 题无场区漂移时间。扣分集中在旧版公式与排版、方程与结果捆绑赋分、浅色线条不便复印、红线遮刻度。 |
+| Gemini 4 Neon XHigh｜生物学（`v1.0.2`） | 走仓库出卷流程 | 7.2 / 10 | 16 道单选与 44 空逐项核对正确，图件 8.5 分，为这批实测最高。2 处 P0 都在第 18 题参考答案。“前者/后者”写反，实验各组总体积不等且使用了题干未提供的缓冲液。 |
+| Gemini 4 Neon XHigh｜语文（`v1.0.2`） | 走仓库出卷流程 | 6.0 / 10 | 1 处 P0 来自语料误录“一火遙”。另有 1.5 分赋分、孤立行首标点、固定默写套话、文言加点和注释漏标。v1.0.3 已分别校正底本、模板、排版和检查。 |
 
-从这七次结果看，规律很直白：
-
-- 同一套 Skill 下，强推理模型把门禁修复吃进去后表现比较稳，数学和化学都能跑出接近真实考试的做题节奏。
-- 常规模型单跑不仅发挥起伏大，自己审自己还容易打出虚高分——外审只有 3–4 分的卷子，自审能给到 96–100 分。别光看自审分数就直接拿给学生练，要么换强推理模型出卷，要么跑一遍 `export-external-review` 让另一家模型盲挑一遍错。
+两份自审在 96–100 分的试卷，外审分别是 4.0 和 3.6 分。发给学生前看实际卷面和逐题解析，必要时换一家模型盲审。
 
 只说“出一套数学卷子”，助手可能会用 `assemble` 拼历年真题。要新题，明确说“按 Skill 原创模拟整卷”。
 
 ### 10 秒验货
 
-1. **看卷头和页脚。** 出现“template模板备用模式”“研究审阅版”或“审阅用”，退回。
-2. **看答案卷。** 出现 `programmatically_verified` 之类的工程状态，或解答题缺分步评分细则，退回。
-3. **看运行记录。** 确认有 `simulate → exam-qa → board-cycle → publish` 的实际产物。几分钟交卷时先查记录，缺环节或用真题导出代替原创就退回。
+1. **看交卷目录。** 确认有仓库生成的 `publication.json` 和 `simulate → exam-qa → board-cycle → publish` 的实际记录。只给一份临时写的 XeLaTeX 或 Word，先退回。
+2. **看卷头和页脚。** 出现“template模板备用模式”“研究审阅版”或“审阅用”，退回。数学卷顺手比对多选计分与答案项数。
+3. **看答案卷。** 解答题应有逐分评分细则。缺评分步骤或印出 `programmatically_verified` 等内部状态，退回。
 
 > 请严格按 `skills/gaokao-platform/SKILL.md` 命制一套原创模拟卷，依次完成 `authoring-context → simulate → exam-qa → board-cycle → publish` 并交付核验记录。禁止使用 `template`，禁止用 `assemble` 或 `train` 代替原创整卷。
 

@@ -52,6 +52,10 @@ def inline_groups(frags):
         for glyph in frag.text or ("",):
             unit = cjkU(glyph, frag, "utf8")
             previous = groups[-1][-1] if groups else None
+            if not glyph and hasattr(frag, "cbDefn") and unit.width == 0 and previous is not None \
+                    and not hasattr(previous.frag, "lineBreak"):
+                groups[-1].append(unit)
+                continue
             if previous is None or hasattr(previous.frag, "lineBreak") or hasattr(frag, "lineBreak"):
                 groups.append([unit])
                 continue

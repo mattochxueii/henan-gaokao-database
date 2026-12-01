@@ -126,6 +126,35 @@ def figure_edge_clipping(path, border=2, threshold=35):
     return [side for side, count in edges if count >= 2]
 
 
+def figure_bw_contrast(path):
+    """Detect faint warm strokes, excluding gray ink and broad areas of shading."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    with Image.open(path) as image:
+        rgba = image.convert("RGBA")
+        rgba.thumbnail((720, 720), Image.Resampling.BOX)
+        white = Image.new("RGBA", rgba.size, "white")
+        rgb = np.asarray(Image.alpha_composite(white, rgba).convert("RGB"), dtype=np.float32) / 255
+    bright = rgb.max(axis=2)
+    spread = bright - rgb.min(axis=2)
+    colored = (spread >= 0.10) & (spread >= 0.15 * bright)
+    linear = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)
+    luminance = linear @ np.array([.2126, .7152, .0722], dtype=np.float32)
+    pale = colored & (luminance > .72) & (rgb[:, :, 0] >= bright - .02)
+    if not pale.any():
+        return None
+    # Morphological opening removes narrow strokes from the mask, leaving solid fills.
+    size = min(21, max(5, (min(pale.shape) // 50) | 1))
+    mask = Image.fromarray(pale.astype("uint8") * 255)
+    fills = np.asarray(mask.filter(ImageFilter.MinFilter(size)).filter(ImageFilter.MaxFilter(size))) != 0
+    thin = int(np.count_nonzero(pale & ~fills))
+    colored_strokes = int(np.count_nonzero(colored & ~fills))
+    if thin >= 40 and thin >= 0.40 * colored_strokes and thin >= 0.08 * np.count_nonzero(luminance < .98):
+        return f"约{thin / colored_strokes:.0%}的彩色细线像素为低对比度浅暖色，黑白复印宜改用深色配不同线型"
+    return None
+
+
 def pdf_page_fill_ratio(pdf_path, page_index=-1):
     """Estimate vertical body coverage ratio (0..1) on a rendered exam PDF page."""
     from pypdf import PdfReader
@@ -368,6 +397,8 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
                 if clipped := figure_edge_clipping(fig_path):
                     issue(n, "figure_edge_clipped",
                           f"题图边缘（{', '.join(clipped)}）检测到非背景像素被画布截断，请导出时加 bbox_inches=\"tight\", pad_inches=0.1")
+                if subject in STANDARD_LAYOUT and (fact := figure_bw_contrast(fig_path)):
+                    warnings.append({"number":n, "rule":"figure_bw_contrast", "evidence":fact})
         if scoped and n in STANDARD_LAYOUT[subject]["embedded_blanks"] and not re.search(r"_{3,}",stem):
             issue(n,"missing_blank","指定题位没有嵌入式答位")
     if scoped and len(illustrated)<STANDARD_LAYOUT[subject]["choice_figures_minimum"]:
@@ -428,6 +459,17 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
         if subject=="math":
             warnings.extend({"number":n,"rule":rule,"evidence":fact}
                             for n,rule,fact in math_point_warnings(rows,release_artifacts.get("solutions",{})))
+    from core.release_checks import VERSION, biology_fermentation_warnings, chinese_warnings, physics_rubric_warnings
+
+    if paper.get("release_rules") == VERSION:
+        artifacts = release_artifacts or {}
+        advisory = {
+            "chinese": lambda: chinese_warnings(paper, artifacts.get("student_md", "")),
+            "physics": lambda: physics_rubric_warnings(rows, artifacts.get("reviews", {})),
+            "biology": lambda: biology_fermentation_warnings(rows),
+        }
+        if subject in advisory:
+            warnings.extend({"number":n,"rule":rule,"evidence":fact} for n,rule,fact in advisory[subject]())
     if subject == "math":
         from core.release_checks import SUBJECT_COUNTS, math_coverage_warnings
 
