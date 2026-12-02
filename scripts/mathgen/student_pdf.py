@@ -32,15 +32,21 @@ from storage import atomic_json
 from .cjk_layout import ExamParagraph, plain_markup
 from .export import chinese_font
 
-VERSION = "student-layout-v8"
+VERSION = "student-layout-v9"
 MATH_RASTER = MathTextParser("agg")
 FORMULA_DPI = 360
 _SUB_DIGITS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
 PROSE_TRIANGLE = re.compile(
     r"△\s*([A-Z](?:['′]|[0-9]+|[₀-₉]+)?(?:[A-Z](?:['′]|[0-9]+|[₀-₉]+)?){2})(?![A-Za-z0-9])"
 )
+_TEX_VERTEX = r"[A-Z](?:(?:'+|′+)|(?:_\{?[0-9]+\}?|[0-9]+|[₀-₉]+)){0,2}"
+_DELIM_TRIANGLE = re.compile(
+    rf"△\s*(?:\\\(\s*({_TEX_VERTEX}(?:\s*{_TEX_VERTEX}){{2}})\s*\\\)"
+    rf"|(?<!\\)\$\s*({_TEX_VERTEX}(?:\s*{_TEX_VERTEX}){{2}})\s*\$)"
+)
 _DISPLAY_SPLIT = re.compile(r"\\\[(.*?)\\\]|\$\$(.*?)\$\$", re.S)
-_MATH_SPAN = re.compile(r"\\\[.*?\\\]|\$\$.*?\$\$|\\\(.*?\\\)", re.S)
+_MATH_SPAN = re.compile(r"\\\[.*?\\\]|\$\$.*?\$\$|\\\(.*?\\\)|(?<!\\)\$[^$\n]+\$", re.S)
+_INLINE_MATH = re.compile(r"\\\((.*?)\\\)|(?<!\\)\$([^$\n]+)\$", re.S)
 
 
 def formula_font_size(formula):
@@ -204,17 +210,21 @@ def formula_image(formula, filename):
 
 
 def normalise_prose_triangles(text):
-    """Rewrite full-width △ABC outside math delimiters as \\(\\triangle ABC\\)."""
+    """Rewrite full-width △ABC and △\\(ABC\\)/△$ABC$ as \\(\\triangle ABC\\)."""
     if not text or "△" not in text:
         return text
 
-    def _replace_segment(segment):
-        def _sub(match):
-            verts = match.group(1).translate(_SUB_DIGITS).replace("′", "'")
-            verts = re.sub(r"([A-Za-z])([0-9]+)", r"\1_{\2}", verts)
-            return r"\(\triangle " + verts + r"\)"
+    def _clean_verts(raw):
+        verts = raw.translate(_SUB_DIGITS).replace("′", "'")
+        return re.sub(r"([A-Za-z])([0-9]+)", r"\1_{\2}", verts)
 
-        return PROSE_TRIANGLE.sub(_sub, segment)
+    text = _DELIM_TRIANGLE.sub(
+        lambda m: r"\(\triangle " + _clean_verts(m.group(1) or m.group(2)) + r"\)",
+        text,
+    )
+
+    def _replace_segment(segment):
+        return PROSE_TRIANGLE.sub(lambda m: r"\(\triangle " + _clean_verts(m.group(1)) + r"\)", segment)
 
     out = []
     at = 0
@@ -226,13 +236,59 @@ def normalise_prose_triangles(text):
     return "".join(out)
 
 
+def normalise_prose_reversible(text):
+    """Wrap bare Unicode ⇌ outside math delimiters as \\(\\rightleftharpoons\\) so Songti cannot drop it."""
+    if not text or "⇌" not in text:
+        return text
+    out = []
+    at = 0
+    for match in _MATH_SPAN.finditer(text):
+        out.append(text[at:match.start()].replace("⇌", r"\(\rightleftharpoons\)"))
+        out.append(match.group(0))
+        at = match.end()
+    out.append(text[at:].replace("⇌", r"\(\rightleftharpoons\)"))
+    return "".join(out)
+
+
+def detach_formula_blanks(text):
+    """Move continuous blank runs (_{3,}) outside inline math delimiters before mathtext compilation."""
+    if not text or "___" not in text:
+        return text
+
+    def _split(match):
+        inner = match.group(1) if match.group(1) is not None else match.group(2)
+        if "___" not in inner:
+            return match.group(0)
+        chunks = re.split(r"(_{3,})", inner)
+        out = []
+        for idx, chunk in enumerate(chunks):
+            if idx % 2:
+                out.append(chunk)
+            else:
+                piece = chunk.strip()
+                if piece:
+                    out.append(r"\(" + piece + r"\)")
+        return "".join(out)
+
+    return _INLINE_MATH.sub(_split, text)
+
+
+def _is_multi_char_vector(inner):
+    if "_" in inner:
+        return True
+    cleaned = re.sub(r"\\(?:mathrm|mathbf|boldsymbol|mathit|mathcal|text)\s*\{([^{}]*)\}", r"\1", inner)
+    cleaned = re.sub(r"\\[A-Za-z]+", "x", cleaned)
+    return len(re.findall(r"[A-Za-z0-9]", cleaned)) >= 2
+
+
 def normalise_tex(text):
     """Expand TeX's single-token macro arguments, preserving their mathematical meaning."""
     require(
         not re.search(r"[\u3400-\u9fff]", text),
         "数学字体不支持公式内中文，须将中文说明移到正文，不能用缺字占位符发布",
     )
-    text = re.sub(r"\\complement(?![A-Za-z])",lambda _:r"\mathrm{∁}",text)
+    text = text.replace("⇌", r"\rightleftharpoons")
+    text = re.sub(r"\\complement(?![A-Za-z])",lambda _:r"\mathrm{C}",text)
     text = re.sub(
         r"\\(le|ge)(?![A-Za-z])", lambda m: r"\leq" if m[1] == "le" else r"\geq", text
     )
@@ -262,7 +318,7 @@ def normalise_tex(text):
     out = []
     while at < len(text):
         m = re.match(
-            r"\\(frac|binom|sqrt|mathbb|mathbf|mathcal|boldsymbol|mathrm|overline)(?![A-Za-z])",
+            r"\\(frac|binom|sqrt|mathbb|mathbf|mathcal|boldsymbol|mathrm|overline|overrightarrow)(?![A-Za-z])",
             text[at:],
         )
         if not m:
@@ -280,8 +336,11 @@ def normalise_tex(text):
         arguments = []
         for _ in range(2 if command in ("frac", "binom") else 1):
             value, at = atom(at)
-            arguments.append("{" + normalise_tex(value) + "}")
-        out.append(prefix + "".join(arguments))
+            arguments.append(normalise_tex(value))
+        if command == "overrightarrow" and _is_multi_char_vector(arguments[0]):
+            out.append(r"\overset{\longrightarrow}{" + arguments[0] + "}")
+        else:
+            out.append(prefix + "".join("{" + arg + "}" for arg in arguments))
     return "".join(out)
 
 
@@ -497,7 +556,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         return flowables
 
     def para(text, style=body):
-        text = normalise_prose_triangles(text)
+        text = normalise_prose_reversible(normalise_prose_triangles(detach_formula_blanks(text)))
         chunks = []
         at = 0
         tallest = 0
@@ -520,7 +579,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
 
     def block_flowables(text, style=body):
         """Render paragraphs while promoting explicit display math and oversized reference formulas."""
-        text = normalise_prose_triangles(text)
+        text = normalise_prose_triangles(detach_formula_blanks(text))
         out = []
 
         def emit_prose_chunk(chunk):
@@ -595,7 +654,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         if not compact:
             story.append(para(instruction, note))
         if mode=="exam":
-            story.append(para(f"本试卷共{len(paper['questions'])}题。请在答题卡相应位置作答。",note))
+            story.append(para(f"本试卷共{len(paper['questions'])}题。请在答题卡相应位置作答，在试题卷上作答无效。",note))
         if paper.get("subject")=="chemistry" and (masses:=paper.get("relative_atomic_masses")):
             from core.chemistry_data import sort_atomic_masses
 
@@ -621,7 +680,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     if compact and not solutions:
         md += [f'满分{paper["total_points"]}分，考试时间{paper["minutes"]}分钟。', ""]
         if mode=="exam":
-            md += [f"本试卷共{len(paper['questions'])}题。请在答题卡相应位置作答。",""]
+            md += [f"本试卷共{len(paper['questions'])}题。请在答题卡相应位置作答，在试题卷上作答无效。",""]
         if paper.get("subject")=="chemistry" and (masses:=paper.get("relative_atomic_masses")):
             from core.chemistry_data import sort_atomic_masses
 
@@ -690,6 +749,21 @@ def render(paper, path, solutions=False, *, layout_mode=None):
 
         if solutions:
             raw_solution = list(q["solution_paragraphs"])
+            if math_compact and q["kind"] == "constructed_response":
+                from core.marking_standards import MATH_EQUIVALENCE
+
+                deduped = []
+                for p in raw_solution:
+                    stripped = p.strip()
+                    if stripped == MATH_EQUIVALENCE:
+                        continue
+                    if stripped.endswith(MATH_EQUIVALENCE):
+                        trimmed = stripped[: -len(MATH_EQUIVALENCE)].rstrip()
+                        if trimmed:
+                            deduped.append(trimmed)
+                    else:
+                        deduped.append(p)
+                raw_solution = deduped or raw_solution[:1]
             if is_science:
                 from core.chemistry_data import format_science_rubric
 
@@ -697,7 +771,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     format_science_rubric(p) if p.lstrip().startswith("评分参考") else p
                     for p in raw_solution
                 ]
-            md_solution_paragraphs = [normalise_prose_triangles(p) for p in raw_solution]
+            md_solution_paragraphs = [normalise_prose_triangles(detach_formula_blanks(p)) for p in raw_solution]
             solution = list(raw_solution)
             if compact:
                 first = solution[0].replace("\n", " ", 1) if choice else solution[0]
@@ -798,9 +872,16 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 )
                 for part in q["parts"]
             ]
-            keep_response = height > 0 or ((physics_layout or math_compact) and not choice and bool(part_blocks))
+            long_question = (
+                bool(q.get("table"))
+                or len(part_blocks) >= 3
+                or (len(part_blocks) >= 2 and (bool(q.get("figure")) or len(item_text(q)) >= 160))
+            )
+            keep_response = height > 0 or (
+                (physics_layout or math_compact) and not choice and bool(part_blocks) and not long_question
+            )
             if compact and not choice and not keep_response:
-                # The figure and first subquestion stay with their stem.
+                # The figure, table and first subquestion stay with their stem; later parts may break across pages.
                 story.append(KeepTogether(block + (part_blocks[0] if part_blocks else [])))
                 block, part_blocks = [], part_blocks[1:]
             for pb in part_blocks:
@@ -838,12 +919,12 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             ]
             if solutions
             else [
-                normalise_prose_triangles(q["stem"]),
+                normalise_prose_triangles(detach_formula_blanks(q["stem"])),
                 *(markdown_table(q["table"]) if q.get("table") else []),
                 *[f"![题图]({image})" for image in figures_in_md],
                 *[f"![题图]({image.relative_to(path.parent).as_posix()})" for image in q.get("archive_figures",[])],
-                *["%s. %s" % (k, normalise_prose_triangles(v)) for k, v in q["options"].items()],
-                *[p["label"] + " " + normalise_prose_triangles(p["text"]) for p in q["parts"]],
+                *["%s. %s" % (k, normalise_prose_triangles(detach_formula_blanks(v))) for k, v in q["options"].items()],
+                *[p["label"] + " " + normalise_prose_triangles(detach_formula_blanks(p["text"])) for p in q["parts"]],
             ]
         )
         md.append("")

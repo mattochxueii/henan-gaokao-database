@@ -302,7 +302,8 @@ class ReleaseRenderTests(TestCase):
             from PIL import Image
 
             tex=normalise_tex(r"\complement_U A\quad \triangle ABC")
-            self.assertIn("∁",tex)
+            self.assertIn(r"\mathrm{C}",tex)
+            self.assertNotIn("∁",tex)
             self.assertNotIn("mathbb{C}",tex)
             image=Path(folder)/"glyph.png"
             formula_image(tex,image)

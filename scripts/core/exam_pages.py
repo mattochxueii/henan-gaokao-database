@@ -11,6 +11,13 @@ def calculation_corners(canvas, left, bottom, width, top):
     for x, direction in ((left,1),(left+width,-1)):
         for y, leg in ((bottom,1),(top,-1)):
             canvas.lines([(x,y,x+9*direction,y),(x,y,x,y+6*leg)])
+    if top - bottom >= 20:
+        from mathgen.export import chinese_font
+
+        font = getattr(canvas, "_footer_font", None) or chinese_font()
+        canvas.setFont(font, 8)
+        canvas.setFillGray(.72)
+        canvas.drawString(left + 6, top - 12, "作答与演算区")
     canvas.restoreState()
 
 

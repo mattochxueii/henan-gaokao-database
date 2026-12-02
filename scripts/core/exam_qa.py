@@ -274,7 +274,7 @@ def printed_constant_errors(text):
 CHEM_STRUCTURE = {
     "晶体": r"晶胞|晶格|晶体结构",
     "原子": r"电子排布|电子云|能级|电离能|电子跃迁",
-    "成键": r"杂化|分子构型|价层电子对|键角|[σπ]键|配位|共价键|范德华|氢键|分子间作用",
+    "成键": r"杂化|空间结构|分子构型|价层电子对|键角|[σπ]键|配位|共价键|范德华|氢键|分子间作用",
 }
 CHEM_FRONT = {
     "STSE": r"绿色化学|资源化|社会生产|节能减排|再生利用|材料回收|废水|污染|食品|低碳|新能源|碳排放",
@@ -338,7 +338,7 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
             if re.search(r"双星|引力常量",t) and n not in result["coverage"]["天体与引力"]:
                 result["coverage"]["天体与引力"].append(n)
     if subject == "chemistry":
-        result["coverage"]["物质结构"]=[n for n,q in enumerate(rows,1) if re.search(r"晶胞|配位|杂化|分子构型|电子排布",item_text(q))]
+        result["coverage"]["物质结构"]=[n for n,q in enumerate(rows,1) if re.search(r"晶胞|配位|杂化|空间结构|分子构型|电子排布",item_text(q))]
     for name,hits in result["coverage"].items():
         if not hits:
             issue(0,"coverage","未在题干或设问中检出："+name)
@@ -453,20 +453,47 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
     if release_artifacts is not None:
         from core.release_checks import findings, math_point_warnings
 
+        effective_artifacts = (
+            {**release_artifacts, "figure_folder": Path(figure_folder)}
+            if figure_folder and not release_artifacts.get("figure_folder")
+            else release_artifacts
+        )
         for number, rule, fact in findings(subject,paper,answers,header=header or "",
-                                           listening=listening,artifacts=release_artifacts):
+                                           listening=listening,artifacts=effective_artifacts):
             issue(number,rule,fact)
         if subject=="math":
             warnings.extend({"number":n,"rule":rule,"evidence":fact}
-                            for n,rule,fact in math_point_warnings(rows,release_artifacts.get("solutions",{})))
-    from core.release_checks import VERSION, biology_fermentation_warnings, chinese_warnings, physics_rubric_warnings
+                            for n,rule,fact in math_point_warnings(rows,effective_artifacts.get("solutions",{})))
+    from core.release_checks import (
+        VERSION,
+        biology_fermentation_warnings,
+        chinese_warnings,
+        english_warnings,
+        fillin_unobservable_rubric_warnings,
+        math_solution_warnings,
+        physics_rubric_warnings,
+        science_unicode_script_warnings,
+    )
 
     if paper.get("release_rules") == VERSION:
         artifacts = release_artifacts or {}
         advisory = {
             "chinese": lambda: chinese_warnings(paper, artifacts.get("student_md", "")),
-            "physics": lambda: physics_rubric_warnings(rows, artifacts.get("reviews", {})),
-            "biology": lambda: biology_fermentation_warnings(rows),
+            "english": lambda: english_warnings(rows, artifacts),
+            "physics": lambda: (
+                *physics_rubric_warnings(rows, artifacts.get("reviews", {})),
+                *science_unicode_script_warnings(rows),
+            ),
+            "chemistry": lambda: (
+                *science_unicode_script_warnings(rows),
+                *fillin_unobservable_rubric_warnings(rows, artifacts.get("reviews", {})),
+            ),
+            "biology": lambda: (
+                *biology_fermentation_warnings(rows),
+                *science_unicode_script_warnings(rows),
+                *fillin_unobservable_rubric_warnings(rows, artifacts.get("reviews", {})),
+            ),
+            "math": lambda: math_solution_warnings(rows, artifacts),
         }
         if subject in advisory:
             warnings.extend({"number":n,"rule":rule,"evidence":fact} for n,rule,fact in advisory[subject]())

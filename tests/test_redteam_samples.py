@@ -22,7 +22,7 @@ EXPECTED={
     "math":{(18,"math_progression","第三问"),(18,"math_conic_coverage","椭圆"),
             (16,"math_radical",r"\frac8{\sqrt{82}}"),(4,"math_defensive_variance","1/n"),
             *((n,"math_choice_equivalence","可接受数学等价写法") for n in range(1,9))},
-    "english":{(1,"english_listening_length","842词"),(56,"english_grammar_prompts","5空，无提示词5空"),
+    "english":{(56,"english_grammar_prompts","5空，无提示词5空"),
                (41,"english_cross_item_leak","comparable"),(66,"english_language_weight","33%"),
                (67,"english_language_weight","12%"),(66,"english_printed_credit","预印"),
                (1,"english_invigilator","监考：")},

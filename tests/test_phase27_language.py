@@ -53,7 +53,7 @@ def english_draft():
     draft = read_json(ROOT/"tests/fixtures/phase26/english/candidate-final.json")
     draft["materials"]["L01"]["text"] = "听第1段录音，回答第1题。"
     for key in "ABCD":
-        draft["materials"][key]["text"] = (WORDS+". ")*20
+        draft["materials"][key]["text"] = (WORDS+". ")*18
     for number, quoted in ((26,"I knew because I had painted them"),(33,"a small journey")):
         item = draft["questions"][number-1]
         item["stem"] = item["stem"].replace(f"'{quoted}'",f"“{quoted}”")
@@ -224,7 +224,7 @@ class Merge27Tests(TestCase):
             state = review_board.evidence(ROOT,out)
             self.assertFalse(state["preflight"]["passed"])
             self.assertEqual({i["rule"] for i in state["preflight"]["issues"]},
-                         {"english_listening_length","english_cross_item_leak","english_reading_register"})
+                         {"english_cross_item_leak","english_reading_register"})
             self.assertEqual(state["protocol"],review_board.VERSION)
 
     def test_merge_rejects_cross_section_wrong_score_and_duplicate_part(self):

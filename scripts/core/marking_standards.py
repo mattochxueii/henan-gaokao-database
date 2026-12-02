@@ -10,19 +10,26 @@ ENGLISH_BANDS = {15: [(13,15),(10,12),(7,9),(4,6),(1,3)],
                  25: [(21,25),(16,20),(11,15),(6,10),(1,5)]}
 LANGUAGE_WEIGHT = 40
 ENGLISH_LEVELS = (
-    "完成任务，内容充实。用词和句式丰富准确，表达自然，衔接连贯。",
-    "完成主要任务，内容较充分。用词和句式较丰富，个别错误不影响理解，衔接清楚。",
-    "基本完成任务。用词和句式较简单，部分错误影响流畅度，整体可以理解。",
-    "部分完成任务。语言重复或错误较多，衔接薄弱，部分意思难以理解。",
-    "完成任务很少。语言错误频繁，难以形成连贯表达。",
+    "完全完成了试题规定的任务，覆盖所有内容要点。用词和句式丰富准确，表达自然，衔接连贯。",
+    "完成了试题规定的主要任务，内容较充分。用词和句式较丰富，个别错误不影响理解，衔接清楚。",
+    "基本完成了试题规定的任务。用词和句式较简单，部分错误影响流畅度，整体可以理解。",
+    "未恰当完成试题规定的任务，漏掉主要内容。语言重复或错误较多，衔接薄弱，部分意思难以理解。",
+    "未完成试题规定的任务，产出内容很少。语言错误频繁，难以形成连贯表达。",
+)
+ENGLISH_CONTINUATION_LEVELS = (
+    "与所给短文融洽度高，与所提供各段落开头语衔接合理，情节推进自然可信。内容丰富，语法结构和词汇丰富准确，可能有些许错误但不影响意义表达，上下文连贯紧凑。",
+    "与所给短文融洽度较高，与所提供各段落开头语衔接较为合理，情节基本合乎逻辑。内容较丰富，语法结构和词汇较丰富准确，个别错误不影响意义表达，上下文连贯。",
+    "与所给短文关系较为密切，与所提供各段落开头语有一定衔接。写出若干有关内容，语法结构和词汇能满足任务要求，部分错误不影响主要意义，全文基本连贯。",
+    "与所给短文有一定关系，与所提供各段落开头语衔接较弱。写出部分有关内容，语法结构单调、词汇有限，语言错误较多，影响意义表达，上下文缺少连贯性。",
+    "与所给短文和开头语衔接较差，产出内容很少。语法结构单调、词汇贫乏，语言错误频繁，严重影响意义表达，全文不连贯。",
 )
 RANGES = re.compile(r"(\d+)\s*[-–—～~至]\s*(\d+)")
 PRINTED_FORMAT = re.compile(r"称呼|署名|落款|结束语|salutation|sign.?off|signature", re.I)
 AWARDED = re.compile(r"(?:给|得|计|占)\s*(?:\d+|[一二三])\s*分")
 SCIENCE_EQUIVALENCE_BY_SUBJECT = {
     "physics": "评分总则：物理量的等价单位和准确数值可同样给分；题目规定精度时，以规定的有效数字或小数位数为准；题目未限定形式时，等值分数与小数可同样给分。",
-    "chemistry": "评分总则：化学方程式与离子方程式须配平正确，反应条件、气体（↑）与沉淀（↓）符号及可逆符号（⇌）规范完整；有机物的等价结构简式可同样给分；定量计算结果在准确数值及规定有效数字范围内同等给分。",
-    "biology": "评分总则：生物学专业术语须书写规范准确，语义一致的专业术语等价表述可同样给分；实验分析与机理阐释要点完整、逻辑清晰即可得分。",
+    "chemistry": "评分总则：化学方程式与离子方程式须配平正确，反应条件、气体（↑）与沉淀（↓）符号及可逆符号（⇌）规范完整；化学式错误或未配平不得分，漏写条件、↑、↓ 或 ⇌ 扣1分，专有名词错别字不得分；有机物的等价结构简式可同样给分；定量计算结果在准确数值及规定有效数字范围内同等给分。",
+    "biology": "评分总则：生物学专业术语须书写规范准确，专业术语及专有名词出现错别字不得分，语义一致的专业术语等价表述可同样给分；实验分析与机理阐释要点完整、逻辑清晰即可得分。",
 }
 SCIENCE_EQUIVALENCE = SCIENCE_EQUIVALENCE_BY_SUBJECT["physics"]
 ADH_EQUIVALENCE = "抗利尿激素经垂体释放。答“垂体后叶”或“垂体”均可。"
@@ -58,11 +65,20 @@ def language_template(subject, number, points, *, question=None):
             10: ["每个正确断点1分。涂黑超过三处不给分。"],
             16: ["结合诗句说明艺术手法及其表达效果。合理的不同手法维度可等价给分。"],
         }.get(number, [])
-    if subject == "english" and number in (66,67):
-        return ["按五档整体评分。综合考查内容完成、语言丰富性与准确性（权重40%）以及连贯与得体。题面预印格式不计分。",
-                *(f"第{5-i}档（{lo}～{hi}分） {desc}" for i,((lo,hi),desc) in
-                  enumerate(zip(ENGLISH_BANDS[points],ENGLISH_LEVELS,strict=True))),
-                "零分：未作答，或内容无法辨认、与任务无关。"]
+    if subject == "english" and number == 66:
+        return [
+            "按五档整体评分。综合考查内容完成、语言丰富性与准确性（权重40%）以及连贯与得体。题面预印格式不计分。漏写核心内容要点最高不超过第3档；词数少于60词的，从总分中酌情扣2分。",
+            *(f"第{5-i}档（{lo}～{hi}分） {desc}" for i, ((lo, hi), desc) in
+              enumerate(zip(ENGLISH_BANDS[points], ENGLISH_LEVELS, strict=True))),
+            "零分：未作答，或内容无法辨认、与任务无关。",
+        ]
+    if subject == "english" and number == 67:
+        return [
+            "按五档整体评分。综合考查与所给短文及段落开头语的衔接程度与情节合理性、内容丰富性、语法结构与词汇的丰富性和准确性（权重40%）、上下文连贯性。所给两段开头语不计入词数；续写词数少于130词的，酌情扣2分；只续写一段的，最高不超过第3档。",
+            *(f"第{5-i}档（{lo}～{hi}分） {desc}" for i, ((lo, hi), desc) in
+              enumerate(zip(ENGLISH_BANDS[points], ENGLISH_CONTINUATION_LEVELS, strict=True))),
+            "零分：未作答，或所写内容太少、无法辨认，或与所给短文及开头语完全无关。",
+        ]
     return []
 
 
@@ -114,7 +130,7 @@ def grading_findings(subject, questions, reviews, rendered, *, strict=False):
                 yield n,"marking_template","评分参考未完整采用本题的印刷规则"
         if subject == "english" and n in (66,67) and (rules or text):
             total = q["points"]
-            explicit = re.search(r"语言.{0,16}权重\s*(\d+)\s*%",text)
+            explicit = re.search(r"(?:语言|语法结构与词汇).{0,20}权重\s*(\d+)\s*%",text)
             # Old point-by-point schemes supply an upper bound: award all points of mixed rows to language.
             language = sum(r["points"] for r in rub if re.search(r"语言|句法|词汇|语法|拼写|语气|表达",r["step"]))
             weight = int(explicit[1]) if explicit else round(100*language/total)
@@ -126,6 +142,12 @@ def grading_findings(subject, questions, reviews, rendered, *, strict=False):
             if any(PRINTED_FORMAT.search(r["step"]) and (AWARDED.search(r["step"]) or
                     not re.search(r"不计分|不给分|不赋分",r["step"])) for r in rub):
                 yield n,"english_printed_credit","向预印称呼、署名或结束语赋分"
+            if strict and text:
+                if n == 66 and not all(s in text for s in ("题面预印格式不计分", "不超过第3档", "少于60词")):
+                    yield n, "marking_template", "第66题应用文评分参考未完整采用印刷规则"
+                if n == 67 and ("题面预印格式不计分" in text or not all(
+                        s in text for s in ("开头语不计入词数", "少于130词", "只续写一段", "衔接"))):
+                    yield n, "marking_template", "第67题读后续写评分参考未完整采用读后续写印刷规则"
         if subject == "math" and q["kind"]=="single_choice" and "可接受数学等价写法" in text:
             yield n,"math_choice_equivalence","单选评分误印“可接受数学等价写法”"
         if subject == "math" and q["kind"] in ("fill_in","constructed_response"):

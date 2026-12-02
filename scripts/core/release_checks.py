@@ -12,10 +12,10 @@ from core.editorial_rules import item_text
 VERSION = "henan-standard-release-v1"
 SUBJECT_COUNTS = {"chinese":22,"math":19,"english":67,"physics":15,"chemistry":18,"biology":21}
 SCIENCE = {"physics","chemistry","biology"}
-CARD = re.compile(r"(?:请)?(?:按(?:如下格式)?)?在答题卡(?:的)?相应位置作答")
+CARD = re.compile(r"(?:请)?(?:按(?:如下格式)?)?在答题卡(?:的)?相应位置作答(?:[，,]?\s*在试题卷上作答无效)?")
 TERMS = ("氧化数","气体活度","伯碳原子","同源体","居群","腐屑","生产者现存量","连锁相位",
          "水平磁力","项目参考评分","候选答","主语域","示文","自行扣扣","监考：",
-         "数量投影","项目自拟评分","校核独立核定答案")
+         "数量投影","项目自拟评分","校核独立核定答案","Gate item:","把关题：")
 WORDS = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 SPEAKER = re.compile(r"^(?:M|W):\s*",re.M)
 CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"
@@ -24,7 +24,7 @@ HEDGE = re.compile(r"支持|有助于|提供了证据|仍需.{0,20}证据|不能
 TOPICS = {
     "periodic":r"元素周期表|元素周期律|同主族|电子排布|价电子排布|原子序数.{0,28}元素",
     "molecular_genetics":r"中心法则|基因表达|转录.{0,40}翻译|mRNA|DNA复制|染色体变异|基因突变|表观遗传",
-    "bioengineering":r"载体.{0,30}(?:连接|构建)|双酶切|重组质粒|PCR.{0,30}引物|基因工程|转基因|植物组织培养",
+    "bioengineering":r"载体.{0,30}(?:连接|构建)|双酶切|重组质粒|PCR|引物|基因工程|转基因|凝胶电泳",
     "ac":r"交变电流|正弦交流|变压器|交流电源",
     "oscillation":r"简谐|振动图|波形|位移.{0,14}周期|机械波.{0,20}波长",
     "induction_rod":r"(?:导体棒|金属棒).{0,130}(?:感应|切割|安培力|磁场)|(?:切割|感应).{0,90}(?:导体棒|金属棒)",
@@ -262,10 +262,41 @@ def chinese_warnings(paper, student_text):
             break
 
 
+_ENGLISH_24H_TIME = re.compile(r"(?<![\d:])(?:0\d|1[3-9]|2[0-3]):[0-5]\d(?![\d:])")
+_ENGLISH_ASTERISK = re.compile(
+    r"(?:[$£€¥]\s*)?\d+(?:\.\d+)?\s*\*(?!\*)\s*(?:[$£€¥]\s*)?\d+(?:\.\d+)?"
+)
+
+
+def english_listening_corridor(paper):
+    from core.exam_policy import parameters
+
+    sections = parameters(paper.get("exam_policy"), "listening").get("sections", [])
+    all_twice = all(s.get("repeats") == 2 for s in sections) if sections else True
+    return (730, 980) if all_twice else (820, 1020)
+
+
 def english_checks(paper, rows, answers, listening):
     words=listening_words(listening)
-    if not 1050<=words<=1300:
-        yield 1,"english_listening_length",f"有效朗读{words}词，要求1050～1300词"
+    low, high = english_listening_corridor(paper)
+    if not low<=words<=high:
+        yield 1,"english_listening_length",f"有效朗读{words}词，要求{low}～{high}词"
+    if paper.get("release_rules") == VERSION:
+        material_first = {}
+        for n, q in enumerate(rows[:20], 1):
+            if mat := q.get("material"):
+                material_first.setdefault(mat, n)
+        for mat, script in listening.items():
+            if m := _ENGLISH_24H_TIME.search(script):
+                yield material_first.get(mat, 1), "english_listening_24h_time", (
+                    f"听力朗读稿出现24小时制/前导零钟点 {m[0]}，口语对话应改用12小时制"
+                )
+        for n, q in enumerate(rows[:20], 1):
+            probe = "\n".join((q.get("stem", ""), *(q.get("options") or {}).values()))
+            if m := _ENGLISH_24H_TIME.search(probe):
+                yield n, "english_listening_24h_time", (
+                    f"听力题干或选项出现24小时制/前导零钟点 {m[0]}，应改用12小时制"
+                )
     materials=paper["materials"]
     gram=materials[rows[55]["material"]]["text"]
     prompts=re.findall(r"\[(5[6-9]|6[0-5])\]\s*_{2,}\s*\(([A-Za-z][A-Za-z '-]*)\)",gram)
@@ -307,6 +338,15 @@ def english_checks(paper, rows, answers, listening):
         for token,parts in matches.items():
             if len(parts)>=3:
                 yield 1,"english_theme_overlap",f"{token}在{len(parts)}个板块出现（{', '.join(sorted(parts))}）"
+
+
+def english_warnings(rows, artifacts):
+    solutions = artifacts.get("solutions", {})
+    reviews = artifacts.get("reviews", {})
+    for n in range(1, len(rows) + 1):
+        text = "\n".join(filter(None, (reviews.get(n, {}).get("reasoning"), solutions.get(n))))
+        if text and (m := _ENGLISH_ASTERISK.search(text)):
+            yield n, "english_solution_asterisk", f"解析算式“{m[0]}”误用编程星号 *，请改为乘号 ×"
 
 
 def reading_register(text):
@@ -408,7 +448,44 @@ def math_checks(paper, rows, texts):
                 seen[key]=n
 
 
-def math_notation_findings(number, text):
+_MATH_ENGLISH_WORDS = frozenset(
+    "using basin resin cousin raisin tacos discos cosy cost costs const constant constants "
+    "cosine sine since single sing sings assign design sign signs tans tank tanning tangent "
+    "sultan titan tartan stand stands standing standard distance distances instance instances "
+    "instant understand kiln line lines linear link align along belong prolong long longer longest "
+    "logs logic logical dialog analog catalog blog flag flags alg algorithm".split()
+)
+_MATH_ELEM_FUNC = re.compile(r"(sin|cos|tan|ln|lg|log)")
+_MATH_UPPERCASE_AXIS = re.compile(r"(?<![A-Za-z])(?:\\\(\s*|\$\s*)?[XY]\s*(?:\\\)|\$)?\s*轴")
+_MATH_DERIVATIVE_CUE = re.compile(r"导数|导函数|极值|零点|单调|f'\(|g'\(|h'\(|\\ln\b|e\^|\\mathrm\{e\}\^")
+_MATH_INFORMAL_LIMIT = re.compile(r"趋于.{0,12}(?:∞|\\infty|无穷)|充分大|充分小")
+_MATH_EXPLICIT_POINT = re.compile(r"(?:取|令)\s*(?:\\\(\s*|\$\s*)?[xtXT](?:_\{?[0-9]+\}?|[0-9]+)?\s*=")
+_MATH_POINT_EQ_COORD = re.compile(
+    r"(?<![A-Za-z\\])([A-Z](?:_\{?[0-9]+\}?|[0-9]+|'+)?)\s*=\s*"
+    r"(?:\\left\s*)?\(\s*([^(),;\n]+?)\s*,\s*([^(),;\n]+?)(?:\s*,\s*([^(),;\n]+?))?\s*(?:\\right\s*)?\)"
+)
+_MATH_INTERVAL_CUE = re.compile(r"集合|区间|解集|取值范围|\\cap\b|\\cup\b|\\complement\b|\\infty\b|∞")
+
+
+def _unescaped_math_function(inner):
+    stripped = re.sub(r"\\(?:mathrm|text|operatorname|mbox)\s*\{[^{}]*\}|\\[A-Za-z]+", " ", inner)
+    for word_m in re.finditer(r"[A-Za-z]+", stripped):
+        word = word_m.group(0)
+        if word.lower() in _MATH_ENGLISH_WORDS:
+            continue
+        for op_m in _MATH_ELEM_FUNC.finditer(word):
+            op = op_m.group(1)
+            before = word[:op_m.start()]
+            after = word[op_m.end():]
+            if re.match(r"[a-z]{2,}", after) and not re.match(r"(?:sin|cos|tan|ln|lg|log)", after):
+                continue
+            if len(before) >= 2 and before.islower() and after and after[0].islower():
+                continue
+            return op
+    return None
+
+
+def math_notation_findings(number, text, *, strict=True):
     patterns = {
         "math_script_notation": (r"!=|>=|<=|(?<!\.)\.\.(?!\.)", "改用规范的数学关系符或省略号"),
         "math_combination_notation": (r"\\[dt]?binom\b", r"组合数用 \mathrm{C}_n^m"),
@@ -438,11 +515,12 @@ def math_notation_findings(number, text):
     for rule,(pattern,instruction) in patterns.items():
         if match := re.search(pattern,text):
             yield number,rule,f"{match[0]}：{instruction}"
+    if strict and (axis_m := _MATH_UPPERCASE_AXIS.search(text)):
+        yield number, "math_uppercase_axis", f"{axis_m[0]}：坐标轴字母须用小写（x 轴/y 轴）"
     for m in re.finditer(r"\\\((.*?)\\\)|(?<!\\)\$([^$\n]+)\$", text, re.S):
         inner = m.group(1) if m.group(1) is not None else m.group(2)
-        stripped = re.sub(r"\\(?:mathrm|text|operatorname)\{[^{}]*\}|\\[A-Za-z]+", " ", inner)
-        if bad := re.search(r"(?:sin|cos|tan|ln|log)(?![a-z]{2,})", stripped):
-            yield number, "math_italic_function", f"{bad[0]}：公式内函数漏写反斜杠，应写为 \\{bad[0]}"
+        if bad := _unescaped_math_function(inner):
+            yield number, "math_italic_function", f"{bad}：公式内函数漏写反斜杠，应写为 \\{bad}"
             break
 
 
@@ -452,6 +530,51 @@ def math_coverage_warnings(rows):
         yield 0, "math_line_circle_missing", "全卷“直线与圆”为 0 分缺失，建议评估是否补入选填题位"
     if not any(_MATH_REVOLUTION_SOLID.search(t) for t in texts):
         yield 0, "math_revolution_solid_missing", "全卷“旋转体（球/圆柱/圆锥/圆台）”为 0 分缺失，建议评估是否补入立体几何选填"
+
+
+def math_solution_warnings(rows, artifacts):
+    solutions = artifacts.get("solutions", {})
+    reviews = artifacts.get("reviews", {})
+    has_any_solution = bool(solutions or reviews or artifacts.get("solutions_md"))
+    for n, q in enumerate(rows, 1):
+        stem = item_text(q)
+        review = reviews.get(n, {})
+        sol = "\n".join(filter(None, (review.get("reasoning"), solutions.get(n))))
+        if not sol and q.get("solution_paragraphs"):
+            sol = "\n".join(q["solution_paragraphs"])
+        if sol:
+            if q.get("kind") == "constructed_response" and _MATH_DERIVATIVE_CUE.search(stem + "\n" + sol):
+                if _MATH_INFORMAL_LIMIT.search(sol) and not _MATH_EXPLICIT_POINT.search(sol):
+                    yield n, "math_derivative_informal_limit", (
+                        "导数解答出现“趋于无穷/充分大/充分小”却未见显式取点构造，建议补齐高中规范取点证明"
+                    )
+            cleaned_vec = re.sub(
+                r"\\(?:overrightarrow|vec|mathbf|boldsymbol)\s*\{[^{}]*\}",
+                " VEC ",
+                sol,
+            )
+            for m in _MATH_POINT_EQ_COORD.finditer(cleaned_vec):
+                prefix = cleaned_vec[max(0, m.start() - 12):m.start()]
+                prefix_plain = re.sub(r"\\[()]|\$|\s+", "", prefix)
+                if prefix_plain.endswith("向量"):
+                    continue
+                if m.group(4) is None:
+                    clause_start = max(
+                        cleaned_vec.rfind(sep, 0, m.start()) for sep in ("。", "；", "\n")
+                    ) + 1
+                    clause = cleaned_vec[clause_start:m.end() + 20]
+                    if not prefix_plain.endswith("点") and _MATH_INTERVAL_CUE.search(clause):
+                        continue
+                yield n, "math_point_equals_coord", f"解析出现带等号的点坐标 {m[0]}，建议改为点名紧接坐标（如 P(1,0)）"
+                break
+        if q.get("kind") == "constructed_response" and "分布列" in stem and (has_any_solution or sol):
+            has_table = bool(
+                q.get("solution_table")
+                or review.get("solution_table")
+                or re.search(r"(?m)^\|\s*.*\|\s*\n\|\s*---", sol)
+            )
+            if not has_table:
+                yield n, "math_missing_distribution_table", "题干要求分布列，但答案未附原生分布列表格 solution_table"
 
 
 def _eval_simple_fraction(raw):
@@ -803,9 +926,21 @@ def altitude_distribution(text):
 
 
 def biology_term_findings(number, text, *, stem=""):
-    for old, current in (("交叉互换", "互换或染色体互换"), ("染色体畸变", "染色体变异")):
+    for old, current in (
+        ("交叉互换", "互换或染色体互换"),
+        ("染色体畸变", "染色体变异"),
+        ("发放阈值", "产生动作电位/阈电位/兴奋性"),
+    ):
         if old in text:
             yield number, "biology_curriculum_terms", f"“{old}”须改为课标术语“{current}”"
+    for bad, repl in (
+        ("取样努力", "取样强度或样方数量/样本量"),
+        ("调查力度", "调查范围或样方数量"),
+        ("条件归一化", "对照校正或相对定量"),
+        ("基线加增量式", "基础值加增量或叠加调节"),
+    ):
+        if bad in text:
+            yield number, "biology_translationese", f"“{bad}”属英文直译腔，须改为教材规范表述“{repl}”"
     previous = stem
     for sentence in re.split(r"[。；！？\n]+", text):
         context = altitude_distribution(sentence) or (
@@ -854,10 +989,80 @@ def biology_blank_findings(number, q, answer, review):
 
 def biology_fermentation_warnings(rows):
     texts = [item_text(q, options=True) for q in rows]
-    engineering = re.compile(TOPICS["bioengineering"] + r"|细胞工程|动物细胞融合|单克隆抗体")
+    engineering = re.compile(TOPICS["bioengineering"] + r"|植物组织培养|细胞工程|动物细胞融合|单克隆抗体")
     evidence = next((n for n, text in enumerate(texts, 1) if engineering.search(text)), None)
     if evidence and not any(re.search(r"发酵|培养基|无菌|菌落|稀释涂布|平板划线|微生物培养", text) for text in texts):
         yield evidence, "biology_fermentation_coverage", "全卷有基因或细胞工程，未涉及发酵、微生物培养或平板计数"
+
+
+_MATH_STRIP_ALL = re.compile(r"\\\[.*?\\\]|\$\$.*?\$\$|\\\(.*?\\\)|(?<!\\)\$[^$\n]+\$", re.S)
+_BARE_UNICODE_SCIENCE = re.compile(
+    r"(?:[A-Za-zμΩ·⋅/%()\[\]]*[₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)+"
+)
+_PROCESS_REQUEST = re.compile(r"写出(?:计算|推导|推理)过程|列式计算|写出过程")
+_OPEN_EXPLAIN_CUE = re.compile(r"原因|理由|解释|说明|机理|思路|步骤|措施|目的|作用|意义|影响|现象|过程")
+_UNOBSERVABLE_PROCESS = re.compile(r"列式|代入|公式|计算式|关系式|中间量|中间值|换算|推导")
+
+
+def science_unicode_script_warnings(rows):
+    for n, q in enumerate(rows, 1):
+        prose = _MATH_STRIP_ALL.sub(" ", item_text(q, options=True))
+        hits = []
+        for m in _BARE_UNICODE_SCIENCE.finditer(prose):
+            tok = m.group(0).strip("()[]·⋅/%")
+            if re.search(r"[A-Za-zμΩ]", tok) and tok not in hits:
+                hits.append(tok)
+        if hits:
+            yield n, "science_bare_unicode_scripts", (
+                f"正文含未包裹公式的裸 Unicode 上下标（{'、'.join(hits[:4])}），建议改用 \\(...\\) 公式模式规范排版"
+            )
+
+
+def fillin_unobservable_rubric_warnings(rows, reviews):
+    for n, q in enumerate(rows, 1):
+        if q.get("kind") != "constructed_response":
+            continue
+        rubric = reviews.get(n, {}).get("rubric", [])
+        if not rubric:
+            continue
+        segments = [q.get("stem", ""), *(p.get("text", "") for p in q.get("parts", []))]
+        blank_contexts = {}
+        for seg in segments:
+            for m in _BIOLOGY_BLANK.finditer(seg):
+                blank_contexts[m.group(1)] = seg
+        if not blank_contexts:
+            continue
+        non_process_slots = {
+            slot: ctx for slot, ctx in blank_contexts.items() if not _PROCESS_REQUEST.search(ctx)
+        }
+        if not non_process_slots:
+            continue
+        warned = False
+        by_slot = {}
+        for row in rubric:
+            step = str(row.get("step", ""))
+            slots_in_step = list(dict.fromkeys(re.findall(r"[①-⑳]", step)))
+            if re.search(r"列式正确|列式.{0,4}(?:得|给)\s*\d+\s*分", step):
+                if not slots_in_step or any(s in non_process_slots for s in slots_in_step):
+                    yield n, "fillin_unobservable_rubric", (
+                        "单格纯结果填空在评分细则中出现“列式正确”等不可观测过程分，建议改为“准确数值+等价白名单”一次性给分"
+                    )
+                    warned = True
+                    break
+            for s in slots_in_step:
+                if s in non_process_slots:
+                    by_slot.setdefault(s, []).append(step)
+        if warned:
+            continue
+        for slot, steps in by_slot.items():
+            if len(steps) < 2:
+                continue
+            ctx = non_process_slots[slot]
+            if not _OPEN_EXPLAIN_CUE.search(ctx) or any(_UNOBSERVABLE_PROCESS.search(st) for st in steps):
+                yield n, "fillin_unobservable_rubric", (
+                    f"空{slot}为单格纯结果填空却拆成{len(steps)}条不可观测过程分，建议改为“准确数值+等价白名单”一次性给分"
+                )
+                break
 
 
 PHYSICS_PROSE_SYMBOL = re.compile(
@@ -1196,7 +1401,175 @@ def chemistry_overlap_findings(rows, texts, rendered=None):
             yield found[-1], "chemistry_acid_salt_cluster", f"同卷第{found}题扎堆同一特征酸/盐系：{family}"
 
 
-def science_checks(subject, paper, rows, texts, answers, rendered, artifacts):
+_COMMON_MASS_ELEMENTS = frozenset({"H", "C", "N", "O", "Na", "S", "Cl", "K", "Ca", "Fe", "Cu", "Li", "Ag"})
+_MASS_CALC_CUE = re.compile(
+    r"相对分子质量|相对质量|式量|摩尔质量|g\s*/\s*mol|g\s*(?:\\cdot|[·⋅])\s*mol|mol\^?\{?[-−]1\}?|mol⁻¹"
+)
+_FORMULA_TOKEN = re.compile(r"(?<![A-Za-z0-9.])([A-Z][A-Za-z0-9()\[\]·]*)(?![A-Za-z0-9])")
+_HEADER_MASS_ENTRY = re.compile(r"(?<![A-Za-z])([A-Z][a-z]?)\s*[—–\-:=]\s*\d+(?:\.\d+)?")
+_CHEM_TRAILING_COND = re.compile(
+    r"(?:[A-Za-z0-9₀-₉↑↓)\]}]|\\\)|\$)\s*[（(]\s*"
+    r"([^（）()]{0,36}(?:浓硫酸|稀硫酸|催化剂|加热|高温|光照|通电|电解|点燃|醇溶液|水溶液|水浴|一定条件|Δ|△)[^（）()]{0,20})"
+    r"\s*[）)]"
+)
+_MONATOMIC_ION = re.compile(
+    r"(?<![A-Za-z0-9])(?:Li|Be|N|O|F|Na|Mg|Al|P|S|Cl|K|Ca|Fe|Cu|Zn|Br|Ag|I)"
+    r"(?:\s*\^\{?[1-4]?[+-]\}?|[1-4]?[+-](?![A-Za-z0-9(\[]))"
+)
+_TABLE_LABEL_CUES = re.compile(
+    r"表现型|网袋|浓度|指标|处理组|浸泡|相对量|标记碳|实验|元素|第一层|转化率|初读数|终读数|保留率"
+)
+_FIGURE_REF_CUE = re.compile(r"如图|图示|图中|下图|见图|由图")
+
+
+def _declared_mass_elements(paper, printed):
+    from core.chemistry_data import ELEMENT_SYMBOLS
+
+    declared = {el for el in (paper.get("relative_atomic_masses") or {}) if el in ELEMENT_SYMBOLS}
+    if printed and (hdr := re.search(r"可能用到的相对原子质量[：:]([^\n]+)", printed)):
+        for m in _HEADER_MASS_ENTRY.finditer(hdr.group(1)):
+            if m.group(1) in ELEMENT_SYMBOLS:
+                declared.add(m.group(1))
+    return declared
+
+
+def _formula_elements_in_text(text):
+    from core.chemistry_data import is_chemical_species, parse_formula_counts
+
+    norm = re.sub(r"\s*·\s*", "·", _norm_chem_text(text))
+    elements = set()
+    for m in _FORMULA_TOKEN.finditer(norm):
+        tok = m.group(1).strip("()[]·")
+        if not tok:
+            continue
+        if not (len(tok) >= 3 or re.search(r"[\d+-]", tok) or tok in {"CO", "NO", "HF", "HI"}):
+            continue
+        if not is_chemical_species(tok, require_structure=True):
+            continue
+        core = re.sub(r"\^?\{?\d*[+-]\}?$", "", tok)
+        if counts := parse_formula_counts(core):
+            elements.update(counts)
+    return elements
+
+
+def chemistry_atomic_mass_coverage_findings(paper, rows, texts, rendered, reviews, printed):
+    from core.chemistry_data import ATOMIC_NUMBERS
+
+    declared = _declared_mass_elements(paper, printed)
+    if not declared:
+        return
+    for n, t in enumerate(texts, 1):
+        q = rows[n - 1]
+        combined = "\n".join(filter(None, (
+            t,
+            *(q.get("options") or {}).values(),
+            reviews.get(n, {}).get("reasoning", ""),
+            rendered.get(n, ""),
+        )))
+        if not _MASS_CALC_CUE.search(combined):
+            continue
+        cue_clauses = [c for c in re.split(r"[。；;\n]+", combined) if _MASS_CALC_CUE.search(c)]
+        needed = set()
+        for clause in cue_clauses:
+            needed.update(_formula_elements_in_text(clause))
+        if not needed:
+            needed.update(_formula_elements_in_text(combined))
+        missing = sorted(
+            (needed & _COMMON_MASS_ELEMENTS) - declared,
+            key=lambda el: ATOMIC_NUMBERS.get(el, 999),
+        )
+        if missing:
+            yield n, "chemistry_atomic_masses_missing_element", (
+                f"第{n}题涉及相对质量或摩尔质量计算，但卷头相对原子质量缺少：{'、'.join(missing)}"
+            )
+
+
+def chemistry_strict_term_findings(number, text):
+    if not text:
+        return
+    if "旁观离子" in text:
+        yield number, "chemistry_legacy_terms", "旁观离子：非课标规范用语，应写为“未参与反应”"
+    if m := re.search(r"分子形状|分子构型", text):
+        yield number, "chemistry_legacy_terms", f"{m[0]}：2019人教版统一规范为“空间结构”"
+    if "酸当量" in text:
+        yield number, "chemistry_legacy_terms", "酸当量：已淘汰概念，高中化学试卷禁止使用"
+    if "等电子" in text:
+        for sentence in re.split(r"[。；！？\n]+", text):
+            if "等电子" not in sentence:
+                continue
+            if re.search(r"不[是属]等电子|并非等电子|误称等电子|不能称作?等电子", sentence):
+                continue
+            norm = _norm_chem_text(sentence)
+            if _MONATOMIC_ION.search(norm) or re.search(r"单核离子|简单离子|(?:钠|镁|铝|氧|氟|氯|硫|钾|钙)离子", sentence):
+                yield number, "chemistry_monatomic_isoelectronic", "单核离子不可误称“等电子/等电子体”，应写为“核外电子排布相同”"
+                break
+    if ("皂化" in text
+            and re.search(r"甲酯|乙酯|丙酯|丁酯|肉桂酸|水杨酸", text)
+            and not re.search(r"油脂|甘油三酯|高级脂肪酸甘油酯|三酰甘油", text)
+            and not re.search(r"不属于皂化|不是皂化|并非皂化|不能称作?皂化", text)):
+        yield number, "chemistry_saponification_misuse", "非油脂简单酯不可滥用“皂化”，应写为“碱性水解”"
+
+
+def chemistry_synthesis_and_condition_findings(number, stem_text, q, review, rendered_text):
+    sol = "\n".join(filter(None, (review.get("reasoning"), rendered_text)))
+    if "合成路线" in stem_text and sol.strip():
+        ans_blob = "\n".join(filter(None, (
+            str(review.get("answer", "")) if review.get("answer") is not None else "",
+            str(review.get("blank_answers", "")) if review.get("blank_answers") else "",
+            sol,
+        )))
+        has_fig = bool(review.get("solution_figures") or q.get("solution_figures") or "![答案图](" in rendered_text)
+        has_arrow = bool(re.search(r"→|⟶|\\(?:xrightarrow|longrightarrow|rightarrow|to)\b", sol))
+        if not has_fig and not has_arrow and (
+            re.search(r"见下文路线|见下[方文]?(?:合成)?路线|见(?:参考)?路线", ans_blob)
+            or re.search(r"合成路线|路线|先.{1,15}再", sol)
+        ):
+            yield number, "chemistry_synthesis_route_prose", (
+                "题干要求写出有机合成路线，但答解既未绑定路线图（solution_figures）又无反应箭头链"
+            )
+    combined = "\n".join(filter(None, (stem_text, *(q.get("options") or {}).values(), sol)))
+    for clause in re.split(r"[\n。；;]+", combined):
+        if not re.search(r"[+=⇌→]|\\(?:rightleftharpoons|rightarrow|longrightarrow|xrightarrow|to)\b", clause):
+            continue
+        if m := _CHEM_TRAILING_COND.search(clause):
+            yield number, "chemistry_trailing_condition", (
+                f"化学方程式末尾禁止用括号尾注反应条件：{m[0].strip()}"
+            )
+            break
+
+
+def science_table_reference_findings(subject, rows, texts, rendered, artifacts, strict):
+    base = artifacts.get("figure_folder")
+    studio = base / "figure-checks.json" if base else None
+    labels_map = read_json(studio) if studio and studio.is_file() else {}
+    reviews = artifacts.get("reviews", {})
+    for n, q in enumerate(rows, 1):
+        tags = labels_map.get(str(n), {}).get("figure_labels", [])
+        if not tags and base and isinstance(q.get("figure"), dict) and q["figure"].get("path") and q["figure"].get("sha256"):
+            from core.exam_qa import printed_figure_labels
+            from gaokao import relative_path
+
+            try:
+                fig_file = relative_path(base, q["figure"]["path"])
+                if fig_file.is_file():
+                    tags = printed_figure_labels(q["figure"], base) or []
+            except Exception:
+                tags = []
+        is_table_png = (
+            sum(bool(re.fullmatch(r"\d+(?:\.\d+)?", s.strip())) for s in tags) >= 6
+            and any(_TABLE_LABEL_CUES.search(s) for s in tags)
+        )
+        is_table = (bool(q.get("table")) and not q.get("figure")) or is_table_png
+        if not is_table:
+            continue
+        probe = texts[n - 1]
+        if strict:
+            probe = "\n".join(filter(None, (probe, reviews.get(n, {}).get("reasoning"), rendered.get(n))))
+        if _FIGURE_REF_CUE.search(probe):
+            yield n, f"{subject}_table_reference", "该数据为表格，题干或解析仍指称“图”"
+
+
+def science_checks(subject, paper, rows, texts, answers, rendered, artifacts, *, printed=""):
     def hits(pattern):
         return [n for n,t in enumerate(texts,1) if re.search(pattern,t)]
     strict = paper.get("release_rules") == VERSION
@@ -1214,6 +1587,8 @@ def science_checks(subject, paper, rows, texts, answers, rendered, artifacts):
             yield from biology_term_findings(n, "\n".join((texts[n-1], options)))
             explanation = "\n".join(filter(None, (review.get("reasoning"), rendered.get(n))))
             yield from biology_term_findings(n, explanation, stem=texts[n-1])
+    if subject == "biology" or strict:
+        yield from science_table_reference_findings(subject, rows, texts, rendered, artifacts, strict)
     if subject=="physics":
         dc=[n for n in hits(r"光伏|欧姆定律|伏安法|内阻|直流|电压表.{0,60}电流表|供电导线.{0,45}电阻")
             if rows[n-1].get("physics_module","electrostatics_circuits")=="electrostatics_circuits"]
@@ -1255,14 +1630,22 @@ def science_checks(subject, paper, rows, texts, answers, rendered, artifacts):
             yield 1,"chemistry_periodic","缺原子结构与元素周期律推断"
         if not hits(r"离子方程式.{0,18}(?:正确|错误|不正确)|能用.{0,16}离子方程式.{0,16}(?:表示|解释)"):
             yield 5,"chemistry_ionic_judgment","缺离子方程式正误判断题"
+        if strict:
+            yield from chemistry_atomic_mass_coverage_findings(paper, rows, texts, rendered, reviews, printed)
         paper_masses = paper.get("relative_atomic_masses")
         for n,t in enumerate(texts,1):
             q=rows[n-1]
+            review = reviews.get(n, {})
             solution=rendered.get(n,"")
-            combined="\n".join((t, *(q.get("options") or {}).values(), solution))
+            combined="\n".join(filter(None, (t, *(q.get("options") or {}).values(), review.get("reasoning", ""), solution)))
             yield from chemistry_molar_mass_findings(n, combined, paper_masses=paper_masses)
             yield from chemistry_convention_findings(n, combined)
             yield from chemistry_equation_integrity_findings(n, combined)
+            if strict:
+                yield from chemistry_strict_term_findings(n, combined)
+                yield from chemistry_synthesis_and_condition_findings(n, t, q, review, solution)
+                if m := re.search(r"(?<![A-Za-z])[pP]\s*°", combined):
+                    yield n, "chemistry_equilibrium_notation", rf"标准压强符号“{m[0]}”误用角度符°，请改用 p^{{\ominus}} 或 p⊖"
             if re.search(r"有机|合成路线|苯乙酮",t):
                 continue
             for eq in re.findall(r"\\\((.*?)\\\)",t+" "+solution):
@@ -1287,15 +1670,6 @@ def science_checks(subject, paper, rows, texts, answers, rendered, artifacts):
         hedge=[n for n,line in selected if HEDGE.search(line)]
         if len(hedge)>.35*len(selected):
             yield hedge[0],"biology_hedged_keys",f"{len(hedge)}/{len(selected)}道单选正解使用对冲句式，题号{hedge}"
-        base=artifacts.get("figure_folder")
-        studio=base/"figure-checks.json" if base else None
-        labels=read_json(studio) if studio and studio.is_file() else {}
-        for n,q in enumerate(rows,1):
-            tags=labels.get(str(n),{}).get("figure_labels",[])
-            table=q.get("table") or sum(bool(re.fullmatch(r"\d+(?:\.\d+)?",s.strip())) for s in tags)>=6 \
-                and any(re.search(r"表现型|网袋|浓度|指标|处理组|浸泡|相对量|标记碳",s) for s in tags)
-            if table and re.search(r"如图|图示|图中|下图|见图|由图",texts[n-1]):
-                yield n,"biology_table_reference","该数据为表格，题干仍指称“图”"
 
 
 def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
@@ -1311,12 +1685,12 @@ def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
     yield from marking.grading_findings(subject,rows,review_map,rendered,strict=strict)
     for n,t in enumerate(texts,1):
         q=rows[n-1]
-        combined="\n".join((t,*q.get("options",{}).values(),rendered.get(n,"")))
+        combined="\n".join(filter(None, (t, *q.get("options",{}).values(), review_map.get(n, {}).get("reasoning", ""), rendered.get(n,""))))
         terms=[word for word in TERMS if word in combined]
         if terms:
             yield n,"terminology","不规范用语："+ "、".join(terms)
         if subject=="math":
-            yield from math_notation_findings(n,combined)
+            yield from math_notation_findings(n,combined,strict=strict)
             if q.get("kind")=="constructed_response":
                 yield from math_chi_square_findings(n,q,rendered.get(n,""))
         if strict and subject in SCIENCE | {"math"} and q.get("kind") == "constructed_response":
@@ -1353,7 +1727,7 @@ def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
     else:
         if not artifacts:
             artifacts={"reviews":{}}
-        yield from science_checks(subject,paper,rows,texts,answers,rendered,artifacts)
+        yield from science_checks(subject,paper,rows,texts,answers,rendered,artifacts,printed=printed)
 
 
 def is_frozen_sample(root,folder):

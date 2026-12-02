@@ -60,7 +60,7 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 
 3. 在 Codex、Claude Code、Gemini CLI 或 Antigravity 中打开项目，说：“请用 gaokao-platform 为我命制一套 2027 年河南新高考物理模拟卷。”
 
-每轮命制一个学科的一套卷。原创整卷建议用能跑完长流程和工具调用的强推理编码 Agent。交卷前可用 `export-external-review` 换另一家模型盲审。轻量或免费快速模型更适合用 `research` 查题、用 `assemble` 或 `train` 拼练习。五科 11 次实测（英语待测）见[模型选择与 10 秒验货](docs/TUTORIAL.md#模型选择与-10-秒验货)。
+每轮命制一个学科的一套卷。原创整卷建议用能跑完长流程和工具调用的强推理编码 Agent。交卷前可用 `export-external-review` 换另一家模型盲审。轻量或免费快速模型更适合用 `research` 查题、用 `assemble` 或 `train` 拼练习。六科 17 次实测见[模型选择与 10 秒验货](docs/TUTORIAL.md#模型选择与-10-秒验货)。
 
 默认 **exam** 为考场版。选 **practice** 可直接打印刷题，语英文字题有书写横线，语文作文有千格稿纸，数理化演算区留白。
 
@@ -72,7 +72,7 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 | --- | --- |
 | `research math --year 2026` | 按学科、年份或考点查真题 |
 | `assemble math output/math-practice --year 2024` | 按卷或按条件拼题，输出学生卷 PDF |
-| `train math output/complex --topic 复数 --limit 5` | 按薄弱知识点抽专项练习 |
+| `train math output/sequence --topic 数列 --limit 5` | 按薄弱知识点抽专项练习 |
 | `export-external-review output/mock output/blind` | 导出已生成模拟卷的盲审包，交给另一模型挑错 |
 
 ## 目录看哪里
@@ -82,7 +82,7 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 | [data/papers/](data/papers/) | 六科真题主库，含 JSON 与题图 |
 | [scripts/gaokao_platform.py](scripts/gaokao_platform.py) | 主命令入口 |
 | [skills/gaokao-platform/](skills/gaokao-platform/) | AI 助手的 Skill |
-| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 11 次实测记录 |
+| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 17 次实测记录 |
 
 其余目录和脚本用于内部数据、安检或排版，日常使用不用碰。
 

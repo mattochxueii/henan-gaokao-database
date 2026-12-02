@@ -115,6 +115,18 @@ def export_tts(listening,path):
     atomic_write(path,"\n\n".join(groups)+"\n")
 
 
+def format_listening_display(text):
+    """For single-speaker monologues, keep the speaker label only on the first paragraph."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) <= 1:
+        return text
+    matches = [re.fullmatch(r"([MW]):\s*(\S.*)", line) for line in lines]
+    if all(matches) and len({m[1] for m in matches}) == 1:
+        first = f"{matches[0][1]}: {matches[0][2]}"
+        return "\n".join([first, *(m[2] for m in matches[1:])])
+    return text
+
+
 def render(paper, output, answers=None, *, listening=None):
     from mathgen.export import chinese_font
     from mathgen.cjk_layout import ExamParagraph
@@ -138,7 +150,28 @@ def render(paper, output, answers=None, *, listening=None):
         "text":ParagraphStyle("ExamBody",fontName=font,fontSize=10.7,leading=17,spaceAfter=5,
                               wordWrap="CJK" if paper["subject"]=="chinese" else None),
     }
+    cjk_styles={k:ParagraphStyle(f"{v.name}CJK",parent=v,wordWrap="CJK") for k,v in styles.items()}
+    cloze_style=ParagraphStyle("ExamCloze",parent=styles["text"],leading=15,spaceAfter=0,spaceBefore=0)
+    cloze_cjk_style=ParagraphStyle("ExamClozeCJK",parent=cloze_style,wordWrap="CJK")
+    avail_w = A4[0] - 98
     flow, md=[],[]
+
+    def make_paragraph(line, kind="text", *, cloze=False):
+        styled=escape(line)
+        styled=marked_text(styled)
+        for token in ("u","strong","em","sub","sup"):
+            replacement={"strong":"b","em":"i"}.get(token,token)
+            styled=styled.replace(f"&lt;{token}&gt;",f"<{replacement}>").replace(f"&lt;/{token}&gt;",f"</{replacement}>")
+        if english:
+            styled=re.sub(r"(?<=[A-Za-z])\s*（([^（）]+)）",r" (\1)",styled)
+            styled=NUMBERED_BLANK.sub(r"<nobr>\1&nbsp;\2</nobr>",styled)
+            styled="".join(fragment if fragment.startswith("<") else re.sub(
+                r"[\x20-\x7e]+",lambda m:f'<font name="{roman}">{m[0]}</font>',fragment)
+                for fragment in re.split(r"(<[^>]+>)",styled))
+            if re.search(r"[\u3400-\u9fff]",line):
+                return ExamParagraph(styled,cloze_cjk_style if cloze else cjk_styles[kind])
+        return paragraph_type(styled,cloze_style if cloze else styles[kind])
+
     def put(text, kind="text", target=None):
         target = flow if target is None else target
         for line in text.splitlines():
@@ -148,18 +181,7 @@ def render(paper, output, answers=None, *, listening=None):
                 line=CARD.sub("",line).lstrip("。，；、 ")
                 if not line.strip():
                     continue
-            styled=escape(line)
-            styled=marked_text(styled)
-            for token in ("u","strong","em","sub","sup"):
-                replacement={"strong":"b","em":"i"}.get(token,token)
-                styled=styled.replace(f"&lt;{token}&gt;",f"<{replacement}>").replace(f"&lt;/{token}&gt;",f"</{replacement}>")
-            if english:
-                styled=re.sub(r"(?<=[A-Za-z])\s*（([^（）]+)）",r" (\1)",styled)
-                styled=NUMBERED_BLANK.sub(r"\1&nbsp;\2",styled)
-                styled="".join(fragment if fragment.startswith("<") else re.sub(
-                    r"[\x20-\x7e]+",lambda m:f'<font name="{roman}">{m[0]}</font>',fragment)
-                    for fragment in re.split(r"(<[^>]+>)",styled))
-            target.append(paragraph_type(styled,styles[kind]))
+            target.append(make_paragraph(line,kind))
             marker={"h1":"# ","h2":"## ","h3":"### ","text":""}[kind]
             md.append(marker+line)
     put(title,"h1")
@@ -175,7 +197,7 @@ def render(paper, output, answers=None, *, listening=None):
             if note := by_recording.get(index):
                 put(note.replace("监考：","录音提示："), "h2")
             put(paper["materials"][label]["title"],"h2")
-            put(text)
+            put(format_listening_display(text))
     else:
         if answers:
             put("本答案及评分参考供阅卷使用。开放性试题允许依据合理、表达准确的不同答案。")
@@ -183,12 +205,51 @@ def render(paper, output, answers=None, *, listening=None):
             put(f'满分{paper["points"]}分　考试时间{paper["minutes"]}分钟')
             if note := parameters(policy, "english_score").get("header"):
                 put(note)
-            put(f"本试卷共{len(paper['questions'])}题。"+("请在答题卡相应位置作答。" if mode=="exam" else ""))
+            put(f"本试卷共{len(paper['questions'])}题。"+("请在答题卡相应位置作答，在试题卷上作答无效。" if mode=="exam" else ""))
         listening_instructions = listening_notes(policy)
         seen_sections, seen_materials=set(),set()
         sections={key["id"]:key for key in paper["sections"]}
         gap_lines=[]
+        gap_match_lines=[]
+        cloze_rows=[]
+
+        def flush_gap_match():
+            if not gap_match_lines:
+                return
+            per_row = min(len(gap_match_lines), 5)
+            rows_data = [gap_match_lines[i:i+per_row] for i in range(0, len(gap_match_lines), per_row)]
+            if len(rows_data[-1]) < per_row:
+                rows_data[-1] += [""] * (per_row - len(rows_data[-1]))
+            flow.append(Table(rows_data, colWidths=[avail_w / per_row] * per_row, hAlign="LEFT", style=[
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("TOPPADDING", (0, 0), (-1, -1), 2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+                ("LEFTPADDING", (0, 0), (-1, -1), 2),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 2),
+            ]))
+            gap_match_lines.clear()
+
+        def flush_cloze():
+            if not cloze_rows:
+                return
+            ncols = len(cloze_rows[0])
+            num_w = 28
+            opt_w = (avail_w - num_w) / max(ncols - 1, 1)
+            flow.append(Table(cloze_rows, colWidths=[num_w] + [opt_w] * (ncols - 1), hAlign="LEFT", style=[
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+                ("LEFTPADDING", (0, 0), (-1, -1), 2),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+            ]))
+            cloze_rows.clear()
+
         for q in paper["questions"]:
+            if not answers:
+                if q["kind"] != "gap_match":
+                    flush_gap_match()
+                if not (english and q["section"] == "cloze" and q.get("options")):
+                    flush_cloze()
             material_lead = []
             if q["section"] not in seen_sections:
                 keep_lead = (not answers and q["section"]!="listening"
@@ -224,6 +285,8 @@ def render(paper, output, answers=None, *, listening=None):
             if q["section"] == "listening" and n in listening_instructions:
                 put(listening_instructions[n], "text", block)
             if (name:=q.get("material")) and name not in seen_materials:
+                flush_cloze()
+                flush_gap_match()
                 material=paper["materials"][name]
                 if q["section"]=="listening":
                     put(material["title"],"h2",block)
@@ -248,6 +311,22 @@ def render(paper, output, answers=None, *, listening=None):
                     if len(gap_lines)==10:
                         flow.append(Table(list(zip(gap_lines[:5],gap_lines[5:])),colWidths=(235,235)))
                 continue
+            if english and q["kind"]=="gap_match":
+                if block:
+                    flow.extend(block)
+                if practice:
+                    put(f"{n}. ________", "text", gap_match_lines)
+                continue
+            options=list(q.get("options",{}).items())
+            if english and q["section"]=="cloze" and options and not q.get("archive_figures"):
+                if block:
+                    flow.extend(block)
+                cloze_rows.append([
+                    make_paragraph(f"{n}.", cloze=True),
+                    *(make_paragraph(f"{k}. {v}", cloze=True) for k, v in options),
+                ])
+                md.append(f"{n}. " + "　　".join(f"{k}. {v}" for k, v in options))
+                continue
             prompt = q["stem"].splitlines()
             english_writing = practice and paper["subject"]=="english" and q["kind"]=="writing"
             letter = english_writing and q["section"]=="application" and any(t.startswith("Dear ") for t in prompt)
@@ -267,11 +346,12 @@ def render(paper, output, answers=None, *, listening=None):
             if not english and q.get("options") and not re.search(r"（[\s　]*）[。]?$",main[-1]):
                 main[-1]+="（　　）"
             score="" if english and q["kind"]!="writing" else f'（{q["points"]:g}分）'
-            put(f'{n}.{score}'+"\n".join(main), "h3" if q.get("options") else "text",block)
+            body_text="\n".join(main)
+            prefix=f'{n}.{score}'+(" " if english and not score and body_text else "")
+            put(prefix+body_text, "h3" if q.get("options") else "text",block)
             for figure in q.get("archive_figures",[]):
                 block.append(Image(str(figure),width=340,height=145,kind="proportional"))
                 md.append(f"![题图]({figure.relative_to(output.parent).as_posix()})")
-            options=list(q.get("options",{}).items())
             if paper["subject"]=="english" and q["section"]=="cloze" and options:
                 put("　　 ".join(f"{k}. {v}" for k,v in options),target=block)
             elif paper["subject"]=="english" and all(len(v)<38 for _,v in options):
@@ -305,6 +385,8 @@ def render(paper, output, answers=None, *, listening=None):
                 flow.extend(ManuscriptLines(row) for row in range(1,51))
             if q["kind"] not in ("single_choice","multiple_choice","gap_match","grammar_gap"):
                 flow.append(Spacer(1,9))
+        flush_gap_match()
+        flush_cloze()
     def footer(canvas,doc):
         install_marks(canvas)
     from functools import partial

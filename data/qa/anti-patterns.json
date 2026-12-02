@@ -306,8 +306,8 @@
       "id": "english.writing_listening",
       "subject": "english",
       "severity": "fatal",
-      "check": "听力正文1050到1300个有效词，写作使用五档整体评分",
-      "counterexample": "写作按已印署名给分，语填提示词5比5"
+      "check": "听力有效词数按播放遍数落在走廊内（全两遍730到980词，旧制820到1020词），应用文与读后续写分别采用对应五档整体评分",
+      "counterexample": "2026+全两遍听力写到1300词导致超时，写作按已印署名给分，或语填提示词5比5"
     },
     {
       "id": "physics.domain_balance",
@@ -595,6 +595,167 @@
       "severity": "fatal",
       "check": "逐空写明具体研究对象，简称按题面限定给分",
       "counterexample": "标准答案用“后者”指代实验组，或要求 C₃ 却同时把物质全称写为标准答案"
+    },
+    {
+      "id": "english.grammar-comma-clause",
+      "subject": "english",
+      "severity": "fatal",
+      "check": "语法填空逗号后接过去式动词时核查是否并存 which 与 and 双解",
+      "counterexample": "主句后接逗号、[60] ____ 加过去式动词，填入 which 或 and 语法与句意均通"
+    },
+    {
+      "id": "english.reading-d-citation",
+      "subject": "english",
+      "severity": "major",
+      "check": "阅读 D 禁止虚构期刊名挂靠真实高校，且避免全文零直接引语的纯转述",
+      "counterexample": "虚构真实大学发表在不存在期刊上的研究，且文中没有任何研究者引语或实验细节"
+    },
+    {
+      "id": "english.continuation-continuity",
+      "subject": "english",
+      "severity": "fatal",
+      "check": "读后续写两段开头语须与原文末段物理状态自洽，超纲词在正文补中文注释",
+      "counterexample": "原文人物已离开房间却在首句直接拿起桌上的工具，或生僻器物词不加中文注释"
+    },
+    {
+      "id": "english.motif-collision",
+      "subject": "english",
+      "severity": "major",
+      "check": "阅读 B 与读后续写避撞同类“老匠人修旧物”母题",
+      "counterexample": "阅读 B 写老人修复老钟表，第 67 题读后续写又写匠人修复旧器物"
+    },
+    {
+      "id": "english.listening-alignment",
+      "subject": "english",
+      "severity": "major",
+      "check": "听力题干与选项语义须逐项对齐，跨板块避开题材与高频词撞车",
+      "counterexample": "题干问说话人接下来做什么却给地点选项，或听力与阅读重复同题材高频词"
+    },
+    {
+      "id": "chemistry.iron-carbonate-calcination",
+      "subject": "chemistry",
+      "severity": "fatal",
+      "check": "禁止编造 FeCO₃ → FeO → Fe₃O₄ 的虚假热转化链",
+      "counterexample": "空气中焙烧菱铁矿写出 FeCO₃ 先变 FeO 再稳定生成 Fe₃O₄ 而非 Fe₂O₃"
+    },
+    {
+      "id": "chemistry.titration-endpoint",
+      "subject": "chemistry",
+      "severity": "major",
+      "check": "滴定终点必写始末态颜色变化及半分钟不褪色，并区分标定与测样步骤",
+      "counterexample": "终点只写“溶液变红”漏写半分钟不褪色，或混淆标定液与待测样液"
+    },
+    {
+      "id": "chemistry.volumetric-washing",
+      "subject": "chemistry",
+      "severity": "major",
+      "check": "定量洗涤与定容写明“蒸馏水”，容量瓶必须注明规格并配胶头滴管",
+      "counterexample": "洗涤只写“用水”，或仪器评分细则只写“容量瓶”漏注规格与胶头滴管"
+    },
+    {
+      "id": "chemistry.solution-figure-topology",
+      "subject": "chemistry",
+      "severity": "fatal",
+      "check": "答案有机结构插图 solution_figures 须逐顶点核对碳数与环元数",
+      "counterexample": "文字答七元内酯，所附答案结构图却错画成六元内酯"
+    },
+    {
+      "id": "chemistry.burette-meniscus-readability",
+      "subject": "chemistry",
+      "severity": "major",
+      "check": "滴定管液柱阴影须足够清晰，读数液面避开极贴底刻度",
+      "counterexample": "液柱阴影过浅且弯月面紧贴底端边缘刻度，复印或审图易误判漏画"
+    },
+    {
+      "id": "chemistry.formula-over-vague-prose",
+      "subject": "chemistry",
+      "severity": "major",
+      "check": "正文规范使用化学式表达已知物质，减少“某……/纯中文化学名”模板腔",
+      "counterexample": "已知具体反应物却反复写“某含铁溶液”或全用冗长中文名代替化学式"
+    },
+    {
+      "id": "biology.avoid-pure-arithmetic",
+      "subject": "biology",
+      "severity": "major",
+      "check": "生物学大题紧扣生命机理与实验设计，避免沦为纯初中算术或运筹分配题",
+      "counterexample": "整道生态大题只需做加减乘除与成本分配，缺乏生物学核心推理"
+    },
+    {
+      "id": "biology.tissue-culture-light",
+      "subject": "biology",
+      "severity": "fatal",
+      "check": "植物组织培养脱分化避光、再分化需光，避免“黑暗下再分化成完整植株”与教材认知冲突",
+      "counterexample": "题设愈伤组织在全程黑暗条件下再分化发育为完整植株"
+    },
+    {
+      "id": "biology.rate-blank-unit",
+      "subject": "biology",
+      "severity": "major",
+      "check": "速率类数值填空须在横线外印死单位，避免答案带或不带单位产生歧义",
+      "counterexample": "只写“净光合速率为 ①____”而未在横线后给出单位"
+    },
+    {
+      "id": "biology.neurotransmitter-full-term",
+      "subject": "biology",
+      "severity": "major",
+      "check": "标准答案须写规范全称“神经递质”，禁止简写为“递质”",
+      "counterexample": "突触传递填空标准答案仅写“递质”"
+    },
+    {
+      "id": "biology.rubric-no-given-premise",
+      "subject": "biology",
+      "severity": "major",
+      "check": "评分细则不得将题干已知前提设为独立采分点，并补齐主流等价解法",
+      "counterexample": "把题干已给实验前提单独赋 1 分，或遗传题漏收总体配子守恒扣除法"
+    },
+    {
+      "id": "math.choice-scale-balance",
+      "subject": "math",
+      "severity": "major",
+      "check": "单选压轴题四个选项量级须均衡，防止被特值秒杀",
+      "counterexample": "其余三项数值差一个数量级以上，代极简特值即可直接排除"
+    },
+    {
+      "id": "math.multi-choice-no-leak",
+      "subject": "math",
+      "severity": "major",
+      "check": "多选题禁止选项间互相推导或借分段限定词泄露真伪",
+      "counterexample": "B 项成立即可直接推出 A 项，或某项多出特设限定暴露其为真项"
+    },
+    {
+      "id": "math.analytic-triple-diversity",
+      "subject": "math",
+      "severity": "major",
+      "check": "解析几何同卷各题避开三题连撞 3-4-5 勾股数组",
+      "counterexample": "椭圆、双曲线与直线圆三道题的参数全用 3、4、5"
+    },
+    {
+      "id": "math.q19-no-spoonfeed",
+      "subject": "math",
+      "severity": "major",
+      "check": "压轴第 19 题禁止题干明牌喂换元变量；双目标证明按目标独立拆点，并写明对数平均不等式未证扣分",
+      "counterexample": "题干直接提示换元式，或两目标捆绑赋分且默认对数平均不等式免证直接引用"
+    },
+    {
+      "id": "math.solid-axes-righthand",
+      "subject": "math",
+      "severity": "major",
+      "check": "立体几何建系必先证明坐标轴两两垂直，并建立右手直角坐标系",
+      "counterexample": "跳过垂直证明直接建系，或把 x、y、z 三轴方向摆成左手系"
+    },
+    {
+      "id": "math.conic-tangent-elementary",
+      "subject": "math",
+      "severity": "major",
+      "check": "解析几何切线方程须用初等方法推导，直线与曲线联立后须验 Δ>0",
+      "counterexample": "不加推导直接套用切线二级结论，或联立后跳过判别式检验直接写韦达定理"
+    },
+    {
+      "id": "math.cond-prob-backsub",
+      "subject": "math",
+      "severity": "fatal",
+      "check": "含参条件概率或递推概率题的终答必回代原变量 n",
+      "counterexample": "终答停留在辅助变量表达而未回代题目所求的原变量 n"
     }
   ]
 }

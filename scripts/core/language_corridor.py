@@ -7,7 +7,7 @@ from unicodedata import normalize
 from core.editorial_rules import item_text
 
 CHINESE_LENGTHS = {"information": (1600, 2100), "literary": (1600, 2300), "classical": (520, 750)}
-ENGLISH_READING_LENGTH = (1380, 1650)
+ENGLISH_READING_LENGTH = (1150, 1380)
 MIN_READING_SENTENCE_WORDS = 17
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002ffff]")
 WORD = re.compile(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*")
