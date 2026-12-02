@@ -312,7 +312,11 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
             "questions":len(visible),"points":points,"pdf_sha256":digest(output/"paper.pdf")}
 
 
-def adjudicate(folder, review):
+def adjudicate(folder, review, *, root=None, revise=False, decisions=None):
+    if revise:
+        from core.expert_audit import revise_solutions
+        from gaokao import ROOT
+        return revise_solutions(root or ROOT,folder,lambda staged: adjudicate(staged,review),decisions)
     packet = read_json(folder/"blind-packet.json")
     checks = read_json(folder/"verification.json")
     require(review["paper_version"]==packet["paper_version"]==checks["paper_version"]==fingerprint(packet["paper"]),
@@ -439,6 +443,8 @@ def publication_record(folder, visual):
         from core.review_board import LOCAL_QA_PASSED
 
         record["local_qa_status"] = LOCAL_QA_PASSED
+    from core.expert_audit import publication_binding
+    record.update(publication_binding(folder))
     return record
 
 

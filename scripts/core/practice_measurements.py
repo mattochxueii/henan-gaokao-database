@@ -1,0 +1,116 @@
+"""Compare practice layout receipts with stroked paths in the actual student PDF."""
+from pypdf import PdfReader, Transformation
+from reportlab.lib.units import cm
+
+from gaokao import digest, read_json
+from core.editorial_rules import calculation_height, practice_header, science_response
+
+
+def horizontal_segments(page):
+    matrix = Transformation()
+    stack, path, lines = [], [], []
+    start = None
+    for args, op in page.get_contents().operations:
+        if op == b"q":
+            stack.append(matrix)
+        elif op == b"Q":
+            matrix = stack.pop()
+        elif op == b"cm":
+            matrix = Transformation(tuple(map(float,args))).transform(matrix)
+        elif op in (b"m", b"l"):
+            end = matrix.apply_on(tuple(map(float,args)))
+            if op == b"l" and start and abs(end[1]-start[1]) < .1:
+                path.append((min(start[0],end[0]),max(start[0],end[0]),end[1]))
+            start = end
+        elif op in (b"S", b"s", b"n"):
+            if op != b"n":
+                lines.extend(path)
+            path, start = [], None
+    return lines
+
+
+def required_spaces(subject, q, number):
+    from core.language_render import chinese_space
+
+    if q["kind"] == "constructed_response":
+        if subject == "math" or subject == "physics" and (number >= 13 or q.get("response_area")=="calculation"):
+            return [("blank",calculation_height(q["points"]),0)]
+        if subject in ("chemistry","biology"):
+            if q.get("response_area") == "calculation":
+                return [("blank",5.5,0)]
+            parts = q.get("parts")
+            expected = []
+            for text in ([p["text"] for p in parts] if parts else [q["stem"]]):
+                if space := science_response(text, whole=not parts):
+                    kind, height = space
+                    rows = 5 if height>=3.4 else 2
+                    expected.append((kind, height, rows if kind=="lined" else 0))
+            return expected
+    elif subject == "english":
+        if q["section"] == "application":
+            return [("lined",7.8,11)]
+        if q["section"] == "continuation":
+            return [("lined",8.2,12)]*2
+    elif subject == "chinese":
+        space = chinese_space(q)
+        if space and space[0] != "small_grid":
+            return ([("lined",2.8,4)]*2 if space[0]=="translation" else
+                    [("lined",space[1],6 if space[1]>=4 else 2)])
+    return []
+
+
+def findings(subject, paper, pdf):
+    meta = pdf.with_suffix(".layout.json")
+    if not meta.is_file():
+        yield 1,"practice_layout","缺学生卷作答区测量记录"
+        return
+    layout = read_json(meta)
+    if layout.get("paper_sha256") != digest(pdf) or layout.get("mode") != "practice":
+        yield 1,"practice_layout","作答区记录与学生卷版本不符"
+        return
+    pages = PdfReader(pdf).pages
+    from core.release_checks import CARD
+    text = ["".join((page.extract_text() or "").split()) for page in pages]
+    if CARD.search("".join(text)):
+        yield 1,"practice_answer_card","学生 PDF 残留分离版作答提示"
+    header = text[0]
+    if practice_header(len(paper["questions"])) not in header:
+        yield 1,"practice_header","卷头缺题卡合一版作答说明"
+    vectors, measured, seen = {}, {}, set()
+    for area in layout["answer_areas"]:
+        n, page = area["number"], area["page"]
+        if not 1 <= page <= len(pages):
+            yield n,"practice_layout","作答区页码越界"
+            continue
+        if page not in vectors:
+            vectors[page] = horizontal_segments(pages[page-1])
+        x, y, w, h = area["x"], area["y"], area["width"], area["height_cm"]*cm
+        box = page,x,y,w,h
+        bounds = pages[page-1].mediabox
+        if (box in seen or w < 420 or x < 0 or y < 0 or
+                x+w > float(bounds.width)+.1 or y+h > float(bounds.height)+.1):
+            yield n,"practice_layout","作答区缺通栏宽度、重复或落在页外"
+            continue
+        seen.add(box)
+        lines = vectors[page]
+        full = sorted({round(at,1) for left,right,at in lines if
+                       abs(left-x)<1 and abs(right-x-w)<1 and y-.3 <= at <= y+h+.3})
+        if area["kind"] == "blank":
+            valid = not full and all(any(abs(left-edge)<.3 and abs(right-left-9)<.3 and abs(at-level)<.4
+                           for left,right,at in lines) for edge in (x,x+w-9) for level in (y,y+h))
+        else:
+            valid = (area["kind"] == "lined" and len(full) == area["lines"] and full and
+                     full[0]-y < 20 and y+h-full[-1] < 22 and
+                     all(17 < b-a < 21 for a,b in zip(full,full[1:])))
+        if not valid:
+            yield n,"practice_vectors","PDF 实际横线或空白角标与作答区记录不符"
+            continue
+        measured.setdefault(n,[]).append((area["kind"], h/cm, len(full)))
+    for i,q in enumerate(paper["questions"],1):
+        n = q.get("number",q.get("order",i))
+        expected = required_spaces(subject,q,n)
+        actual = measured.get(n,[])
+        if expected and (len(actual)!=len(expected) or any(
+                a!=b or h+.01<min_h or rows<min_rows
+                for (a,h,rows),(b,min_h,min_rows) in zip(actual,expected))):
+            yield n,"practice_writing_space","PDF 缺少足量且独立的作答区"

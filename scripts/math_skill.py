@@ -64,7 +64,7 @@ def main(argv=None, *, quality_reference=None):
     action.add_argument("--seed", type=int, default=20261107)
     action.add_argument("--output", type=Path, required=True)
     action.add_argument("--no-export", action="store_true")
-    action.add_argument("--layout-mode", choices=("practice","exam"), default="exam")
+    action.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
     action.add_argument("--exam-year", type=int, default=2027, help="带审稿上下文的标准卷目标年份")
     action.add_argument("--engine", choices=("template", "ai"))
     action.add_argument("--allow-legacy-template", action="store_true", help="显式允许旧模板兼容测试")
@@ -82,10 +82,14 @@ def main(argv=None, *, quality_reference=None):
     action = actions.add_parser("forecast-context")
     action.add_argument("snapshot", type=Path)
     action.add_argument("--output", type=Path)
-    action = actions.add_parser("publish")
-    action.add_argument("output", type=Path)
-    action.add_argument("--student-review", type=Path, required=True)
-    action.add_argument("--math-comparison", type=Path, required=True)
+    for name in ("publish","draft-solutions"):
+        action = actions.add_parser(name)
+        action.add_argument("output", type=Path)
+        action.add_argument("--student-review", type=Path, required=True)
+        action.add_argument("--math-comparison", type=Path, required=True)
+        if name=="draft-solutions":
+            action.add_argument("--revise", action="store_true")
+            action.add_argument("--decisions", type=Path)
     action = actions.add_parser("solution-edition")
     action.add_argument("source", type=Path)
     action.add_argument("--scoring", type=Path, required=True)
@@ -246,7 +250,10 @@ def main(argv=None, *, quality_reference=None):
                     from core.release_checks import VERSION as release_version
                     from core.publication_ledger import claim
 
-                    session=claim(args.context.with_suffix(".session.json"),"math",read_json(args.candidates))
+                    from core.expert_audit import author_binding
+                    candidate=read_json(args.candidates)
+                    session=claim(args.context.with_suffix(".session.json"),"math",candidate)
+                    quality_reference={**quality_reference,**author_binding(candidate)}
                     quality_reference = {**quality_reference,"review_board":board_version,
                                          "release_rules":release_version,"session":session,
                                          "qa_policy":read_json(args.context)["anti_patterns"],
@@ -319,6 +326,11 @@ def main(argv=None, *, quality_reference=None):
                 if args.action == "writing-request"
                 else "写作层已核查绑定",
             }
+        elif args.action == "draft-solutions":
+            from mathgen.exam_workflow import draft_solutions
+
+            result = draft_solutions(args.output,args.student_review,args.math_comparison,root=root,
+                                     revise=args.revise,decisions=read_json(args.decisions) if args.decisions else None)
         elif args.action == "publish":
             from mathgen.exam_workflow import publish
 

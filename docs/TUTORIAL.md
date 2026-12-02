@@ -36,10 +36,21 @@ python scripts/math_trends.py
 
 ## 选择排版
 
-- **exam** 为默认考场版，配答题卡。
-- **practice** 为自印版。语文和英语的文字长答配书写横线，语文作文配带字数标尺的千格稿纸。数理化的推导、画图和结构式使用纯空白区。题内填空就地作答。
+六科默认 **practice（题卡合一版）**，打印后直接作答。选择题留括号，语英长答配横线，语文作文配千格稿纸。数理推导和理科绘图留纯空白。另配答题卡时传 `--layout-mode exam`。
 
-出卷时传 **--layout-mode practice**。版式改变后重新检查实际 PDF。
+## 模式 A 专家终审
+
+出卷后先跑 `exam-qa` 和 `board-cycle`，独立解题并生成答案初稿。语英、理化生用 `review`，数学用 `math draft-solutions`。宿主派一名全新隔离审稿人按顺序读两包材料。第一轮只有学生卷，第二轮才能看答案、英语听力稿和自己已锁定的盲解。
+
+~~~bash
+python scripts/gaokao_platform.py expert-audit-export output/paper output/r1 --round 1
+python scripts/gaokao_platform.py expert-audit-record output/paper --round 1 r1.json
+python scripts/gaokao_platform.py expert-audit-export output/paper output/r2 --round 2
+python scripts/gaokao_platform.py expert-audit-record output/paper --round 2 r2.json
+python scripts/gaokao_platform.py expert-audit-adjudicate output/paper adjudication.json
+~~~
+
+第二轮登记后、仲裁落盘前，只改一次。只改解析用原命令加 `--revise`。改题面、图件或答案键时另建卷目录，在新目录跑 `board-cycle --previous 原卷目录`。逐页核对终版学生卷、答案及英语听力稿后发布。[回执与仲裁示例](../skills/gaokao-platform/references/expert-audit.md)
 
 ## 英语听力
 
@@ -64,7 +75,7 @@ python scripts/gaokao_platform.py import-external-review output/paper external-f
 - 常规强模型也能跑通链路，但单跑质量不够稳，需要配合异构盲审，不要直接凭自审分数发卷。
 - 轻量或免费快速模型：更适合 `research` 查题、`assemble` 拼真题和 `train` 做专项练习。
 
-### 17 次整卷异构外审记录
+### 18 次整卷异构外审记录
 
 记录覆盖语文、数学、英语、物理、化学、生物学，六科已全部测通。外审按六项 10 分制打分，P0 指必须修复的硬伤。括号内注明实际使用的仓库版本和有记录的出卷耗时，作答时间为审稿估时。
 
@@ -87,6 +98,7 @@ python scripts/gaokao_platform.py import-external-review output/paper external-f
 | GPT 6.2 Astra-Max｜数学（`v1.0.3`，36 分钟） | 走仓库考场版流程 | 7.3 / 10 | 0 P0，19 题全对、逻辑严谨 9.0；尖子生估时 72–80 分钟。扣分集中在压轴母题偏熟，以及解答卷偏大学分析简案腔（不显式找点、跳过切线推导与左手系）。 |
 | Gemini 4 Neon XHigh｜数学（`v1.0.3`） | 走仓库考场版流程 | 7.6 / 10 | 0 P0，19 题全对、零超纲伪证，中等生估时 110–120 分钟、尖子生 84–102 分钟。与上条一起暴露仓库补集字形、全角 `△` 与多字母向量箭头渲染缺陷，v1.0.4 已统一修复。 |
 | GPT 6.2 Sol-Max｜化学（`v1.0.3`） | 走仓库练习版流程 | 5.3 / 10（复核约 6.7） | 复核确认学生卷第 16 题乙图 26.80 mL 液面实际存在、属外审漏看，剔除误判后学生卷 0 P0、实效约 6.7 / 10。真实 P0 为答案配图把七元内酯错画成六元内酯；另暴露纯填空滥设假步骤分、容量瓶细则漏规格与正文 `⇌` 宋体吞字。 |
+| GPT 6.2 Astra-Max｜物理（`v1.0.3`） | 走仓库出卷流程 | 7.7 / 10 | 0 P0，全部 15 题（单选、多选、2 道实验 8 空、3 道计算 9 小问）与独立盲解 100% 一致。图件规范 8.5 分，创物理实测新高。第 8、14、15 题共 35 分集中在一维动量模型，第 14、15 题的计算评分细则偏单一路径，缺少等价解法分步说明。 |
 
 两份自审在 96–100 分的试卷，外审分别是 4.0 和 3.6 分。发给学生前看实际卷面和逐题解析，必要时换一家模型盲审。
 
@@ -94,11 +106,11 @@ python scripts/gaokao_platform.py import-external-review output/paper external-f
 
 ### 10 秒验货
 
-1. **看交卷目录。** 确认有仓库生成的 `publication.json` 和 `simulate → exam-qa → board-cycle → publish` 的实际记录。只给一份临时写的 XeLaTeX 或 Word，先退回。
+1. **看交卷目录。** 确认有仓库生成的 `publication.json` 和 `simulate → 本地盲审及初版答案 → 两轮终审 → 一轮仲裁 → publish` 的实际记录。只给一份临时写的 XeLaTeX 或 Word，先退回。
 2. **看卷头和页脚。** 出现“template模板备用模式”“研究审阅版”或“审阅用”，退回。数学卷顺手比对多选计分与答案项数。
 3. **看答案卷。** 解答题应有逐分评分细则。缺评分步骤或印出 `programmatically_verified` 等内部状态，退回。
 
-> 请严格按 `skills/gaokao-platform/SKILL.md` 命制一套原创模拟卷，依次完成 `authoring-context → simulate → exam-qa → board-cycle → publish` 并交付核验记录。禁止使用 `template`，禁止用 `assemble` 或 `train` 代替原创整卷。
+> 请严格按 `skills/gaokao-platform/SKILL.md` 命制一套原创模拟卷，依次完成 `authoring-context → simulate → 本地盲审及初版答案 → 两轮终审 → 一轮仲裁 → publish` 并交付核验记录。禁止使用 `template`，禁止用 `assemble` 或 `train` 代替原创整卷。
 
 ## 常见问题
 

@@ -172,6 +172,18 @@ def recitation_cells(value):
     return tuple(normalize_gap(cell) for cell in value) if isinstance(value, list) else ()
 
 
+def check_locked_slots(previous,state,changed,allowed):
+    # A corrected cloze passage must be reread by every affected item. Their individual
+    # wording, answer, and passage assignment remain locked unless separately returned.
+    groups = previous.get("material_groups",{})
+    affected = {groups[str(n)] for n in allowed if str(n) in groups}
+    old_local, new_local = previous.get("local_versions",{}), state.get("local_versions",{})
+    for n in changed-allowed:
+        k = str(n)
+        require(k in old_local and old_local[k]==new_local.get(k) and groups[k] in affected
+                and state.get("material_groups",{}).get(k)==groups[k],"零扣分题已锁定")
+
+
 def score_exam(state, reports, previous=None):
     pre=state["preflight"]
     versions=state["item_versions"]
@@ -183,6 +195,13 @@ def score_exam(state, reports, previous=None):
     cycle_round = previous.get("cycle_round",previous["round"])+1 if previous else 1
     feedback = state.get("external_feedback", [])
     external_targets = None
+    expert = state.get("expert_revision")
+    if expert:
+        require(previous and previous["status"]==LOCAL_QA_PASSED and not feedback,
+                "终审修订必须来自已通过的本地版本")
+        external_targets = set(expert["numbers"])
+        layout_only = True
+        cycle_round = 1
     if feedback:
         from core.external_review import repair_targets
 
@@ -198,18 +217,10 @@ def score_exam(state, reports, previous=None):
                 "与此前试卷身份或题序不符")
         changed={int(k) for k,v in versions.items() if previous["item_versions"][k]!=v}
         allowed=set(previous["rewrite"]) if external_targets is None else external_targets
-        # A corrected cloze passage must be reread by every affected item. Their individual
-        # wording, answer, and passage assignment remain locked unless separately returned.
-        groups = previous.get("material_groups",{})
-        affected = {groups[str(n)] for n in allowed if str(n) in groups}
-        old_local, new_local = previous.get("local_versions",{}), state.get("local_versions",{})
-        for n in changed-allowed:
-            k = str(n)
-            require(k in old_local and old_local[k]==new_local.get(k) and groups[k] in affected
-                    and state.get("material_groups",{}).get(k)==groups[k],"零扣分题已锁定")
+        check_locked_slots(previous,state,changed,allowed)
         layout_repair = (layout_only if external_targets is not None else protocol == VERSION and any(
             item["category"] == "graphic" or item["rule"] == "policy_conflict" for item in previous["deductions"]))
-        require(bool(changed & allowed) or (layout_repair and state["pdf_sha256"] != previous["pdf_sha256"]),
+        require(bool(changed & allowed) or (expert and expert["changed_keys"]) or (layout_repair and state["pdf_sha256"] != previous["pdf_sha256"]),
                 "没有针对退回题位的修订")
     charges=[]
     def add(n,category,rule,fact,reader,points=None):
@@ -309,11 +320,16 @@ def record(root,folder,reports,previous_folder=None,repair_slots=()):
     require(not (folder/"board").exists(),"已评分版本不可覆写")
     prior=None
     if previous_folder:
+        from core.expert_audit import revision_source
+        require(not revision_source(previous_folder),"专家终审只允许一轮题面修订")
         prior=replay(previous_folder/"board")
         require(prior is not None,"缺历史评分链")
         if prior["status"] == LOCAL_QA_PASSED:
             from core.external_review import active_findings
 
+            if (previous_folder/"expert-audit/round2-receipt.json").is_file():
+                from core.expert_audit import revision_link
+                state["expert_revision"] = revision_link(previous_folder,folder)
             feedback = active_findings(previous_folder, prior)
             if feedback:
                 state["external_feedback"] = feedback
@@ -323,7 +339,9 @@ def record(root,folder,reports,previous_folder=None,repair_slots=()):
         counts={int(n):0 for n in state["item_versions"]}
         for hits in state["preflight"]["coverage"].values():
             for n in hits:counts[n]+=max(0,len(hits)-1)
-        if state.get("external_feedback"):
+        if state.get("expert_revision"):
+            allowed=set(state["expert_revision"]["numbers"])
+        elif state.get("external_feedback"):
             from core.external_review import repair_targets
 
             allowed, _ = repair_targets(state["external_feedback"], prior, state["rules"])
@@ -355,7 +373,13 @@ def authorize(root,folder):
         require(not active_findings(folder, result), "外部盲审有未处理缺陷，须局部返工并重新审稿")
     state=read_json(history/f"round{result['round']}.json")["state"]
     current=evidence(root,folder,state["rules"])
-    require(all(state[k]==v for k,v in current.items()),"发布前题面、答案、规则或 PDF 已变更")
+    # A bound answer revision may clear advisory findings about the old solutions.
+    # Recheck the live gate and keep the paper, key, rules and item locks identical.
+    audited = (folder/"expert-audit/round1-receipt.json").exists() or state.get("expert_revision")
+    if audited:
+        require(current["preflight"]["passed"],"修订后发布安检未通过")
+    require(all(state[k]==v for k,v in current.items() if not (audited and k=="preflight")),
+            "发布前题面、答案、规则或 PDF 已变更")
     return fingerprint(result)
 
 

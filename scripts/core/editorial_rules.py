@@ -37,6 +37,46 @@ def item_text(question, *, options=False):
     return " ".join(stem)
 
 
+EMPTY_CHOICE = re.compile(r"[（(][\s　]*[）)](?=[。.、]?\s*$)")
+
+
+def choice_prompt(text, english=False):
+    answer = "(    )" if english else "（　　）"
+    if EMPTY_CHOICE.search(text):
+        return EMPTY_CHOICE.sub(answer,text)
+    return text.rstrip() + (" " if english else "") + answer
+
+
+def writable_brackets(markup):
+    # Paragraph whitespace normalization would collapse both full-width spaces.
+    return markup.replace("（　　）","<nobr>（&nbsp;&nbsp;&nbsp;&nbsp;）</nobr>")
+
+
+def practice_header(count):
+    return f"本试卷共{count}题（题卡合一版），请直接在试卷相应位置作答。"
+
+
+def science_response(text, *, whole=False):
+    """Select paper space at the actual prompt, including prompts with inline blanks."""
+    if re.search(r"(?:写|画|绘|设计|补全|补充|完成|给出|绘制).{0,55}(?:合成路线|结构简式|电子式|轨道表示式|遗传图解|图像|图象)|(?:结构简式|遗传图解|电子式|轨道表示式|合成路线)(?:为|是|如下|：)", text):
+        return "blank", 6 if whole else 5
+    if re.search(r"实验(?:思路|方案|设计)|设计.{0,12}实验|预期(?:结果|现象)|操作.{0,12}现象|分[别点].{0,20}(?:说明|解释)|(?:两|三|2|3)(?:条|点|个方面|个角度)|(?:原因|理由).{0,12}(?:分别|两点|两条)|阐释.{0,30}(?:并|以及)", text):
+        return "lined", 3.5
+    if re.search(r"(?:化学|离子|热化学)方程式|电极反应式|(?:原因|理由|解释|实验操作|实验现象)", text):
+        return "lined", 2.0
+    return None
+
+
+def calculation_height(points):
+    if points >= 17:
+        return 12.5
+    if points >= 15:
+        return 10.5
+    if points >= 13:
+        return 8.8
+    return 8.2 if points >= 10 else 4.0
+
+
 def inline_response_only(question):
     prompts = [part["text"] for part in question.get("parts", [])] or [question["stem"]]
     return question["kind"] != "writing" and all(re.search(r"_{3,}", part) for part in prompts)

@@ -22,8 +22,9 @@ def calculation_corners(canvas, left, bottom, width, top):
 
 
 class ExamPages(Canvas):
-    def __init__(self,*args,footer_font,**kwargs):
+    def __init__(self,*args,footer_font,extend_blank=False,**kwargs):
         super().__init__(*args,**kwargs)
+        self.extend_blank = extend_blank
         self._footer_font=footer_font
         self._page_states=[]
         self.question_starts = []
@@ -31,9 +32,10 @@ class ExamPages(Canvas):
 
     def showPage(self):
         for x,bottom,width,top,placement in self.calculation_areas:
-            if self.question_starts == [placement["number"]] and bottom > 1.5*cm:
+            if self.extend_blank and len(self.calculation_areas)==1 and self.question_starts == [placement["number"]] and bottom > 1.5*cm:
                 placement["height_cm"] = round(placement["height_cm"]+(bottom-1.5*cm)/cm,2)
                 bottom = 1.5*cm
+                placement["y"] = bottom
             calculation_corners(self,x,bottom,width,top)
         self.question_starts.clear()
         self.calculation_areas.clear()

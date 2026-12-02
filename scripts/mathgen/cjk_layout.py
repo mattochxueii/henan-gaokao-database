@@ -27,11 +27,17 @@ def measured_markup(text):
     return "".join(pieces)+formatted_plain(text[last:])
 
 
-def plain_markup(text):
+def plain_markup(text, *, blank_cm=0):
     """Draw one continuous rule with base-font spaces, independent of underscore glyphs."""
+    # Courier space is exactly 0.6 em. Use an indivisible physical width in practice PDFs.
+    from reportlab.lib.units import cm
+    from math import ceil
+
+    spaces = (ceil(blank_cm * cm / 6) if blank_cm else 8)
+    font = 'name="Courier" size="10"' if blank_cm else 'size="14"'
     chunks = re.split(r"(_{3,})", text)
     return "".join(
-        '<nobr><font size="14"><u width="0.65" offset="-1.8">' + "&nbsp;" * 8
+        f'<nobr><font {font}><u width="0.65" offset="-1.8">' + "&nbsp;" * (max(spaces, len(chunk)) if blank_cm else spaces)
         + '</u></font><font size="1">&nbsp;</font></nobr>'
         if i % 2 else measured_markup(chunk.lstrip(" ") if i and re.match(r" +(?:Ω|μ|cm|mm|m/s|kPa|[AVNJW])",chunk) else chunk)
         for i, chunk in enumerate(chunks)

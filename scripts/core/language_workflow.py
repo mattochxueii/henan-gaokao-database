@@ -164,7 +164,11 @@ def prepare(root, blueprint, candidate, output, *, layout_mode="practice"):
     return {"state":"await_independent_review","paper_version":packet["paper_version"],"questions":len(public["questions"])}
 
 
-def review(folder, doc):
+def review(folder, doc, *, root=None, revise=False, decisions=None):
+    if revise:
+        from core.expert_audit import revise_solutions
+        from gaokao import ROOT
+        return revise_solutions(root or ROOT,folder,lambda staged: review(staged,doc),decisions)
     from core.language_render import render
     from core.marking_standards import generated_only
     packet=read_json(folder/"blind-packet.json")
@@ -237,6 +241,8 @@ def publish(folder, record, *, root=None):
                 and all(n.strip() for n in notes["pages"]),"须逐页核对最终PDF")
     require(record["artifacts"]["paper"]["sha256"]==bind["paper_sha256"],"发布学生卷已变更")
     result={**record,"review_sha256":fingerprint(checked),"status":"reviewed","reference_scope":bind["reference_scope"]}
+    from core.expert_audit import publication_binding
+    result.update(publication_binding(folder))
     if packet["paper"].get("quality_reference_sha256"):
         from core.quality_audit import publication_quality
 

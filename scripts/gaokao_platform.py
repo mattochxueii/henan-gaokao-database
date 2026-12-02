@@ -53,7 +53,7 @@ def main(argv=None):
     simulate.add_argument("candidate",type=Path)
     simulate.add_argument("output",type=Path)
     simulate.add_argument("--context",required=True,type=Path)
-    simulate.add_argument("--layout-mode", choices=("practice","exam"), default="exam")
+    simulate.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
     simulate.add_argument("--session",type=Path,help="持久化本轮唯一学科与试卷 ID；修订沿用同一文件")
     simulate.add_argument("--batch-plan",type=Path)
     simulate.add_argument("--batch-candidates",type=Path,nargs="+")
@@ -136,16 +136,19 @@ def main(argv=None):
                 p.add_argument("candidates",type=Path)
                 p.add_argument("output",type=Path)
                 p.add_argument("--context",type=Path)
-                p.add_argument("--layout-mode", choices=("practice","exam"), default="exam")
+                p.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
     for command in ("review","publish","score"):
         p = sub.add_parser(command)
         p.add_argument("input",type=Path)
         p.add_argument("evidence",type=Path)
+        if command=="review":
+            p.add_argument("--revise",action="store_true")
+            p.add_argument("--decisions",type=Path)
     args = parser.parse_args(argv)
     root = args.root.resolve()
     command = args.command
     try:
-        if command in ("batch-plan","batch-run","batch-check","exam-qa","board-packet","board-score","board-cycle",
+        if command.startswith("expert-audit-") or command in ("batch-plan","batch-run","batch-check","exam-qa","board-packet","board-score","board-cycle",
                        "export-external-review","import-external-review"):
             result=board_cli.run(root,args)
             print(dumps(result))
@@ -214,6 +217,8 @@ def main(argv=None):
             snapshot=exam_policy.resolve(root,args.subject,args.year,"河南",quality_reference["series"])
             quality_reference={**quality_reference,"review_board":board_version,"release_rules":release_version,
                                "qa_policy":read_json(args.context)["anti_patterns"],"exam_policy":snapshot}
+            from core.expert_audit import author_binding
+            quality_reference.update(author_binding(candidate,host_session))
             if any((args.batch_plan,args.batch_candidates,args.slot)):
                 if not all((args.batch_plan,args.batch_candidates,args.slot)):
                     raise ValueError("批量模拟须同时提供计划、整批候选和卷序")
@@ -324,7 +329,11 @@ def main(argv=None):
             language=packet["paper"].get("subject") in language_workflow.LANGUAGES
             handler=(language_workflow.review if language else adjudicate) if command=="review" else (
                 language_workflow.publish if language else publish)
-            result=handler(args.input,read_json(args.evidence),root=root) if command=="publish" else handler(args.input,read_json(args.evidence))
+            if command=="publish":
+                result=handler(args.input,read_json(args.evidence),root=root)
+            else:
+                result=handler(args.input,read_json(args.evidence),root=root,revise=args.revise,
+                               decisions=read_json(args.decisions) if args.decisions else None)
         print(dumps(result))
         if command == "exam-qa" and not result["passed"]:
             return 1

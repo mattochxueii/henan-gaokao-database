@@ -274,6 +274,9 @@ def render_preview(output):
 
 
 def verify_certificate(folder, cert):
+    from core.expert_audit import publication_binding
+    require(cert.get("expert_audit_sha256")==publication_binding(folder).get("expert_audit_sha256"),
+            "数学出版记录与专家终审不符")
     document = read_json(folder / "raw-ai-candidate.json")
     require(
         fingerprint(document) == cert["candidate_sha256"],
@@ -511,14 +514,57 @@ def verify_solution_consistency(student, raw, calculations, revisions, solutions
     return defects
 
 
+def draft_solutions(output, review_path, comparison_path, *, root=None, revise=False, decisions=None):
+    from gaokao import ROOT
+    from core.expert_audit import revise_solutions
+    output = Path(output)
+    if revise:
+        return revise_solutions(root or ROOT,output,
+            lambda staged: _solutions(staged,review_path,comparison_path,root=root,draft=True), decisions)
+    from tempfile import TemporaryDirectory
+    from core.expert_audit import exclusive
+    with exclusive(output):
+        require(not (output/"publication.json").exists() and not (output/"solutions.pdf").exists(),
+                "初版答案已存在，终审修改须用 --revise")
+        # Run the gates on a complete disposable copy before making any draft visible.
+        with TemporaryDirectory(dir=output.parent) as tmp:
+            staged = Path(tmp)/"draft"
+            shutil.copytree(output,staged,ignore=shutil.ignore_patterns("expert-audit"))
+            receipt = _solutions(staged,review_path,comparison_path,root=root,draft=True)
+            if (staged/"figures").exists():
+                shutil.copytree(staged/"figures",output/"figures",dirs_exist_ok=True)
+            names = ["paper.pdf","paper.md","paper.layout.json","position-review.json","student-review.json",
+                     "mathematical-comparison.json","solutions.pdf","solutions.md","solutions-draft-binding.json"]
+            installed = []
+            try:
+                for name in names:
+                    if (staged/name).exists():
+                        if (output/name).exists():
+                            shutil.copyfile(output/name,Path(tmp)/name)
+                        (staged/name).replace(output/name)
+                        installed.append(name)
+            except BaseException:
+                for name in reversed(installed):
+                    if (Path(tmp)/name).exists():
+                        (Path(tmp)/name).replace(output/name)
+                    else:
+                        (output/name).unlink()
+                raise
+            return receipt
+
+
 def publish(output, review_path, comparison_path, *, root=None):
+    return _solutions(Path(output),review_path,comparison_path,root=root,draft=False)
+
+
+def _solutions(output, review_path, comparison_path, *, root, draft):
     from core.release_checks import is_frozen_sample, require_release
     from gaokao import ROOT
 
     output = Path(output)
     root=root or ROOT
     student = read_json(output / "student-text.json")
-    if student.get("release_rules") or is_frozen_sample(root,output):
+    if not draft and (student.get("release_rules") or is_frozen_sample(root,output)):
         require_release(root,output)
     review = read_json(review_path)
     comparison = read_json(comparison_path)
@@ -545,7 +591,7 @@ def publish(output, review_path, comparison_path, *, root=None):
     require(review.get("overall_pass") is True, "整卷考生视角/风格审查未通过，禁止发布")
     verify_blind_quality(raw, review)
     quality = None
-    if raw.get("quality_benchmarks"):
+    if raw.get("quality_benchmarks") and not draft:
         from core.quality_audit import publication_quality
 
         quality = publication_quality(output, review)
@@ -671,7 +717,30 @@ def publish(output, review_path, comparison_path, *, root=None):
         from core.review_board import LOCAL_QA_PASSED
 
         cert["local_qa_status"] = LOCAL_QA_PASSED
-    render(solutions, output / "solutions.pdf", solutions=True)
+    from core.expert_audit import publication_binding
+    if not draft:
+        cert.update(publication_binding(output))
+        if cert.get("expert_audit_sha256"):
+            from pypdf import PdfReader
+            visual = read_json(output/"visual-check.json")
+            require(visual.get("reviewer") and visual["paper_version"]==manifest["writing_sha256"],
+                    "数学终版视觉复核版本不符")
+            for name in ("paper","solutions"):
+                path = output/(name+".pdf")
+                record = visual["artifacts"][name]
+                require(record["sha256"]==digest(path) and len(record["pages"])==len(PdfReader(path).pages)
+                        and all(isinstance(note,str) and note.strip() for note in record["pages"]),
+                        "须逐页复核终版数学学生卷和答案")
+            cert["visual_sha256"] = fingerprint(visual)
+    bound = output / "solutions-draft-binding.json"
+    if not draft and bound.exists():
+        receipt = read_json(bound)
+        require(receipt == {"paper_pdf_sha256":manifest["pdf_sha256"],
+                "review_sha256":fingerprint(review),"comparison_sha256":fingerprint(comparison),
+                "solutions_sha256":digest(output/"solutions.pdf"),"solutions_md_sha256":digest(output/"solutions.md")},
+                "数学发布必须沿用已审答案及评分细则")
+    else:
+        render(solutions, output / "solutions.pdf", solutions=True)
     shutil.copyfile(source, output / "paper.pdf")  # Byte-identical reviewed artifact.
     if student.get("layout") == "math_compact":
         shutil.copyfile(source.with_suffix(".md"), output / "paper.md")
@@ -687,6 +756,15 @@ def publish(output, review_path, comparison_path, *, root=None):
         atomic_json(output / "position-review.json", position)
         cert["position_review_sha256"] = fingerprint(position)
     cert["solutions_sha256"] = digest(output / "solutions.pdf")
+    if draft:
+        receipt = {"paper_pdf_sha256":manifest["pdf_sha256"],"review_sha256":fingerprint(review),
+                   "comparison_sha256":fingerprint(comparison),"solutions_sha256":cert["solutions_sha256"],
+                   "solutions_md_sha256":digest(output/"solutions.md")}
+        if student.get("release_rules"):
+            require_release(root,output)
+        from forecast_store import write_new
+        write_new(bound,receipt)
+        return receipt
     if student.get("release_rules"):
         from core.publication_ledger import register
 

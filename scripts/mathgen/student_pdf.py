@@ -27,12 +27,12 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import proj3d
 from analysis_db import fingerprint
 from gaokao import require, atomic_write, digest
-from core.editorial_rules import LAYOUT_MODES, REVISION, inline_response_only, item_text, notation_issues
+from core.editorial_rules import LAYOUT_MODES, REVISION, calculation_height, choice_prompt, practice_header, science_response, writable_brackets, inline_response_only, item_text, notation_issues
 from storage import atomic_json
 from .cjk_layout import ExamParagraph, plain_markup
 from .export import chinese_font
 
-VERSION = "student-layout-v9"
+VERSION = "student-layout-v10"
 MATH_RASTER = MathTextParser("agg")
 FORMULA_DPI = 360
 _SUB_DIGITS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
@@ -156,6 +156,8 @@ class BlankCalculationSpace(Flowable):
     def record(self):
         placement = {"number":self.number,"page":self.canv.getPageNumber(),
                      "height_cm":round(self.writable/cm,2),"continuation":self.continuation}
+        x, y = self.canv.absolutePosition(0, 4)
+        placement.update(kind="blank", x=x, y=y, width=self.width, lines=0)
         self.placements.append(placement)
         return placement
 
@@ -175,10 +177,11 @@ class LinedWritingSpace(BlankCalculationSpace):
         canvas.saveState()
         canvas.setStrokeGray(.71)
         canvas.setLineWidth(.4)
-        for y in range(8,int(self.height)-3,19):
+        for y in range(8,int(self.height)-3,20):
             canvas.line(0,y,self.width,y)
         canvas.restoreState()
-        self.record()
+        placement = self.record()
+        placement.update(kind="lined", lines=len(range(8,int(self.height)-3,20)))
 
 
 def answer_height(q):
@@ -560,7 +563,11 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         chunks = []
         at = 0
         tallest = 0
-        plain = plain_markup
+        from core.release_checks import CARD
+        if practice:
+            text = CARD.sub("", text)
+        def plain(value):
+            return plain_markup(value, blank_cm=blank_cm if practice else 0)
         for m in re.finditer(r"\\\((.*?)\\\)", text, re.S):
             chunks.append(plain(text[at : m.start()]))
             filename, w_pt, h_pt = compile_formula(m.group(1), display=False)
@@ -575,7 +582,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             # so increasing baseline spacing alone leaves tall ink above it.
             style = ParagraphStyle("tall-inline",parent=style,leading=tallest+5,
                                    spaceBefore=max(style.spaceBefore,tallest/2))
-        return ExamParagraph("".join(chunks).replace("\n", "<br/>"), style)
+        markup = "".join(chunks).replace("\n", "<br/>")
+        return ExamParagraph(writable_brackets(markup) if practice else markup, style)
 
     def block_flowables(text, style=body):
         """Render paragraphs while promoting explicit display math and oversized reference formulas."""
@@ -636,6 +644,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         emit_prose_chunk(tail)
         return out or [para(text, style)]
 
+    blank_cm = 5.0 if paper.get("subject") == "math" else 3.5
     if math_compact and solutions:
         subtitle = ParagraphStyle("math-solution-subtitle", parent=title, fontSize=13,
                                   leading=19, spaceAfter=12)
@@ -653,6 +662,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             instruction += "解答题须写出必要的文字说明、证明过程或演算步骤。"
         if not compact:
             story.append(para(instruction, note))
+        if practice:
+            story.append(para(practice_header(len(paper["questions"])), note))
         if mode=="exam":
             story.append(para(f"本试卷共{len(paper['questions'])}题。请在答题卡相应位置作答，在试题卷上作答无效。",note))
         if paper.get("subject")=="chemistry" and (masses:=paper.get("relative_atomic_masses")):
@@ -679,6 +690,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         md += ["参考答案与评分标准", ""]
     if compact and not solutions:
         md += [f'满分{paper["total_points"]}分，考试时间{paper["minutes"]}分钟。', ""]
+        if practice:
+            md += [practice_header(len(paper["questions"])), ""]
         if mode=="exam":
             md += [f"本试卷共{len(paper['questions'])}题。请在答题卡相应位置作答，在试题卷上作答无效。",""]
         if paper.get("subject")=="chemistry" and (masses:=paper.get("relative_atomic_masses")):
@@ -692,6 +705,16 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             not any(k in q for k in ("math_spec", "tasks", "design", "solver_record")),
             "排版输入混入内部数据",
         )
+        if practice:
+            from core.release_checks import CARD
+            def printable(value):
+                minimum = 20 if paper.get("subject") == "math" else 12
+                return re.sub(r"_{3,}", lambda m: m[0].ljust(minimum, "_"), CARD.sub("", value))
+            q = {**q, "stem":printable(q["stem"]),
+                 "options":{k:printable(v) for k,v in q["options"].items()},
+                 "parts":[{**part,"text":printable(part["text"])} for part in q["parts"]]}
+            if q["kind"] in ("single_choice", "multiple_choice"):
+                q["stem"] = choice_prompt(q["stem"])
         section = []
         if q["kind"] != previous and (not solutions or math_compact or science_layout):
             section_number += 1
@@ -872,28 +895,71 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 )
                 for part in q["parts"]
             ]
-            long_question = (
-                bool(q.get("table"))
-                or len(part_blocks) >= 3
-                or (len(part_blocks) >= 2 and (bool(q.get("figure")) or len(item_text(q)) >= 160))
-            )
-            keep_response = height > 0 or (
-                (physics_layout or math_compact) and not choice and bool(part_blocks) and not long_question
-            )
-            if compact and not choice and not keep_response:
-                # The figure, table and first subquestion stay with their stem; later parts may break across pages.
-                story.append(KeepTogether(block + (part_blocks[0] if part_blocks else [])))
-                block, part_blocks = [], part_blocks[1:]
-            for pb in part_blocks:
-                block.extend(pb)
-            if q["kind"] == "fill_in" and practice and "___" not in q["stem"]:
-                block.append(para("答：________________。", note))
-            if height:
-                block.append(BlankCalculationSpace(q["order"], height, placements))
-            if keep_response:
-                # Leave the extended calculation and its blank together when they fit a sheet.
-                story.append(KeepTogether(block))
-                block = []
+            if not practice:
+                long_question = (
+                    bool(q.get("table"))
+                    or len(part_blocks) >= 3
+                    or (len(part_blocks) >= 2 and (bool(q.get("figure")) or len(item_text(q)) >= 160))
+                )
+                keep_response = (
+                    (physics_layout or math_compact) and not choice and bool(part_blocks) and not long_question
+                )
+                if compact and not choice and not keep_response:
+                    # The figure, table and first subquestion stay with their stem; later parts may break across pages.
+                    story.append(KeepTogether(block + (part_blocks[0] if part_blocks else [])))
+                    block, part_blocks = [], part_blocks[1:]
+                for pb in part_blocks:
+                    block.extend(pb)
+                if keep_response:
+                    # Leave the extended calculation and its blank together when they fit a sheet.
+                    story.append(KeepTogether(block))
+                    block = []
+            else:
+                subject = paper.get("subject")
+                science_text = subject in ("chemistry","biology") and not choice
+                explicit_blank = q.get("response_area") == "calculation"
+                if science_text and explicit_blank:
+                    height = 6
+                elif science_text:
+                    prompts = [part["text"] for part in q["parts"]] or [q["stem"]]
+                    for i, prompt_text in enumerate(prompts):
+                        area = science_response(prompt_text, whole=not part_blocks)
+                        if area:
+                            kind, size = area
+                            cls = BlankCalculationSpace if kind == "blank" else LinedWritingSpace
+                            target = part_blocks[i] if part_blocks else block
+                            target.append(cls(q["order"], size, placements))
+                            height = 0
+                elif (subject == "math" or subject == "physics") and q["kind"] == "constructed_response":
+                    # Historical unversioned direct-render callers retain their compact worksheet sizes.
+                    if paper.get("layout_mode") or paper.get("release_rules"):
+                        if subject == "math" or q["order"] >= 13 or explicit_blank or (q["points"]>=10 and not inline_response_only(q)):
+                            height = calculation_height(q["points"])
+                long_question = bool(q.get("table") or q.get("figure") or len(part_blocks) >= 3)
+                keep_response = height > 0 or (
+                    (physics_layout or math_compact) and not choice and bool(part_blocks) and not long_question
+                )
+                if part_blocks and (long_question or not keep_response):
+                    if len(part_blocks) > 1:
+                        story.append(KeepTogether(block + part_blocks[0]))
+                        for group in part_blocks[1:-1]:
+                            story.append(KeepTogether(group))
+                        block = part_blocks[-1]
+                    else:
+                        story.extend(block)
+                        block = part_blocks[0]
+                else:
+                    for group in part_blocks:
+                        block.extend(group)
+                if q["kind"] == "fill_in" and "___" not in item_text(q):
+                    block.append(para("答：____________________。", note))
+                    q = {**q, "stem":q["stem"] + "\n答：____________________。"}
+                if height:
+                    block.append(BlankCalculationSpace(q["order"], height, placements))
+                if keep_response or science_text:
+                    # Leave the extended calculation and its blank together when they fit a sheet.
+                    story.append(KeepTogether(block))
+                    block = []
         if compact:
             if solutions or not choice:
                 if (math_compact or science_layout) and solutions and choice and len(block) >= 2:
@@ -937,7 +1003,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         bottomMargin=52 if solutions else (34 if compact else 42),
         title=paper["title"],
         author="理科模拟试卷" if science_layout else "数学模拟试卷",
-    ).build(story, canvasmaker=partial(ExamPages,footer_font=font))
+    ).build(story, canvasmaker=partial(ExamPages,footer_font=font, extend_blank=not paper.get("layout_mode")))
     atomic_write(path.with_suffix(".md"), "\n".join(md).rstrip() + "\n")
     if not solutions:
         layout_meta = {"mode": mode, "paper_sha256": digest(path), "answer_areas": placements}

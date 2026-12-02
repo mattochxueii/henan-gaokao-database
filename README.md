@@ -60,9 +60,12 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 
 3. 在 Codex、Claude Code、Gemini CLI 或 Antigravity 中打开项目，说：“请用 gaokao-platform 为我命制一套 2027 年河南新高考物理模拟卷。”
 
-每轮命制一个学科的一套卷。原创整卷建议用能跑完长流程和工具调用的强推理编码 Agent。交卷前可用 `export-external-review` 换另一家模型盲审。轻量或免费快速模型更适合用 `research` 查题、用 `assemble` 或 `train` 拼练习。六科 17 次实测见[模型选择与 10 秒验货](docs/TUTORIAL.md#模型选择与-10-秒验货)。
+每轮命制一个学科的一套卷。原创整卷建议用能跑完长流程和工具调用的强推理编码 Agent。交卷前可用 `export-external-review` 换另一家模型盲审。轻量或免费快速模型更适合用 `research` 查题、用 `assemble` 或 `train` 拼练习。六科 18 次实测见[模型选择与 10 秒验货](docs/TUTORIAL.md#模型选择与-10-秒验货)。
 
-默认 **exam** 为考场版。选 **practice** 可直接打印刷题，语英文字题有书写横线，语文作文有千格稿纸，数理化演算区留白。
+六科默认使用 **practice（题卡合一版）**，打印后即可在卷面作答。语文作文有千格稿纸，数学推导和理科绘图留纯空白。配独立答题卡时传 `--layout-mode exam`。
+
+v1.5.0 的模式 A 先用学生卷做独立盲解，封存回执后才向同一隔离审稿人提供答案和英语听力稿。宿主按题号处理 P0 和终版三项修改建议，限改一轮，再核对终版 PDF。最近一次物理外审（GPT 6.2 Astra-Max，v1.0.3）得 7.7 / 10，15 题盲解全对、0 P0，图件得 8.5 分。扣分集中在一维动量模型重复和等价解法评分说明。
+
 
 ## 命令速查
 
@@ -70,6 +73,9 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 
 | 命令和参数 | 用途 |
 | --- | --- |
+| `expert-audit-export 卷目录 新目录 --round 1`（第二轮传 `2`） | 导出本轮 PDF、300 DPI 图页和回执模板 |
+| `expert-audit-record 卷目录 --round 1 回执.json`（第二轮传 `2`） | 验证、封存回执，第二轮给出修改范围 |
+| `expert-audit-adjudicate 卷目录 仲裁.json` | 登记一次修订，绑定最终学生卷和答案卷 |
 | `research math --year 2026` | 按学科、年份或考点查真题 |
 | `assemble math output/math-practice --year 2024` | 按卷或按条件拼题，输出学生卷 PDF |
 | `train math output/sequence --topic 数列 --limit 5` | 按薄弱知识点抽专项练习 |
@@ -82,7 +88,7 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 | [data/papers/](data/papers/) | 六科真题主库，含 JSON 与题图 |
 | [scripts/gaokao_platform.py](scripts/gaokao_platform.py) | 主命令入口 |
 | [skills/gaokao-platform/](skills/gaokao-platform/) | AI 助手的 Skill |
-| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 17 次实测记录 |
+| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 18 次实测记录 |
 
 其余目录和脚本用于内部数据、安检或排版，日常使用不用碰。
 

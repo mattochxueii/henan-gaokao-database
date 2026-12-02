@@ -12,7 +12,7 @@ from core.editorial_rules import item_text
 VERSION = "henan-standard-release-v1"
 SUBJECT_COUNTS = {"chinese":22,"math":19,"english":67,"physics":15,"chemistry":18,"biology":21}
 SCIENCE = {"physics","chemistry","biology"}
-CARD = re.compile(r"(?:请)?(?:按(?:如下格式)?)?在答题卡(?:的)?相应位置作答(?:[，,]?\s*在试题卷上作答无效)?")
+CARD = re.compile(r"(?:请)?(?:按(?:如下格式)?)?在答题卡(?:的)?相应位置作答(?:[，,]?\s*在试题卷上作答无效)?|在试题卷上作答无效|请将答案填在答题卡的相应位置")
 TERMS = ("氧化数","气体活度","伯碳原子","同源体","居群","腐屑","生产者现存量","连锁相位",
          "水平磁力","项目参考评分","候选答","主语域","示文","自行扣扣","监考：",
          "数量投影","项目自拟评分","校核独立核定答案","Gate item:","把关题：")
@@ -1702,9 +1702,12 @@ def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
     printed=header+"\n"+artifacts.get("student_md","")
     if subject in {"chemistry","biology"} and re.search(r"计算题须写出",printed):
         yield 1,"science_wrong_instructions","化学生物卷误印物理计算题导语"
-    if paper.get("layout_mode")=="practice" and CARD.search(printed):
+    if paper.get("layout_mode")=="practice" and CARD.search("".join(printed.split())):
         yield 1,"practice_answer_card","自印练习版含答题卡作答指令"
     if paper.get("release_rules")==VERSION:
+        if paper.get("layout_mode")=="practice" and artifacts.get("student_pdf"):
+            from core import practice_measurements
+            yield from practice_measurements.findings(subject,paper,artifacts["student_pdf"])
         if paper.get("layout_mode")=="exam" and not CARD.search(printed):
             yield 1,"exam_answer_card","考场版缺答题卡作答指令"
         if subject=="chemistry" and not re.search(r"可能用到的相对原子质量",printed):
