@@ -1,5 +1,6 @@
 """Two isolated expert readings, followed by one bound editorial revision."""
 from contextlib import contextmanager
+import errno
 from hashlib import sha256
 import hmac
 import os
@@ -7,6 +8,7 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -27,22 +29,58 @@ def nonempty(value):
     return isinstance(value,str) and bool(value.strip())
 
 
+def _link_or_create_exclusive(src, dest):
+    """Publish a staged file without replacing an existing destination."""
+    try:
+        os.link(src, dest)
+        return
+    except FileExistsError:
+        raise
+    except OSError as error:
+        unsupported = (errno.EACCES, errno.EPERM, errno.ENOTSUP, errno.EOPNOTSUPP,
+                       errno.EXDEV, errno.ENOSYS)
+        if (not isinstance(error, PermissionError) and error.errno not in unsupported
+                and getattr(error, "winerror", None) not in (1, 50)):  # Invalid function / not supported
+            raise
+
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    with src.open("rb") as source:
+        mode = stat.S_IMODE(os.fstat(source.fileno()).st_mode)
+        fd = os.open(dest, flags, mode)
+        try:
+            with os.fdopen(fd, "wb") as target:
+                shutil.copyfileobj(source, target)
+        except BaseException:
+            dest.unlink()
+            raise
+
+
 def signing_key():
     # Keep the authentication key outside papers and blind-review packets.
     path = Path(os.environ.get("GAOKAO_AUDIT_KEY", Path.home()/".gaokao/expert-audit.key"))
     path.parent.mkdir(parents=True,exist_ok=True)
-    if not path.exists():
-        with TemporaryDirectory(dir=path.parent) as tmp:
-            key = Path(tmp)/"key"
-            key.write_bytes(secrets.token_bytes(32))
-            key.chmod(0o600)
-            try:
-                os.link(key,path)
-            except FileExistsError:
-                pass
-    value = path.read_bytes()
-    require(len(value)==32,"本机终审签名密钥无效")
-    return value
+    try:
+        value = path.read_bytes()
+    except FileNotFoundError:
+        value = None
+    if value is not None and len(value) == 32:
+        return value
+
+    # Different papers can initialize the same host key. The copy fallback exposes
+    # its destination before all 32 bytes have been written.
+    with _file_lock(path.with_name(path.name + ".lock"), blocking=True):
+        if not path.exists():
+            with TemporaryDirectory(dir=path.parent) as tmp:
+                key = Path(tmp)/"key"
+                key.write_bytes(secrets.token_bytes(32))
+                key.chmod(0o600)
+                try:
+                    _link_or_create_exclusive(key, path)
+                except FileExistsError:
+                    pass
+        value = path.read_bytes()
+        require(len(value)==32,"本机终审签名密钥无效")
+        return value
 
 
 def signature(doc):
@@ -56,7 +94,7 @@ def seal(folder, name, doc):
     with TemporaryDirectory(dir=dest.parent) as tmp:
         staged = Path(tmp)/"signed.json"
         write_new(staged,{**doc,"signature":signature(doc)})
-        os.link(staged,dest)
+        _link_or_create_exclusive(staged, dest)
     return digest(dest)
 
 
@@ -76,19 +114,23 @@ def verified(folder, name):
     return doc
 
 
-@contextmanager
 def exclusive(folder):
     audit = folder/"expert-audit"
     audit.mkdir(exist_ok=True)
+    return _file_lock(audit/".write-lock", blocking=False)
+
+
+@contextmanager
+def _file_lock(path, *, blocking):
     # OS releases the lock on process exit. Never unlink an active lock inode.
-    with (audit/".write-lock").open("a+b") as lock:
+    with path.open("a+b") as lock:
         lock.seek(0)
         if os.name=="nt":
             import msvcrt
-            msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK if blocking else msvcrt.LK_NBLCK, 1)
         else:
             import fcntl
-            fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(lock, fcntl.LOCK_EX if blocking else fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
 
@@ -418,7 +460,7 @@ def record(root,folder,which,reply,report=None):
                 shutil.copyfile(report,copy)
                 doc["report_sha256"] = digest(copy)
                 dest = folder/"expert-audit"/f"round{which}-report.md"
-                os.link(copy,dest)
+                _link_or_create_exclusive(copy, dest)
                 try:
                     value = seal(folder,name,doc)
                 except BaseException:
@@ -594,7 +636,7 @@ def adjudicate(root,folder,doc):
                 with TemporaryDirectory(dir=dest) as tmp:
                     note = Path(tmp)/"summary"
                     note.write_text("\n".join(summary)+"\n",encoding="utf-8")
-                    os.link(note,dest/"audit-summary.md")
+                    _link_or_create_exclusive(note, dest/"audit-summary.md")
                 written.append(dest/"audit-summary.md")
                 value = seal(out,FINAL,result)
                 written.append(dest/FINAL)

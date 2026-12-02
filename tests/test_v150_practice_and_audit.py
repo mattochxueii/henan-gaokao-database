@@ -1,5 +1,6 @@
 """Practice PDFs, blind packet boundaries and one-revision publication receipts."""
 import copy
+import errno
 import json
 import os
 from pathlib import Path
@@ -105,6 +106,8 @@ class PracticeTests(TestCase):
 
     def test_choice_width_and_independent_pdf_checks(self):
         from core.editorial_rules import choice_prompt
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
         self.assertEqual(choice_prompt("选择正确的一项（　　）。"),"选择正确的一项（　　）。")
         self.assertEqual(choice_prompt("Which one? ( )",True),"Which one? (    )")
         with TemporaryDirectory() as tmp:
@@ -112,7 +115,14 @@ class PracticeTests(TestCase):
             make_language(folder)
             paper = read_json(folder/"blind-packet.json")["paper"]
             text = PdfReader(folder/"paper.pdf").pages[0].extract_text()
-            self.assertRegex(text,r"（[ \\xa0]{4}）")
+            choice_space = r"（[ \xa0]{4}）"
+            self.assertRegex(text, choice_space)
+            pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+            with mock.patch("mathgen.export.chinese_font", return_value="STSong-Light"):
+                language_render.render(paper, folder/"cid")
+            cid_text = PdfReader(folder/"cid.pdf").pages[0].extract_text()
+            self.assertIn("（" + "\xa0" * 4 + "）", cid_text)
+            self.assertRegex(cid_text, choice_space)
             q = {**paper["questions"][0],"number":4,"kind":"response","options":{},"stem":"结合材料分析。"}
             paper["questions"]=[q]
             language_render.render(paper,folder/"long")
@@ -287,6 +297,64 @@ class ExpertTests(TestCase):
                         mock.patch.object(board,"evidence",side_effect=small_board)):
             patcher.start()
             self.addCleanup(patcher.stop)
+
+    def test_sandbox_key_and_receipt_are_write_once(self):
+        with mock.patch.object(os, "link", side_effect=PermissionError):
+            key = audit.signing_key()
+            self.assertEqual(len(key), 32)
+            self.assertEqual(audit.signing_key(), key)
+            if os.name == "posix":
+                self.assertEqual((self.base/"signing").stat().st_mode & 0o077, 0)
+            name = "round1-export.json"
+            doc = {"reviewer": "独立审稿人"}
+            checksum = audit.seal(self.base, name, doc)
+            with self.assertRaises(FileExistsError):
+                audit.seal(self.base, name, {"reviewer": "replacement"})
+            self.assertEqual(digest(self.base/"expert-audit"/name), checksum)
+            self.assertEqual(audit.verified(self.base, name), doc)
+
+    def test_failed_exclusive_copy_can_be_retried(self):
+        src, dest = self.base/"staged", self.base/"sealed"
+        src.write_bytes(b"original\r\nbytes\x00\n")
+
+        def fail_after_writing(source, target):
+            target.write(source.read(1))
+            raise OSError(errno.ENOSPC, "disk full")
+
+        with mock.patch.object(os, "link", side_effect=OSError(errno.EXDEV, "cross-device link")):
+            with mock.patch.object(shutil, "copyfileobj", side_effect=fail_after_writing):
+                with self.assertRaises(OSError) as failure:
+                    audit._link_or_create_exclusive(src, dest)
+            self.assertEqual(failure.exception.errno, errno.ENOSPC)
+            self.assertFalse(dest.exists())
+            audit._link_or_create_exclusive(src, dest)
+            self.assertEqual(dest.read_bytes(), src.read_bytes())
+
+    def test_concurrent_key_read_waits_for_sandbox_copy(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+
+        created, reader_waiting = Event(), Event()
+        copy_bytes, file_lock = shutil.copyfileobj, audit._file_lock
+
+        def pause_copy(source, target):
+            created.set()
+            self.assertTrue(reader_waiting.wait(5))
+            copy_bytes(source, target)
+
+        def observe_lock(path, *, blocking):
+            if created.is_set():
+                reader_waiting.set()
+            return file_lock(path, blocking=blocking)
+
+        with (mock.patch.object(os, "link", side_effect=PermissionError),
+              mock.patch.object(shutil, "copyfileobj", side_effect=pause_copy),
+              mock.patch.object(audit, "_file_lock", side_effect=observe_lock),
+              ThreadPoolExecutor(max_workers=2) as pool):
+            writer = pool.submit(audit.signing_key)
+            self.assertTrue(created.wait(5))
+            reader = pool.submit(audit.signing_key)
+            self.assertEqual(writer.result(timeout=10), reader.result(timeout=10))
 
     def test_blind_boundary_and_immutable_signature(self):
         folder=self.base/"paper"
