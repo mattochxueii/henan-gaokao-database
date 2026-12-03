@@ -77,7 +77,7 @@ def evidence(root, folder, rule_snapshot=None, *, recheck_legacy_policy=False, e
                   for detail in reuse_findings(root,subj,paper,pdf_sha)]
         if failures:
             gate.update(issues=[*gate["issues"],*failures],passed=False)
-        if subj=="chinese":
+        if subj=="chinese" and len(paper["questions"]) >= 17 and paper["questions"][16].get("recitation_sources"):
             from core.chinese_corpus import recitation_findings
 
             source=paper["questions"][16].get("recitation_sources",[])
@@ -104,7 +104,7 @@ def evidence(root, folder, rule_snapshot=None, *, recheck_legacy_policy=False, e
         if material is not None:
             local_versions[str(n)] = fingerprint([q,answers[n-1]])
             material_groups[str(n)] = q["material"]
-        if (q.get("options") or (material or {}).get("options")) and isinstance(answers[n-1],str):
+        if (q.get("options") or (isinstance(material, dict) and material.get("options"))) and isinstance(answers[n-1],str):
             choice_keys[str(n)] = answers[n-1]
         if q.get("kind") in ("grammar_gap","recitation"):
             exact_keys[str(n)] = answers[n-1]
@@ -120,14 +120,20 @@ def evidence(root, folder, rule_snapshot=None, *, recheck_legacy_policy=False, e
 
 def blind_bundle(root, folder, role):
     from core.practice_workbook import authoring_context
+    from core.quality_audit import _paper_inputs
     require(role in ROLES,"未知评审角色")
     state=evidence(root,folder)
     require(state["preflight"]["passed"],"先修复机器安检硬错误，再送盲审")
     examples=[]
     if role=="pedagogy":
-        for q in authoring_context(root,state["subject"],limit=150)["references"]:
-            if q["year"] in (2025,2026):
-                examples.append({k:q.get(k) for k in ("id","year","number","topic","stem","parts","options")})
+        ref, paper, _, _ = _paper_inputs(folder)
+        policy = (paper or {}).get("exam_policy") or {}
+        region = policy.get("region") or (ref or {}).get("region") or "河南"
+        series = policy.get("series") or (ref or {}).get("series")
+        refs = authoring_context(root, state["subject"], limit=150, region=region, series=series)["references"]
+        recent = [q for q in refs if q["year"] in (2025, 2026)] or refs
+        for q in recent:
+            examples.append({k:q.get(k) for k in ("id","year","number","topic","stem","parts","options")})
     listening=folder/"listening-review.json"
     bundle={"role":role,"rules":state["rules"],"benchmarks":examples,
             "listening_script":read_json(listening) if listening.is_file() and role!="visual" else None,
@@ -135,7 +141,7 @@ def blind_bundle(root, folder, role):
     if state.get("release_rules"):
         from core.review_probe import instructions
 
-        bundle["required_reply"]=instructions(state["subject"])
+        bundle["required_reply"]=instructions(state["subject"], question_count=len(state["ids"]))
     return bundle
 
 
@@ -272,7 +278,7 @@ def score_exam(state, reports, previous=None):
             if state.get("release_rules"):
                 from core.review_probe import reply_findings
 
-                for number,rule,fact in reply_findings(state["subject"],report):
+                for number,rule,fact in reply_findings(state["subject"],report,question_count=len(state["ids"])):
                     add(number,"fatal",rule,fact,role)
             for issue in report["findings"]:
                 require(issue["rule"] in rules,"扣分未绑定当前排雷条目")

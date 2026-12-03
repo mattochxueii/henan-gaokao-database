@@ -2,10 +2,15 @@
 
 from importlib import import_module
 
+CORE = ("chinese", "math", "english")
 SCIENCES = ("physics", "chemistry", "biology")
+HUMANITIES = ("politics", "history", "geography")
+SELECTIVES = (*SCIENCES, *HUMANITIES)
+SUBJECT_GROUPS = {"core": CORE, "sciences": SCIENCES, "humanities": HUMANITIES}
 SUBJECTS = {
     "chinese": "语文", "math": "数学", "english": "英语",
     "physics": "物理", "chemistry": "化学", "biology": "生物学",
+    "politics": "思想政治", "history": "历史", "geography": "地理",
 }
 
 

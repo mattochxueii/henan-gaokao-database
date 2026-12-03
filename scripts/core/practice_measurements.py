@@ -3,7 +3,8 @@ from pypdf import PdfReader, Transformation
 from reportlab.lib.units import cm
 
 from gaokao import digest, read_json
-from core.editorial_rules import calculation_height, practice_header, science_response
+from core.editorial_rules import calculation_height, humanities_response, practice_header, science_response
+from subjects import HUMANITIES
 
 
 def horizontal_segments(page):
@@ -46,6 +47,33 @@ def required_spaces(subject, q, number):
                     rows = 5 if height>=3.4 else 2
                     expected.append((kind, height, rows if kind=="lined" else 0))
             return expected
+        if subject in HUMANITIES:
+            if q.get("response_area") in ("drawing", "calculation"):
+                return [("blank", 5.5, 0)]
+            parts = q.get("parts")
+            if parts:
+                expected = []
+                default_part_pts = q["points"] / len(parts)
+                for part in parts:
+                    kind, height = humanities_response(
+                        subject,
+                        part["text"],
+                        points=part.get("points", default_part_pts),
+                        response_area=part.get("response_area"),
+                        whole=False,
+                    )
+                    rows = len(range(8, int(height * cm + 8) - 3, 20)) if kind == "lined" else 0
+                    expected.append((kind, height, rows))
+                return expected
+            kind, height = humanities_response(
+                subject,
+                q["stem"],
+                points=q.get("points"),
+                response_area=q.get("response_area"),
+                whole=True,
+            )
+            rows = len(range(8, int(height * cm + 8) - 3, 20)) if kind == "lined" else 0
+            return [(kind, height, rows)]
     elif subject == "english":
         if q["section"] == "application":
             return [("lined",7.8,11)]
@@ -107,7 +135,11 @@ def findings(subject, paper, pdf):
         if not valid:
             yield n,"practice_vectors","PDF 实际横线或空白角标与作答区记录不符"
             continue
-        measured.setdefault(n,[]).append((area["kind"], h/cm, len(full)))
+        if area.get("continuation") and area["kind"] == "lined" and measured.get(n) and measured[n][-1][0] == "lined":
+            prev_kind, prev_h, prev_lines = measured[n][-1]
+            measured[n][-1] = (prev_kind, prev_h + h / cm, prev_lines + len(full))
+        else:
+            measured.setdefault(n,[]).append((area["kind"], h/cm, len(full)))
     for i,q in enumerate(paper["questions"],1):
         n = q.get("number",q.get("order",i))
         expected = required_spaces(subject,q,n)

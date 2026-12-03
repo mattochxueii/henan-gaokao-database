@@ -9,7 +9,9 @@ from analysis_db import fingerprint
 from gaokao import digest, read_json, relative_path, require
 from core import exam_policy, language_corridor, physics_corridor
 from core.editorial_rules import coverage, item_text, notation_issues
+from core.release_checks import is_henan_standard
 from core.science_dna import STANDARD_LAYOUT
+from subjects import SUBJECTS
 
 ABSOLUTE = re.compile(r"只能|一定|所有|必然|永远|从不|(?i:\balways\b|\bnever\b)")
 ABSTRACT = re.compile(r"某(?:种)?(?:植物|物质|激素|林地)|(?:物质|激素|溶质)\s*[A-Z]\b")
@@ -30,19 +32,19 @@ def label_hits(labels, subject):
     return sorted({word for label in labels for word in ENGLISH_LABELS.findall(label)})
 
 
-def required_figure_issues(subject, questions):
+def required_figure_issues(subject, questions, *, rules=None, is_henan=True):
     """Count actual nonchoice slots, independently of illustrated choice slots."""
     nonchoice = [n for n,q in enumerate(questions, 1)
                  if q["kind"] not in ("single_choice","multiple_choice") and q.get("figure")]
     issues = []
-    rules = STANDARD_LAYOUT.get(subject)
-    if rules:
-        for n in rules["required_figure_positions"]:
+    active_rules = STANDARD_LAYOUT.get(subject) if (is_henan and rules is None) else rules
+    if active_rules:
+        for n in active_rules.get("required_figure_positions", ()):
             if n not in nonchoice:
                 issues.append((n, "nonchoice_figure", f"第{n}题缺必配非选择题图"))
-        if len(nonchoice) < rules["nonchoice_figures_minimum"]:
+        if len(nonchoice) < active_rules.get("nonchoice_figures_minimum", 0):
             issues.append((0, "nonchoice_figure_count",
-                           f"非选择配图位置 {nonchoice}，要求至少 {rules['nonchoice_figures_minimum']} 题"))
+                           f"非选择配图位置 {nonchoice}，要求至少 {active_rules['nonchoice_figures_minimum']} 题"))
     elif subject == "math":
         for n,q in enumerate(questions, 1):
             text = item_text(q)
@@ -222,8 +224,9 @@ def math_exam_pagination_warnings(pdf_path):
 def policies(root, subject):
     entries = read_json(root / "data/qa/anti-patterns.json")["entries"]
     require(len({r["id"] for r in entries}) == len(entries), "排雷编号重复")
+    allowed = {"all", *SUBJECTS}
     for r in entries:
-        require(r["subject"] in {"all","physics","chemistry","biology","math","english","chinese"}
+        require(r["subject"] in allowed
                 and r["severity"] in {"major","fatal"} and r["check"].strip()
                 and r["counterexample"].strip(), "排雷条目不完整")
     return [r for r in entries if r["subject"] in (subject,"all")]
@@ -287,6 +290,8 @@ def corridor_findings(subject, paper, answers, fields):
     rows = paper["questions"]
     evidence = {}
     findings = []
+    if not is_henan_standard(subject, paper):
+        return evidence, findings
     if subject == "physics":
         evidence, findings = physics_corridor.allocation(rows)
         for n, (question, answer) in enumerate(zip(rows,answers,strict=True), 1):
@@ -320,6 +325,7 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
             figure_folder=None, listening=None, enforce_corridors=False, release_artifacts=None):
     rows = paper["questions"]
     require(rows and len(rows) == len(answers), "答案和题目须逐项对应")
+    henan_std = is_henan_standard(subject, paper)
     issues, warnings, wrong, absolutes, abstract = [], [], 0, 0, 0
     def issue(number, rule, fact):
         issues.append({"number":number, "rule":rule, "evidence":fact})
@@ -339,14 +345,16 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
                 result["coverage"]["天体与引力"].append(n)
     if subject == "chemistry":
         result["coverage"]["物质结构"]=[n for n,q in enumerate(rows,1) if re.search(r"晶胞|配位|杂化|空间结构|分子构型|电子排布",item_text(q))]
-    for name,hits in result["coverage"].items():
-        if not hits:
-            issue(0,"coverage","未在题干或设问中检出："+name)
+    if henan_std:
+        for name,hits in result["coverage"].items():
+            if not hits:
+                issue(0,"coverage","未在题干或设问中检出："+name)
     for name,ns in result["overused_devices"].items():
         for n in ns[2:]:
             issue(n,"device",f"{name} 实际出现在题号 {ns}")
-    scoped = subject in STANDARD_LAYOUT
-    nonchoice, missing = required_figure_issues(subject,rows)
+    scoped = henan_std and subject in STANDARD_LAYOUT
+    active_rules = STANDARD_LAYOUT[subject] if scoped else paper.get("layout_rules")
+    nonchoice, missing = required_figure_issues(subject,rows,rules=active_rules,is_henan=henan_std)
     for number, rule, fact in missing:
         issue(number,rule,fact)
     illustrated = []
@@ -399,9 +407,24 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
                           f"题图边缘（{', '.join(clipped)}）检测到非背景像素被画布截断，请导出时加 bbox_inches=\"tight\", pad_inches=0.1")
                 if subject in STANDARD_LAYOUT and (fact := figure_bw_contrast(fig_path)):
                     warnings.append({"number":n, "rule":"figure_bw_contrast", "evidence":fact})
-        if scoped and n in STANDARD_LAYOUT[subject]["embedded_blanks"] and not re.search(r"_{3,}",stem):
+        if active_rules and n in active_rules.get("embedded_blanks", ()) and not re.search(r"_{3,}",stem):
             issue(n,"missing_blank","指定题位没有嵌入式答位")
-    if scoped and len(illustrated)<STANDARD_LAYOUT[subject]["choice_figures_minimum"]:
+    if figure_folder:
+        for mkey, mval in (paper.get("materials") or {}).items():
+            if isinstance(mval, dict) and isinstance(mval.get("figure"), dict) and mval["figure"].get("path") and mval["figure"].get("sha256"):
+                mfig = mval["figure"]
+                m_labels = printed_figure_labels(mfig, figure_folder)
+                if m_labels is None:
+                    warnings.append({"number": 0, "rule": "figure_labels_unavailable",
+                                     "evidence": f"共享材料 {mkey} 原图无导出文字层，须在独立印刷审稿中逐图核读"})
+                elif m_words := label_hits(m_labels, subject):
+                    issue(0, "figure_language", f"共享材料 {mkey} 图件中须改写的英文标签：" + "、".join(m_words))
+                mfig_path = relative_path(figure_folder, mfig["path"])
+                if mfig_path.suffix.lower() == ".png":
+                    if clipped := figure_edge_clipping(mfig_path):
+                        issue(0, "figure_edge_clipped",
+                              f"共享材料 {mkey} 图件边缘（{', '.join(clipped)}）检测到非背景像素被画布截断")
+    if active_rules and len(illustrated) < active_rules.get("choice_figures_minimum", 0):
         issue(0,"figures",f"配图选择题仅 {illustrated}")
     if subject=="math" and re.search(r"(?:选对但不全|部分选对)(?:的)?得\s*3\s*分",header or ""):
         issue(0,"scoring","数学卷出现旧物理计分文案")
@@ -435,7 +458,7 @@ def inspect(root, subject, paper, answers, *, header=None, observations=(), poli
         corridor, violations = corridor_findings(subject, paper, answers, fields)
         for n, rule, fact in violations:
             issue(n, rule, fact)
-        if subject == "english":
+        if subject == "english" and henan_std:
             warnings.extend(language_corridor.spelling_warnings(fields))
     measured={obs["number"] for obs in observations}
     if subject=="physics":

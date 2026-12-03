@@ -23,6 +23,7 @@ def arguments(sub):
     p=sub.add_parser("batch-plan")
     p.add_argument("subject",choices=SUBJECTS); p.add_argument("output",type=Path)
     p.add_argument("--count",type=int,required=True); p.add_argument("--pool",type=Path)
+    p.add_argument("--region",default="河南"); p.add_argument("--series")
     p=sub.add_parser("batch-run")
     p.add_argument("plan",type=Path); p.add_argument("year",type=int); p.add_argument("context",type=Path); p.add_argument("job",type=Path)
     p=sub.add_parser("batch-check")
@@ -60,6 +61,10 @@ def run(root,a):
         return expert_audit.adjudicate(root,a.folder,read_json(a.target))
     if a.command=="batch-plan":
         result=batch_planner.plan(a.subject,a.count,read_json(a.pool) if a.pool else None)
+        if a.region and a.region != "河南":
+            result["region"] = a.region
+        if a.series:
+            result["series"] = a.series
         write_new(a.output,result)
     elif a.command=="batch-run":
         from core.batch_runner import run as produce

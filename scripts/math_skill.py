@@ -257,7 +257,7 @@ def main(argv=None, *, quality_reference=None):
                     quality_reference = {**quality_reference,"review_board":board_version,
                                          "release_rules":release_version,"session":session,
                                          "qa_policy":read_json(args.context)["anti_patterns"],
-                                         "exam_policy":exam_policy(root,"math",args.exam_year,"河南",quality_reference["series"])}
+                                         "exam_policy":exam_policy(root,"math",args.exam_year,quality_reference.get("region","河南"),quality_reference["series"])}
                 record = run_ai(
                     root,
                     provider,

@@ -163,7 +163,7 @@ class MultisubjectTests(unittest.TestCase):
             target = Path(temp) / "view.sqlite"
             report = rebuild(ROOT,target)
             self.assertTrue(report["foreign_keys_valid"])
-            self.assertEqual(report["subjects"],6)
+            self.assertEqual(report["subjects"],9)
             if public_edition(ROOT):
                 self.assertEqual(report["science"],0)
             else:

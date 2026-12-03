@@ -36,6 +36,15 @@ def audit(root, write_profiles=False):
                         sha = asset.get("plaintext_sha256") or asset.get("sha256")
                         require(local.is_file() and (not sha or digest(local)==sha),
                                 "明文题图缺失或哈希错误："+q["id"])
+            for pkey, pval in (paper.get("passages") or {}).items():
+                if isinstance(pval, dict):
+                    for asset in pval.get("asset_refs", []):
+                        relative = asset.get("path")
+                        if relative:
+                            local = path.parent / relative
+                            sha = asset.get("sha256")
+                            require(local.is_file() and (not sha or digest(local)==sha),
+                                    f"明文共享材料图缺失或哈希错误：{paper['id']}#{pkey}")
             rows.append({"id":paper["id"],"year":paper["year"],"title":paper["title"],"regions":paper["regions"],
                          "exam_kind":paper["exam_kind"],"written_only":bool(paper.get("written_only")),
                          "path":path.relative_to(root).as_posix(),"content_sha256":paper["content_sha256"],

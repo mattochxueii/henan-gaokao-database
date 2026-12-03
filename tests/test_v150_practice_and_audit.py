@@ -161,7 +161,8 @@ class PracticeTests(TestCase):
             self.assertIn("practice_vectors",rules)
 
     def test_assets_and_mode_injection(self):
-        self.assertEqual({p.stem for p in audit.PROMPTS.glob("*.json")},set(SUBJECTS))
+        from subjects import SUBJECTS as ALL_SUBJECTS
+        self.assertEqual({p.stem for p in audit.PROMPTS.glob("*.json")},set(ALL_SUBJECTS))
         from hashlib import sha256
         # Digests of both original rounds after removing only the manual form selector.
         complete = {
@@ -172,9 +173,10 @@ class PracticeTests(TestCase):
             "english": "bef78b5b6ce4824f681cdf64038eaeb183e8eb6f6ea41d92ae5f58f9cb5a1a4d",
             "chemistry": "933c2bfe4fc32f63cc64cf6c0382592557c1dbe2f93c4cfa7aecc42f7d08ed00"
         }
-        for subject in SUBJECTS:
+        for subject in ALL_SUBJECTS:
             asset = read_json(audit.PROMPTS/(subject+".json"))
-            self.assertEqual(sha256((asset["round1_body"]+"\n"+asset["round2_body"]).encode()).hexdigest(),complete[subject])
+            if subject in complete:
+                self.assertEqual(sha256((asset["round1_body"]+"\n"+asset["round2_body"]).encode()).hexdigest(),complete[subject])
             self.assertEqual(len(asset["scoring_dimensions"]),6)
             self.assertGreater(len(asset["round1_body"]),3500)
             self.assertGreater(len(asset["round2_body"]),500)

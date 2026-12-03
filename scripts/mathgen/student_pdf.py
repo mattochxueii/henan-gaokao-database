@@ -29,7 +29,7 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import proj3d
 from analysis_db import fingerprint
 from gaokao import require, atomic_write, digest
-from core.editorial_rules import LAYOUT_MODES, REVISION, calculation_height, choice_prompt, practice_header, science_response, writable_brackets, inline_response_only, item_text, notation_issues
+from core.editorial_rules import LAYOUT_MODES, REVISION, calculation_height, choice_prompt, humanities_response, practice_header, science_response, writable_brackets, inline_response_only, item_text, notation_issues
 from storage import atomic_json
 from .cjk_layout import ExamParagraph, plain_markup
 from .export import chinese_font
@@ -129,13 +129,14 @@ class QuestionStart(Flowable):
 
 class BlankCalculationSpace(Flowable):
     """An empty writable area with faint corners, measured on the printed page."""
-    def __init__(self, number, height_cm, placements, *, continuation=False):
+    def __init__(self, number, height_cm, placements, *, continuation=False, label=None):
         super().__init__()
         self.number = number
         self.writable = height_cm * cm
         self.height = self.writable + 8
         self.placements = placements
         self.continuation = continuation
+        self.label = label
 
     def wrap(self, avail_width, avail_height):
         self.width = avail_width
@@ -153,11 +154,13 @@ class BlankCalculationSpace(Flowable):
             left,bottom = canvas.absolutePosition(0,4)
             canvas.calculation_areas.append((left,bottom,self.width,bottom+self.writable,placement))
         else:
-            calculation_corners(canvas,0,4,self.width,self.height-4)
+            calculation_corners(canvas,0,4,self.width,self.height-4,label=self.label or "作答与演算区")
 
     def record(self):
         placement = {"number":self.number,"page":self.canv.getPageNumber(),
                      "height_cm":round(self.writable/cm,2),"continuation":self.continuation}
+        if self.label:
+            placement["label"] = self.label
         x, y = self.canv.absolutePosition(0, 4)
         placement.update(kind="blank", x=x, y=y, width=self.width, lines=0)
         self.placements.append(placement)
@@ -474,15 +477,17 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     assets.mkdir(exist_ok=True)
     font = chinese_font()
     science_layout = paper.get("layout") == "science"
+    humanities_layout = paper.get("layout") == "humanities" or paper.get("subject") in ("politics", "history", "geography")
     math_compact = paper.get("layout") == "math_compact"
     physics_layout = science_layout and paper.get("subject") == "physics"
     dense_chemistry = science_layout and paper.get("subject") == "chemistry"
     margin = 38 if dense_chemistry else 44
-    compact = science_layout or math_compact or not solutions
+    compact = science_layout or humanities_layout or math_compact or not solutions
     document = SimpleDocTemplate(
         str(path), pagesize=A4, leftMargin=margin, rightMargin=margin,
         topMargin=33 if compact else 38, bottomMargin=52 if solutions else (34 if compact else 42),
-        title=paper["title"], author="理科模拟试卷" if science_layout else "数学模拟试卷",
+        title=paper["title"],
+        author="文科模拟试卷" if humanities_layout else ("理科模拟试卷" if science_layout else "数学模拟试卷"),
     )
     # SimpleDocTemplate's frame has 6 pt padding on all four sides.
     frame_width, frame_height = document.width - 12, document.height - 12
@@ -714,7 +719,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     }
     if compact:
         section_titles.update(multiple_choice="多项选择题")
-    if science_layout:
+    if science_layout or humanities_layout:
         section_titles.update(constructed_response="非选择题")
     groups = {kind: list(items) for kind, items in groupby(paper["questions"], key=lambda q: q["kind"])}
     section_number = 0
@@ -733,6 +738,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             ordered = sort_atomic_masses(masses)
             md += ["可能用到的相对原子质量：" + "　".join(f"{k}—{v}" for k, v in ordered.items()), ""]
     is_science = science_layout or paper.get("subject") in ("physics", "chemistry", "biology")
+    materials = paper.get("materials") or {}
+    seen_materials = set()
     for index, q in enumerate(paper["questions"]):
         require(
             not any(k in q for k in ("math_spec", "tasks", "design", "solver_record")),
@@ -749,7 +756,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             if q["kind"] in ("single_choice", "multiple_choice"):
                 q["stem"] = choice_prompt(q["stem"])
         section = []
-        if q["kind"] != previous and (not solutions or math_compact or science_layout):
+        if q["kind"] != previous and (not solutions or math_compact or science_layout or humanities_layout):
             section_number += 1
             prefix = (
                 "一二三四"[section_number - 1] + "、" if section_number <= 4 else ""
@@ -764,7 +771,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
 
                         section.append(para(MATH_EQUIVALENCE, note_keep))
                         md.extend([MATH_EQUIVALENCE, ""])
-                    elif science_layout:
+                    elif science_layout or humanities_layout:
                         from core.marking_standards import science_equivalence
 
                         equiv = science_equivalence(paper.get("subject"))
@@ -785,6 +792,53 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 section.append(para(instructions, note))
                 md.extend([f"## {label}", "", instructions, ""])
             previous = q["kind"]
+        if not solutions and q.get("material") and q["material"] not in seen_materials:
+            mat_id = q["material"]
+            seen_materials.add(mat_id)
+            mat = materials.get(mat_id)
+            require(mat is not None, f"题干引用的共享材料缺失：{mat_id}")
+            if section:
+                story.extend(section)
+                section = []
+            mat_flowables = []
+            if isinstance(mat, str):
+                mat_flowables.extend(block_flowables(mat))
+                md.extend([normalise_prose_triangles(detach_formula_blanks(mat)), ""])
+            elif isinstance(mat, dict):
+                if mat.get("title"):
+                    mat_flowables.append(para(mat["title"], note_keep))
+                    md.extend([f"### {mat['title']}", ""])
+                if mat.get("text"):
+                    mat_flowables.extend(block_flowables(mat["text"]))
+                    md.extend([normalise_prose_triangles(detach_formula_blanks(mat["text"])), ""])
+                if mat.get("table"):
+                    from core.native_tables import markdown_table, pdf_table
+
+                    if mat["table"].get("caption"):
+                        mat_flowables.append(para(mat["table"]["caption"], note))
+                    mat_flowables.append(pdf_table(mat["table"], para, A4[0] - 2 * margin - 12))
+                    md.extend([*markdown_table(mat["table"]), ""])
+                if (mdata := mat.get("figure")):
+                    if isinstance(mdata, dict):
+                        directory = path.parent / "figures" if compact else assets
+                        directory.mkdir(exist_ok=True)
+                        mfig = directory / (fingerprint(mdata)[:20] + "-material-figure.png")
+                        draw_figure(mdata, mfig)
+                    else:
+                        mfig = Path(mdata)
+                        if not mfig.is_absolute():
+                            mfig = path.parent / mfig
+                    require(mfig.is_file(), "共享材料图形资源缺失")
+                    mat_flowables.append(Image(str(mfig), width=430 if compact else 290,
+                                               height=120, kind="proportional"))
+                    try:
+                        mrel = mfig.resolve().relative_to(path.parent.resolve()).as_posix()
+                    except ValueError:
+                        mrel = mfig.as_posix()
+                    md.extend([f"![材料图]({mrel})", ""])
+            if mat_flowables:
+                story.extend(mat_flowables)
+                story.append(Spacer(1, 3))
         choice = q["kind"] in ("single_choice", "multiple_choice")
         number = f"{q['order']}."
         if not compact or (not choice and not (math_compact and q["kind"] == "fill_in")):
@@ -950,7 +1004,9 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             else:
                 subject = paper.get("subject")
                 science_text = subject in ("chemistry","biology") and not choice
+                humanities_text = humanities_layout and not choice
                 explicit_blank = q.get("response_area") == "calculation"
+                blank_override = None
                 if science_text and explicit_blank:
                     height = 6
                 elif science_text:
@@ -963,16 +1019,54 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                             target = part_blocks[i] if part_blocks else block
                             target.append(cls(q["order"], size, placements))
                             height = 0
+                elif humanities_text and q.get("response_area") in ("drawing", "calculation"):
+                    lbl = "作图与作答区" if q.get("response_area") == "drawing" else "作答与演算区"
+                    blank_override = BlankCalculationSpace(q["order"], 5.5, placements, label=lbl)
+                    height = 0
+                elif humanities_text:
+                    if part_blocks:
+                        default_part_pts = q["points"] / len(part_blocks)
+                        for i, part in enumerate(q["parts"]):
+                            kind, size = humanities_response(
+                                subject,
+                                part["text"],
+                                points=part.get("points", default_part_pts),
+                                response_area=part.get("response_area"),
+                                whole=False,
+                            )
+                            if kind == "blank":
+                                lbl = ("作图与作答区" if (part.get("response_area") == "drawing"
+                                       or (subject == "geography" and part.get("response_area") != "calculation"))
+                                       else "作答与演算区")
+                                part_blocks[i].append(BlankCalculationSpace(q["order"], size, placements, label=lbl))
+                            else:
+                                part_blocks[i].append(LinedWritingSpace(q["order"], size, placements))
+                    else:
+                        kind, size = humanities_response(
+                            subject,
+                            q["stem"],
+                            points=q["points"],
+                            response_area=q.get("response_area"),
+                            whole=True,
+                        )
+                        if kind == "blank":
+                            lbl = ("作图与作答区" if (q.get("response_area") == "drawing"
+                                   or (subject == "geography" and q.get("response_area") != "calculation"))
+                                   else "作答与演算区")
+                            block.append(BlankCalculationSpace(q["order"], size, placements, label=lbl))
+                        else:
+                            block.append(LinedWritingSpace(q["order"], size, placements))
+                    height = 0
                 elif (subject == "math" or subject == "physics") and q["kind"] == "constructed_response":
                     # Historical unversioned direct-render callers retain their compact worksheet sizes.
                     if paper.get("layout_mode") or paper.get("release_rules"):
                         if subject == "math" or q["order"] >= 13 or explicit_blank or (q["points"]>=10 and not inline_response_only(q)):
                             height = calculation_height(q["points"])
                 long_question = bool(q.get("table") or q.get("figure") or len(part_blocks) >= 3)
-                keep_response = height > 0 or (
+                keep_response = height > 0 or blank_override is not None or (
                     (physics_layout or math_compact) and not choice and bool(part_blocks) and not long_question
                 )
-                blank = BlankCalculationSpace(q["order"], height, placements) if height else None
+                blank = blank_override or (BlankCalculationSpace(q["order"], height, placements) if height else None)
                 split_parts = long_question or not keep_response
                 if blank and part_blocks and subject in ("math", "physics") and q["kind"] == "constructed_response":
                     whole = block + [item for part in part_blocks for item in part] + [blank]
@@ -995,13 +1089,13 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     q = {**q, "stem":q["stem"] + "\n答：____________________。"}
                 if blank:
                     block.append(blank)
-                if keep_response or science_text:
+                if keep_response or science_text or humanities_text:
                     # Leave the extended calculation and its blank together when they fit a sheet.
                     story.append(KeepTogether(block))
                     block = []
         if compact:
             if solutions or not choice:
-                if (math_compact or science_layout) and solutions and choice and len(block) >= 2:
+                if (math_compact or science_layout or humanities_layout) and solutions and choice and len(block) >= 2:
                     story.append(KeepTogether(block[:2]))
                     block = block[2:]
                 story.extend(block)

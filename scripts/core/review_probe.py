@@ -19,23 +19,41 @@ BLOCKS = {
     "physics":{"single","multiple","experiments","calculations"},
     "chemistry":{"single","nonchoice"},
     "biology":{"single","nonchoice"},
+    "politics":{"single","nonchoice"},
+    "history":{"single","nonchoice"},
+    "geography":{"single","nonchoice"},
 }
 ANCHORS = {
     "chinese":{5,9,14,22},"english":{31,35,55,67},"math":{8,14,19},
     "physics":{7,13,15},"chemistry":{12,14,17,18},"biology":{15,16,20,21},
+    "politics":{12,16,19,20},"history":{12,16,19,20},"geography":{12,16,18,19},
 }
-FLOORS = {"chinese":95,"math":95,"english":95,"physics":55,"chemistry":55,"biology":55}
+FLOORS = {
+    "chinese":95,"math":95,"english":95,
+    "physics":55,"chemistry":55,"biology":55,
+    "politics":55,"history":55,"geography":55,
+}
 
 
-def instructions(subject):
+def _gate_items(subject, question_count=None):
+    items = ANCHORS[subject]
+    if question_count and max(items) > question_count:
+        clamped = {n for n in items if n <= question_count}
+        clamped.add(question_count)
+        return clamped
+    return items
+
+
+def instructions(subject, *, question_count=None):
     return {"dimensions":DIMENSIONS,"probe_role":"pedagogy","profiles":["middle","advanced"],
-            "blocks":sorted(BLOCKS[subject]),"gate_items":sorted(ANCHORS[subject]),"advanced_min_minutes":FLOORS[subject],
+            "blocks":sorted(BLOCKS[subject]),"gate_items":sorted(_gate_items(subject, question_count)),
+            "advanced_min_minutes":FLOORS[subject],
             "timing_kind":"editorial_estimate",
             "gate_flags":["inverted_difficulty","recalled_routine","repeated_model"]}
 
 
-def reply_findings(subject, report):
-    items=ANCHORS[subject]
+def reply_findings(subject, report, *, question_count=None):
+    items=_gate_items(subject, question_count)
     primary=max(items)
     dimensions=report.get("dimensions")
     if not isinstance(dimensions,dict) or set(dimensions)!=set(DIMENSIONS) or not all(

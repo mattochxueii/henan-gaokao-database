@@ -12,9 +12,9 @@ PARTS = {
 }
 
 
-def merge(root, subject, year, files, context, output):
+def merge(root, subject, year, files, context, output, *, region="河南", series=None):
     require(subject in PARTS and len(files) == 3, "语英须提供三个不同片段")
-    blueprint = language_workflow.plan(root, subject, "河南", year)
+    blueprint = language_workflow.plan(root, subject, region, year, series=series)
     sources = [read_json(path) for path in files]
     by_part = {doc["part"]:doc for doc in sources}
     require(set(by_part) == {"part1","part2","part3"}, "须各提供 part1、part2、part3")

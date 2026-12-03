@@ -44,8 +44,16 @@ def clean_markdown(paper, snapshot):
         name = q.get("material")
         if name and name not in seen:
             material = paper["materials"][name]
-            lines.extend((material["title"], material["text"]))
-            lines.extend(f"{key}. {text}" for key,text in material.get("options", {}).items())
+            if isinstance(material, str):
+                lines.append(material)
+            else:
+                if material.get("title"):
+                    lines.append(material["title"])
+                if material.get("text"):
+                    lines.append(material["text"])
+                lines.extend(f"{key}. {text}" for key,text in material.get("options", {}).items())
+                if material.get("figure"):
+                    lines.append("本材料图件见随附的同版学生卷 PDF。")
             seen.add(name)
         lines.append(f'{n}.（{q["points"]:g}分）' + q["stem"])
         options = q.get("options") or {}
@@ -62,11 +70,12 @@ def export(root, folder, target, *, year=None):
     from core.review_board import packet_path
 
     ref, paper, version, pdf_sha256 = _paper_inputs(folder)
-    require(ref and isinstance(ref.get("slots"), dict), "试卷须绑定两年同题位摘要")
+    require(ref and isinstance(ref.get("slots"), dict), "试卷须绑定同题位摘要")
     subject = ref["subject"]
+    target_region = (paper.get("exam_policy") or {}).get("region") or ref.get("region") or "河南"
     policy = paper.get("exam_policy") or (
-        exam_policy.resolve(root, subject, year, "河南", ref["series"]) if year
-        else exam_policy.guess_snapshot(root, subject, paper["title"], series=ref["series"]))
+        exam_policy.resolve(root, subject, year, target_region, ref["series"]) if year
+        else exam_policy.guess_snapshot(root, subject, paper["title"], region=target_region, series=ref["series"]))
     require(policy and (year is None or policy["year"] == year), "需要与试卷绑定的目标年份")
     summaries = {slot: {y: {key:row[key] for key in REFERENCE_FIELDS if key in row}
                         for y,row in observations.items()}
@@ -87,7 +96,7 @@ def export(root, folder, target, *, year=None):
     atomic_write(target/"student.md",clean_markdown(paper,printed_policy))
     from core.review_probe import DIMENSIONS, instructions
 
-    probe=instructions(subject)
+    probe=instructions(subject, question_count=len(paper["questions"]))
     checklist="\n".join(f"- {key}：{value}" for key,value in DIMENSIONS.items())
     atomic_write(target/"instructions.md",INSTRUCTIONS+"\n## 八项回执\n"+checklist+
                  "\n\n用时为编辑估时。分别提交中等生和尖子生的分块分钟数。"+
@@ -159,7 +168,7 @@ def effective_findings(response,local):
     if local.get("release_rules"):
         from core.review_probe import reply_findings
 
-        for n,rule,detail in reply_findings(local["subject"],{**response,"role":"pedagogy"}):
+        for n,rule,detail in reply_findings(local["subject"],{**response,"role":"pedagogy"},question_count=len(local["ids"])):
             findings.append({"number":n,"rule":rule,"severity":"fatal","evidence":detail,
                              "revision":"按题位复查任务与难度依据，重做后重新独立送审。"})
     return findings

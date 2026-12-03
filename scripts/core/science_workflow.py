@@ -13,7 +13,7 @@ from core.science_dna import STANDARD_LAYOUT
 from core.editorial_rules import LAYOUT_MODES, REVISION
 from forecast_store import write_new
 from gaokao import digest, read_json, relative_path, require
-from subjects import SCIENCES, SUBJECTS, science_verifier
+from subjects import HUMANITIES, SCIENCES, SELECTIVES, SUBJECTS, science_verifier
 
 KINDS = ("single_choice","multiple_choice","fill_in","constructed_response")
 VERSION = "science-workflow-v1"
@@ -32,28 +32,31 @@ def same_answer(first, second):
     return first==second
 
 
-def plan(root, subject, region, year, mode="targeted", topics=()):
-    require(subject in SCIENCES, "数学使用原有蓝图，语文和英语只登记学科")
+def plan(root, subject, region, year, mode="targeted", topics=(), *, series=None):
+    require(subject in SELECTIVES, "数学使用原有蓝图，语文和英语使用语言工作流")
     usages = use(root,subject,region,year)
-    require(len(usages)==1, "地区和年份应有唯一适用省卷")
+    if series:
+        usages = [row for row in usages if row["series_id"] == series]
+    require(len(usages)==1, f"{region} {year} 年 {SUBJECTS[subject]} 缺少唯一适用省卷登记")
     mapping = usages[0]
-    require(mapping["status"]!="historical_component", "旧理综分科不能充当独立选择性考试蓝图")
+    require(mapping["status"]!="historical_component", "旧综合分科不能充当独立选择性考试蓝图")
     knowledge = [x["title"] for x in catalog(root)["entities"]["KnowledgePoint"] if x["subject"]==subject]
     layout = mapping.get("structure")
     structure_mapping = mapping
     if mode == "standard":
         if mapping["status"] == "system_announced":
             history = [row for row in catalog(root)["exam_uses"]
-                       if row["subject"] == subject and row["region"] == region
+                       if row["subject"] == subject
+                       and (row["region"] == region or region in (row.get("regions") or ()))
                        and row["year"] < year and row["series_id"] == mapping["series_id"]
                        and row["exam_system_id"] == mapping["exam_system_id"]
                        and row["status"] == "historical_selective"
                        and (row.get("structure") or {}).get("sections")]
-            require(history, "没有可沿用的同省同卷系历史结构")
+            require(history, f"{region}（{mapping['series_id']}）没有可沿用的同省同卷系历史结构")
             structure_mapping = max(history, key=lambda row: row["year"])
             layout = structure_mapping["structure"]
         require(structure_mapping["status"] == "historical_selective" and layout and layout.get("sections"),
-                "缺少可用的同省同卷系卷面结构")
+                f"{region}（{mapping['series_id']}）缺少可用的同省同卷系卷面结构")
     else:
         require(mode=="targeted", "概率研究使用独立命令")
     result = {
@@ -66,15 +69,15 @@ def plan(root, subject, region, year, mode="targeted", topics=()):
         "structure_minutes": structure_mapping.get("minutes") if mode == "standard" else None,
         "structure_year": structure_mapping["year"] if mode == "standard" else None,
         "scope": ("专项分数和时长由练习设定" if mode == "targeted" else
-                  "同年同省已见卷面结构，项目原创" if structure_mapping is mapping else
-                  f"沿用河南 {structure_mapping['year']} 年已见卷面结构的项目模拟；{year} 年实际卷型待确认"),
+                  f"同年{region}（{mapping['series_id']}）已见卷面结构，项目原创" if structure_mapping is mapping else
+                  f"沿用{region}（{mapping['series_id']}）{structure_mapping['year']} 年已见卷面结构的项目模拟；{year} 年实际卷型待确认"),
     }
     if mode == "standard":
         result["exam_policy"] = exam_policy.resolve(root, subject, year, region, mapping["series_id"])
     return result
 
 
-def normalize_subject_item(item, order, folder):
+def normalize_subject_item(item, order, folder, *, subject=None):
     from core.native_tables import normalize_table
 
     kind = item.get("kind","single_choice" if item.get("options") else "constructed_response")
@@ -83,9 +86,21 @@ def normalize_subject_item(item, order, folder):
     require(kind in KINDS and type(points) is int and 0<points<=30, "题型或分值无效")
     require((kind in KINDS[:2] and tuple(options)==tuple("ABCD")) or (kind in KINDS[2:] and not options),
             "选择题必须有顺序正确的四个选项")
-    stem, parts = item["stem"], item.get("parts",[])
-    require(isinstance(stem,str) and stem.strip() and all(p["label"] and p["text"] for p in parts),
+    stem = item["stem"]
+    raw_parts = item.get("parts",[])
+    require(isinstance(stem,str) and stem.strip() and all(p["label"] and p["text"] for p in raw_parts),
             "题干或子问不完整")
+    parts = []
+    allowed_areas = ("calculation", "drawing", "lined") if subject in HUMANITIES else ("calculation",)
+    for part in raw_parts:
+        entry = {"label": part["label"], "text": part["text"]}
+        if part.get("points") is not None:
+            require(type(part["points"]) in (int, float) and 0 < part["points"] <= points, "子问分值无效")
+            entry["points"] = part["points"]
+        if part.get("response_area") is not None:
+            require(kind == "constructed_response" and part["response_area"] in allowed_areas, "子问作答区类型无效")
+            entry["response_area"] = part["response_area"]
+        parts.append(entry)
     text = " ".join([stem,*options.values(),*(p["text"] for p in parts)])
     require(not re.search(r"【答案】|参考答案[：:]|(?:^|\s)solution:|\\begin\{",text,re.I), "学生版含泄漏或不支持的格式")
     figure = item.get("figure")
@@ -98,9 +113,12 @@ def normalize_subject_item(item, order, folder):
                   "sha256":figure["sha256"]}
     data={"id":item["id"],"order":order,"kind":kind,"points":points,"stem":stem,
           "options":options,"parts":parts,"figure":figure}
+    if item.get("material") is not None:
+        require(isinstance(item["material"], str) and item["material"].strip(), "共享材料引用键须为非空字符串")
+        data["material"] = item["material"].strip()
     if item.get("response_area") is not None:
-        require(kind=="constructed_response" and item["response_area"]=="calculation",
-                "仅非选择题可申请纯空白演算区")
+        require(kind=="constructed_response" and item["response_area"] in allowed_areas,
+                "仅非选择题可申请指定作答区类型")
         data["response_area"]=item["response_area"]
     if "table" in item:
         data["table"]=normalize_table(item["table"])
@@ -113,6 +131,50 @@ def normalize_subject_item(item, order, folder):
                 "模型指纹须为非空字符串")
         data["model_fingerprint"]=item["model_fingerprint"]
     return data
+
+
+def _normalize_materials(raw_materials, folder):
+    from core.native_tables import normalize_table
+
+    if not raw_materials:
+        return {}, []
+    require(isinstance(raw_materials, dict), "共享材料 materials 须为字典映射")
+    normalized = {}
+    copies = []
+    for key, value in raw_materials.items():
+        require(isinstance(key, str) and key.strip(), "共享材料键名须为非空字符串")
+        if isinstance(value, str):
+            require(value.strip(), f"共享材料 {key} 内容不能为空")
+            require(not re.search(r"【答案】|参考答案[：:]|(?:^|\s)solution:|\\begin\{", value, re.I),
+                    "共享材料含泄漏或不支持的格式")
+            normalized[key] = normalize_prose(value)
+        elif isinstance(value, dict):
+            entry = {}
+            if value.get("title") is not None:
+                require(isinstance(value["title"], str) and value["title"].strip(), f"共享材料 {key} 标题无效")
+                entry["title"] = normalize_prose(value["title"])
+            if value.get("text") is not None:
+                require(isinstance(value["text"], str) and value["text"].strip(), f"共享材料 {key} 正文无效")
+                require(not re.search(r"【答案】|参考答案[：:]|(?:^|\s)solution:|\\begin\{", value["text"], re.I),
+                        "共享材料含泄漏或不支持的格式")
+                entry["text"] = normalize_prose(value["text"])
+            if value.get("table") is not None:
+                entry["table"] = normalize_table(value["table"])
+            if fig := value.get("figure"):
+                require(isinstance(fig, dict) and fig.get("sha256"), f"共享材料 {key} 图像须有内容绑定")
+                actual = relative_path(folder, fig["path"])
+                require(actual.is_file() and not actual.is_symlink() and digest(actual) == fig["sha256"]
+                        and actual.suffix.lower() in (".png", ".jpg", ".jpeg"),
+                        f"共享材料 {key} 图件缺失或版本不符")
+                rel = "figures/" + fig["sha256"] + actual.suffix.lower()
+                entry["figure"] = {"path": rel, "sha256": fig["sha256"]}
+                copies.append((actual, rel))
+            require(entry.get("text") or entry.get("table") or entry.get("figure"),
+                    f"共享材料 {key} 须至少包含正文、表格或图件")
+            normalized[key] = entry
+        else:
+            require(False, f"共享材料 {key} 结构无效")
+    return normalized, copies
 
 
 def normalize_prose(text):
@@ -148,14 +210,14 @@ def standard_presentation(question):
 
 def check_standard_layout(questions, rules):
     figured_choices = [q for q in questions if q["kind"] in KINDS[:2] and q["figure"]]
-    require(len(figured_choices) >= rules["choice_figures_minimum"],
-            f'选择题须至少有 {rules["choice_figures_minimum"]} 道使用题图')
+    require(len(figured_choices) >= rules.get("choice_figures_minimum", 0),
+            f'选择题须至少有 {rules.get("choice_figures_minimum", 0)} 道使用题图')
     require(all("图" in q["stem"] for q in figured_choices), "选择题题干须指向参与解题的图件")
     nonchoice = {n for n,q in enumerate(questions,1) if q["kind"] not in KINDS[:2] and q.get("figure")}
     missing = set(rules.get("required_figure_positions", ())) - nonchoice
     require(not missing and len(nonchoice) >= rules.get("nonchoice_figures_minimum", 0),
             f"非选择题配图不足，已配图 {sorted(nonchoice)}，必配题位缺图 {sorted(missing)}")
-    require(all(blank_numbers(questions[n-1]) for n in rules["embedded_blanks"]),
+    require(all(blank_numbers(questions[n-1]) for n in rules.get("embedded_blanks", ())),
             "指定非选择题须提供嵌入式填空横线")
     require(all(not blank_numbers(questions[n-1]) for n in rules.get("extended_calculations", ())),
             "物理计算题须保留完整演算要求")
@@ -163,8 +225,11 @@ def check_standard_layout(questions, rules):
             "选择题组的评分说明由栏目统一排版")
 
 
-INDEPENDENT_CATEGORIES = {"conservation", "dimensions", "reaction_conditions", "experimental_controls",
-                          "derivation", "assumptions"}
+INDEPENDENT_CATEGORIES = {
+    "conservation", "dimensions", "reaction_conditions", "experimental_controls",
+    "derivation", "assumptions",
+    "factual_accuracy", "policy_curriculum", "source_evidence", "spatial_logic", "rubric_alignment",
+}
 
 
 def independent_evidence(evidence, labels):
@@ -179,6 +244,8 @@ def independent_evidence(evidence, labels):
 
 def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode="practice"):
     subject = blueprint["subject"]
+    is_humanities = subject in HUMANITIES
+    require(subject in SELECTIVES, "仅支持选考学科工作流")
     require(layout_mode in LAYOUT_MODES, "排版模式须为 practice 或 exam")
     require(candidate["subject"]==subject, "候选学科与蓝图不符")
     questions = candidate["questions"]
@@ -186,18 +253,23 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
     ids = [q["id"] for q in questions]
     require(len(ids)==len(set(ids)) and all(i.startswith("orig:"+subject+":") for i in ids),
             "原创 ID 不能跨学科或重复")
+    materials, material_copies = _normalize_materials(candidate.get("materials"), figure_root or root)
     visible, answers, checks = [],[],[]
     source_rows = query(root,subject,region=blueprint["region"],limit=10000)
     known_text = {re.sub(r"\W","", q.get("stem") or q.get("semantic_summary") or "") for q in source_rows}
     seen = set()
-    solver = science_verifier(subject)
+    solver = None if is_humanities else science_verifier(subject)
     standard = blueprint["mode"] == "standard"
     from core.review_board import VERSION as current_board
     strict_qa = standard and (candidate.get("quality_benchmarks") or {}).get("review_board") == current_board
+    used_materials = set()
     for order,q in enumerate(questions,1):
-        public = normalize_subject_item(q,order,figure_root or root)
+        public = normalize_subject_item(q,order,figure_root or root,subject=subject)
         if standard:
             public = standard_presentation(public)
+        if mat_key := public.get("material"):
+            require(mat_key in materials, f"题目引用了未登记的共享材料：{mat_key}")
+            used_materials.add(mat_key)
         if strict_qa and subject == "physics":
             public.update({key: q[key] for key in ("physics_module", "pi_checks") if key in q})
         figure_models = {"physics": {"velocity_graph", "terminal_data"},
@@ -208,8 +280,10 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
         require(isinstance(q["topic"],str) and q["topic"].strip(), "题目缺少学科知识标签")
         require(not blueprint["requested_topics"] or q["topic"] in blueprint["requested_topics"],
                 "题目超出专项知识点范围")
-        mode = q.get("verification_mode", "program")
-        require(mode in ("program", "independent_review"), "未知理科验证通道")
+        mode = q.get("verification_mode", "independent_review" if is_humanities else "program")
+        require(mode in ("program", "independent_review"), "未知选考验证通道")
+        if is_humanities:
+            require(mode == "independent_review", "政史地选考科目须使用 independent_review 独立复核通道")
         if mode == "program":
             problem = q.get("problem")
             require(isinstance(problem, dict) and problem.get("op"), "程序通道须提供 problem.op")
@@ -226,7 +300,8 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
             if public["parts"]:
                 require(isinstance(answer, dict) and answer.keys() == labels
                         and all(v not in (None,"",{},[]) for v in answer.values()), "候选解须逐问提供")
-            result = {"answer":answer,"checks":[],"unverified":["完整学科推导待独立核对"],
+            unverified_note = "完整学科史实、逻辑与评分细则待独立核对" if is_humanities else "完整学科推导待独立核对"
+            result = {"answer":answer,"checks":[],"unverified":[unverified_note],
                       "explanation":"待审候选答案，未运行算子", "independent_check":details}
         if public["kind"] in KINDS[:2]:
             require(isinstance(result["answer"],str) and result["answer"] and
@@ -236,6 +311,7 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
         visible.append(public)
         answers.append(result["answer"])
         checks.append({"id":q["id"],"topic":q["topic"],"version_sha256":fingerprint(q),"verification_mode":mode,"verification":result})
+    require(not materials or used_materials == set(materials), "存在未被任何题目引用的共享材料")
     types = Counter(q["kind"] for q in visible)
     points = sum(q["points"] for q in visible)
     require(len({q["topic"] for q in questions})>1 or blueprint["mode"]!="standard", "整卷主题覆盖不足")
@@ -260,7 +336,18 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
             if detail := section.get("individual_points",section.get("individual")):
                 require([q["points"] for q in group]==detail, "已核逐题分值不符")
             offset += count
-        rules = STANDARD_LAYOUT[subject]
+        series_id = (blueprint.get("mapping") or {}).get("series_id") or (blueprint.get("exam_policy") or {}).get("series")
+        is_henan_science = (
+            subject in SCIENCES
+            and blueprint.get("region", "河南") == "河南"
+            and (not series_id or series_id == f"cn-ha-{subject}-selective")
+        )
+        if is_henan_science:
+            rules = STANDARD_LAYOUT[subject]
+        else:
+            rules = (blueprint["structure"].get("layout_rules")
+                     or {"choice_figures_minimum": 0, "nonchoice_figures_minimum": 0,
+                         "required_figure_positions": [], "embedded_blanks": [], "extended_calculations": []})
         check_standard_layout(visible, rules)
         minutes = blueprint["structure_minutes"]
     else:
@@ -268,6 +355,8 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
         require(type(minutes) is int and 0<minutes<=180, "专项练习时长无效")
     paper = {"subject":subject,"title":candidate.get("title") or SUBJECTS[subject]+("原创专项练习" if blueprint["mode"]=="targeted" else "原创模拟卷"),
              "minutes":minutes,"total_points":points,"questions":visible,"layout_mode":layout_mode}
+    if materials:
+        paper["materials"] = materials
     if standard:
         paper["exam_policy"] = blueprint["exam_policy"]
         if strict_qa:
@@ -285,7 +374,7 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
                         element in ATOMIC_NUMBERS and type(mass) in (int,float) and 0<mass<300
                         for element,mass in masses.items()),"化学标准卷须附可核对的相对原子质量")
                     paper["relative_atomic_masses"]=sort_atomic_masses(masses)
-        paper["layout"] = "science"
+        paper["layout"] = "humanities" if is_humanities else "science"
         paper["layout_rules"] = rules
         # Only other series lack a policy record and use their archived scoring note.
         paper["partial_credit"] = next((s.get("partial_correct_points")
@@ -296,13 +385,25 @@ def prepare(root, blueprint, candidate, output, figure_root=None, *, layout_mode
             asset = relative_path(output,view["figure"]["path"])
             asset.parent.mkdir(exist_ok=True)
             shutil.copyfile(relative_path(figure_root or root,q["figure"]["path"]),asset)
+    for src_path, rel_path in material_copies:
+        asset = relative_path(output, rel_path)
+        asset.parent.mkdir(exist_ok=True)
+        shutil.copyfile(src_path, asset)
     packet = {"subject":subject,"paper":paper,"paper_version":fingerprint(paper)}
     write_new(output/"blind-packet.json",packet)
     from mathgen.student_pdf import render
-    rendered = {**paper,"questions":[
+    rendered_materials = {}
+    for mkey, mval in materials.items():
+        if isinstance(mval, dict) and mval.get("figure"):
+            rendered_materials[mkey] = {**mval, "figure": str(relative_path(output, mval["figure"]["path"]).resolve())}
+        else:
+            rendered_materials[mkey] = mval
+    rendered = {**paper, "questions":[
         {**q,"figure":str(relative_path(output,q["figure"]["path"]).resolve()) if q["figure"] else None}
         for q in visible
     ]}
+    if rendered_materials:
+        rendered["materials"] = rendered_materials
     render(rendered,output/"paper.pdf")
     write_new(output/"verification.json",{"blueprint":blueprint,"questions":checks,"answers":answers,
               **({"quality_benchmarks":reference} if standard and (reference := candidate.get("quality_benchmarks")) else {}),
@@ -332,6 +433,8 @@ def adjudicate(folder, review, *, root=None, revise=False, decisions=None):
     require(set(judgments)=={q["id"] for q in questions} and len(judgments)==len(review["items"]),
             "独立审核须覆盖每题")
     verified = []
+    subject = packet["paper"]["subject"]
+    is_humanities = subject in HUMANITIES
     for q, answer, check in zip(questions,checks["answers"],checks["questions"],strict=True):
         j = judgments[q["id"]]
         require(j.get("approved") is True and isinstance(j.get("reasoning"),str) and j["reasoning"].strip()
@@ -344,8 +447,9 @@ def adjudicate(folder, review, *, root=None, revise=False, decisions=None):
             if q["kind"] == "constructed_response" and checks["blueprint"]["mode"] == "standard":
                 require(j.get("rubric"), "整卷非选择题须有分步评分")
         if check["verification"]["unverified"]:
-            require(isinstance(j.get("science_review"),str) and j["science_review"].strip(),
-                    "程序覆盖外的科学判断须由审查者说明")
+            review_note = j.get("science_review") or j.get("subject_review")
+            require(isinstance(review_note,str) and review_note.strip(),
+                    "程序覆盖外的学科判断须由审查者说明")
         paragraphs = [j["reasoning"]]
         if packet["paper"].get("layout_rules"):
             if q["kind"] in KINDS[:2] and q["figure"]:
@@ -364,8 +468,8 @@ def adjudicate(folder, review, *, root=None, revise=False, decisions=None):
             from core.marking_standards import science_note
 
             rubric_text = "评分参考　"+"；".join(f'{k["step"]}（{k["points"]}分）' for k in rubric)+"。"
-            paragraphs.append(format_science_rubric(rubric_text))
-            if note := science_note(packet["paper"]["subject"],q):
+            paragraphs.append(rubric_text if is_humanities else format_science_rubric(rubric_text))
+            if note := science_note(subject,q):
                 paragraphs.append(note)
         entry = {**q, "solution_paragraphs": paragraphs}
         if sol_table := j.get("solution_table"):
@@ -417,6 +521,9 @@ def publication_record(folder, visual):
     for q in packet["paper"]["questions"]:
         if fig := q.get("figure"):
             require(digest(relative_path(folder,fig["path"]))==fig["sha256"],"题图与审核版本不符")
+    for mat in (packet["paper"].get("materials") or {}).values():
+        if isinstance(mat, dict) and (fig := mat.get("figure")):
+            require(digest(relative_path(folder, fig["path"])) == fig["sha256"], "材料图与审核版本不符")
     for item in review.get("items", []):
         for fig in item.get("solution_figures", []):
             actual = relative_path(folder, fig["path"])
@@ -465,5 +572,5 @@ def publish(folder, visual, *, root=None):
 
 
 def check_publication(folder, certificate):
-    require(publication_record(folder,certificate["visual"])==certificate,"理科试卷发布记录不匹配")
+    require(publication_record(folder,certificate["visual"])==certificate,"选考试卷发布记录不匹配")
     return read_json(folder/"blind-packet.json")["paper"]

@@ -9,7 +9,7 @@ from core.catalog import HASH, use
 from forecast_model import loss
 from forecast_store import envelope
 from gaokao import require
-from subjects import SCIENCES
+from subjects import SELECTIVES
 
 VERSION = "province-science-frequency-v2"
 LEGACY_VERSION = "province-science-frequency-v1"
@@ -17,7 +17,7 @@ MIN_YEARS = 5
 
 
 def evidence_rows(root, subject, region, series, document):
-    require(subject in SCIENCES, "数学须使用既有冻结与回测入口")
+    require(subject in SELECTIVES, "数学须使用既有冻结与回测入口")
     require((document["subject"],document["region"],document["series_id"]) == (subject,region,series),
             "预测证据的学科、地区或卷系不一致")
     targets = document["targets"]
@@ -59,7 +59,7 @@ def estimate(targets, indexed, year, cutoff):
 
 
 def forecast(root, subject, region, year, cutoff, document=None):
-    require(subject in SCIENCES, "数学预测沿用原入口")
+    require(subject in SELECTIVES, "数学预测沿用原入口")
     cutoff = date.fromisoformat(cutoff)
     require(cutoff.year<year, "预测证据截止日须早于目标考试年度")
     mapping = use(root,subject,region,year)

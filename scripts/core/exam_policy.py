@@ -10,14 +10,32 @@ NATIONAL_SERIES = "cn-new-gaokao-1"
 PHYSICS_SERIES = "cn-ha-physics-selective"
 
 
+INDEPENDENT_CORE_SERIES = {
+    "北京": "cn-bj-independent",
+    "天津": "cn-tj-independent",
+    "上海": "cn-sh-independent",
+}
+
+
+def default_series(root, subject, region="河南"):
+    from subjects import SELECTIVES
+    if subject in SELECTIVES:
+        from core.catalog import region_code
+        code = region_code(root, region) or ("ha" if region == "河南" else None)
+        return f"cn-{code}-{subject}-selective" if code else PHYSICS_SERIES
+    return INDEPENDENT_CORE_SERIES.get(region, NATIONAL_SERIES)
+
+
 def resolve(root, subject, year, region, series):
     require(type(year) is int and 1977 <= year <= 2200 and region and series, "需要明确的考试年份、地区和卷系")
     table = read_json(root / TABLE)
     require(table["schema_version"] == 1, "未知考制政策表版本")
     rules = {}
     for record in table["rules"]:
+        regions = record.get("regions")
+        region_match = (region in regions) if regions is not None else (record.get("region", region) == region)
         if (record["subject"] != subject
-                or record.get("region", region) != region
+                or not region_match
                 or series not in record.get("series", [series])
                 or not record.get("from_year", 1977) <= year <= record.get("through_year", 2200)):
             continue
@@ -36,7 +54,7 @@ def guess_snapshot(root, subject, title, *, region="河南", series=None):
     """Only for old review artifacts that predate the explicit year field."""
     match = re.search(r"(?<!\d)(20\d{2})\s*年", title)
     if match:
-        series = series or (PHYSICS_SERIES if subject == "physics" else NATIONAL_SERIES)
+        series = series or default_series(root, subject, region)
         return resolve(root, subject, int(match[1]), region, series)
     return None
 
@@ -112,7 +130,8 @@ def conflicts(snapshot, fields):
         if score.get("method") == "listening_plus_written" and (SCALE.search(text) or WRITTEN_ONLY.search(text)):
             yield number, "听力与笔试已合计计入，题面出现笔试折算或听力单列旧制"
         if score.get("method") == "written_conversion" and COMINGLED.search(text):
-            yield number, "本年度河南外语只以折算笔试分计入，题面出现含听力合计计入的说明"
+            region = (snapshot or {}).get("region") or "该考区"
+            yield number, f"本年度{region}外语只以折算笔试分计入，题面出现含听力合计计入的说明"
         sections = parameters(snapshot, "listening").get("sections", []) if number <= 20 else []
         for match in REPEATS.finditer(text):
             vicinity = text[max(0, match.start() - 26):match.end()]

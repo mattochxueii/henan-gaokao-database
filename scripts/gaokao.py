@@ -13,8 +13,9 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 CODE = re.compile(r"[a-z0-9][a-z0-9_-]*\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
-SUBJECTS = dict(zip(("chinese", "math", "english", "physics", "chemistry", "biology"),
-                    ("语文", "数学", "英语", "物理", "化学", "生物学")))
+SUBJECTS = dict(zip(("chinese", "math", "english", "physics", "chemistry", "biology",
+                     "politics", "history", "geography"),
+                    ("语文", "数学", "英语", "物理", "化学", "生物学", "思想政治", "历史", "地理")))
 STATES = ("已发现来源", "已获取原始资料", "已解析", "已自动校验", "已人工核验", "存在问题")
 ROLES = {
     "paper": ".local-data/intake/originals", "answer": ".local-data/intake/answers",

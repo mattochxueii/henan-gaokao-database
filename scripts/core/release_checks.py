@@ -12,6 +12,26 @@ from core.editorial_rules import item_text
 VERSION = "henan-standard-release-v1"
 SUBJECT_COUNTS = {"chinese":22,"math":19,"english":67,"physics":15,"chemistry":18,"biology":21}
 SCIENCE = {"physics","chemistry","biology"}
+HUMANITIES = {"politics","history","geography"}
+SELECTIVE = SCIENCE | HUMANITIES
+
+
+def is_henan_standard(subject, paper):
+    """Return True when the paper uses the legacy Henan 6-subject standard structure."""
+    if subject not in SUBJECT_COUNTS:
+        return False
+    policy = (paper or {}).get("exam_policy") or {}
+    region = policy.get("region")
+    series = policy.get("series")
+    if region and region != "河南":
+        return False
+    if series:
+        expected = f"cn-ha-{subject}-selective" if subject in SCIENCE else "cn-new-gaokao-1"
+        if series != expected:
+            return False
+    return True
+
+
 CARD = re.compile(r"(?:请)?(?:按(?:如下格式)?)?在答题卡(?:的)?相应位置作答(?:[，,]?\s*在试题卷上作答无效)?|在试题卷上作答无效|请将答案填在答题卡的相应位置")
 TERMS = ("氧化数","气体活度","伯碳原子","同源体","居群","腐屑","生产者现存量","连锁相位",
          "水平磁力","项目参考评分","候选答","主语域","示文","自行扣扣","监考：",
@@ -1720,10 +1740,107 @@ def science_checks(subject, paper, rows, texts, answers, rendered, artifacts, *,
             yield hedge[0],"biology_hedged_keys",f"{len(hedge)}/{len(selected)}道单选正解使用对冲句式，题号{hedge}"
 
 
+_HUMANITIES_AI_SLOP = re.compile(
+    r"作为(?:一[个名])?(?:AI|人工智能)|让我们一起来(?:探讨|思考)|作为语言模型|AI生成|此处省略正文",
+    re.I,
+)
+_HUMANITIES_AI_OPENER = re.compile(
+    r"^\s*本题(?:研究|考察|考查|旨在|探讨|讨论|通过|结合|主要|聚焦|围绕|涉及)"
+)
+_HUMANITIES_NEG_PROMPT = re.compile(
+    r"错误的|不正确的|不合理的|不符合|不恰当的|有误的|不能(?:达到|实现|用|共存)|不包括|不属于|不成立"
+)
+_COMBO_CIRCLE_ORDER = {ch: idx for idx, ch in enumerate("①②③④⑤⑥", 1)}
+
+
+def _closure_checks(paper, rows):
+    expected_total = paper.get("total_points", paper.get("points"))
+    actual_total = sum(q["points"] for q in rows)
+    if expected_total is not None and actual_total != expected_total:
+        yield 1, "paper_total_points", f"逐题分值之和为 {actual_total}，与卷面总分 {expected_total} 不符"
+    orders = [q.get("order", q.get("number", i)) for i, q in enumerate(rows, 1)]
+    if orders != list(range(1, len(rows) + 1)):
+        yield 1, "paper_numbering", f"题号不连续：{orders}"
+
+
+def humanities_checks(subject, paper, rows, texts, answers, rendered, artifacts, *, printed=""):
+    yield from _closure_checks(paper, rows)
+    sc_with_stem = [(n, q) for n, q in enumerate(rows, 1) if q.get("kind") == "single_choice" and q.get("stem")]
+    if len(sc_with_stem) >= 4:
+        neg = [n for n, q in sc_with_stem if _HUMANITIES_NEG_PROMPT.search(q["stem"])]
+        if len(neg) > len(sc_with_stem) / 2:
+            yield neg[0], "humanities_negative_ratio", f"{len(sc_with_stem)}道单选有{len(neg)}道逆向设问，超过50%上限"
+    materials = paper.get("materials") or {}
+    used_mats = set()
+    reviews = artifacts.get("reviews", {})
+    for n, q in enumerate(rows, 1):
+        stem = q.get("stem", "")
+        full_q_text = texts[n - 1]
+        if q.get("kind") in ("single_choice", "multiple_choice"):
+            options = q.get("options") or {}
+            circled = [re.findall(r"[①②③④⑤⑥]", str(v)) for v in options.values()]
+            if any(circled):
+                stem_circles = set(re.findall(r"[①②③④⑤⑥]", stem))
+                if not all(
+                    c and re.fullmatch(r"\s*[①②③④⑤⑥](?:[、,，\s]*[①②③④⑤⑥])+\s*", str(v))
+                    for c, v in zip(circled, options.values())
+                ):
+                    yield n, "humanities_combo_format", "组合型选择题四个选项格式须统一为规范圈号组合（如 ①②）"
+                else:
+                    for key, nums in zip(options.keys(), circled):
+                        idx_list = [_COMBO_CIRCLE_ORDER[c] for c in nums]
+                        if idx_list != sorted(set(idx_list)):
+                            yield n, "humanities_combo_order", f"组合型选项 {key} 圈号须严格升序且无重复"
+                        missing_in_stem = sorted(set(nums) - stem_circles, key=_COMBO_CIRCLE_ORDER.__getitem__)
+                        if missing_in_stem:
+                            yield n, "humanities_combo_missing_stem", (
+                                f"组合型选项 {key} 引用了题干未出现的圈号：{'、'.join(missing_in_stem)}"
+                            )
+        mkey = q.get("material")
+        mat = None
+        if mkey:
+            if mkey not in materials:
+                yield n, "humanities_missing_material", f"引用了未登记的共享材料：{mkey}"
+            else:
+                used_mats.add(mkey)
+                mat = materials[mkey]
+        has_fig = bool(
+            q.get("figure") or q.get("archive_figures") or q.get("figures")
+            or (isinstance(mat, dict) and mat.get("figure"))
+        )
+        has_table = bool(q.get("table") or (isinstance(mat, dict) and mat.get("table")))
+        if _FIGURE_REF_CUE.search(full_q_text) and not has_fig:
+            if has_table:
+                yield n, f"{subject}_table_reference", "该数据为表格，题干仍指称“图”"
+            else:
+                yield n, "humanities_missing_figure", "题干引用图示但题面与共享材料均无图件"
+        if q.get("kind") in ("single_choice", "multiple_choice") and q.get("figure") and "图" not in stem:
+            yield n, "humanities_figure_unreferenced", "选择题配图但题干未指向图示条件"
+        sol_text = "\n".join(filter(None, (reviews.get(n, {}).get("reasoning"), rendered.get(n))))
+        if _HUMANITIES_AI_SLOP.search(full_q_text) or _HUMANITIES_AI_SLOP.search(sol_text):
+            yield n, "humanities_ai_template", "题面或解析含 AI 生成模板腔"
+        if _HUMANITIES_AI_OPENER.search(stem):
+            yield n, "humanities_ai_template", "题干开头禁止使用“本题旨在/聚焦……”等 AI 模板导语"
+    for mkey, mval in materials.items():
+        mtext = mval if isinstance(mval, str) else (mval.get("text") or "")
+        if _HUMANITIES_AI_SLOP.search(mtext):
+            yield 1, "humanities_ai_template", f"共享材料 {mkey} 含 AI 生成模板腔"
+    unused = sorted(set(materials) - used_mats)
+    if unused:
+        yield 1, "humanities_unused_material", "存在未被任何题目引用的共享材料：" + "、".join(unused)
+
+
 def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
     rows=paper["questions"]
-    if len(rows)!=SUBJECT_COUNTS[subject]:
-        return
+    henan_std = is_henan_standard(subject, paper)
+    if henan_std:
+        if len(rows)!=SUBJECT_COUNTS[subject]:
+            return
+    else:
+        if not rows:
+            return
+        if not (paper.get("standard") or paper.get("layout_rules") is not None or paper.get("release_rules") == VERSION):
+            return
     artifacts=artifacts or {}
     rendered=artifacts.get("solutions",{})
     texts=[item_text(q) for q in rows]
@@ -1760,25 +1877,38 @@ def findings(subject,paper,answers,*,header="",listening=None,artifacts=None):
             yield 1,"exam_answer_card","考场版缺答题卡作答指令"
         if subject=="chemistry" and not re.search(r"可能用到的相对原子质量",printed):
             yield 1,"chemistry_atomic_masses","化学卷头缺相对原子质量表"
-        if subject in SCIENCE and (rendered or artifacts.get("solutions_md")):
+        if subject in SELECTIVE and (rendered or artifacts.get("solutions_md")):
             sol_text = artifacts.get("solutions_md", "") or "\n".join(rendered.values())
             expected_equiv = marking.science_equivalence(subject)
+            last_n = SUBJECT_COUNTS[subject] if henan_std else len(rows)
             if expected_equiv not in sol_text:
-                yield SUBJECT_COUNTS[subject],"science_quantity_equivalence","答案卷非选择题开头缺对应学科评分总则"
+                yield last_n,"science_quantity_equivalence","答案卷非选择题开头缺对应学科评分总则"
             elif sol_text.count(expected_equiv) > 1:
-                yield SUBJECT_COUNTS[subject],"science_quantity_equivalence","学科评分总则仅须在非选择题开头印一次，禁止逐题重复粘贴"
-    if subject=="chinese":
-        yield from chinese_checks(paper,rows,texts,layout_evidence(artifacts.get("student_pdf")))
-    elif subject=="english":
-        yield from english_checks(paper,rows,answers,listening or {})
-        if "监考：" in artifacts.get("listening_md",""):
-            yield 1,"english_invigilator","听力朗读稿使用“监考：”"
-    elif subject=="math":
-        yield from math_checks(paper,rows,texts)
+                yield last_n,"science_quantity_equivalence","学科评分总则仅须在非选择题开头印一次，禁止逐题重复粘贴"
+    if subject in HUMANITIES:
+        yield from humanities_checks(subject,paper,rows,texts,answers,rendered,artifacts,printed=printed)
+    elif henan_std:
+        if subject=="chinese":
+            yield from chinese_checks(paper,rows,texts,layout_evidence(artifacts.get("student_pdf")))
+        elif subject=="english":
+            yield from english_checks(paper,rows,answers,listening or {})
+            if "监考：" in artifacts.get("listening_md",""):
+                yield 1,"english_invigilator","听力朗读稿使用“监考：”"
+        elif subject=="math":
+            yield from math_checks(paper,rows,texts)
+        else:
+            if not artifacts:
+                artifacts={"reviews":{}}
+            yield from science_checks(subject,paper,rows,texts,answers,rendered,artifacts,printed=printed)
     else:
-        if not artifacts:
-            artifacts={"reviews":{}}
-        yield from science_checks(subject,paper,rows,texts,answers,rendered,artifacts,printed=printed)
+        yield from _closure_checks(paper, rows)
+        for n, t in enumerate(texts, 1):
+            if _HUMANITIES_AI_SLOP.search(t):
+                yield n, "ai_template_slop", "题面含 AI 生成模板腔"
+        if subject in SCIENCE:
+            if not artifacts:
+                artifacts = {"reviews": {}}
+            yield from science_table_reference_findings(subject, rows, texts, rendered, artifacts, strict)
 
 
 def is_frozen_sample(root,folder):

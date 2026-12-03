@@ -67,6 +67,39 @@ def science_response(text, *, whole=False):
     return None
 
 
+GEOGRAPHY_DRAWING_PROMPT = re.compile(
+    r"(?:绘|画|补绘|补画|绘制|描绘).{0,30}"
+    r"(?:剖面|等[值高低温压深]线|示意图|折线图|柱状图|曲线|分布图|风向|洋流|锋面|箭头|路径|路线图|图)"
+    r"|在(?:下|答题)?图中(?:绘|画|标出|补绘|补画)"
+)
+
+
+def humanities_response(subject, text, *, points=None, response_area=None, whole=False):
+    """Select practice writing space for politics/history/geography constructed-response items."""
+    if response_area in ("drawing", "calculation"):
+        return "blank", 5.5
+    if subject == "geography" and response_area != "lined" and GEOGRAPHY_DRAWING_PROMPT.search(text or ""):
+        return "blank", 5.5
+    score = points if isinstance(points, (int, float)) else (10 if whole else 6)
+    if whole:
+        if score <= 4:
+            height = 2.8
+        elif score <= 8:
+            height = 3.5
+        elif score <= 10:
+            height = 4.2
+        else:
+            height = 5.6
+    else:
+        if score <= 4:
+            height = 2.8
+        elif score <= 8:
+            height = 3.5
+        else:
+            height = 4.9
+    return "lined", height
+
+
 def calculation_height(points):
     if points >= 17:
         return 12.5
@@ -148,8 +181,9 @@ def paper_issues(subject, paper):
     return problems
 
 
-def figure_issues(question, row):
-    figure = question.get("figure") or question.get("archive_figures") or question.get("figures")
+def figure_issues(question, row, *, material=None):
+    figure = (question.get("figure") or question.get("archive_figures") or question.get("figures")
+              or (isinstance(material, dict) and material.get("figure")))
     stem = item_text(question)
     if not figure:
         return ["题干引用图示条件而题图缺失"] if re.search(r"如图|图示|图中|见图", stem) else []

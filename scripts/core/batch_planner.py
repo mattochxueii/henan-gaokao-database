@@ -31,6 +31,42 @@ BRIEFS = {
         "final":["标准的适用|工艺更新|权衡例外|材料","公共记忆|街巷命名|处理多方立场|对话","选择的成本|时间安排|论证责任|札记"]},
     "english": {"reading":["comparison bias|city shade|weigh controls|report","memory updating|oral history|trace a qualification|interview","sampling|wildlife count|interpret absence|dispatch"],
         "final":["reversal|rehearsal|repair a misunderstanding|dialogue","joint decision|community garden|resolve constraints|action","perspective shift|lost notebook|reconcile motives|detail"]},
+    "politics": {
+        "governance_case": [
+            "基层民主协商|老旧小区加装电梯|剖析多元主体权责协同|案例材料",
+            "法治政府建设|行政执法包容审慎|辨析权责法定与程序正当|政务清单",
+            "全国人大立法|生态环境法典编纂|论证民主集中制运行链条|立法纪要",
+        ],
+        "final": [
+            "新质生产力与市场机制|县域特色产业升级|阐释有为政府与有效市场|产业数据表",
+            "文化传承与现代转化|非遗工坊数字活化|论证守正创新与文化自信|田野纪实",
+            "人类命运共同体|绿色丝绸之路合作|评析多边共赢与外交原则|国际宣言摘编",
+        ],
+    },
+    "history": {
+        "source_analysis": [
+            "制度沿革与基层治理|汉唐户籍赋役改革|比勘文献与简牍互证|史料对比",
+            "近代经济结构变动|晚清通商口岸商贸|归纳内外因交互作用|关册统计表",
+            "古代文明交流互鉴|丝路驿站与货币流通|分析跨区域贸易网络|考古铭文",
+        ],
+        "final": [
+            "长时段社会变迁|宋明市镇兴起与文化下移|自拟论题展开史论结合论证|年表与摘录",
+            "现代民族国家与工业化|近代亚非拉独立与转型|多维度评析历史阶段特征|双时段地图",
+            "革命根据地制度探索|抗战时期边区民主与生产|论证群众路线与历史必然|报刊文献",
+        ],
+    },
+    "geography": {
+        "regional_process": [
+            "水循环与地貌演化|干旱区冲积扇绿洲|分析水沙耦合与微地形差异|等高线与剖面",
+            "大气环流与局地气候|山谷风与湖陆风叠加|推演昼夜热力环流转换|气象要素曲线",
+            "自然带与土壤演替|山地垂直带谱迁移|辨析水热组合与坡向分异|垂直带谱图",
+        ],
+        "final": [
+            "产业区位与区域协同|老工业基地氢能转型|权衡资源禀赋与产业链重构|区位分布图",
+            "流域综合开发与生态安全|河口三角洲咸潮与湿地修复|论证人地系统反馈与治理方案|水文监测表",
+            "交通格局与城乡空间|跨海通道建成后腹地重塑|评估时空压缩与要素流动|等时圈示意图",
+        ],
+    },
 }
 
 
@@ -141,7 +177,7 @@ def check(schedule, candidates):
                                          "role":role,"repair_numbers":sorted({n,slot["number"]})})
             text=question_text(q)
             material=candidate.get("materials",{}).get(q.get("material"),{})
-            passage=material.get("text","")
+            passage=material if isinstance(material, str) else material.get("text","")
             if len(passage)>160:
                 text+=" "+passage
             seen.append((i+1,n,design,role or "",shingles(text),implied_models(text)))

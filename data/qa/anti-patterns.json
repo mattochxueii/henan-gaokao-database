@@ -770,6 +770,90 @@
       "severity": "major",
       "check": "导数解答题的等价评分细则须写清高中辅助函数的构造、求导、符号与推回目标不等式的步骤",
       "counterexample": "仅说“利用凸性”或“等价于 6f'>f''”就给满分，跳过辅助函数论证，实际放行大学泰勒余项"
+    },
+    {
+      "id": "politics.policy-and-law-accuracy",
+      "subject": "politics",
+      "severity": "fatal",
+      "check": "核对现行宪法、民法典、刑法及党和国家最新政策表述与主体权责，严禁混同人大、政府、政协、监察委与基层自治组织职权",
+      "counterexample": "将居委会写为基层政权机关，或将市政协写为地方国家权力机关并行使立法权"
+    },
+    {
+      "id": "politics.combo-choice-format",
+      "subject": "politics",
+      "severity": "fatal",
+      "check": "组合型选择题 ①②③④ 须在题干完整列出、选项升序无重且排除逻辑闭环，严禁四选二出现无解或多解",
+      "counterexample": "选项含 ③④ 组合但题干漏列 ④，或错误题肢存在课标合法表述导致双解"
+    },
+    {
+      "id": "politics.transmission-chain",
+      "subject": "politics",
+      "severity": "major",
+      "check": "经济与哲学推导题须核验传导链条每一环的充分性与方向，禁止跨步跳跃或把相关性当必然因果",
+      "counterexample": "下调存款准备金率直接推导出财政赤字扩大，或混淆货币政策与财政政策工具"
+    },
+    {
+      "id": "politics.module-rubric-alignment",
+      "subject": "politics",
+      "severity": "major",
+      "check": "非选择题设问限定的教材模块（如经济与社会、政治与法治、法律与生活、逻辑与思维）须与参考答案及采分点严格对齐",
+      "counterexample": "设问限定运用《逻辑与思维》知识，参考答案却大段套用《哲学与文化》唯物辩证法原理"
+    },
+    {
+      "id": "history.chronology-and-facts",
+      "subject": "history",
+      "severity": "fatal",
+      "check": "逐项核验朝代纪年、官制职权、条约条款、人物生卒与历史地理名称，杜绝时代错置与史实硬伤",
+      "counterexample": "把军机处职能安在明初内阁头上，或把《马关条约》开埠内容混入《南京条约》"
+    },
+    {
+      "id": "history.no-anachronism",
+      "subject": "history",
+      "severity": "fatal",
+      "check": "坚持历史语境与论从史出，严禁以今律古或由材料未涉及的宏大结论硬推出选项",
+      "counterexample": "仅凭宋代一份市舶司账簿直接推出“资本主义萌芽已在全国普遍确立”"
+    },
+    {
+      "id": "history.source-evidence-chain",
+      "subject": "history",
+      "severity": "major",
+      "check": "史料引文须注明时代/文献背景并可支撑设问推理，材料与题干引语核对一致",
+      "counterexample": "题干设问要求结合材料二中的税制改革，材料二却只摘录外交礼仪记录"
+    },
+    {
+      "id": "history.open-essay-rubric",
+      "subject": "history",
+      "severity": "major",
+      "check": "历史开放性论述题须给出分层评分细则与至少两条具体史实论证示例，严禁空洞套话赋分",
+      "counterexample": "12分论述题参考答案只给“言之有理即可得分”而无分档标准与史实示例"
+    },
+    {
+      "id": "geography.spatial-and-map-consistency",
+      "subject": "geography",
+      "severity": "fatal",
+      "check": "核验经纬度、半球位置、比例尺、指向标、等值线闭合规律及图例与文字描述的严格一致",
+      "counterexample": "北半球中纬度地区题干写盛行东南信风，或图中等高线数值递增方向与河流流向矛盾"
+    },
+    {
+      "id": "geography.physical-human-logic",
+      "subject": "geography",
+      "severity": "fatal",
+      "check": "核对气候成因、水文过程、地质地貌演替与区位分析的因果链条，严禁反自然规律编造情境",
+      "counterexample": "在热带雨林气候区设置大规模冬小麦机械化农场，或让寒流增温增湿"
+    },
+    {
+      "id": "geography.shared-material-group",
+      "subject": "geography",
+      "severity": "major",
+      "check": "一图/一材料带多道选择题的题组内，各题须梯次考查不同地理要素，严禁前题题干或选项泄露后题答案",
+      "counterexample": "第1题问当地主导风向，第2题题干直接写明“受强劲西北季风影响”导致泄题"
+    },
+    {
+      "id": "geography.drawing-workspace",
+      "subject": "geography",
+      "severity": "major",
+      "check": "要求绘图、补绘剖面或画等值线的题卡合一版非选择题须配纯空白作图框，禁止覆盖作答横线",
+      "counterexample": "要求考生补绘地形剖面图，题卡合一版却在下方铺满通栏文字横线"
     }
   ]
 }

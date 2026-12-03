@@ -254,11 +254,25 @@ def locked_rounds(folder):
 def blind_numbers(paper):
     subject = paper["subject"]
     rows = paper["questions"]
-    mandatory = {"math":{18,19},"physics":{11,12,13,14,15},"chinese":{13,17,22},
-                 "english":{66,67},"biology":set(range(17,22)),"chemistry":set(range(15,19))}[subject]
-    return {i for i,q in enumerate(rows,1) if i in mandatory or q.get("options") or
-            q["kind"] in ("recitation","gap_match","grammar_gap","fill_in") or q.get("high_risk")
-            or i==len(rows)}
+    count = len(rows)
+    mandatory_map = {
+        "math": {18, 19},
+        "physics": {11, 12, 13, 14, 15},
+        "chinese": {13, 17, 22},
+        "english": {66, 67},
+        "biology": set(range(17, 22)),
+        "chemistry": set(range(15, 19)),
+    }
+    mandatory = {n for n in mandatory_map.get(subject, set()) if n <= count}
+    is_humanities = subject in ("politics", "history", "geography")
+    return {
+        i for i, q in enumerate(rows, 1)
+        if i in mandatory or q.get("options")
+        or q["kind"] in ("recitation", "gap_match", "grammar_gap", "fill_in")
+        or (is_humanities and q["kind"] == "constructed_response")
+        or q.get("high_risk")
+        or i == count
+    }
 
 
 def issue_template(scope):
@@ -280,13 +294,45 @@ def template(folder, paper, binding, which, asset):
             "top3_upgrades":[issue_template("solution_only") for _ in range(3)]}
 
 
-def prompt(asset,mode,which):
+def region_calibration_block(paper):
+    """Build a target-region/series baseline calibration block from the paper's bound metadata."""
+    policy = paper.get("exam_policy") or {}
+    region = policy.get("region") or "河南"
+    series = policy.get("series") or "未指定卷系"
+    year = policy.get("year")
+    points = paper.get("total_points", paper.get("points"))
+    minutes = paper.get("minutes")
+    count = len(paper.get("questions", []))
+    rules = policy.get("rules") or []
+    rule_summary = "；".join(
+        f"{r.get('kind', 'rule')}:{r.get('id', '')}" for r in rules if isinstance(r, dict)
+    ) or "无附加特殊考制规则"
+    year_text = f"{year} 年" if year else "未绑定年份"
+    lines = [
+        "================ 【目标考区口径校准】 ================",
+        f"- 目标考区：{region} ｜ 绑定卷系：{series} ｜ 目标年份：{year_text}",
+        f"- 卷面基线：满分 {points} 分 ｜ 考试时长 {minutes} 分钟 ｜ 全卷共 {count} 题",
+        f"- 绑定考制规则：{rule_summary}",
+    ]
+    if region == "河南":
+        lines.append("- 校准说明：本卷为河南考区口径，审卷基线与下方河南标准口径保持一致。")
+    else:
+        lines.append(
+            f"- 校准说明：本卷目标考区为【{region}】（卷系 `{series}`），并非河南卷。"
+            f"请严格以本卷绑定的【{region} / {series} / {year_text} / 满分 {points} 分 / {minutes} 分钟 / 共 {count} 题】"
+            "政策与题型结构覆盖下方提示词中的默认考区及题量基线，严禁误套河南题数或河南专有考制评判本卷。"
+        )
+    return "\n".join(lines)
+
+
+def prompt(asset, mode, which, *, paper=None):
     form = "题卡合一版（含卷面答题空间）" if mode=="practice" else "题卡分离版（配独立答题卡）"
     contract = ("填写模板的独立盲解、逐项事实、前五维评分依据与 Top 3。听力无音频时逐题记录可见选项核查。"
                 if which==1 else
                 "逐题对照锁定盲解，差异填 number、blind、official、verdict、evidence。第六维附评分依据。"
                 "本系统不以自评高分免改；即使 0 P0，也必须按投入产出比给出 3 条具体、绑定题号与最小改法的终版 Top 3 必改项。")
-    return (f"当前上传的是：{form}\n\n"+asset[f"round{which}_body"]+"\n\n回执契约与独立性声明\n"+
+    calibration = (region_calibration_block(paper) + "\n\n") if paper is not None else ""
+    return (f"当前上传的是：{form}\n\n" + calibration + asset[f"round{which}_body"] + "\n\n回执契约与独立性声明\n"+
             contract+" 对每条问题填写唯一 id、number、severity（P0–P3）、evidence、minimal_fix。"
             "scope 用 paper 或 solution_only。保留模板的版本和哈希。只提交 JSON 回执，可另附完整报告。"
             "不得迎合命题人，须以卷面事实和独立推导为据。\n")
@@ -325,7 +371,7 @@ def export(root,folder,target,which,*,dpi=DEFAULT_DPI):
         for source,name,pages in files:
             shutil.copyfile(source,out/name)
             rasterize(out/name,out/pages,dpi)
-        body = prompt(asset,paper.get("layout_mode","exam"),which)
+        body = prompt(asset,paper.get("layout_mode","exam"),which,paper=paper)
         if which==2:
             from gaokao import dumps
             body += "\n第一轮已封存的独立盲解\n\n"+dumps(verified(folder,ROUND1)["blind_answers"])+"\n"

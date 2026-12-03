@@ -4,7 +4,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.units import cm
 
 
-def calculation_corners(canvas, left, bottom, width, top):
+def calculation_corners(canvas, left, bottom, width, top, *, label="作答与演算区"):
     canvas.saveState()
     canvas.setStrokeGray(.84)
     canvas.setLineWidth(.35)
@@ -17,7 +17,7 @@ def calculation_corners(canvas, left, bottom, width, top):
         font = getattr(canvas, "_footer_font", None) or chinese_font()
         canvas.setFont(font, 8)
         canvas.setFillGray(.72)
-        canvas.drawString(left + 6, top - 12, "作答与演算区")
+        canvas.drawString(left + 6, top - 12, label or "作答与演算区")
     canvas.restoreState()
 
 
@@ -45,7 +45,7 @@ class ExamPages(Canvas):
             if extend and bottom > margin:
                 bottom = margin
                 placement.update(y=bottom, height_cm=(top-bottom)/cm)
-            calculation_corners(self,x,bottom,width,top)
+            calculation_corners(self,x,bottom,width,top,label=placement.get("label") or "作答与演算区")
         self.question_starts.clear()
         self.calculation_areas.clear()
         self._page_states.append(dict(self.__dict__))

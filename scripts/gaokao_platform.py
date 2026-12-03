@@ -6,13 +6,13 @@ from pathlib import Path
 import sys
 
 import bootstrap  # noqa: F401
-from core.catalog import import_science, query, rebuild, science_evidence, use
+from core.catalog import import_selective, query, rebuild, science_evidence, use
 from core.science_forecast import forecast, score
 from core.science_workflow import adjudicate, plan, prepare, publish
-from core import board_cli, exam_policy, language_workflow, paper_intake
+from core import board_cli, exam_policy, language_workflow, national_ops, paper_intake
 from forecast_store import write_new
 from gaokao import ROOT, dumps, read_json
-from subjects import SCIENCES, SUBJECTS
+from subjects import HUMANITIES, SCIENCES, SELECTIVES, SUBJECT_GROUPS, SUBJECTS
 
 
 def main(argv=None):
@@ -22,9 +22,14 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command",required=True)
     board_cli.arguments(sub)
     sub.add_parser("subjects")
-    sub.add_parser("dna").add_argument("subject", choices=paper_intake.PAPER_SUBJECTS)
+    dna_cmd = sub.add_parser("dna")
+    dna_cmd.add_argument("subject", choices=paper_intake.PAPER_SUBJECTS)
+    dna_cmd.add_argument("--region")
+    dna_cmd.add_argument("--series")
     context = sub.add_parser("authoring-context", help="读取命题画像和目标卷系近年真题")
     context.add_argument("subject",choices=paper_intake.PAPER_SUBJECTS)
+    context.add_argument("--region",default="河南")
+    context.add_argument("--series")
     context.add_argument("--topic")
     context.add_argument("--source-id")
     context.add_argument("--limit",type=int,default=12)
@@ -35,6 +40,7 @@ def main(argv=None):
         worksheet.add_argument("output",type=Path)
         worksheet.add_argument("--year",type=int)
         worksheet.add_argument("--region")
+        worksheet.add_argument("--series")
         worksheet.add_argument("--kind")
         worksheet.add_argument("--topic",required=action=="train")
         worksheet.add_argument("--question-id",action="append",default=[])
@@ -53,6 +59,8 @@ def main(argv=None):
     simulate.add_argument("candidate",type=Path)
     simulate.add_argument("output",type=Path)
     simulate.add_argument("--context",required=True,type=Path)
+    simulate.add_argument("--region")
+    simulate.add_argument("--series")
     simulate.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
     simulate.add_argument("--session",type=Path,help="持久化本轮唯一学科与试卷 ID；修订沿用同一文件")
     simulate.add_argument("--batch-plan",type=Path)
@@ -82,6 +90,8 @@ def main(argv=None):
     merge.add_argument("output",type=Path)
     merge.add_argument("parts",type=Path,nargs=3)
     merge.add_argument("--context",type=Path,required=True)
+    merge.add_argument("--region",default="河南")
+    merge.add_argument("--series")
     check=sub.add_parser("workbook-review")
     check.add_argument("output",type=Path)
     check.add_argument("review",type=Path)
@@ -100,11 +110,21 @@ def main(argv=None):
     electronic.add_argument("--markdown", type=Path, help="可选，含逐题题干与答案的 Markdown")
     electronic.add_argument("--images", type=Path, help="实质题图和可选官方原页的本地目录")
     electronic.add_argument("--track", action="store_true", help="写入 Git 跟踪的私有教研目录")
+    batch_imp = sub.add_parser("import-batch", help="按清单批量校验并导入多份电子版真题")
+    batch_imp.add_argument("manifest", type=Path, help="含待导入试卷清单的 JSON")
+    batch_imp.add_argument("--track", action="store_true", help="写入 Git 跟踪的私有教研目录")
+    batch_imp.add_argument("--dry-run", action="store_true", help="隔离干跑，仅输出逐卷校验报表，不写入目标库")
+    cov = sub.add_parser("coverage", help="输出全国 31 省 × 9 科入库覆盖率与登记缺口审计报表")
+    cov.add_argument("--subject", choices=SUBJECTS)
+    cov.add_argument("--region")
+    cov.add_argument("--year", type=int)
+    cov.add_argument("--series")
     research = sub.add_parser("research")
     research.add_argument("subject",choices=SUBJECTS)
     research.add_argument("--year",type=int)
     research.add_argument("--adaptation",action="store_true",help="仅查适应性演练")
     research.add_argument("--region")
+    research.add_argument("--series")
     research.add_argument("--topic")
     research.add_argument("--limit",type=int,default=10)
     research.add_argument("--verified-only",action="store_true")
@@ -112,7 +132,7 @@ def main(argv=None):
     research.add_argument("--strict",action="store_true",help="化学题的跨来源与解答双复核子集")
     research.add_argument("--include-incomplete",action="store_true",help="显示明文档案中的缺图、缺答及隔离题")
     for subject in ("physics", "chemistry"):
-        evidence = sub.add_parser(f"{subject}-index", help=f"河南{SUBJECTS[subject]}逐题证据")
+        evidence = sub.add_parser(f"{subject}-index", help=f"{SUBJECTS[subject]}逐题证据")
         evidence.add_argument("year",type=int)
         evidence.add_argument("--number",type=int)
         evidence.add_argument("--region",default="河南")
@@ -120,9 +140,10 @@ def main(argv=None):
     mapping.add_argument("subject",choices=SUBJECTS)
     mapping.add_argument("year",type=int)
     mapping.add_argument("--region",default="河南")
+    mapping.add_argument("--series")
     for command in ("plan","generate","forecast"):
         p = sub.add_parser(command)
-        p.add_argument("subject",choices=SCIENCES if command=="forecast" else (*SCIENCES,*language_workflow.LANGUAGES))
+        p.add_argument("subject",choices=SELECTIVES if command=="forecast" else (*SELECTIVES,*language_workflow.LANGUAGES))
         p.add_argument("year",type=int)
         p.add_argument("--region",default="河南")
         if command=="forecast":
@@ -130,6 +151,7 @@ def main(argv=None):
             p.add_argument("--evidence",type=Path)
             p.add_argument("--freeze",type=Path)
         else:
+            p.add_argument("--series")
             p.add_argument("--mode",choices=("standard","targeted"),default="targeted")
             p.add_argument("--topic",action="append",default=[])
             if command=="generate":
@@ -157,14 +179,25 @@ def main(argv=None):
             from subjects.math import run
             return run(root,args.args)
         if command=="subjects":
-            result = [{"id":k,"label":v,"status":"active"}
-                      for k,v in SUBJECTS.items()]
+            result = [
+                {"id": k, "label": SUBJECTS[k], "group": group, "status": "active"}
+                for group, members in SUBJECT_GROUPS.items()
+                for k in members
+            ]
+        elif command=="coverage":
+            result = national_ops.coverage(root, subject=args.subject, region=args.region,
+                                           year=args.year, series=args.series)
+        elif command=="import-batch":
+            result = national_ops.import_batch(root, args.manifest, track=args.track, dry_run=args.dry_run)
+            print(dumps(result))
+            return int(result["failed"] > 0)
         elif command in ("authoring-context","assemble","train","adapt","workbook-review"):
             from core import practice_workbook
             from storage import atomic_json
             if command=="authoring-context":
                 result=practice_workbook.authoring_context(root,args.subject,topic=args.topic,
-                                                          source_id=args.source_id,limit=args.limit)
+                                                          source_id=args.source_id,limit=args.limit,
+                                                          region=args.region,series=args.series)
                 atomic_json(args.output,result)
                 result={"output":str(args.output),"reference_count":len(result["references"]),"dna_sha256":result["dna_sha256"]}
             elif command=="adapt":
@@ -173,7 +206,8 @@ def main(argv=None):
             elif command=="workbook-review":
                 result=practice_workbook.review_workbook(args.output,read_json(args.review))
             else:
-                chosen=practice_workbook.selection(root,args.subject,year=args.year,region=args.region,kind=args.kind,topic=args.topic,
+                chosen=practice_workbook.selection(root,args.subject,year=args.year,region=args.region,series=args.series,
+                                                  kind=args.kind,topic=args.topic,
                                                   question_ids=args.question_id,limit=args.limit,adaptation=args.adaptation,
                                                   paper_id=args.paper_id)
                 result=practice_workbook.render_archive(root,args.subject,chosen,args.output,
@@ -183,13 +217,13 @@ def main(argv=None):
             from core.paper_listening import attach
             result=attach(root,args.paper_id,read_json(args.packet))
         elif command=="exam-policy":
-            series = args.series or (f"cn-ha-{args.subject}-selective" if args.subject in SCIENCES and args.region == "河南"
-                                     else exam_policy.NATIONAL_SERIES)
+            series = args.series or exam_policy.default_series(root, args.subject, args.region)
             result=exam_policy.resolve(root,args.subject,args.year,args.region,series)
         elif command=="merge-sections":
             from core.language_sections import merge
 
-            result=merge(root,args.subject,args.year,args.parts,args.context,args.output)
+            result=merge(root,args.subject,args.year,args.parts,args.context,args.output,
+                         region=args.region,series=args.series)
         elif command=="quality-audit":
             from core.quality_audit import submit
 
@@ -211,12 +245,16 @@ def main(argv=None):
             from core.practice_workbook import validate_authoring_context
 
             candidate=read_json(args.candidate)
-            quality_reference=validate_authoring_context(root,args.subject,args.context,candidate)
+            context_doc=read_json(args.context)
+            target_region=args.region or context_doc.get("region") or "河南"
+            quality_reference=validate_authoring_context(root,args.subject,args.context,candidate,
+                                                         region=target_region,series=args.series)
             from core.review_board import VERSION as board_version
             from core.release_checks import VERSION as release_version
-            snapshot=exam_policy.resolve(root,args.subject,args.year,"河南",quality_reference["series"])
+            target_series=args.series or quality_reference["series"]
+            snapshot=exam_policy.resolve(root,args.subject,args.year,target_region,target_series)
             quality_reference={**quality_reference,"review_board":board_version,"release_rules":release_version,
-                               "qa_policy":read_json(args.context)["anti_patterns"],"exam_policy":snapshot}
+                               "qa_policy":context_doc["anti_patterns"],"exam_policy":snapshot}
             from core.expert_audit import author_binding
             quality_reference.update(author_binding(candidate,host_session))
             if any((args.batch_plan,args.batch_candidates,args.slot)):
@@ -242,17 +280,21 @@ def main(argv=None):
                                   "--mode","full","--skip-pilot","--candidates",str(args.candidate),
                                   "--output",str(args.output),"--layout-mode",args.layout_mode],
                                  quality_reference=quality_reference)
-            if args.subject in SCIENCES:
-                blueprint=plan(root,args.subject,"河南",args.year,"standard")
+            if args.subject in SELECTIVES:
+                blueprint=plan(root,args.subject,target_region,args.year,"standard",series=target_series)
                 result=prepare(root,blueprint,candidate,args.output,args.candidate.parent,layout_mode=args.layout_mode)
             else:
                 from core.quality_audit import language_edition
 
-                blueprint=language_workflow.plan(root,args.subject,"河南",args.year)
+                blueprint=language_workflow.plan(root,args.subject,target_region,args.year,series=target_series)
                 candidate["quality_benchmarks"] = language_edition(quality_reference, blueprint["basis_year"])
                 result=language_workflow.prepare(root,blueprint,candidate,args.output,layout_mode=args.layout_mode)
         elif command=="dna":
             result=paper_intake.dna(root,args.subject)
+            target_series=args.series or (exam_policy.default_series(root,args.subject,args.region) if args.region else None)
+            if target_series:
+                result={**result,"selected_series":target_series,
+                        "selected_profile":(result.get("profiles_by_series") or {}).get(target_series)}
         elif command=="docx":
             from core.language_render import export_docx
             export_docx(args.markdown,args.output)
@@ -261,11 +303,12 @@ def main(argv=None):
             result={"written":args.written,"listening":args.listening,"year":args.year,
                     "henan_score":language_workflow.henan_english_score(args.written,year=args.year,
                                                                      listening=args.listening,root=root)}
-        elif command=="research" and (args.subject in language_workflow.LANGUAGES or args.adaptation or args.include_incomplete):
+        elif command=="research" and (args.subject in language_workflow.LANGUAGES or args.subject in HUMANITIES
+                                      or args.series or args.adaptation or args.include_incomplete):
             if args.official_only or args.strict:
                 raise ValueError("此查询通道不支持官方原页或历史理科摘要过滤")
-            result=paper_intake.research(root,args.subject,year=args.year,region=args.region,topic=args.topic,
-                                         limit=args.limit,verified_only=args.verified_only,
+            result=paper_intake.research(root,args.subject,year=args.year,region=args.region,series=args.series,
+                                         topic=args.topic,limit=args.limit,verified_only=args.verified_only,
                                          exam_kind="adaptation_exam" if args.adaptation else "official_exam",
                                          include_incomplete=args.include_incomplete)
         elif command=="research":
@@ -279,12 +322,16 @@ def main(argv=None):
         elif command in ("physics-index", "chemistry-index"):
             result = science_evidence(root,command.removesuffix("-index"),args.year,args.number,region=args.region)
         elif command=="exam":
-            result = (language_workflow.plan(root,args.subject,args.region,args.year)
-                      if args.subject in language_workflow.LANGUAGES else use(root,args.subject,args.region,args.year))
+            if args.subject in language_workflow.LANGUAGES:
+                result = language_workflow.plan(root,args.subject,args.region,args.year,series=args.series)
+            else:
+                result = use(root,args.subject,args.region,args.year)
+                if args.series:
+                    result = [row for row in result if row["series_id"] == args.series]
         elif command=="index":
             result = rebuild(root,args.output)
         elif command=="import":
-            result = import_science(root,args.bundle)
+            result = import_selective(root,args.bundle)
         elif command=="import-electronic":
             from core.science_intake import import_electronic, import_plain
             doc=read_json(args.input)
@@ -296,20 +343,22 @@ def main(argv=None):
                 result = import_electronic(root,args.input,args.markdown,args.images)
         elif command in ("plan","generate"):
             if command=="generate" and (args.subject in language_workflow.LANGUAGES or args.mode=="standard"):
-                if args.context is None or args.region != "河南":
-                    raise ValueError("河南标准卷须先读取 authoring-context，使用 simulate --context")
+                if args.context is None:
+                    raise ValueError("标准卷须先读取 authoring-context，使用 simulate --context")
                 invocation=["--root",str(root),"simulate",args.subject,str(args.year),
                              str(args.candidates),str(args.output),"--context",str(args.context),
-                             "--layout-mode",args.layout_mode]
+                             "--region",args.region,"--layout-mode",args.layout_mode]
+                if args.series:
+                    invocation.extend(["--series",args.series])
                 if host_session:
                     from analysis_db import fingerprint
 
                     invocation.extend(["--session",str(root/"work/authoring-sessions"/(fingerprint(host_session)+".json"))])
                 return main(invocation)
             if args.subject in language_workflow.LANGUAGES:
-                result=language_workflow.plan(root,args.subject,args.region,args.year)
+                result=language_workflow.plan(root,args.subject,args.region,args.year,series=args.series)
             else:
-                result = plan(root,args.subject,args.region,args.year,args.mode,args.topic)
+                result = plan(root,args.subject,args.region,args.year,args.mode,args.topic,series=args.series)
                 if command=="generate":
                     result = prepare(root,result,read_json(args.candidates),args.output,args.candidates.parent,
                                      layout_mode=args.layout_mode)

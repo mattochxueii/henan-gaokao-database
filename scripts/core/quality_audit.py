@@ -4,7 +4,7 @@ import re
 from analysis_db import fingerprint
 from forecast_store import write_new
 from gaokao import digest, read_json, require
-from subjects import SCIENCES
+from subjects import HUMANITIES, SCIENCES, SELECTIVES
 from core.editorial_rules import REVISION, figure_issues, item_text, notation_issues, paper_issues, solution_competition
 
 VERSION = "gaokao-editorial-audit-v1"
@@ -24,23 +24,76 @@ DEEP_SLOTS = {
 }
 
 
-def position_reference(root, subject):
-    """Bind official-series position evidence and exclude rehearsal and other regions."""
+def deep_slots(subject, paper=None, *, reference=None):
+    """Return demanding question numbers; preserve exact Henan 6-subject rules and derive dynamically elsewhere."""
+    region = ((paper or {}).get("exam_policy") or {}).get("region") or (reference or {}).get("region") or "河南"
+    series = ((paper or {}).get("exam_policy") or {}).get("series") or (reference or {}).get("series")
+    henan_legacy = (
+        region == "河南"
+        and subject not in HUMANITIES
+        and (not series or series in ("cn-new-gaokao-1", f"cn-ha-{subject}-selective"))
+    )
+    if henan_legacy:
+        return DEEP_SLOTS.get(subject, set())
+    if not paper or not paper.get("questions"):
+        return DEEP_SLOTS.get(subject, set())
+    questions = paper["questions"]
+    choices = [i for i, q in enumerate(questions, 1) if q.get("kind") in CHOICE]
+    constructed = [i for i, q in enumerate(questions, 1) if q.get("kind") == "constructed_response"]
+    derived = set()
+    if len(choices) >= 2:
+        derived.update(choices[-2:])
+    if constructed:
+        derived.add(constructed[-1])
+    return derived
+
+
+def position_reference(root, subject, *, region="河南", series=None):
+    """Bind official-series position evidence for target (subject, region, series)."""
+    from core.exam_policy import default_series
     from core.paper_intake import PUBLIC, documents
 
-    series = f"cn-ha-{subject}-selective" if subject in SCIENCES else "cn-new-gaokao-1"
-    matches = [
-        d for p, d in documents(root, subject)
-        if p.is_relative_to(root / PUBLIC) and d["year"] in YEARS
-        and d["series_id"] == series and d["exam_kind"] == "official_exam"
-        and "河南" in d["regions"]
-    ]
-    papers = {d["year"]: d for d in matches}
-    require(len(papers) == len(matches), "同年同卷系有多份正式对照，须先核定版本")
-    if not all(year in papers for year in YEARS):
+    target_region = region or "河南"
+    target_series = series or (
+        f"cn-ha-{subject}-selective" if subject in SELECTIVES and target_region == "河南"
+        else default_series(root, subject, target_region)
+    )
+    if not target_series:
         return None
+    is_henan_legacy_6 = (
+        target_region == "河南"
+        and subject not in HUMANITIES
+        and target_series == (f"cn-ha-{subject}-selective" if subject in SCIENCES else "cn-new-gaokao-1")
+    )
+    if is_henan_legacy_6:
+        matches = [
+            d for p, d in documents(root, subject)
+            if p.is_relative_to(root / PUBLIC) and d["year"] in YEARS
+            and d["series_id"] == target_series and d["exam_kind"] == "official_exam"
+            and "河南" in d["regions"]
+        ]
+        papers = {d["year"]: d for d in matches}
+        require(len(papers) == len(matches), "同年同卷系有多份正式对照，须先核定版本")
+        if not all(year in papers for year in YEARS):
+            return None
+        selected_years = YEARS
+    else:
+        all_series = [
+            d for p, d in documents(root, subject)
+            if p.is_relative_to(root / PUBLIC)
+            and d["series_id"] == target_series and d["exam_kind"] == "official_exam"
+        ]
+        regional = [d for d in all_series if target_region in d["regions"]]
+        matches = regional or (all_series if series else [])
+        papers = {}
+        for d in matches:
+            require(d["year"] not in papers, "同年同卷系有多份正式对照，须先核定版本")
+            papers[d["year"]] = d
+        if not papers:
+            return None
+        selected_years = tuple(sorted(papers)[-2:])
     slots = {}
-    for year in YEARS:
+    for year in selected_years:
         d = papers[year]
         for q in d["questions"]:
             if not q.get("stem") or not q.get("version_sha256"):
@@ -52,16 +105,28 @@ def position_reference(root, subject):
                 "scope": "practice_text" if q.get("usable_for_practice") else "limited_position_evidence",
             }
     version = MAIN_VERSION if subject in MAIN_SUBJECTS else VERSION
-    reference = {"protocol": version, "subject": subject, "series": series, "slots": slots}
+    reference = {"protocol": version, "subject": subject, "series": target_series, "slots": slots}
+    if not is_henan_legacy_6:
+        reference["region"] = target_region
     if subject in {"chinese", "english"}:
-        reference["slots_by_basis_year"] = _language_slots(root, subject, slots)
-        reference["slots"] = reference["slots_by_basis_year"]["2026"]
+        mapped = _language_slots(root, subject, slots, series=target_series, years=selected_years)
+        if mapped:
+            reference["slots_by_basis_year"] = mapped
+            latest_basis = "2026" if "2026" in mapped else max(mapped, key=int)
+            reference["slots"] = mapped[latest_basis]
     return reference
 
 
-def _language_slots(root, subject, published_slots):
+def _language_slots(root, subject, published_slots, *, series="cn-new-gaokao-1", years=YEARS):
     """Track each reading, language-use and writing position within its section."""
-    blueprints = read_json(root / "data/language-blueprints.json")[subject]["years"]
+    from core.language_workflow import series_blueprint
+
+    bp_path = root / "data/language-blueprints.json"
+    if not bp_path.is_file():
+        return {}
+    blueprints, _, _ = series_blueprint(root, subject, series)
+    if not blueprints or not all(str(y) in blueprints for y in years):
+        return {}
     by_section = {year: {s["id"]: s for s in b["sections"]} for year, b in blueprints.items()}
     mapped = {}
     for basis, sections in by_section.items():
@@ -70,7 +135,7 @@ def _language_slots(root, subject, published_slots):
             for offset in range(len(target["scores"])):
                 number = target["first"] + offset
                 references = {}
-                for year in map(str, YEARS):
+                for year in map(str, years):
                     peer = by_section[year][section]
                     peer_offset = min(offset, len(peer["scores"]) - 1)
                     original = peer["first"] + peer_offset
@@ -86,7 +151,10 @@ def _language_slots(root, subject, published_slots):
 
 
 def language_edition(reference, basis_year):
-    edition = reference["slots_by_basis_year"].get(str(basis_year))
+    by_basis = reference.get("slots_by_basis_year")
+    if by_basis is None:
+        return {**reference, "basis_year": basis_year}
+    edition = by_basis.get(str(basis_year))
     require(edition is not None, "语英蓝图与真题题位对照不符")
     return {**reference, "slots": edition, "basis_year": basis_year}
 
@@ -94,15 +162,26 @@ def language_edition(reference, basis_year):
 def bound_reference(context, candidate):
     reference = context.get("quality_benchmarks")
     require(reference and candidate.get("provenance", {}).get("quality_reference_sha256") == fingerprint(reference),
-            "候选缺2025、2026同题位真题画像绑定，请先读取 authoring-context")
+            "候选缺同题位真题画像绑定，请先读取 authoring-context")
     if context["subject"] in {"chinese", "english"}:
         corpus = context.get("language_corpus", [])
         rehearsal = context.get("rehearsal_references", [])
-        require(len(corpus) == 4 and candidate.get("reference_scope") == "fulltext"
-                and candidate["provenance"].get("language_corpus_sha256") == fingerprint(corpus)
-                and len(rehearsal) == corpus[-1]["questions"]
-                and all(q.get("paper_id") == corpus[-1]["id"] and _text(q.get("stem")) for q in rehearsal),
-                "语英标准卷须绑定四套真实全文与 DNA")
+        is_henan_core1 = (
+            context.get("region", "河南") == "河南"
+            and (context.get("series") or reference.get("series") or "cn-new-gaokao-1") == "cn-new-gaokao-1"
+        )
+        if is_henan_core1:
+            require(len(corpus) == 4 and candidate.get("reference_scope") == "fulltext"
+                    and candidate["provenance"].get("language_corpus_sha256") == fingerprint(corpus)
+                    and len(rehearsal) == corpus[-1]["questions"]
+                    and all(q.get("paper_id") == corpus[-1]["id"] and _text(q.get("stem")) for q in rehearsal),
+                    "语英标准卷须绑定四套真实全文与 DNA")
+        else:
+            require(len(corpus) >= 1 and candidate.get("reference_scope") == "fulltext"
+                    and candidate["provenance"].get("language_corpus_sha256") == fingerprint(corpus)
+                    and len(rehearsal) == corpus[-1]["questions"]
+                    and all(q.get("paper_id") == corpus[-1]["id"] and _text(q.get("stem")) for q in rehearsal),
+                    "语英标准卷须绑定目标卷系真实全文与 DNA")
     return reference
 
 
@@ -231,13 +310,14 @@ def evaluate(reference, paper, version, pdf_sha, document, *, review=None, prior
         depth = row["depth"]
         steps = depth.get("reasoning_steps", [])
         concepts = depth.get("linked_concepts", [])
-        minimum = 2 if n in DEEP_SLOTS.get(reference["subject"], ()) else 1
+        minimum = 2 if n in deep_slots(reference["subject"], paper, reference=reference) else 1
         if not all(isinstance(values, list) and len(values) >= minimum
                    and all(_text(value) for value in values)
                    and len(set(values)) == len(values) for values in (steps, concepts)):
             reject("depth", "缺少同题位要求的不同信息处理步骤及相互联结的概念")
         if current_edition and subject not in {"chinese","english"}:
-            for issue in figure_issues(q, row):
+            mat = (paper.get("materials") or {}).get(q.get("material"))
+            for issue in figure_issues(q, row, material=mat):
                 reject("figure", issue)
             if subject == "math" and (issue := notation_issues(item_text(q, options=True))):
                 reject("language", issue)
