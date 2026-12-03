@@ -188,7 +188,8 @@ def render(paper, output, answers=None, *, listening=None):
             styled=styled.replace(f"&lt;{token}&gt;",f"<{replacement}>").replace(f"&lt;/{token}&gt;",f"</{replacement}>")
         if practice and not english:
             styled=writable_brackets(styled)
-            styled=re.sub(r"_{3,}", lambda m: '<nobr><font name="Courier" size="14">' +
+            if not paper.get("archive_practice"):
+                styled=re.sub(r"_{3,}", lambda m: '<nobr><font name="Courier" size="14">' +
                           m[0].ljust(24,"_") + '</font></nobr>', styled)
         if english:
             if practice:
@@ -198,6 +199,10 @@ def render(paper, output, answers=None, *, listening=None):
             styled="".join(fragment if fragment.startswith("<") else re.sub(
                 r"[\x20-\x7e]+",lambda m:f'<font name="{roman}">{m[0]}</font>',fragment)
                 for fragment in re.split(r"(<[^>]+>)",styled))
+        if practice and paper.get("archive_practice"):
+            from mathgen.cjk_layout import plain_markup
+            styled = re.sub(r"_{3,}", lambda m: plain_markup(m[0], blank_cm=3.5), styled)
+        if english:
             if re.search(r"[\u3400-\u9fff]",line):
                 return ExamParagraph(styled,cloze_cjk_style if cloze else cjk_styles[kind])
         return paragraph_type(styled,cloze_style if cloze else styles[kind])
@@ -282,20 +287,21 @@ def render(paper, output, answers=None, *, listening=None):
                 if not (english and q["section"] == "cloze" and q.get("options")):
                     flush_cloze()
             material_lead = []
-            if q["section"] not in seen_sections:
+            heading_id = q.get("archive_section", q["section"])
+            if heading_id not in seen_sections:
                 keep_lead = (not answers and q["section"]!="listening"
                              and (q.get("material") not in seen_materials and q.get("material")
                                   or q["kind"]=="writing"))
-                put(sections[q["section"]]["title"],"h2",material_lead if keep_lead else flow)
+                put(sections[heading_id]["title"],"h2",material_lead if keep_lead else flow)
                 if not answers and english and (q["section"].startswith("reading") or q["section"]=="gap_match"):
                     text=("阅读下列短文，从每题所给的四个选项中选出最佳选项。" if q["section"].startswith("reading") else
                           "阅读下面短文，从短文后的选项中选出可以填入空白处的最佳选项。选项中有两项为多余选项。")
                     put(text,target=material_lead if keep_lead else flow)
-                seen_sections.add(q["section"])
+                seen_sections.add(heading_id)
             n=q["number"]
             if answers:
                 response=answers[n]
-                put(f'{n}.（{q["points"]:g}分）',"h3")
+                put(f'{n}.（{q["points"]:g}分）' + q.get("source_badge", ""),"h3")
                 key=response["answer"]
                 put("答案："+("；".join(key) if isinstance(key,list) else str(key)))
                 put(response["reasoning"])
@@ -336,6 +342,10 @@ def render(paper, output, answers=None, *, listening=None):
                     put(f"{key}. {line}")
                 seen_materials.add(name)
             block.extend(material_lead)
+            if q["kind"] in ("grammar_gap","gap_match") and q.get("source_badge"):
+                flow.extend(block)
+                put(f'{n}. {q["source_badge"]} ____________________')
+                continue
             if q["kind"]=="grammar_gap":
                 if practice:
                     put(f'{n}. ____________________', "text", gap_lines)
@@ -374,12 +384,12 @@ def render(paper, output, answers=None, *, listening=None):
             if english and q["kind"] in ("gap_match","single_choice") and (
                     q["section"]=="cloze" or (q["kind"]=="gap_match" and re.match(r"选择能填入短文第",main[0]))):
                 main=[""]
-            if q.get("options") and (not english or practice and 1 <= n <= 35):
+            if q.get("options") and (not english or practice and (q.get("source_badge") or 1 <= n <= 35)):
                 main[-1] = choice_prompt(main[-1], english)
             score="" if english and q["kind"]!="writing" else f'（{q["points"]:g}分）'
             body_text="\n".join(main)
             prefix=f'{n}.{score}'+(" " if english and not score and body_text else "")
-            put(prefix+body_text, "h3" if q.get("options") else "text",block)
+            put(prefix+q.get("source_badge", "")+body_text, "h3" if q.get("options") else "text",block)
             for figure in q.get("archive_figures",[]):
                 block.append(Image(str(figure),width=340,height=145,kind="proportional"))
                 md.append(f"![题图]({figure.relative_to(output.parent).as_posix()})")

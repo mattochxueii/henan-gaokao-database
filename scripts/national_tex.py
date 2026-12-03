@@ -6,6 +6,11 @@ from gaokao import require
 
 KINDS = {
     "单选题": "single_choice",
+    "选择题": "single_choice",
+    "选考题：填空题": "fill_in", "选做题：填空题": "fill_in", "附加题：填空题": "fill_in",
+    "附加题：选择题": "single_choice", "附加题：解答题": "constructed_response",
+    "附加题": "constructed_response", "选做题：解答题": "optional_response",
+    "选做题": "optional_response", "选考题": "optional_response",
     "多选题": "multiple_choice",
     "填空题": "fill_in",
     "解答题": "constructed_response",
@@ -21,7 +26,7 @@ MACROS = {
     r"\bs": r"\boldsymbol",
 }
 ASSET = re.compile(
-    r"\\(?:bitmapfigure|texfigure|solutionfigure|includegraphics)(?:\[[^\]]*\])?\{([^{}]+)\}"
+    r"\\(?:bitmapfigure|choicetexfigure|texfigure|solutionfigure|includegraphics)(?:\[[^\]]*\])?\{([^{}]+)\}"
 )
 
 
@@ -137,7 +142,7 @@ def parse(text):
         require(sections and sections[-1] in KINDS, "未知题型章节")
         kind = KINDS[sections[-1]]
         options = {}
-        choice = re.search(r"\\choices(?![A-Za-z])", raw)
+        choice = re.search(r"\\choices(?![A-Za-z])(?:\[[^\]]*\])?", raw)
         if choice:
             at = choice.end()
             for letter in "ABCD":

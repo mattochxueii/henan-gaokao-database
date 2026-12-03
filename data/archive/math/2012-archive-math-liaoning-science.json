@@ -1,0 +1,1156 @@
+{
+  "id": "2012-archive-math-liaoning-science",
+  "subject": "math",
+  "title": "2012年辽宁卷（理）",
+  "year": 2012,
+  "exam_kind": "official_exam",
+  "series_id": "cn-liaoning",
+  "regions": [
+    "辽宁"
+  ],
+  "track": "science",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2012/liaoning_science.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2012/liaoning_science.tex",
+    "git_blob_sha": "a58f68c67b4f38fe1813ddbba1c1f194497261a4",
+    "sha256": "dcc737aac305b1a64d3e4afb512bea638ea3fdba38da81fdcdfcf9a6bdfe7d5a",
+    "title": "2012年辽宁卷（理）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2012/2012%E8%BE%BD%E5%AE%81%E7%90%86.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2012/2012辽宁理.pdf",
+      "git_blob_sha": "001b47d91b276ccb7253e577a5a0697a2b1317ce",
+      "sha256": "be57e7f95acdf18800e36aeb00b90f8534a476e2c072e5fa41014e5a36cb91f3",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "已知全集 \\(U = \\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}\\)，集合 \\(A = \\{0, 1, 3, 5, 8\\}\\)，集合 \\(B = \\{2, 4, 5, 6, 8\\}\\)，则 \\((\\complement_U A) \\cap (\\complement_U B) =\\)（\\quad）",
+      "options": {
+        "A": "\\(\\{5,8\\}\\)",
+        "B": "\\(\\{7,9\\}\\)",
+        "C": "\\(\\{0,1,3\\}\\)",
+        "D": "\\(\\{2,4,6\\}\\)"
+      },
+      "answer": "B",
+      "explanation": "在全集 \\(U\\) 中，\\(\\complement_U A\\) 是去掉 \\(A\\) 中元素后剩下的集合，\\(\\complement_U B\\) 是去掉 \\(B\\) 中元素后剩下的集合. 因此交集中的元素既不属于 \\(A\\)，也不属于 \\(B\\). 由 \\(A\\cup B=\\{0,1,2,3,4,5,6,8\\}\\)，全集 \\(U\\) 中未出现在这个并集里的元素只有 \\(7,9\\)，故\n\\[\n(\\complement_U A)\\cap(\\complement_U B)=\\{7,9\\}\n\\]\n故选 B.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 25
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "4952ccc504d8a6ddcd635f9982bc4903667a52117ce09f212fe8493b4f173234",
+      "version_sha256": "cd271e42e0627b692f123f836379b12b3714095338f45afb6adbc69a7542f6a0"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "复数 \\(\\frac{2 - i}{2 + i} =\\)（\\quad）",
+      "options": {
+        "A": "\\(\\frac{3}{5} - \\frac{4}{5}i\\)",
+        "B": "\\(\\frac{3}{5} + \\frac{4}{5}i\\)",
+        "C": "\\(1 - \\frac{4}{5}i\\)",
+        "D": "\\(1 + \\frac{3}{5}i\\)"
+      },
+      "answer": "A",
+      "explanation": "分子、分母同乘分母的共轭复数 \\(2-i\\)，得\n\\[\n\\frac{2-i}{2+i}=\\frac{(2-i)^2}{(2+i)(2-i)}=\\frac{4-4i-1}{4+1}=\\frac35-\\frac45i\n\\]\n故选 A.",
+      "position": {
+        "start": 27,
+        "end": 35,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 37,
+            "end": 39
+          },
+          {
+            "kind": "solution",
+            "start": 41,
+            "end": 47
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "a70b0bb0a8309bf861e026ce0ebc24990e1399e2a2bd1614b14670ee1a3d51cb",
+      "version_sha256": "628c4b22a661f6f3fd2e896a5a347f8054a9ad363af0063404a77e027e5a25c9"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "已知两个非零向量 \\(\\boldsymbol{a}\\)，\\(\\boldsymbol{b}\\) 满足 \\(|\\boldsymbol{a} + \\boldsymbol{b}| = |\\boldsymbol{a} - \\boldsymbol{b}|\\). 则下面结论正确的是（\\quad）",
+      "options": {
+        "A": "\\(\\boldsymbol{a} \\parallel \\boldsymbol{b}\\)",
+        "B": "\\(\\boldsymbol{a} \\perp \\boldsymbol{b}\\)",
+        "C": "\\(|\\boldsymbol{a}| = |\\boldsymbol{b}|\\)",
+        "D": "\\(\\boldsymbol{a} + \\boldsymbol{b} = \\boldsymbol{a} - \\boldsymbol{b}\\)"
+      },
+      "answer": "B",
+      "explanation": "两边平方并利用向量数量积，得\n\\[\n|\\boldsymbol{a}+\\boldsymbol{b}|^2=|\\boldsymbol{a}|^2+2\\boldsymbol{a}\\cdot\\boldsymbol{b}+|\\boldsymbol{b}|^2\n\\]\n\\[\n|\\boldsymbol{a}-\\boldsymbol{b}|^2=|\\boldsymbol{a}|^2-2\\boldsymbol{a}\\cdot\\boldsymbol{b}+|\\boldsymbol{b}|^2\n\\]\n由两式相等可得 \\(4\\boldsymbol{a}\\cdot\\boldsymbol{b}=0\\)，所以 \\(\\boldsymbol{a}\\cdot\\boldsymbol{b}=0\\). 由于两个向量均非零，这等价于 \\(\\boldsymbol{a}\\perp\\boldsymbol{b}\\). 故选 B.",
+      "position": {
+        "start": 49,
+        "end": 57,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 59,
+            "end": 61
+          },
+          {
+            "kind": "solution",
+            "start": 63,
+            "end": 72
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "a48184d920c3c18726311811921843fe39b331ad14e40a3b7d71d3efae0d3d89",
+      "version_sha256": "2f2dbead598454632218465c081f99ab20ecc9f93f2369761eb4e2714688f6a3"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "已知命题 \\(p: \\forall x_1\\)，\\(x_2 \\in \\mathbb{R}\\)，\\((f(x_2) - f(x_1))(x_2 - x_1) \\geqslant 0\\)，则 \\(\\neg p\\) 是（\\quad）",
+      "options": {
+        "A": "\\(\\exists x_{1}, x_{2} \\in \\mathbb{R}, (f(x_{2}) - f(x_{1}))(x_{2} - x_{1}) \\leqslant 0\\)",
+        "B": "\\(\\forall x_{1}\\)，\\(x_{2} \\in \\mathbb{R}\\)，\\(\\ (f(x_{2}) - f(x_{1}))(x_{2} - x_{1}) \\leqslant 0\\)",
+        "C": "\\(\\exists x_{1}\\)，\\(x_{2} \\in \\mathbb{R}\\)，\\(\\ (f(x_{2}) - f(x_{1}))(x_{2} - x_{1}) < 0\\)",
+        "D": "\\(\\forall x_{1}\\)，\\(x_{2} \\in \\mathbb{R}\\)，\\(\\ (f(x_{2}) - f(x_{1}))(x_{2} - x_{1}) < 0\\)"
+      },
+      "answer": "C",
+      "explanation": "全称命题的否定要把“对任意”改为“存在”，并把不等式 \\(\\geqslant 0\\) 否定为 \\(<0\\). 因此\n\\(\\neg p:\\ \\exists x_1\\)，\\(x_2\\in\\mathbb{R}\\)，\\((f(x_2)-f(x_1))(x_2-x_1)<0\\).\n故选 C.",
+      "position": {
+        "start": 74,
+        "end": 82,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 84,
+            "end": 86
+          },
+          {
+            "kind": "solution",
+            "start": 88,
+            "end": 92
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "9d57ae4947a34cbc4bcc1db0a83d466f864f0cfd9161b63d65de89fa5a2139a1",
+      "version_sha256": "093bbdfa7e251413bd95d1a6baea27ca501a7ae265ce0df7257f45e746dc9a40"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "一排\\(9\\) 个座位坐了\\(3\\) 个三口之家，若每家人坐在一起，则不同的坐法种数（\\quad）",
+      "options": {
+        "A": "\\(3 \\times 3!\\)",
+        "B": "\\(3 \\times (3!)^{3}\\)",
+        "C": "\\((3!)^{4}\\)",
+        "D": "\\(9! \\)"
+      },
+      "answer": "C",
+      "explanation": "把每个家庭的三个人看成一个整体，三个家庭整体在一排座位上的排列数为 \\(3!\\). 每个家庭内部的三个人还可以各自排列 \\(3!\\) 种，三个家庭内部共有 \\((3!)^3\\) 种排法. 因此总数为\n\\[\n3!\\cdot(3!)^3=(3!)^4\n\\]\n故选 C.",
+      "position": {
+        "start": 94,
+        "end": 102,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 104,
+            "end": 106
+          },
+          {
+            "kind": "solution",
+            "start": 108,
+            "end": 114
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "7acf1175df08851204ad1378290e4d990eaa186bc86596071e98bb4aaa485f9e",
+      "version_sha256": "83294dabd190b29640e4b6506557232d9cd45b804bfd47265338337a3b0d61cd"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "在等差数列 \\(\\{a_{n}\\}\\) 中，已知 \\(a_{4} + a_{8} = 16\\)，则该数列前 \\(11\\) 项和 \\(S_{11} =\\)（\\quad）",
+      "options": {
+        "A": "58",
+        "B": "88",
+        "C": "143",
+        "D": "176"
+      },
+      "answer": "B",
+      "explanation": "等差数列中，等距两项之和等于中间项的两倍，所以\n\\[\na_4+a_8=2a_6=16\n\\]\n从而 \\(a_6=8\\). 前 \\(11\\) 项关于第 \\(6\\) 项对称，故\n\\[\nS_{11}=11a_6=11\\times8=88\n\\]\n故选 B.",
+      "position": {
+        "start": 116,
+        "end": 124,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 126,
+            "end": 128
+          },
+          {
+            "kind": "solution",
+            "start": 130,
+            "end": 140
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "2b8eb9a83bb13717e701b8dad1a29348cdff2130991ab434f202f4415b791c25",
+      "version_sha256": "fecdb058b4de5fcb4e01c78d2d390d83623bb46c865ffafc43b7e3d9af4a08c9"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "已知 \\(\\sin \\alpha - \\cos \\alpha = \\sqrt{2}\\)，\\(\\alpha \\in (0, \\pi)\\)，则 \\(\\tan \\alpha =\\)（\\quad）",
+      "options": {
+        "A": "\\(-1\\)",
+        "B": "\\(-\\frac{\\sqrt{2}}{2}\\)",
+        "C": "\\(\\frac{\\sqrt{2}}{2}\\)",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "将已知等式平方，得\n\\[\n\\sin^2\\alpha+\\cos^2\\alpha-2\\sin\\alpha\\cos\\alpha=2\n\\]\n所以 \\(\\sin\\alpha\\cos\\alpha=-\\dfrac12\\)，即 \\(\\sin 2\\alpha=-1\\). 由于 \\(\\alpha\\in(0,\\pi)\\)，故 \\(2\\alpha\\in(0,2\\pi)\\)，从而 \\(2\\alpha=\\dfrac{3\\pi}{2}\\)，即 \\(\\alpha=\\dfrac{3\\pi}{4}\\). 因此\n\\[\n\\tan\\alpha=-1\n\\]\n故选 A.",
+      "position": {
+        "start": 142,
+        "end": 150,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 152,
+            "end": 154
+          },
+          {
+            "kind": "solution",
+            "start": 156,
+            "end": 166
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "b0b7f5357981647b5bc9e1478d71b7b4e4193fedd41eb89dc5803e801c73b3b3",
+      "version_sha256": "960f01a0349a8d1c22af4f7208e1ee8fe2e1f5a9b9763c2aa3076746395110fc"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "设变量 \\(x\\)，\\(y\\) 满足 \\(\\begin{cases}\nx - y \\leqslant 10,\\\\\n0 \\leqslant x + y \\leqslant 20,\\\\\n0 \\leqslant y \\leqslant 15,\n\\end{cases}\\) 则 \\(2x + 3y\\) 的最大值为（\\quad）",
+      "options": {
+        "A": "20",
+        "B": "35",
+        "C": "45",
+        "D": "55"
+      },
+      "answer": "D",
+      "explanation": "令 \\(u=x+y\\)，则目标式为\n\\[\n2x+3y=2(x+y)+y=2u+y\n\\]\n由约束条件 \\(u\\leqslant20\\)，\\(y\\leqslant15\\)，有\n\\[\n2x+3y=2u+y\\leqslant2\\times20+15=55\n\\]\n取 \\(u=20\\)，\\(y=15\\)，即 \\(x=5\\) 时，\\(x-y=-10\\leqslant10\\)，其余约束也满足，且目标值为 \\(55\\). 故最大值为 \\(55\\)，选 D.",
+      "position": {
+        "start": 168,
+        "end": 180,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 182,
+            "end": 184
+          },
+          {
+            "kind": "solution",
+            "start": 186,
+            "end": 196
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q008",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "ff2ef085b2d95cc6ac0858182cbc25131b436e0c175d7183ef79594e44d88421",
+      "version_sha256": "ec60c2e96ccee5142e095dacca985f12308103cea9ec7f54e40222d47e44643f"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "single_choice",
+      "stem": "执行如图所示的程序框图，则输出的 \\(S\\) 值是（\\quad）\n\n图1",
+      "options": {
+        "A": "\\(-1\\)",
+        "B": "\\( \\frac{3}{2} \\)",
+        "C": "\\( \\frac{2}{3} \\)",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "初始时 \\(S=4\\)，\\(i=1\\). 循环中只要 \\(i<9\\) 就执行\n\\(S\\leftarrow\\frac{2}{2-S}\\)，\\(i\\leftarrow i+1\\).\n连续计算得到\n\\[\n4\\longmapsto-1\\longmapsto\\frac23\\longmapsto\\frac32\\longmapsto4\n\\]\n这四步构成一个循环. 由于从 \\(i=1\\) 到 \\(i=8\\) 共执行 \\(8\\) 次，恰好完成两个循环，随后 \\(i=9\\) 不满足 \\(i<9\\)，输出 \\(S=4\\). 故选 D.",
+      "position": {
+        "start": 198,
+        "end": 208,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 210,
+            "end": 212
+          },
+          {
+            "kind": "solution",
+            "start": 214,
+            "end": 222
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/liaoning_science/q9_fig1.png",
+          "git_blob_sha": "837702974cb3ce34d24f6dc9580ed272eb8874e0",
+          "png_sha256": "4adf191ffbf103904c5fe7d29807cc13871d641e126c5f31917e4efda9a81d9f"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/4adf191ffbf103904c5fe7d29807cc13871d641e126c5f31917e4efda9a81d9f.png",
+          "sha256": "4adf191ffbf103904c5fe7d29807cc13871d641e126c5f31917e4efda9a81d9f",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-liaoning-science:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "程序框图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "a8edeb56a54b1d64e6bfbd42552714590d9790dc290a0106e4b38c273a8acd93",
+      "version_sha256": "435ebfeba0667c4e2f21e33fd6b0c39ff5d527900918cd348e1355cf5017bfca"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "single_choice",
+      "stem": "在长为 \\(12 \\mathrm{~cm}\\) 的线段 \\(AB\\) 上任取一点 \\(C\\). 现作一矩形，邻边长分别等于线段 \\(AC\\)，\\(CB\\) 的长，则该矩形面积小于 \\(32 \\mathrm{~cm}^{2}\\) 的概率为（\\quad）",
+      "options": {
+        "A": "\\(\\frac{1}{6}\\)",
+        "B": "\\( \\frac{1}{3} \\)",
+        "C": "\\( \\frac{2}{3} \\)",
+        "D": "\\( \\frac{4}{5} \\)"
+      },
+      "answer": "C",
+      "explanation": "设 \\(AC=x\\)，则 \\(CB=12-x\\)，且 \\(0\\leqslant x\\leqslant12\\). 矩形面积为\n\\[\nS=x(12-x)\n\\]\n条件 \\(S<32\\) 等价于\n\\[\nx(12-x)<32\\iff x^2-12x+32>0\\iff (x-4)(x-8)>0\n\\]\n所以 \\(x\\in[0,4)\\cup(8,12]\\)，其长度为 \\(8\\). 由于点在线段上均匀选取，所求概率为\n\\[\n\\frac{8}{12}=\\frac23\n\\]\n故选 C.",
+      "position": {
+        "start": 224,
+        "end": 232,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 234,
+            "end": 236
+          },
+          {
+            "kind": "solution",
+            "start": 238,
+            "end": 252
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "4bb27bc0ae7f49c053f997043419bfd9cafcfc66004c1c8beb3ae99c6b6e4930",
+      "version_sha256": "c17cf8397b70c9b3a2f79077b08bbf5298a10c061de84d16f7ab0d8b15412272"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "single_choice",
+      "stem": "设函数 \\(f(x)\\)（\\(x \\in \\mathbb{R}\\)）满足 \\(f(-x) = f(x)\\)，\\(f(x) = f(2 - x)\\)，且当 \\(x \\in [0,1]\\) 时，\\(f(x) = x^3\\). 又函数 \\(g(x) = |x\\cos(\\pi x)|\\)，则函数 \\(h(x) = g(x) - f(x)\\) 在 \\(\\left[-\\frac{1}{2}, \\frac{3}{2}\\right]\\) 上的零点个数为（\\quad）",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "7",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "由 \\(f(-x)=f(x)\\) 可知 \\(f\\) 为偶函数. 把 \\(f(x)=f(2-x)\\) 中的 \\(x\\) 换成 \\(-x\\)，得 \\(f(2+x)=f(-x)=f(x)\\)，所以 \\(f\\) 以 \\(2\\) 为周期. 于是\n\\[\nf(x)=\n\\begin{cases}\n(-x)^3,&-\\dfrac12\\leqslant x\\leqslant0,\\\\\nx^3,&0\\leqslant x\\leqslant1,\\\\\n(2-x)^3,&1\\leqslant x\\leqslant\\dfrac32.\n\\end{cases}\n\\]\n在 \\(\\left[-\\dfrac12,0\\right)\\) 上令 \\(t=-x\\)，则方程 \\(g(x)=f(x)\\) 化为 \\(\\cos(\\pi t)=t^2\\). 左边严格递减，右边严格递增，且两端符号相反，故有且只有一个根；端点 \\(x=0\\) 也是一个根.\n\n在 \\([0,\\frac12]\\) 上，除 \\(x=0\\) 外方程为 \\(\\cos(\\pi x)=x^2\\). 当 \\(x\\) 从 \\(0\\) 增至 \\(\\frac12\\) 时，左边严格递减且从 \\(1\\) 变为 \\(0\\)，右边严格递增且从 \\(0\\) 变为 \\(\\frac14\\)，所以该区间内除 \\(x=0\\) 外恰有一个根. 在 \\([\\frac12,1]\\) 上，方程为 \\(-\\cos(\\pi x)=x^2\\). 令 \\(F(x)=-\\cos(\\pi x)-x^2\\)，则 \\(F(\\frac12)<0\\)，\\(F(\\frac34)=\\frac{\\sqrt2}{2}-\\frac9{16}>0\\)，\\(F(1)=0\\)，且 \\(F''(x)=\\pi^2\\cos(\\pi x)-2<0\\). 因此 \\(F\\) 严格凹，在该区间至多有两个零点；结合介值定理，恰有一个内部零点和端点零点 \\(x=1\\).\n\n在 \\([1,\\frac32]\\) 上，方程为 \\(-x\\cos(\\pi x)=(2-x)^3\\). 令 \\(G(x)=-x\\cos(\\pi x)-(2-x)^3\\)，则 \\(G(1)=0\\)，\\(G(\\frac54)=\\frac{5\\sqrt2}{8}-\\frac{27}{64}>0\\)，\\(G(\\frac32)<0\\)，并且 \\(G''(x)=2\\pi\\sin(\\pi x)+\\pi^2x\\cos(\\pi x)-6(2-x)<0\\). 因此严格凹函数 \\(G\\) 在 \\((1,\\frac32)\\) 内恰有一个零点，另有端点零点 \\(x=1\\). 合并各段并去掉重复计数的端点 \\(0,1\\)，零点总数为 \\(6\\). 故选 B.",
+      "position": {
+        "start": 254,
+        "end": 262,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 264,
+            "end": 266
+          },
+          {
+            "kind": "solution",
+            "start": 268,
+            "end": 283
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q011",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "947ffd67d98fddf6c7b34f974746193f579ad5fac43a0cc2b31feefc7615e9c8",
+      "version_sha256": "b45f0c128930531d7c3ec5f1c8fef0bc226a9847418c83240bad1e0556ccfdcb"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "single_choice",
+      "stem": "若 \\(x \\in [0, +\\infty)\\)，则下列不等式恒成立的是（\\quad）",
+      "options": {
+        "A": "\\( e^{x}\\leqslant1+x+x^{2} \\)",
+        "B": "\\(\\frac{1}{\\sqrt{1 + x}}\\leqslant 1 - \\frac{1}{2} x + \\frac{1}{4} x^2\\)",
+        "C": "\\(\\cos x \\geqslant 1 - \\frac{1}{2} x^2\\)",
+        "D": "\\(\\ln (1 + x) \\geqslant x - \\frac{1}{8} x^2\\)"
+      },
+      "answer": "C",
+      "explanation": "令 \\(\\phi(x)=\\cos x-1+\\dfrac{x^2}{2}\\). 因为 \\(\\phi'(x)=x-\\sin x\\)，而 \\(x-\\sin x\\) 的导数为 \\(1-\\cos x\\geqslant0\\)，且 \\(x-\\sin x=0\\)（当 \\(x=0\\) 时），所以 \\(x-\\sin x\\geqslant0\\). 于是 \\(\\phi'(x)\\geqslant0\\)，再由 \\(\\phi(0)=0\\)，得 \\(\\phi(x)\\geqslant0\\)，即 \\(\\cos x\\geqslant1-\\dfrac{x^2}{2}\\) 对所有 \\(x\\geqslant0\\) 恒成立.\n\n其余选项均可由反例排除. 取 \\(x=2\\)，由指数函数的级数展开，\\(e^2>1+2+2+\\dfrac43+\\dfrac23=7\\)，故 A 不恒成立. 取 \\(x=\\dfrac14\\)，则 \\(\\dfrac1{\\sqrt{1+x}}=\\dfrac2{\\sqrt5}\\)，而\n\\[\n\\left(\\frac2{\\sqrt5}\\right)^2=\\frac45>\\frac{3249}{4096}=\\left(\\frac{57}{64}\\right)^2\n\\]\n所以 \\(\\dfrac2{\\sqrt5}>\\dfrac{57}{64}=1-\\dfrac18+\\dfrac1{64}\\)，故 B 不恒成立. 取 \\(x=1\\)，由\n\\[\ne^{\\frac{3}{4}}>1+\\frac34+\\frac{(\\frac{3}{4})^2}{2}+\\frac{(\\frac{3}{4})^3}{6}>2\n\\]\n得 \\(\\ln2<\\dfrac34<\\dfrac78\\)，故 D 不恒成立. 因此选 C.",
+      "position": {
+        "start": 285,
+        "end": 293,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 295,
+            "end": 297
+          },
+          {
+            "kind": "solution",
+            "start": 299,
+            "end": 311
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "2b8c5a54e964d883f081de6966f88f351899bd5c60842762e88d5241a7abd195",
+      "version_sha256": "844e3e42ed636b463f017df9fdbecdafbf9344c56f1f9efa53f534a0e866775a"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "一个几何体的三视图如图所示，则该几何体的表面积为________.\n\n图1",
+      "options": {},
+      "answer": "\\(38\\)",
+      "explanation": "由三视图可知，该几何体是在长为 \\(4\\)、宽为 \\(3\\)、高为 \\(1\\) 的长方体中沿高方向挖去一个半径为 \\(1\\) 的圆柱. 长方体表面积为\n\\[\n2(4\\times3+4\\times1+3\\times1)=38\n\\]\n挖去圆柱后，长方体内原有的两个圆形截面被去掉，面积减少 \\(2\\pi\\)；同时增加圆柱内壁面积 \\(2\\pi\\times1\\times1=2\\pi\\)，两者抵消. 因此几何体表面积仍为 \\(38\\).",
+      "position": {
+        "start": 315,
+        "end": 319,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 321,
+            "end": 323
+          },
+          {
+            "kind": "solution",
+            "start": 325,
+            "end": 331
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/liaoning_science/q13_fig1.png",
+          "git_blob_sha": "433683ff372aed9f73e876a8b60be8a4afc4b0ec",
+          "png_sha256": "b2fdd3b3fcd6f8699edc35b7dcd4a1f3bc734b0582154ada08fcc3f0f51a0091"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/b2fdd3b3fcd6f8699edc35b7dcd4a1f3bc734b0582154ada08fcc3f0f51a0091.png",
+          "sha256": "b2fdd3b3fcd6f8699edc35b7dcd4a1f3bc734b0582154ada08fcc3f0f51a0091",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-liaoning-science:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "三视图",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "6f9fe7cc6162e3679ff7aad37994471b670d445ce121d3ade386a7fe3f32dd51",
+      "version_sha256": "e3bdbb108ce178098267419c9507e04b8f4e811628bc8a47191bffb41746c032"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "已知等比数列 \\( \\{a_{n}\\} \\) 为递增数列，且 \\(a_{5}^{2}=a_{10}\\)，\\(2(a_{n}+a_{n+2})=5a_{n+1}\\)，则数列 \\( \\{a_{n}\\} \\) 的通项公式 \\( a_{n}= \\)________.",
+      "options": {},
+      "answer": "\\(a_{n}=2^{n}\\)",
+      "explanation": "设等比数列的公比为 \\(q\\). 由题设\n\\[\n2(a_n+a_{n+2})=5a_{n+1}\n\\]\n得 \\(2q^2-5q+2=0\\)，所以 \\(q=2\\) 或 \\(q=\\dfrac12\\).\n\n由 \\(a_5^2=a_{10}=a_5q^5\\) 可知 \\(a_5\\neq0\\)，从而 \\(a_5=q^5>0\\). 若 \\(q=\\dfrac12\\)，则 \\(a_6=a_5q<a_5\\)，与数列递增矛盾，故 \\(q=2\\). 于是\n\\[\na_5=q^5=32=2^5\n\\]\n因此\n\\[\na_n=a_5q^{n-5}=2^5\\cdot2^{n-5}=2^n\n\\]",
+      "position": {
+        "start": 333,
+        "end": 335,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 337,
+            "end": 339
+          },
+          {
+            "kind": "solution",
+            "start": 341,
+            "end": 356
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "1e2daa3bcbe733eb714435bcd868972e3058bf53a24cdb7a7074acae1ae85efb",
+      "version_sha256": "30e0c8a3e6d5cddabd55ec4857c4cecea1d0b47a2666ca10a481d326a79b3a9e"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "fill_in",
+      "stem": "已知 \\(P\\)，\\(Q\\) 为抛物线 \\(x^{2} = 2y\\) 上两点，点 \\(P\\)，\\(Q\\) 的横坐标分别为 4，\\(-2\\)，过 \\(P\\)，\\(Q\\) 分别作抛物线的切线. 两切线交于 \\(A\\)，则点 \\(A\\) 的纵坐标为________.",
+      "options": {},
+      "answer": "\\(-4\\)",
+      "explanation": "抛物线方程为 \\(y=\\dfrac{x^2}{2}\\). 在横坐标为 \\(u\\) 的点处，切线斜率为 \\(u\\)，切线方程为 \\(y=ux-\\dfrac{u^2}{2}\\). 因此过 \\(P\\) 的切线为 \\(y=4x-8\\)，过 \\(Q\\) 的切线为 \\(y=-2x-2\\). 联立得 \\(x=1\\)，代回得 \\(y=-4\\). 所以点 \\(A\\) 的纵坐标为 \\(-4\\).",
+      "position": {
+        "start": 358,
+        "end": 360,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 362,
+            "end": 364
+          },
+          {
+            "kind": "solution",
+            "start": 366,
+            "end": 368
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "3a0c7444c827ccd647525952561e52bec84e6070aed3b024948f1894649583e8",
+      "version_sha256": "c76c0bbeefac940140c1279e57ded8f93c404e7561433d7e4cb97504f2eabd06"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "fill_in",
+      "stem": "已知正三棱锥 \\(P - ABC\\)，点 \\(P\\)，\\(A\\)，\\(B\\)，\\(C\\) 都在半径为 \\(\\sqrt{3}\\) 的球面上. 若 \\(PA\\)，\\(PB\\)，\\(PC\\) 两两互相垂直，则球心到截面 \\(ABC\\) 的距离为________.",
+      "options": {},
+      "answer": "\\(\\dfrac{\\sqrt{3}}{3}\\)",
+      "explanation": "设 \\(PA=PB=PC=l\\). 以 \\(P\\) 为原点，分别以 \\(PA\\)，\\(PB\\)，\\(PC\\) 所在直线为三个坐标轴，则可取\n\\(P=(0,0,0)\\)，\\(A=(l,0,0)\\)，\\(B=(0,l,0)\\)，\\(C=(0,0,l)\\).\n球心到四个顶点的距离相等，故球心为 \\(O=(\\frac l2,\\frac l2,\\frac l2)\\). 由球半径为 \\(\\sqrt3\\)，得 \\(\\frac{\\sqrt3}{2}l=\\sqrt3\\)，所以 \\(l=2\\). 平面 \\(ABC\\) 的方程为 \\(x+y+z=2\\)，于是\n\\[\nd(O,ABC)=\\frac{|1+1+1-2|}{\\sqrt3}=\\frac{\\sqrt3}{3}\n\\]",
+      "position": {
+        "start": 370,
+        "end": 372,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 374,
+            "end": 376
+          },
+          {
+            "kind": "solution",
+            "start": 378,
+            "end": 385
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a3a9bd2104b756210ebfe8b17b454e9033dd474e81a47fca0a348e44a9d258f2",
+      "version_sha256": "409b728ebde7573a42cae23380ba8ff730b57e5469ad891ef5139d3cbd1dad03"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 角 \\(A\\)，\\(B\\)，\\(C\\) 成等差数列.\n\n\n\n（1） 求 \\(\\cos B\\) 的值.\n\n（2） 若边 \\(a\\)，\\(b\\)，\\(c\\) 成等比数列，求 \\(\\sin A \\sin C\\) 的值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(A\\)，\\(B\\)，\\(C\\) 成等差数列，得 \\(A+C=2B\\). 又 \\(A+B+C=\\pi\\)，所以 \\(3B=\\pi\\)，即 \\(B=\\dfrac\\pi3\\)，从而\n\\[\n\\cos B=\\cos\\frac\\pi3=\\frac12\n\\]\n\n（子项） 由正弦定理，存在正数 \\(k\\)，使得 \\(a=k\\sin A\\)，\\(b=k\\sin B\\)，\\(c=k\\sin C\\). 因 \\(a\\)，\\(b\\)，\\(c\\) 成等比数列，故 \\(b^2=ac\\)，代入并约去 \\(k^2\\)，得\n\\[\n\\sin^2B=\\sin A\\sin C\n\\]\n由 \\(B=\\dfrac\\pi3\\)，所以\n\\[\n\\sin A\\sin C=\\sin^2\\frac\\pi3=\\frac34\n\\]",
+      "position": {
+        "start": 389,
+        "end": 396,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 398,
+            "end": 413
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q017",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形",
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "26e3db5a55fd6f123ed56e973fe476b49cfea3b8ba5f4d8b6b41bade6f21102d",
+      "version_sha256": "026889ecf4b3b4b13827bdd1326b97a8399cb801288b51a910c58276b43c9cce"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "如图，直三棱柱 \\(ABC - A'B'C'\\)，\\(\\angle BAC = 90^\\circ\\)，\\(AB = AC = \\lambda AA'\\)，点 \\(M\\)，\\(N\\) 分别为 \\(A'B\\) 和 \\(B'C'\\) 的中点.\n\n\n\n（1） 证明：\\(MN \\parallel\\) 平面 \\(A'ACC'\\).\n\n（2） 若二面角 \\(A' - MN - C\\) 为直二面角，求 \\(\\lambda\\) 的值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 取 \\(AA'=1\\)，建立直角坐标系，使\n\\(A=(0,0,0)\\)，\\(B=(\\lambda,0,0)\\)，\\(C=(0,\\lambda,0)\\)\n\\(A'=(0,0,1)\\)，\\(B'=(\\lambda,0,1)\\)，\\(C'=(0,\\lambda,1)\\).\n由中点公式\n\\(M=\\left(\\frac\\lambda2,0,\\frac12\\right)\\)，\\(N=\\left(\\frac\\lambda2,\\frac\\lambda2,1\\right)\\).\n平面 \\(A'ACC'\\) 的方程为 \\(x=0\\)，而\n\\[\n\\overrightarrow{MN}=\\left(0,\\frac\\lambda2,\\frac12\\right)\n\\]\n的方向向量平行于该平面，且直线 \\(MN\\) 不在该平面内，故 \\(MN\\parallel\\) 平面 \\(A'ACC'\\).\n\n（子项） 平面 \\(A'MN\\) 与平面 \\(CMN\\) 的公共直线为 \\(MN\\). 取与 \\(\\overrightarrow{MN}\\) 同方向的向量 \\(\\boldsymbol{u}=(0,\\lambda,1)\\)，并取\n\\(\\boldsymbol{v}_1=2\\overrightarrow{MA'}=(-\\lambda,0,1)\\)，\\(\\boldsymbol{v}_2=2\\overrightarrow{MC}=(-\\lambda,2\\lambda,-1)\\).\n两平面的法向量可分别取\n\\[\n\\boldsymbol{n}_1=\\boldsymbol{u}\\times\\boldsymbol{v}_1=\\lambda(1,-1,\\lambda)\n\\]\n\\[\n\\boldsymbol{n}_2=\\boldsymbol{u}\\times\\boldsymbol{v}_2=\\lambda(-3,-1,\\lambda)\n\\]\n二面角为直二面角等价于两法向量垂直，因此\n\\[\n\\boldsymbol{n}_1\\cdot\\boldsymbol{n}_2=\\lambda^2(\\lambda^2-2)=0\n\\]\n由 \\(\\lambda>0\\)，得 \\(\\lambda=\\sqrt2\\).",
+      "position": {
+        "start": 415,
+        "end": 424,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 426,
+            "end": 453
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/liaoning_science/q18_fig1.png",
+          "git_blob_sha": "5f235ab0fbfb8d2129e1b53db3184f1855688a1c",
+          "png_sha256": "2c43915cf1d0bb3af6465d86af9b396506d83163d4ff3cf7a2894b922ee441eb"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/2c43915cf1d0bb3af6465d86af9b396506d83163d4ff3cf7a2894b922ee441eb.png",
+          "sha256": "2c43915cf1d0bb3af6465d86af9b396506d83163d4ff3cf7a2894b922ee441eb",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-liaoning-science:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "3c349a0fd2fcf69ffc1a0bbded4057573819fd1a8b40d9090658a220309aafde",
+      "version_sha256": "7e94984b9f26c91cc571888611782c1ce468d230a36df891aa5c9a6477294ae0"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "电视传媒公司为了解某地区电视观众对某类体育节目的收视情况，随机抽取了 \\(100\\) 名观众进行调查. 下面是根据调查结果绘制的观众日均收看该体育节目时间的频率分布直方图：\n\n将日均收看该体育节目时间不低于 \\(40\\) 分钟的观众称为“体育迷”.\n\n\n\n（1） 根据已知条件完成下面的 \\(2 \\times 2\\) 列表，并据此资料你是否认为“体育迷”与性别有关？\n\n\n\\begin{tabular}{|c|c|c|c|}\n\\hline\n & 非体育迷 & 体育迷 & 合计 \\\\\n\\hline\n男 & & & \\\\\n\\hline\n女 & & \\(10\\) & \\(55\\) \\\\\n\\hline\n合计 & & & \\\\\n\\hline\n\\end{tabular}\n\n\n\n（2） 将上述调查所得到的频率视为概率. 现在从该地区大量电视观众中，采用随机抽样方法每次抽取一名观众. 抽取 \\(3\\) 次，记被抽取的 \\(3\\) 名观众中的“体育迷”人数为 \\(X\\). 若每次抽取的结果是相互独立的，求 \\(X\\) 的分布列，期望 \\(E(X)\\) 和方差 \\(D(X)\\).\n\n\n附：\\(\\chi^2 = \\dfrac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\\)，\\(P(\\chi^2 \\geqslant k)\\) 与 \\(k\\) 的对应关系为：\\(0.05 \\leftrightarrow 3.841\\)，\\(0.01 \\leftrightarrow 6.635\\).\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由频率分布直方图，各组频率等于组距乘以矩形高. 不低于 \\(40\\) 分钟的两组频率为 \\(0.20\\) 和 \\(0.05\\)，所以体育迷人数为\n\\[\n100(0.20+0.05)=25\n\\]\n女体育迷为 \\(10\\) 人，女观众共 \\(55\\) 人，故女非体育迷为 \\(45\\) 人；男观众为 \\(100-55=45\\) 人，男体育迷为 \\(25-10=15\\) 人，男非体育迷为 \\(30\\) 人. 列联表为\n\n\n\\begin{tabular}{|c|c|c|c|}\n\\hline\n & 非体育迷 & 体育迷 & 合计 \\\\\n\\hline\n男 & \\(30\\) & \\(15\\) & \\(45\\) \\\\\n\\hline\n女 & \\(45\\) & \\(10\\) & \\(55\\) \\\\\n\\hline\n合计 & \\(75\\) & \\(25\\) & \\(100\\) \\\\\n\\hline\n\\end{tabular}\n\n\n取 \\(a=30\\)，\\(b=15\\)，\\(c=45\\)，\\(d=10\\)，则\n\\[\n\\chi^2=\\frac{100(30\\times10-15\\times45)^2}{45\\times55\\times75\\times25}=\\frac{100}{33}\\approx3.03<3.841\n\\]\n在显著性水平 \\(0.05\\) 下，没有充分证据认为“体育迷”与性别有关.\n\n（子项） 体育迷的频率为 \\(\\dfrac{25}{100}=\\dfrac14\\)，且三次抽取相互独立，所以 \\(X\\sim B\\left(3,\\dfrac{1}{4}\\right)\\). 对 \\(k=0\\)，\\(1\\)，\\(2\\)，\\(3\\)，有\n\\[\nP(X=k)=\\mathrm C_3^k\\left(\\frac14\\right)^k\\left(\\frac34\\right)^{3-k}\n\\]\n因此分布列为\n\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\n\\(X\\) & \\(0\\) & \\(1\\) & \\(2\\) & \\(3\\) \\\\\n\\hline\n\\(P\\) & \\(\\dfrac{27}{64}\\) & \\(\\dfrac{27}{64}\\) & \\(\\dfrac{9}{64}\\) & \\(\\dfrac{1}{64}\\) \\\\\n\\hline\n\\end{tabular}\n\n二项分布的期望和方差分别为\n\\(E(X)=np=3\\times\\frac14=\\frac34\\)，\\(D(X)=np(1-p)=3\\times\\frac14\\times\\frac34=\\frac9{16}\\).",
+      "position": {
+        "start": 455,
+        "end": 483,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 485,
+            "end": 529
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/liaoning_science/q19_fig1.png",
+          "git_blob_sha": "bbd7676ca2c7463eda10692791b34eb6cf89458b",
+          "png_sha256": "30940e99302d5b2efb55e1a433c065934953495eea0cd0d52210c6e5444715a9"
+        }
+      ],
+      "requires_figure": true,
+      "raw_problem_latex": "电视传媒公司为了解某地区电视观众对某类体育节目的收视情况，随机抽取了 \\(100\\) 名观众进行调查. 下面是根据调查结果绘制的观众日均收看该体育节目时间的频率分布直方图：\n\n将日均收看该体育节目时间不低于 \\(40\\) 分钟的观众称为“体育迷”.\n\n\\begin{enumerate}\n\\item 根据已知条件完成下面的 \\(2 \\times 2\\) 列表，并据此资料你是否认为“体育迷”与性别有关？\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|}\n\\hline\n & 非体育迷 & 体育迷 & 合计 \\\\\n\\hline\n男 &  &  &  \\\\\n\\hline\n女 &  & \\(10\\) & \\(55\\) \\\\\n\\hline\n合计 &  &  &  \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\item 将上述调查所得到的频率视为概率. 现在从该地区大量电视观众中，采用随机抽样方法每次抽取一名观众. 抽取 \\(3\\) 次，记被抽取的 \\(3\\) 名观众中的“体育迷”人数为 \\(X\\). 若每次抽取的结果是相互独立的，求 \\(X\\) 的分布列，期望 \\(E(X)\\) 和方差 \\(D(X)\\).\n\\end{enumerate}\n\n附：\\(\\chi^2 = \\dfrac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\\)，\\(P(\\chi^2 \\geqslant k)\\) 与 \\(k\\) 的对应关系为：\\(0.05 \\leftrightarrow 3.841\\)，\\(0.01 \\leftrightarrow 6.635\\).\n\n\\texfigure{img_repaint/2012/liaoning_science/q19_fig1.tex}",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [
+        {
+          "path": "assets/30940e99302d5b2efb55e1a433c065934953495eea0cd0d52210c6e5444715a9.png",
+          "sha256": "30940e99302d5b2efb55e1a433c065934953495eea0cd0d52210c6e5444715a9",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-liaoning-science:q019",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "64d2f5e5e926153b3796a79f793ce930b8582104a2fe42dfd177b225bd512193",
+      "version_sha256": "37aab09065f6327f4e1c25b638cb5b4ee1e443e3aa60f41845cd6e8251d1ac9b"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "如图，椭圆 \\(C_{0}:\\frac{x^{2}}{a^{2}} + \\frac{y^{2}}{b^{2}} = 1\\)（\\(a > b > 0\\)，\\(\\ a\\)，\\(b\\) 为常数），动圆 \\(C_1: x^2 + y^2 = t_1^2\\)（\\(b < t_1 < a\\)）. 点 \\(A_{1}\\)，\\(A_{2}\\) 分别为 \\(C_0\\) 的左，右顶点，\\(C_1\\) 与 \\(C_0\\) 相交于 \\(A\\)，\\(B\\)，\\(C\\)，\\(D\\) 四点.\n\n\n\n（1） 求直线 \\(AA_{1}\\) 与直线 \\(A_{2}B\\) 交点 \\(M\\) 的轨迹方程.\n\n（2） 设动圆 \\(C_{2}: x^{2} + y^{2} = t_{2}^{2}\\) 与 \\(C_{0}\\) 相交于 \\(A'\\)，\\(B'\\)，\\(C'\\)，\\(D'\\) 四点，其中 \\(b < t_{2} < a\\)，\\(t_{1} \\neq t_{2}\\). 若矩形 \\(ABCD\\) 与矩形 \\(A'B'C'D'\\) 的面积相等，证明：\\(t_{1}^{2} + t_{2}^{2}\\) 为定值.\n\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设椭圆与圆在左上方的交点为 \\(A=(x,y)\\)，则 \\(-a<x<0\\)，\\(y>0\\)，且由对称性 \\(B=(x,-y)\\). 两顶点为 \\(A_1=(-a,0)\\)，\\(A_2=(a,0)\\).\n\n直线 \\(AA_1\\) 的方程为 \\(Y=\\dfrac{y}{x+a}(X+a)\\)，直线 \\(A_2B\\) 的方程为 \\(Y=\\dfrac{y}{a-x}(X-a)\\). 联立两式，得\n\\(X=\\frac{a^2}{x}\\)，\\(Y=\\frac{ay}{x}\\).\n于是\n\\[\n\\frac{X^2}{a^2}-\\frac{Y^2}{b^2}\n=\\frac{a^2}{x^2}-\\frac{a^2y^2}{b^2x^2}\n=\\frac{a^2}{x^2}\\left(1-\\frac{y^2}{b^2}\\right)\n\\]\n由 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)，有 \\(1-\\dfrac{y^2}{b^2}=\\dfrac{x^2}{a^2}\\)，故\n\\[\n\\frac{X^2}{a^2}-\\frac{Y^2}{b^2}=1\n\\]\n又 \\(x<0\\)，\\(y>0\\)，所以 \\(X<-a\\)，\\(Y<0\\). 轨迹为双曲线 \\(\\dfrac{X^2}{a^2}-\\dfrac{Y^2}{b^2}=1\\) 的左下支.\n\n（子项） 设第一动圆与椭圆的交点为 \\((\\pm u_1,\\pm v_1)\\)，第二动圆与椭圆的交点为 \\((\\pm u_2,\\pm v_2)\\)，其中 \\(u_i\\)，\\(v_i>0\\). 则矩形面积分别为 \\(4u_1v_1\\) 和 \\(4u_2v_2\\). 由\n\\(\\frac{u_i^2}{a^2}+\\frac{v_i^2}{b^2}=1\\)，\\(u_i^2+v_i^2=t_i^2\\)\n解得\n\\(u_i^2=\\frac{a^2(t_i^2-b^2)}{a^2-b^2}\\)，\\(v_i^2=\\frac{b^2(a^2-t_i^2)}{a^2-b^2}\\).\n面积相等且各量为正，故平方后有\n\\[\n(t_1^2-b^2)(a^2-t_1^2)=(t_2^2-b^2)(a^2-t_2^2)\n\\]\n展开并移项，得\n\\[\n(t_1^2-t_2^2)(a^2+b^2-t_1^2-t_2^2)=0\n\\]\n由 \\(t_1\\ne t_2\\)，可知 \\(t_1^2\\ne t_2^2\\)，所以\n\\[\nt_1^2+t_2^2=a^2+b^2\n\\]\n为定值.",
+      "position": {
+        "start": 531,
+        "end": 541,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 543,
+            "end": 578
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/liaoning_science/q20_fig1.png",
+          "git_blob_sha": "237aea2f8e4baa290b5f6ca70883d0bac5abb24b",
+          "png_sha256": "0ac0ac9ad8a34195d3be0f0291ed7ef4485f638ee7c05865c779e7d99cbb799d"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/0ac0ac9ad8a34195d3be0f0291ed7ef4485f638ee7c05865c779e7d99cbb799d.png",
+          "sha256": "0ac0ac9ad8a34195d3be0f0291ed7ef4485f638ee7c05865c779e7d99cbb799d",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-liaoning-science:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "757a0f402ffbf8443bc5091d19c375eca7e82b89a55046421ce4693d0ca48479",
+      "version_sha256": "e7e1b8678ac1164e580616999ed78d27be928cb55727a15efcebd7ae7436be0a"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "设 \\(f(x) = \\ln (x + 1) + \\sqrt{x + 1} + ax + b\\)（\\(a\\)，\\(b \\in \\mathbb{R}\\)，\\(a\\)，\\(b\\) 为常数），曲线 \\(y = f(x)\\) 与直线 \\(y = \\frac{3}{2} x\\) 在 \\((0,0)\\) 点相切.\n\n\n\n（1） 求 \\(a\\)，\\(b\\) 的值.\n\n（2） 证明：当 \\(0 < x < 2\\) 时，\\(f(x) < \\frac{9x}{x + 6}\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 因为曲线经过 \\((0,0)\\)，所以 \\(f(0)=1+b=0\\)，得 \\(b=-1\\). 又\n\\[\nf'(x)=\\frac1{x+1}+\\frac1{2\\sqrt{x+1}}+a\n\\]\n而在 \\((0,0)\\) 处相切意味着 \\(f'(0)=\\dfrac32\\)，故\n\\[\n1+\\frac12+a=\\frac32\n\\]\n从而 \\(a=0\\).\n\n（子项） 由上问，\\(f(x)=\\ln(1+x)+\\sqrt{1+x}-1\\). 先证明对 \\(u>1\\)，有\n\\[\n\\ln u<\\frac{u-u^{-1}}2\n\\]\n事实上，令 \\(\\phi(u)=\\dfrac{u-u^{-1}}2-\\ln u\\)，则\n\\[\n\\phi'(u)=\\frac{(u-1)^2}{2u^2}>0\n\\]\n且 \\(\\phi(1)=0\\)，所以不等式成立. 取 \\(u=1+x\\)，得\n\\[\n\\ln(1+x)<\\frac{x(x+2)}{2(x+1)}\n\\]\n令 \\(t=\\sqrt{1+x}\\)，则 \\(1<t<\\sqrt3\\)，并且\n\\[\n\\frac{x(x+2)}{2(x+1)}+\\sqrt{1+x}-1\n=x\\left(\\frac{x+2}{2(x+1)}+\\frac1{t+1}\\right)\n\\]\n下面证明\n\\[\n\\frac{x+2}{2(x+1)}+\\frac1{t+1}<\\frac9{x+6}\n\\]\n将其化为关于 \\(t\\) 的不等式，右边减去左边后通分，分母 \\(2t^2(t+1)(t^2+5)>0\\)，分子为\n\\[\n18t^2(t+1)-(t^2+1)(t+1)(t^2+5)-2t^2(t^2+5)\n=(t-1)(-t^4-4t^3+8t^2+10t+5)\n\\]\n因为 \\(1<t<\\sqrt3<2\\)，有 \\(-t^4>-3t^2\\)，\\(-4t^3>-12t\\)，所以\n\\[\n-t^4-4t^3+8t^2+10t+5>5t^2-2t+5>0\n\\]\n故该分子为正，从而上述不等式成立. 于是\n\\[\nf(x)<\\frac{x(x+2)}{2(x+1)}+\\sqrt{1+x}-1<\\frac{9x}{x+6}\n\\]\n证毕.",
+      "position": {
+        "start": 580,
+        "end": 587,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 589,
+            "end": 636
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "70fb30ca1fff2dcdea634f152a92f3c56eea0e86b5d1813b197ad66de499b057",
+      "version_sha256": "a90ba7eb1696c3c5a19cd22cd5e75b248169895cd8f9b2c5486c71b42f2e44bb"
+    },
+    {
+      "number": 22,
+      "original_number": "22",
+      "kind": "optional_response",
+      "stem": "如图，\\(\\odot O\\) 和 \\(\\odot O'\\) 相交于 \\(A\\)，\\(B\\) 两点，过 \\(A\\) 作两圆的切线分别交两圆于 \\(C\\)，\\(D\\) 两点，连接 \\(DB\\) 并延长交 \\(\\odot O\\) 于点 \\(E\\). 证明：\n\n\n\n（1） \\(AC \\cdot BD = AD \\cdot AB\\).\n\n（2） \\(AC = AE\\).\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(AC\\) 是圆 \\(\\odot O'\\) 在 \\(A\\) 处的切线，利用弦切角定理得\n\\[\n\\angle CAB=\\angle ADB\n\\]\n由 \\(AD\\) 是圆 \\(\\odot O\\) 在 \\(A\\) 处的切线，得\n\\[\n\\angle ACB=\\angle DAB\n\\]\n所以 \\(\\triangle CAB\\sim\\triangle ADB\\)，从而\n\\[\n\\frac{AC}{AD}=\\frac{AB}{BD}\n\\]\n即 \\(AC\\cdot BD=AD\\cdot AB\\).\n\n（子项） 由上面的相似三角形，得 \\(\\angle CBA=\\angle ABD\\). 又因为 \\(B\\)，\\(D\\)，\\(E\\) 三点共线，故\n\\[\n\\angle ABE=180^\\circ-\\angle ABD=180^\\circ-\\angle CBA\n\\]\n四点 \\(A\\)，\\(B\\)，\\(C\\)，\\(E\\) 共圆，所以圆内接四边形的对角互补，得\n\\[\n\\angle CEA=180^\\circ-\\angle CBA=\\angle ABE\n\\]\n在同一圆中，\\(\\angle ABE\\) 与 \\(\\angle ACE\\) 同弦 \\(AE\\)，故 \\(\\angle ABE=\\angle ACE\\). 于是\n\\[\n\\angle CEA=\\angle ACE\n\\]\n所以 \\(\\triangle ACE\\) 为等腰三角形，得 \\(AC=AE\\).",
+      "position": {
+        "start": 640,
+        "end": 649,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 651,
+            "end": 680
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "几何证明选讲",
+      "image_sources": [
+        {
+          "path": "img/2012/liaoning_science/q22_fig1.png",
+          "git_blob_sha": "94ed27f93d63542fd44e0d0c92e7c70747f4d260",
+          "png_sha256": "32484665033a624c39c82869a52e40b04ab02b776a5e739366be8744f1541318"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/32484665033a624c39c82869a52e40b04ab02b776a5e739366be8744f1541318.png",
+          "sha256": "32484665033a624c39c82869a52e40b04ab02b776a5e739366be8744f1541318",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-liaoning-science:q022",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "difficulty_band": "advanced",
+      "content_fingerprint": "26c04e2645489d480c37b8c124d66ae07f2038d48d20097a590c62192f1ee49a",
+      "version_sha256": "56efb3a93f9735de2f17862f7d6ed9f206f1a97aaa824cb527c2a3b1d0bd4a9f"
+    },
+    {
+      "number": 23,
+      "original_number": "23",
+      "kind": "optional_response",
+      "stem": "在直角坐标系 \\(xOy\\) 中，圆 \\(C_1: x^2 + y^2 = 4\\)，圆 \\(C_2: (x - 2)^2 + y^2 = 4\\).\n\n\n\n（1） 在以 \\(O\\) 为极点，\\(x\\) 轴非负半轴为极轴的极坐标系中，分别写出圆 \\(C_{1}\\)，\\(C_{2}\\) 的极坐标方程，并求出圆 \\(C_{1}\\)，\\(C_{2}\\) 的交点坐标（用极坐标表示）.\n\n（2） 求圆 \\(C_{1}\\) 与 \\(C_{2}\\) 的公共弦的参数方程.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(x=\\rho\\cos\\theta\\)，\\(y=\\rho\\sin\\theta\\)，圆 \\(C_1\\) 的方程化为 \\(\\rho^2=4\\)，即 \\(\\rho=2\\). 圆 \\(C_2\\) 的方程化为\n\\[\n\\rho^2-4\\rho\\cos\\theta+4=4\n\\]\n所以 \\(\\rho=4\\cos\\theta\\). 交点同时满足两式，故 \\(2=4\\cos\\theta\\)，从而 \\(\\theta=\\dfrac\\pi3\\) 或 \\(\\dfrac{5\\pi}3\\)，交点的极坐标为\n\\(\\left(2,\\frac\\pi3\\right)\\)，\\(\\left(2,\\frac{5\\pi}3\\right)\\).\n\n（子项） 两圆方程相减，得\n\\[\n\\left(x-2\\right)^2+y^2-(x^2+y^2)=0\\Longrightarrow x=1\n\\]\n代入 \\(C_1\\) 得 \\(1+y^2=4\\)，所以 \\(-\\sqrt3\\leqslant y\\leqslant\\sqrt3\\). 令 \\(y=t\\)，公共弦的参数方程为\n\\[\n\\begin{cases}\nx=1,\\\\\ny=t,\n\\end{cases}\n\\qquad -\\sqrt{3}\\leqslant t\\leqslant\\sqrt{3}\n\\]",
+      "position": {
+        "start": 682,
+        "end": 689,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 691,
+            "end": 712
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "极坐标与参数方程（选修4-4）",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q023",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "difficulty_band": "advanced",
+      "content_fingerprint": "cebe7ff67584df55ca17be9c816d4e7fdebe74ffd974c5c1b6809bd127d68bab",
+      "version_sha256": "bf918447b680b178d2173acbe89d10ba2af846799af3741ad1845d338462f78a"
+    },
+    {
+      "number": 24,
+      "original_number": "24",
+      "kind": "optional_response",
+      "stem": "已知 \\(f(x) = |ax + 1|\\)（\\(a \\in \\mathbb{R}\\)），不等式 \\(f(x) \\leqslant 3\\) 的解集为 \\(\\{x \\mid -2 \\leqslant x \\leqslant 1\\}\\).\n\n\n\n（1） 求 \\(a\\) 的值.\n\n（2） 若 \\(\\left|f(x)-2f\\left(\\frac{x}{2}\\right)\\right|\\leqslant k\\) 恒成立，求 \\(k\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 不等式 \\(|ax+1|\\leqslant3\\) 的解集中心为 \\(-\\dfrac1a\\)，半长为 \\(\\dfrac3{|a|}\\). 题设区间的中心和半长分别为\n\\(\\frac{-2+1}{2}=-\\frac12\\)，\\(\\frac{1-(-2)}2=\\frac32\\).\n所以 \\(-\\dfrac1a=-\\dfrac12\\)，从而 \\(a=2\\)；此时半长 \\(\\dfrac3{|a|}=\\dfrac32\\) 也相符.\n\n（子项） 由 \\(a=2\\)，有\n\\(f(x)=|2x+1|\\)，\\(f\\left(\\frac x2\\right)=|x+1|\\).\n利用绝对值不等式 \\(\\bigl||u|-|v|\\bigr|\\leqslant|u-v|\\)，取 \\(u=2x+1\\)，\\(v=2x+2\\)，得\n\\[\n\\left|f(x)-2f\\left(\\frac x2\\right)\\right|\n=\\bigl||2x+1|-2|x+1|\\bigr|\n=\\bigl||2x+1|-|2x+2|\\bigr|\\leqslant1\n\\]\n当 \\(x=0\\) 时，左端等于 \\(|1-2|=1\\)，故最大值为 \\(1\\). 因此恒成立的充要条件为\n\\[\nk\\geqslant1\n\\]",
+      "position": {
+        "start": 714,
+        "end": 721,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 723,
+            "end": 741
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "不等式选讲（旧卷选考）",
+      "asset_refs": [],
+      "id": "2012-archive-math-liaoning-science:q024",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "difficulty_band": "advanced",
+      "content_fingerprint": "bf2e21b1edf78f052df90a05b4cbd0cb1dc813828533e0ca189f27a8986234bd",
+      "version_sha256": "9ed381cd49317ab9e7edf3c768b51777722874697567ea9943b641b7d4ce490e"
+    }
+  ],
+  "question_count": 24,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "abed6b39480b31ec782af0da07514971d0731168c110061933a83690a7b123a6"
+}

@@ -1,4 +1,6 @@
 """Compare practice layout receipts with stroked paths in the actual student PDF."""
+import re
+
 from pypdf import PdfReader, Transformation
 from reportlab.lib.units import cm
 
@@ -87,6 +89,40 @@ def required_spaces(subject, q, number):
     return []
 
 
+def archive_fields(subject, questions, pages):
+    # Map each extracted character to its actual text baseline in reading order.
+    chars, locations, rules = [], [], []
+    for index, page in enumerate(pages):
+        def collect(text, cmatrix, tmatrix, font, size):
+            at = Transformation(tuple(tmatrix)).transform(Transformation(tuple(cmatrix))).apply_on((0, 0))
+            for char in text:
+                if not char.isspace():
+                    chars.append(char)
+                    locations.append((index, -at[1]))
+        page.extract_text(visitor_text=collect)
+        rules.extend((index, -y, right-left) for left, right, y in horizontal_segments(page))
+    compact = "".join(chars)
+    offset, starts = 0, []
+    for q in questions:
+        badge = "".join(q["source_badge"].split())
+        at = compact.find(badge, offset)
+        if at < 0:
+            yield q["number"], "archive_badge", "原卷出处未按顺序印入学生卷"
+            return
+        starts.append(at)
+        offset = at + len(badge)
+    for q, start, stop in zip(questions, starts, [*starts[1:], len(compact)]):
+        if q["kind"] in ("single_choice", "multiple_choice") and not re.search("[（(][)）]", compact[start:stop]):
+            yield q["number"], "practice_choice", "选择题缺作答括号"
+        if q["kind"] in ("fill_in", "grammar_gap", "recitation", "gap_match"):
+            floor = (5 if subject == "math" else 3.5) * cm
+            end = locations[stop] if stop < len(locations) else (len(pages), 0)
+            count = sum(locations[start] <= (i, y) < end and floor - 1 <= w < 400 for i, y, w in rules)
+            required = max(1, len(re.findall(r"_{3,}", q["stem"])))
+            if count < required:
+                yield q["number"], "practice_fill", "填空题缺足够物理宽度的作答横线"
+
+
 def findings(subject, paper, pdf):
     meta = pdf.with_suffix(".layout.json")
     if not meta.is_file():
@@ -97,6 +133,8 @@ def findings(subject, paper, pdf):
         yield 1,"practice_layout","作答区记录与学生卷版本不符"
         return
     pages = PdfReader(pdf).pages
+    if paper.get("archive_practice") and paper.get("check_source_fields"):
+        yield from archive_fields(subject, paper["questions"], pages)
     from core.release_checks import CARD
     text = ["".join((page.extract_text() or "").split()) for page in pages]
     if CARD.search("".join(text)):

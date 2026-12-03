@@ -335,12 +335,34 @@ def query(root, subject, *, year=None, region=None, topic=None, limit=10,
     return [unique[k] for k in sorted(unique)][:limit]
 
 
-def rebuild(root, output):
+def rebuild(root, output, *, include_archive=True):
     """Materialize a disposable relational index without mutating the source archive."""
-    from core.paper_intake import research as plaintext_research
-    from national_db import available as math_available, rows as math_archive
+    import os
     require(not output.exists(), "索引路径已存在")
     output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as tmp:
+        built = Path(tmp) / "index.sqlite"
+        report = _build_index(root, built, include_archive)
+        try:
+            os.link(built, output)
+        except FileExistsError:
+            raise ValueError("索引路径已存在") from None
+        except OSError:
+            # Volumes without hard links still support exclusive creation.
+            with output.open("xb") as dest:
+                try:
+                    with built.open("rb") as src:
+                        shutil.copyfileobj(src, dest)
+                except OSError:
+                    dest.close()
+                    output.unlink()
+                    raise
+    return report
+
+
+def _build_index(root, output, include_archive):
+    from core.paper_intake import research as plaintext_research
+    from national_db import available as math_available, rows as math_archive
     selective = all_selective_rows(root)
     languages = []
     for subject in ("chinese", "english"):
@@ -354,14 +376,26 @@ def rebuild(root, output):
     math_ready = math_available(root)
     math = [x for x in math_archive(root) if x["subject"] == "math"] if math_ready else []
     source_data = catalog(root)
+    from core.syllabus_tagging import metadata
+    from core.paper_intake import PAPER_SUBJECTS
+    plain = []
+    for subject in PAPER_SUBJECTS:
+        plain.extend(plaintext_research(root, subject, limit=None, include_incomplete=True, exam_kind=None,
+                                        include_archive=include_archive, with_metadata=True))
     schema = """
 CREATE TABLE subject(id TEXT PRIMARY KEY,label TEXT NOT NULL);
 CREATE TABLE entity(kind TEXT, id TEXT, payload TEXT NOT NULL, PRIMARY KEY(kind,id));
 CREATE TABLE exam_use(subject TEXT REFERENCES subject(id), year INTEGER, region TEXT,
     series_id TEXT, paper_id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(subject,year,region,paper_id));
 CREATE TABLE question(id TEXT, master_id TEXT, paper_id TEXT, subject TEXT REFERENCES subject(id),
-    year INTEGER, number INTEGER, version TEXT NOT NULL, state TEXT, payload TEXT NOT NULL, PRIMARY KEY(id,version));
+    year INTEGER, number INTEGER, version TEXT NOT NULL, state TEXT, payload TEXT NOT NULL,
+    archive_tier TEXT NOT NULL, primary_topic TEXT, syllabus_status TEXT, content_fingerprint TEXT, PRIMARY KEY(id,version));
 CREATE TABLE answer(question_id TEXT, version TEXT, payload TEXT NOT NULL, PRIMARY KEY(question_id,version),
+    FOREIGN KEY(question_id,version) REFERENCES question(id,version));
+CREATE INDEX question_topic ON question(subject,primary_topic,syllabus_status,year);
+CREATE INDEX question_syllabus ON question(subject,syllabus_status);
+CREATE INDEX question_fingerprint ON question(content_fingerprint);
+CREATE TABLE question_tag(tag TEXT, question_id TEXT, version TEXT, PRIMARY KEY(tag,question_id,version),
     FOREIGN KEY(question_id,version) REFERENCES question(id,version));
 CREATE INDEX question_subject_year ON question(subject,year,paper_id,number);
 """
@@ -419,14 +453,25 @@ CREATE INDEX question_subject_year ON question(subject,year,paper_id,number);
                 if row["subject"] == "math":
                     db.execute("INSERT OR IGNORE INTO exam_use VALUES (?,?,?,?,?,?)",
                                ("math", row["year"], row["region_id"], math_series.get(row["paper_id"]), row["paper_id"], dumps(row)))
-        all_questions = [*math, *selective, *languages]
-        for q in {(q.get("occurrence_id", q["id"]), q["version_sha256"]): q for q in all_questions}.values():
+        by_version = {}
+        for row in [*math, *selective, *languages, *plain]:
+            key = row.get("occurrence_id", row["id"]), row["version_sha256"]
+            by_version.setdefault(key, {}).update(row)
+        for q in by_version.values():
             identity = q.get("occurrence_id", q["id"])
             version = q["version_sha256"]
-            status = grade(q) if q["subject"] == "math" else q["review_status"]
-            db.execute("INSERT INTO question VALUES (?,?,?,?,?,?,?,?,?)",
+            if not q.get("content_fingerprint"):
+                derived = (metadata(q["subject"], q) if q.get("stem") else
+                           {"primary_topic": q.get("topic"), "syllabus_status": None,
+                            "content_fingerprint": None, "knowledge_tags": []})
+                q = {**q, **derived}
+            status = grade(q) if q["subject"] == "math" else q.get("review_status", "practice_readable" if q.get("usable_for_practice") else "quarantined")
+            db.execute("INSERT INTO question VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (identity, q.get("question_id", q["id"]), q["paper_id"], q["subject"], q["year"], q["number"],
-                        version, status, dumps({k: v for k, v in q.items() if k != "answer"})))
+                        version, status, dumps({k: v for k, v in q.items() if k != "answer"}),
+                        q.get("archive_tier","core"), q["primary_topic"], q["syllabus_status"], q["content_fingerprint"]))
+            db.executemany("INSERT INTO question_tag VALUES (?,?,?)",
+                           [(tag, identity, version) for tag in q["knowledge_tags"]])
             if q.get("answer") is not None:
                 db.execute("INSERT INTO answer VALUES (?,?,?)", (identity, version, dumps(q["answer"])))
             for key, kind in (("national_analysis", "Analysis"), ("calibration", "Verification"), ("verification", "Verification")):
@@ -437,6 +482,7 @@ CREATE INDEX question_subject_year ON question(subject,year,paper_id,number);
         humanities_count = sum(1 for q in selective if q["subject"] in HUMANITIES)
         report = {"subjects": len(SUBJECTS), "math": len(math), "science": science_count,
                   "humanities": humanities_count, "selective": len(selective), "languages": len(languages),
+                  "archive_questions": sum(q.get("archive_tier") == "archive" for q in plain),
                   "math_archive_available": math_ready,
                   "math_version_binding": fingerprint(sorted((q["occurrence_id"], q["version_sha256"]) for q in math))
                                          if math_ready else None,

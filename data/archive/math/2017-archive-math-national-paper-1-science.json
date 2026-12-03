@@ -1,0 +1,1118 @@
+{
+  "id": "2017-archive-math-national-paper-1-science",
+  "subject": "math",
+  "title": "2017年全国I卷（理）",
+  "year": 2017,
+  "exam_kind": "official_exam",
+  "series_id": "cn-national-1",
+  "regions": [
+    "河南",
+    "河北",
+    "山西",
+    "江西",
+    "湖北",
+    "湖南",
+    "广东",
+    "安徽",
+    "福建"
+  ],
+  "track": "science",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_1_science.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2017/national_paper_1_science.tex",
+    "git_blob_sha": "309c117ef2b071c6e7d599daf8381b21ed4afa4e",
+    "sha256": "ead39ddddc705c5d583d4cea49ba21518b5e4f905b5b60ab43e8002426f9913c",
+    "title": "2017年全国I卷（理）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2017/2017%E5%85%A8%E5%9B%BD1%E7%90%86%28%E6%B2%B3%E5%8D%97%2C%E6%B2%B3%E5%8C%97%2C%E5%B1%B1%E8%A5%BF%2C%E6%B1%9F%E8%A5%BF%2C%E6%B9%96%E5%8C%97%2C%E6%B9%96%E5%8D%97%2C%E5%B9%BF%E4%B8%9C%2C%E5%AE%89%E5%BE%BD%2C%E7%A6%8F%E5%BB%BA%29.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2017/2017全国1理(河南,河北,山西,江西,湖北,湖南,广东,安徽,福建).pdf",
+      "git_blob_sha": "768183b3cb34fb510037bf58e7ae607b72712dce",
+      "sha256": "04a13644b335a2cf367208eff954b76af12e998bd47f21fd0da2e7a8334afa23",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "已知集合 \\(A=\\{x\\mid x<1\\}\\)，\\(B=\\{x\\mid 3^x<1\\}\\)，则（\\quad）",
+      "options": {
+        "A": "\\(A\\cap B=\\{x\\mid x<0\\}\\)",
+        "B": "\\(A\\cup B=\\mathbb{R}\\)",
+        "C": "\\(A\\cup B=\\{x\\mid x>1\\}\\)",
+        "D": "\\(A\\cap B=\\varnothing\\)"
+      },
+      "answer": "A",
+      "explanation": "由 \\(3^x<1=3^0\\)，且底数 \\(3>1\\)，得 \\(x<0\\)，所以 \\(B=\\{x\\mid x<0\\}\\). 于是 \\(A\\cap B=\\{x\\mid x<0\\}\\)，故选 A.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 21
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "d9951ccef45e55660795883fc288b8379a8dea950244158e756995245dc8da40",
+      "version_sha256": "11a70264c31e8aad5d77d85ca5efaddf976c68ea318ad126bd93572585c71f74"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "如图，正方形 \\(ABCD\\) 内的图形来自中国古代的太极图. 正方形内切圆中的黑色部分和白色部分关于正方形的中心成中心对称. 在正方形内随机取一点，则此点取自黑色部分的概率是（\\quad）\n\n图1",
+      "options": {
+        "A": "\\(\\dfrac14\\)",
+        "B": "\\(\\dfrac{\\pi}{8}\\)",
+        "C": "\\(\\dfrac12\\)",
+        "D": "\\(\\dfrac{\\pi}{4}\\)"
+      },
+      "answer": "B",
+      "explanation": "设正方形内切圆的半径为 \\(r\\)，则正方形边长为 \\(2r\\). 由黑色部分和白色部分关于正方形的中心成中心对称，黑色部分的面积等于内切圆面积的一半，即 \\(\\dfrac12\\pi r^2\\). 因此在正方形内随机取一点取自黑色部分的概率为\n\\[\n\\frac{\\dfrac12\\pi r^2}{(2r)^2}=\\frac{\\pi}{8}\n\\]\n故选 B.",
+      "position": {
+        "start": 23,
+        "end": 33,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 35,
+            "end": 37
+          },
+          {
+            "kind": "solution",
+            "start": 39,
+            "end": 45
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2017/national_paper_1_science/q2_fig1.png",
+          "git_blob_sha": "bd6c0e29340376d416fa7ea796d37230cbb9e7a6",
+          "png_sha256": "a7c7781b7be7a1e8c91356392b248babf189f26dc31be1ad3c4fc2de6315f5a4"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/a7c7781b7be7a1e8c91356392b248babf189f26dc31be1ad3c4fc2de6315f5a4.png",
+          "sha256": "a7c7781b7be7a1e8c91356392b248babf189f26dc31be1ad3c4fc2de6315f5a4",
+          "caption": "图1"
+        }
+      ],
+      "id": "2017-archive-math-national-paper-1-science:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "a82e373b702852c227db08c67c30fa31e97c670ceac8147cf109dfe0247f8470",
+      "version_sha256": "1360f7840d05c19c088354ec1e592db55394e2e3d7be5467e944ea2e05461563"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "设有下面四个命题：\n\n\n\n（子项） \\(p_1\\)：若复数 \\(z\\) 满足 \\(\\dfrac1z\\in\\mathbb{R}\\)，则 \\(z\\in\\mathbb{R}\\)；\n\n（子项） \\(p_2\\)：若复数 \\(z\\) 满足 \\(z^2\\in\\mathbb{R}\\)，则 \\(z\\in\\mathbb{R}\\)；\n\n（子项） \\(p_3\\)：若复数 \\(z_1\\)，\\(z_2\\) 满足 \\(z_1z_2\\in\\mathbb{R}\\)，则 \\(z_1=\\overline{z_2}\\)；\n\n（子项） \\(p_4\\)：若复数 \\(z\\in\\mathbb{R}\\)，则 \\(\\overline z\\in\\mathbb{R}\\).\n\n\n其中的真命题为（\\quad）",
+      "options": {
+        "A": "\\(p_1\\)，\\(p_3\\)",
+        "B": "\\(p_1\\)，\\(p_4\\)",
+        "C": "\\(p_2\\)，\\(p_3\\)",
+        "D": "\\(p_2\\)，\\(p_4\\)"
+      },
+      "answer": "B",
+      "explanation": "对 \\(p_1\\)，由 \\(\\dfrac1z\\in\\mathbb{R}\\) 可知 \\(z\\ne0\\)，且 \\(z\\) 是非零实数的倒数，所以 \\(z\\in\\mathbb{R}\\)，\\(p_1\\) 为真.\n\n对 \\(p_2\\)，取 \\(z=i\\)，则 \\(z^2=-1\\in\\mathbb{R}\\)，但 \\(z\\notin\\mathbb{R}\\)，所以 \\(p_2\\) 为假.\n\n对 \\(p_3\\)，取 \\(z_1=1\\)，\\(z_2=2\\)，则 \\(z_1z_2=2\\in\\mathbb{R}\\)，但 \\(z_1\\ne\\overline{z_2}\\)，所以 \\(p_3\\) 为假.\n\n对 \\(p_4\\)，若 \\(z\\in\\mathbb{R}\\)，则 \\(\\overline z=z\\in\\mathbb{R}\\)，所以 \\(p_4\\) 为真. 因此真命题为 \\(p_1\\)，\\(p_4\\)，故选 B.",
+      "position": {
+        "start": 47,
+        "end": 64,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 66,
+            "end": 68
+          },
+          {
+            "kind": "solution",
+            "start": 70,
+            "end": 78
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "设有下面四个命题：\n\n\\begin{circlelist}\n\\item \\(p_1\\)：若复数 \\(z\\) 满足 \\(\\dfrac1z\\in\\R\\)，则 \\(z\\in\\R\\)；\n\\item \\(p_2\\)：若复数 \\(z\\) 满足 \\(z^2\\in\\R\\)，则 \\(z\\in\\R\\)；\n\\item \\(p_3\\)：若复数 \\(z_1\\)，\\(z_2\\) 满足 \\(z_1z_2\\in\\R\\)，则 \\(z_1=\\overline{z_2}\\)；\n\\item \\(p_4\\)：若复数 \\(z\\in\\R\\)，则 \\(\\overline z\\in\\R\\).\n\\end{circlelist}\n\n其中的真命题为（\\quad）\n\n\\choices\n    {\\(p_1\\)，\\(p_3\\)}\n    {\\(p_1\\)，\\(p_4\\)}\n    {\\(p_2\\)，\\(p_3\\)}\n    {\\(p_2\\)，\\(p_4\\)}",
+      "incomplete_text": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q003",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "11c65770356acf5272dbe372e3ca1593ded0582210cc2c7991a6d38e34a66565",
+      "version_sha256": "51a596e1b59d2e1fc44465803b4798150325f1c44a62797f0b2869e7154f4669"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 若 \\(a_4+a_5=24\\)，\\(S_6=48\\)，则 \\(\\{a_n\\}\\) 的公差为（\\quad）",
+      "options": {
+        "A": "\\(1\\)",
+        "B": "\\(2\\)",
+        "C": "\\(4\\)",
+        "D": "\\(8\\)"
+      },
+      "answer": "C",
+      "explanation": "设等差数列首项为 \\(a_1\\)，公差为 \\(d\\). 由 \\(a_4+a_5=24\\)，得\n\\[\n2a_1+7d=24\n\\]\n又由 \\(S_6=\\dfrac{6}{2}(2a_1+5d)=48\\)，得 \\(2a_1+5d=16\\). 两式相减得 \\(2d=8\\)，所以 \\(d=4\\)，故选 C.",
+      "position": {
+        "start": 80,
+        "end": 88,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 90,
+            "end": 92
+          },
+          {
+            "kind": "solution",
+            "start": 94,
+            "end": 100
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "ec4ecf6eff470d70f03e5e5998a98282c0b36e50c08962826a0575e495216939",
+      "version_sha256": "920d8566931d955db80e6a41fced72069055f56c5b91e68e4d8235c3593dc80b"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "函数 \\(f(x)\\) 在 \\((-\\infty,+\\infty)\\) 单调递减，且为奇函数. 若 \\(f(1)=-1\\)，则满足 \\(-1\\le f(x-2)\\le1\\) 的 \\(x\\) 的取值范围是（\\quad）",
+      "options": {
+        "A": "\\([-2,2]\\)",
+        "B": "\\([-1,1]\\)",
+        "C": "\\([0,4]\\)",
+        "D": "\\([1,3]\\)"
+      },
+      "answer": "D",
+      "explanation": "由奇函数性质 \\(f(-1)=-f(1)=1\\). 因 \\(f\\) 在 \\(\\mathbb{R}\\) 上单调递减，\n\\[\n-1=f(1)\\le f(x-2)\\le f(-1)=1\n\\]\n等价于 \\(1\\ge x-2\\ge-1\\). 因此 \\(1\\le x\\le3\\)，故选 D.",
+      "position": {
+        "start": 102,
+        "end": 110,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 112,
+            "end": 114
+          },
+          {
+            "kind": "solution",
+            "start": 116,
+            "end": 122
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "4d0f038531bb5d2483f11c93a429849e763793e1dd9dc67962f859029d98fa36",
+      "version_sha256": "b87dde9ec4e44e4072795972885464f0617c29c3e3b2624fd35a3bf63240fa28"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "\\(\\left(1+\\dfrac1{x^2}\\right)(1+x)^6\\) 展开式中 \\(x^2\\) 的系数为（\\quad）",
+      "options": {
+        "A": "\\(15\\)",
+        "B": "\\(20\\)",
+        "C": "\\(30\\)",
+        "D": "\\(35\\)"
+      },
+      "answer": "C",
+      "explanation": "由 \\(1\\cdot(1+x)^6\\) 贡献的 \\(x^2\\) 系数为 \\(\\mathrm C_6^2=15\\)；由 \\(x^{-2}(1+x)^6\\) 贡献的 \\(x^2\\) 系数来自 \\((1+x)^6\\) 的 \\(x^4\\) 项，为 \\(\\mathrm C_6^4=15\\). 所以所求系数为 \\(15+15=30\\)，故选 C.",
+      "position": {
+        "start": 124,
+        "end": 132,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 134,
+            "end": 136
+          },
+          {
+            "kind": "solution",
+            "start": 138,
+            "end": 140
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "8e7b20425f0af2c93aed9ec8c685b5680cb3930ebc74dd62845be274cfe9fcd4",
+      "version_sha256": "c52dea9b8849b5e877e978102dc3703045008768364a6252c75d7c66011d2c45"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "某多面体的三视图如图所示，其中正视图和左视图都由正方形和等腰直角三角形组成，正方形的边长为 \\(2\\)，俯视图为等腰直角三角形，该多面体的各个面中有若干个是梯形，这些梯形的面积之和为（\\quad）\n\n\n图1",
+      "options": {
+        "A": "\\(10\\)",
+        "B": "\\(12\\)",
+        "C": "\\(14\\)",
+        "D": "\\(16\\)"
+      },
+      "answer": "B",
+      "explanation": "由正视图、左视图和俯视图可将该多面体还原为一个三棱柱与一个三棱锥拼成的组合体. 正视图和左视图中的两个等腰直角三角形对应三棱锥的两个侧面，两个正方形部分对应三棱柱的侧面；因此组合体的表面中只有两个全等的梯形面. 由三视图中的长度关系，这两个梯形的两底分别为正方形的边长 \\(2\\) 和由正方形的一条边与等腰直角三角形的一条直角边首尾相接形成的长度 \\(4\\)，两底间的距离为正方形的边长 \\(2\\). 所以每个梯形的面积为\n\\[\n\\frac12(2+4)\\times2=6\n\\]\n因此梯形面积之和为 \\(2\\times6=12\\)，故选 B.",
+      "position": {
+        "start": 142,
+        "end": 153,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 155,
+            "end": 157
+          },
+          {
+            "kind": "solution",
+            "start": 159,
+            "end": 165
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2017/national_paper_1_science/q7_fig1.png",
+          "git_blob_sha": "2e6bae6304dab968e5fc2a5079c675739c7af317",
+          "png_sha256": "34fb5f6eee916e600ffe451ebdd80fefc515cae6b794bcd4f1aca4fa3e776b17"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/34fb5f6eee916e600ffe451ebdd80fefc515cae6b794bcd4f1aca4fa3e776b17.png",
+          "sha256": "34fb5f6eee916e600ffe451ebdd80fefc515cae6b794bcd4f1aca4fa3e776b17",
+          "caption": "图1"
+        }
+      ],
+      "id": "2017-archive-math-national-paper-1-science:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "三视图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "032d2b841050843f460d639ef112df1ee4ffd9fbbe5cb5ad035f01b0ca27d206",
+      "version_sha256": "9f7a56a8901beee2dc6c33cdfc585c1d97bb0f06bb971262b9d937ae4dcc393e"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "如图程序框图是为了求出满足 \\(3^n-2^n>1000\\) 的最小偶数 \\(n\\)，那么在 \\(\\diamond\\) 和 \\(\\square\\) 两个空白框中，可以分别填入（\\quad）\n\n\n图1",
+      "options": {
+        "A": "\\(A>1000\\) 和 \\(n=n+1\\)",
+        "B": "\\(A>1000\\) 和 \\(n=n+2\\)",
+        "C": "\\(A\\le 1000\\) 和 \\(n=n+1\\)",
+        "D": "\\(A\\le 1000\\) 和 \\(n=n+2\\)"
+      },
+      "answer": "D",
+      "explanation": "程序开始时 \\(n=0\\)，并计算 \\(A=3^n-2^n\\). 若 \\(A\\le1000\\)，说明当前的 \\(n\\) 尚未满足条件，应继续循环；为了保持 \\(n\\) 为偶数，应令 \\(n=n+2\\). 当 \\(A>1000\\) 时停止并输出 \\(n\\). 因此两个空框分别为 \\(A\\le1000\\) 和 \\(n=n+2\\)，故选 D.",
+      "position": {
+        "start": 167,
+        "end": 178,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 180,
+            "end": 182
+          },
+          {
+            "kind": "solution",
+            "start": 184,
+            "end": 186
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2017/national_paper_1_science/q8_fig1.png",
+          "git_blob_sha": "254c1816e3fd454f260abe6dc24b8454820519ab",
+          "png_sha256": "c13ff97ff5f7eb100a31874ceebe36bff189e1cea980aea547136f0286970ded"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/c13ff97ff5f7eb100a31874ceebe36bff189e1cea980aea547136f0286970ded.png",
+          "sha256": "c13ff97ff5f7eb100a31874ceebe36bff189e1cea980aea547136f0286970ded",
+          "caption": "图1"
+        }
+      ],
+      "id": "2017-archive-math-national-paper-1-science:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "程序框图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "a45addeee2026e58149d27e33107ab26de1548ad20f42f7bbd1ee5c01457c89e",
+      "version_sha256": "b06a4f5ddd6befdd2e29bf2a8ee8ed083a465d78797391d994b016d9397f3570"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "single_choice",
+      "stem": "已知曲线 \\(C_1:y=\\cos x\\)，\\(C_2:y=\\sin\\left(2x+\\dfrac{2\\pi}{3}\\right)\\)，则下面结论正确的是（\\quad）",
+      "options": {
+        "A": "把 \\(C_1\\) 上各点的横坐标伸长到原来的 \\(2\\) 倍，纵坐标不变，再把得到的曲线向右平移 \\(\\dfrac{\\pi}{6}\\) 个单位长度，得到曲线 \\(C_2\\)",
+        "B": "把 \\(C_1\\) 上各点的横坐标伸长到原来的 \\(2\\) 倍，纵坐标不变，再把得到的曲线向左平移 \\(\\dfrac{\\pi}{12}\\) 个单位长度，得到曲线 \\(C_2\\)",
+        "C": "把 \\(C_1\\) 上各点的横坐标缩短到原来的 \\(\\dfrac12\\)，纵坐标不变，再把得到的曲线向右平移 \\(\\dfrac{\\pi}{6}\\) 个单位长度，得到曲线 \\(C_2\\)",
+        "D": "把 \\(C_1\\) 上各点的横坐标缩短到原来的 \\(\\dfrac12\\)，纵坐标不变，再把得到的曲线向左平移 \\(\\dfrac{\\pi}{12}\\) 个单位长度，得到曲线 \\(C_2\\)"
+      },
+      "answer": "D",
+      "explanation": "将 \\(C_1\\) 的横坐标缩短为原来的 \\(\\dfrac12\\)，得到 \\(y=\\cos2x\\). 再向左平移 \\(\\dfrac\\pi{12}\\)，所得函数为\n\\[\ny=\\cos\\left(2\\left(x+\\frac\\pi{12}\\right)\\right)=\\cos\\left(2x+\\frac\\pi6\\right)=\\sin\\left(2x+\\frac{2\\pi}{3}\\right)\n\\]\n这正是 \\(C_2\\)，故选 D.",
+      "position": {
+        "start": 188,
+        "end": 196,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 198,
+            "end": 200
+          },
+          {
+            "kind": "solution",
+            "start": 202,
+            "end": 208
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "7d74230ade5c335a8d7cdf29a8efdf2f1c31a9c48ba1476f75b6a73a4c212be8",
+      "version_sha256": "7897381d20e63b857d21b5f5cd1fadc6378e4361201e5137d157ef46bedf377c"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "single_choice",
+      "stem": "已知 \\(F\\) 为抛物线 \\(C:y^2=4x\\) 的焦点，过 \\(F\\) 作两条互相垂直的直线 \\(l_1\\)，\\(l_2\\)，直线 \\(l_1\\) 与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，直线 \\(l_2\\) 与 \\(C\\) 交于 \\(D\\)，\\(E\\) 两点，则 \\(\\lvert AB\\rvert+\\lvert DE\\rvert\\) 的最小值为（\\quad）",
+      "options": {
+        "A": "\\(16\\)",
+        "B": "\\(14\\)",
+        "C": "\\(12\\)",
+        "D": "\\(10\\)"
+      },
+      "answer": "A",
+      "explanation": "抛物线 \\(y^2=4x\\) 的焦点为 \\(F(1,0)\\). 过 \\(F\\) 的竖直直线为 \\(x=1\\)，其垂线为 \\(y=0\\)，而 \\(y=0\\) 只与抛物线相切，所以竖直直线不能作为 \\(l_1\\) 或 \\(l_2\\). 对其余过 \\(F\\) 的直线，设其中一条为 \\(x=my+1\\). 若 \\(m=0\\)，该直线本身为 \\(y=0\\)，同样只有切点，故必须有 \\(m\\ne0\\)，另一条垂线为 \\(x=-\\dfrac1m y+1\\).\n\n设第一条直线与抛物线交点的纵坐标为 \\(y_1\\)，\\(y_2\\)，代入得 \\(y^2-4my-4=0\\)，所以 \\(\\lvert y_1-y_2\\rvert=4\\sqrt{m^2+1}\\). 沿直线的距离还要乘以方向向量长度 \\(\\sqrt{m^2+1}\\)，故\n\\[\n\\lvert AB\\rvert=4(m^2+1)\n\\]\n第二条直线的斜率参数为 \\(-\\frac{1}{m}\\)，将 \\(m\\) 换为 \\(-\\frac{1}{m}\\) 代入上面的弦长公式，得到\n\\[\n\\lvert DE\\rvert=4\\left(1+\\frac1{m^2}\\right)\n\\]\n于是\n\\[\n\\lvert AB\\rvert+\\lvert DE\\rvert\n=4\\left(m^2+\\frac1{m^2}+2\\right)\n\\ge4(2+2)=16\n\\]\n等号在 \\(m^2=1\\) 时取得. 因此最小值为 \\(16\\)，故选 A.",
+      "position": {
+        "start": 210,
+        "end": 218,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 220,
+            "end": 222
+          },
+          {
+            "kind": "solution",
+            "start": 224,
+            "end": 242
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a4272cf5047784713dba722e0b754c42c20d2886444341d6bfb59b5a49b6acd9",
+      "version_sha256": "d5d5bb7e3b1b3c8e5c7a454f0fba0f82772d60f9769b0ce989b36fc884eb6faf"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "single_choice",
+      "stem": "设 \\(x\\)，\\(y\\)，\\(z\\) 为正数，且 \\(2^x=3^y=5^z\\)，则（\\quad）",
+      "options": {
+        "A": "\\(2x<3y<5z\\)",
+        "B": "\\(5z<2x<3y\\)",
+        "C": "\\(3y<5z<2x\\)",
+        "D": "\\(3y<2x<5z\\)"
+      },
+      "answer": "D",
+      "explanation": "设公共值为 \\(u\\)，则 \\(u>1\\)，且\n\\(x=\\frac{\\ln u}{\\ln2}\\)，\\(y=\\frac{\\ln u}{\\ln3}\\)，\\(z=\\frac{\\ln u}{\\ln5}\\).\n因此\n\\(2x=\\frac{2\\ln u}{\\ln2}\\)，\\(3y=\\frac{3\\ln u}{\\ln3}\\)，\\(5z=\\frac{5\\ln u}{\\ln5}\\).\n由于 \\(\\ln8<\\ln9\\)，即 \\(3\\ln2<2\\ln3\\)，得 \\(\\dfrac3{\\ln3}<\\dfrac2{\\ln2}\\)；由于 \\(\\ln25<\\ln32\\)，即 \\(2\\ln5<5\\ln2\\)，得 \\(\\dfrac2{\\ln2}<\\dfrac5{\\ln5}\\). 又 \\(\\ln u>0\\)，所以 \\(3y<2x<5z\\)，故选 D.",
+      "position": {
+        "start": 244,
+        "end": 252,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 254,
+            "end": 256
+          },
+          {
+            "kind": "solution",
+            "start": 258,
+            "end": 264
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "273377fff12d355421b0e2001eb844dff2d17ddedc0008fd2d45e312570f0be7",
+      "version_sha256": "92e0f2e36b876cb22b9184ebd65fc74f88ee2613237d11f05e55ad611c3831c2"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "single_choice",
+      "stem": "几位大学生响应国家的创业号召，开发了一款应用软件. 为激发大家学习数学的兴趣，他们推出了“解数学题获取软件激活码”的活动. 这款软件的激活码为下面数学问题的答案：已知数列 \\(1\\)，\\(1\\)，\\(2\\)，\\(1\\)，\\(2\\)，\\(4\\)，\\(1\\)，\\(2\\)，\\(4\\)，\\(8\\)，\\(1\\)，\\(2\\)，\\(4\\)，\\(8\\)，\\(16\\)，\\(\\dots\\)，其中第一项是 \\(2^0\\)，接下来的两项是 \\(2^0\\)，\\(2^1\\)，再接下来的三项是 \\(2^0\\)，\\(2^1\\)，\\(2^2\\)，依此类推. 求满足如下条件的最小整数 \\(N\\)：\\(N>100\\) 且该数列的前 \\(N\\) 项和为 \\(2\\) 的整数幂. 那么该款软件的激活码是（\\quad）",
+      "options": {
+        "A": "\\(440\\)",
+        "B": "\\(330\\)",
+        "C": "\\(220\\)",
+        "D": "\\(110\\)"
+      },
+      "answer": "A",
+      "explanation": "把数列按组分为第 \\(m\\) 组 \\((1,2^1,\\ldots,2^{m-1})\\)，第 \\(m\\) 组有 \\(m\\) 项，组和为 \\(2^m-1\\). 记 \\(T_m=1+2+\\cdots+m=\\dfrac{m(m+1)}2\\). 若前 \\(N\\) 项在第 \\(m\\) 组中，设 \\(N=T_{m-1}+r\\)，其中 \\(1\\le r\\le m\\)，则\n\\[\nS_N=\\sum_{j=1}^{m-1}(2^j-1)+\\sum_{j=0}^{r-1}2^j\n=2^m+2^r-m-2\n\\]\n因为 \\(N>100\\)，而 \\(T_{13}=91\\)，\\(T_{14}=105\\)，故 \\(m\\ge14\\). 当 \\(r=m\\) 时，\\(S_N=2^{m+1}-m-2\\)，且 \\(2^m>m+2\\)，所以 \\(2^m<S_N<2^{m+1}\\)，不可能是 \\(2\\) 的整数幂. 当 \\(r<m\\) 时，\\(m\\ge14\\) 保证\n\\[\n2^{m-1}<S_N<2^{m+1}\n\\]\n所以若 \\(S_N\\) 是 \\(2\\) 的整数幂，只能有 \\(S_N=2^m\\)，即 \\(2^r=m+2\\). 由于 \\(m\\ge14\\)，必有 \\(r\\ge4\\). 当 \\(r=4\\) 时 \\(m=14\\)，但此时 \\(N=T_{13}+4=95\\le100\\)；取下一个可能的 \\(r=5\\)，得 \\(m=30\\)，而更大的 \\(r\\) 给出更大的 \\(m\\)，故最小可行值为\n\\(N=T_{29}+5=\\frac{29\\times30}{2}+5=440\\)，且此时 \\(S_N=2^{30}\\).\n因此最小整数 \\(N=440\\)，故选 A.",
+      "position": {
+        "start": 266,
+        "end": 274,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 276,
+            "end": 278
+          },
+          {
+            "kind": "solution",
+            "start": 280,
+            "end": 293
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "f775ebccf243f406c464de20947669ad0449a8f58a7cc1b204ad46f394f4e714",
+      "version_sha256": "48dd9bb94bbf5c34b18fd4a899c342dabe2c39ac29cb3b4e9fd423faacf2fea8"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "已知向量 \\(\\boldsymbol a\\)，\\(\\boldsymbol b\\) 的夹角为 \\(60^\\circ\\)，\\(\\lvert\\boldsymbol a\\rvert=2\\)，\\(\\lvert\\boldsymbol b\\rvert=1\\)，则 \\(\\lvert\\boldsymbol a+2\\boldsymbol b\\rvert=________\\).",
+      "options": {},
+      "answer": "\\(2\\sqrt3\\)",
+      "explanation": "由向量数量积公式，\n\\[\n\\boldsymbol a\\cdot\\boldsymbol b=\\lvert\\boldsymbol a\\rvert\\lvert\\boldsymbol b\\rvert\\cos60^\\circ=2\\times1\\times\\frac12=1\n\\]\n所以\n\\[\n\\lvert\\boldsymbol a+2\\boldsymbol b\\rvert^2\n=\\lvert\\boldsymbol a\\rvert^2+4\\lvert\\boldsymbol b\\rvert^2+4\\boldsymbol a\\cdot\\boldsymbol b\n=4+4+4=12\n\\]\n由于长度为正，\\(\\lvert\\boldsymbol a+2\\boldsymbol b\\rvert=2\\sqrt3\\).",
+      "position": {
+        "start": 297,
+        "end": 299,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 301,
+            "end": 303
+          },
+          {
+            "kind": "solution",
+            "start": 305,
+            "end": 317
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "99b4cffa340af7d8059ee67882fc43ce2aafc75e38cf6727f5bbc38868084fdc",
+      "version_sha256": "efcaa8f1e1686cb46d0e31f31c59453c47f6190e78b131b2b7a7a0fc06ccb9f7"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "设 \\(x\\)，\\(y\\) 满足约束条件\n\\(\\begin{cases}\nx+2y\\le1,\\\\\n2x+y\\ge-1,\\\\\nx-y\\le0\n\\end{cases}\\)\n则 \\(z=3x-2y\\) 的最小值为________.",
+      "options": {},
+      "answer": "\\(-5\\)",
+      "explanation": "可行域的边界为 \\(x+2y=1\\)、\\(2x+y=-1\\)、\\(x-y=0\\). 三条边界两两相交得到\n\\((-1,1)\\)，\\(\\left(\\frac13,\\frac13\\right)\\)，\\(\\left(-\\frac13,-\\frac13\\right)\\).\n在线性目标函数的可行域为多边形时，最小值在顶点取得. 计算得\n\\(3(-1)-2(1)=-5\\)，\\(3\\cdot\\frac13-2\\cdot\\frac13=\\frac13\\)，\\(3\\cdot\\left(-\\frac13\\right)-2\\cdot\\left(-\\frac13\\right)=-\\frac13\\).\n故 \\(z\\) 的最小值为 \\(-5\\).",
+      "position": {
+        "start": 319,
+        "end": 327,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 329,
+            "end": 331
+          },
+          {
+            "kind": "solution",
+            "start": 333,
+            "end": 339
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q014",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "线性规划",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "9d2adfff857d72648df00a277408f2a61faf656acc67c2b4aa021940bb4a6556",
+      "version_sha256": "92389bd1510195c24aab41e351a02ab52db53f6204b750ecc0bd6398a869ba31"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "fill_in",
+      "stem": "已知双曲线 \\(C:\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的右顶点为 \\(A\\)，以 \\(A\\) 为圆心，\\(b\\) 为半径作圆 \\(A\\)，圆 \\(A\\) 与双曲线 \\(C\\) 的一条渐近线交于 \\(M\\)，\\(N\\) 两点. 若 \\(\\angle MAN=60^\\circ\\)，则 \\(C\\) 的离心率为________.",
+      "options": {},
+      "answer": "\\(\\dfrac{2\\sqrt3}{3}\\)",
+      "explanation": "双曲线的一条渐近线可取 \\(y=\\dfrac ba x\\)，其一般式为 \\(bx-ay=0\\). 右顶点 \\(A(a,0)\\) 到该直线的距离为\n\\[\nd=\\frac{ab}{\\sqrt{a^2+b^2}}\n\\]\n又 \\(M\\)，\\(N\\) 在以 \\(A\\) 为圆心、\\(b\\) 为半径的圆上，且 \\(\\angle MAN=60^\\circ\\)，所以从圆心 \\(A\\) 到弦 \\(MN\\) 所在直线的距离为\n\\[\nb\\cos30^\\circ=\\frac{\\sqrt3}{2}b\n\\]\n于是\n\\[\n\\frac{ab}{\\sqrt{a^2+b^2}}=\\frac{\\sqrt3}{2}b\n\\]\n从而 \\(4a^2=3(a^2+b^2)\\)，即 \\(a^2=3b^2\\). 双曲线的离心率为\n\\[\ne=\\frac{\\sqrt{a^2+b^2}}a=\\frac{2b}{\\sqrt3b}=\\frac{2\\sqrt3}{3}\n\\]",
+      "position": {
+        "start": 341,
+        "end": 343,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 345,
+            "end": 347
+          },
+          {
+            "kind": "solution",
+            "start": 349,
+            "end": 366
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "cdaa4373c6e862892864041f06750ca54912c374e9706ad6cd17469430116b60",
+      "version_sha256": "92619d56c61198b2aadf0f3f7468ba91f78ef94af7d27b244d34edfbf28e6bfc"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "fill_in",
+      "stem": "如图，圆形纸片的圆心为 \\(O\\)，半径为 \\(5\\mathrm{~cm}\\)，该纸片上的等边三角形 \\(ABC\\) 的中心为 \\(O\\). \\(D\\)，\\(E\\)，\\(F\\) 为圆 \\(O\\) 上的点，\\(\\triangle DBC\\)，\\(\\triangle ECA\\)，\\(\\triangle FAB\\) 分别是以 \\(BC\\)，\\(CA\\)，\\(AB\\) 为底边的等腰三角形. 沿虚线剪开后，分别以 \\(BC\\)，\\(CA\\)，\\(AB\\) 为折痕折起 \\(\\triangle DBC\\)，\\(\\triangle ECA\\)，\\(\\triangle FAB\\)，使得 \\(D\\)，\\(E\\)，\\(F\\) 重合，得到三棱锥. 当 \\(\\triangle ABC\\) 的边长变化时，所得三棱锥体积（单位：\\(\\mathrm{cm}^3\\)）的最大值为________.\n\n图1",
+      "options": {},
+      "answer": "\\(4\\sqrt{15}\\)",
+      "explanation": "设等边三角形 \\(ABC\\) 的边长 \\(BC=2x\\). 连接 \\(OD\\)，交 \\(BC\\) 于 \\(H\\). 由于 \\(ABC\\) 为等边三角形且中心为 \\(O\\)，\\(OD\\) 是边 \\(BC\\) 的垂直平分线，且图示位置满足 \\(O\\) 在 \\(H\\) 与 \\(D\\) 之间. 因此 \\(OH=\\dfrac{x}{\\sqrt3}\\)，由 \\(OD=5\\) 得\n\\[\nDH=5-\\frac{x}{\\sqrt3}\n\\]\n又因等边三角形的外接圆半径为 \\(\\dfrac{2x}{\\sqrt3}\\)，且该三角形在半径为 \\(5\\) 的圆形纸片内，故\n\\[\n0<x\\le\\frac{5\\sqrt3}{2}\n\\]\n折叠后 \\(D\\)，\\(E\\)，\\(F\\) 重合为三棱锥顶点. 由三等分旋转对称性，三条侧棱相等；设侧棱长为 \\(l\\)，则\n\\[\nl^2=DB^2=x^2+\\left(5-\\frac{x}{\\sqrt3}\\right)^2\n\\]\n底面 \\(ABC\\) 的外接圆半径为 \\(\\dfrac{2x}{\\sqrt3}\\)，所以三棱锥的高 \\(h\\) 满足\n\\[\nh^2=l^2-\\left(\\frac{2x}{\\sqrt3}\\right)^2\n=25-\\frac{10\\sqrt3}{3}x\n\\]\n底面面积为 \\(\\sqrt3x^2\\)，故体积\n\\[\nV=\\frac{\\sqrt3}{3}x^2\\sqrt{25-\\frac{10\\sqrt3}{3}x}\n\\]\n令 \\(c=\\dfrac{10\\sqrt3}{3}\\)，则 \\(V^2=\\dfrac13x^4(25-cx)\\)，而\n\\[\n\\frac{\\mathrm d}{\\mathrm dx}\\bigl[x^4(25-cx)\\bigr]\n=5x^3(20-cx)\n\\]\n因此 \\(V\\) 在 \\(x=\\dfrac{20}{c}=2\\sqrt3\\) 时取得最大值. 此时 \\(h^2=5\\)，所以\n\\[\nV_{\\max}=\\frac13\\cdot\\sqrt3(2\\sqrt3)^2\\cdot\\sqrt5=4\\sqrt{15}\n\\]",
+      "position": {
+        "start": 368,
+        "end": 372,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 374,
+            "end": 376
+          },
+          {
+            "kind": "solution",
+            "start": 378,
+            "end": 409
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2017/national_paper_1_science/q16_fig1.png",
+          "git_blob_sha": "7246ece3e134462c69890a1658372c31ec998066",
+          "png_sha256": "336985a0d2690f44e19f5d4027578a90eada2c23cf18ba1b00ce4ad2d2be5d92"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/336985a0d2690f44e19f5d4027578a90eada2c23cf18ba1b00ce4ad2d2be5d92.png",
+          "sha256": "336985a0d2690f44e19f5d4027578a90eada2c23cf18ba1b00ce4ad2d2be5d92",
+          "caption": "图1"
+        }
+      ],
+      "id": "2017-archive-math-national-paper-1-science:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "23070a0984e087997a61eba12fa996c355f612e73ad6cb02df0733cd170455dc",
+      "version_sha256": "afd7583e9a33a84af925d701be086f720d28e70fe29db22e495bbb7772163fe0"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{a^2}{3\\sin A}\\).\n\n\n\n（1） 求 \\(\\sin B\\sin C\\)；\n\n（2） 若 \\(6\\cos B\\cos C=1\\)，\\(a=3\\)，求 \\(\\triangle ABC\\) 的周长.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由三角形面积公式和正弦定理，\n\\(\\frac12bc\\sin A=\\frac{a^2}{3\\sin A}\\)，\\(\\frac ba=\\frac{\\sin B}{\\sin A}\\)，\\(\\frac ca=\\frac{\\sin C}{\\sin A}\\).\n将前式乘以 \\(2\\sin A\\)，并代入后两式，得\n\\(bc\\sin^2A=\\frac23a^2\\)，即 \\(a^2\\sin B\\sin C=\\frac23a^2\\).\n由于 \\(a>0\\)，所以 \\(\\sin B\\sin C=\\dfrac23\\).\n\n\n（子项） 由第一问和已知条件，\n\\(\\sin B\\sin C=\\frac23\\)，\\(\\cos B\\cos C=\\frac16\\).\n于是\n\\[\n\\cos(B+C)=\\cos B\\cos C-\\sin B\\sin C=-\\frac12\n\\]\n又 \\(B+C=\\pi-A\\)，所以 \\(-\\cos A=-\\dfrac12\\)，即 \\(A=\\dfrac\\pi3\\). 由正弦定理 \\(a=2R\\sin A\\)，得 \\(R=\\sqrt3\\). 此外\n\\[\nS_{\\triangle ABC}=\\frac{a^2}{3\\sin A}=2\\sqrt3\n\\]\n且 \\(S_{\\triangle ABC}=\\dfrac12bc\\sin A\\)，故 \\(bc=8\\). 由余弦定理，\n\\[\nb^2+c^2=a^2+2bc\\cos A=9+8=17\n\\]\n因此\n\\[\n(b+c)^2=b^2+c^2+2bc=17+16=33\n\\]\n从而 \\(b+c=\\sqrt{33}\\). 三角形周长为 \\(a+b+c=3+\\sqrt{33}\\).",
+      "position": {
+        "start": 413,
+        "end": 420,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 422,
+            "end": 450
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q017",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "d512d315d511c2cba182f103621d8540da500965cdc855863b2e9c71271e4e17",
+      "version_sha256": "8d55d849ec6ba5f9bd838c8a05e4e1b1fa6d6b1b1bd9525ae365b7dbe83b6825"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "如图，在四棱锥 \\(P-ABCD\\) 中，\\(AB\\parallel CD\\)，且 \\(\\angle BAP=\\angle CDP=90^\\circ\\).\n\n\n\n（1） 证明：平面 \\(PAB\\perp\\) 平面 \\(PAD\\)；\n\n（2） 若 \\(PA=PD=AB=DC\\)，\\(\\angle APD=90^\\circ\\)，求二面角 \\(A-PB-C\\) 的余弦值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 因为 \\(\\angle BAP=90^\\circ\\)，所以 \\(AB\\perp AP\\). 又 \\(AB\\parallel CD\\)，而 \\(\\angle CDP=90^\\circ\\)，所以 \\(AB\\perp DP\\). 直线 \\(AP\\)，\\(DP\\) 相交于 \\(P\\)，且都在平面 \\(PAD\\) 内，因此 \\(AB\\perp\\) 平面 \\(PAD\\). 又 \\(AB\\subset\\) 平面 \\(PAB\\)，故平面 \\(PAB\\perp\\) 平面 \\(PAD\\).\n\n\n（子项） 由 \\(AB\\parallel CD\\) 且 \\(AB=CD\\)，底面四边形 \\(ABCD\\) 为平行四边形. 由第一问 \\(AB\\perp\\) 平面 \\(PAD\\)，故 \\(AB\\perp AD\\)，所以 \\(ABCD\\) 为矩形. 二面角的余弦值不随整体缩放改变，令\n\\[\nPA=PD=AB=CD=2\n\\]\n在直角三角形 \\(APD\\) 中，\\(AD=2\\sqrt2\\). 建立直角坐标系，取\n\\(A(0,0,0)\\)，\\(B(2,0,0)\\)，\\(D(0,2\\sqrt2,0)\\)，\\(C(2,2\\sqrt2,0)\\)，\\(P(0,\\sqrt2,\\sqrt2)\\).\n确有 \\(PA=PD=2\\) 且 \\(\\angle APD=90^\\circ\\). 取平面 \\(APB\\)、\\(CPB\\) 的法向量\n\\[\n\\boldsymbol n_1=\\overrightarrow{PA}\\times\\overrightarrow{PB}\n=(0,-2\\sqrt2,2\\sqrt2)\n\\]\n\\[\n\\boldsymbol n_2=\\overrightarrow{PC}\\times\\overrightarrow{PB}\n=(-4,0,-4\\sqrt2)\n\\]\n按二面角 \\(A-PB-C\\) 的两侧取向，\\(\\boldsymbol n_1\\)，\\(\\boldsymbol n_2\\) 的夹角就是该二面角，因此\n\\[\n\\cos\\angle(A-PB-C)\n=\\frac{\\boldsymbol n_1\\cdot\\boldsymbol n_2}{\\lvert\\boldsymbol n_1\\rvert\\lvert\\boldsymbol n_2\\rvert}\n=\\frac{-16}{4\\cdot4\\sqrt3}\n=-\\frac{\\sqrt3}{3}\n\\]",
+      "position": {
+        "start": 452,
+        "end": 461,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 463,
+            "end": 490
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2017/national_paper_1_science/q18_fig1.png",
+          "git_blob_sha": "ec39c88167b48775ccf0ee775ab5e969afe3136f",
+          "png_sha256": "3e27ca13fdbbc660326ddb5861e069584b4662a5c10ce62cce1b101c2c9c6bf9"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/3e27ca13fdbbc660326ddb5861e069584b4662a5c10ce62cce1b101c2c9c6bf9.png",
+          "sha256": "3e27ca13fdbbc660326ddb5861e069584b4662a5c10ce62cce1b101c2c9c6bf9",
+          "caption": "图1"
+        }
+      ],
+      "id": "2017-archive-math-national-paper-1-science:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "b5e77011157d361ae0b6bf2dac3b1399a7eb3f8e0d2129770074fe21c00b7a20",
+      "version_sha256": "caff7e507621263a4ee936f41ad1550f9191726b87eb252ec30ffd1266b1db25"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "为了监控某种零件的一条生产线的生产过程，检验员每天从该生产线上随机抽取 \\(16\\) 个零件，并测量其尺寸（单位：\\(\\mathrm{cm}\\)）. 根据长期生产经验，可以认为这条生产线正常状态下生产的零件的尺寸服从正态分布 \\(N(\\mu,\\sigma^2)\\).\n\n\n\n（1） 假设生产状态正常，记 \\(X\\) 表示一天内抽取的 \\(16\\) 个零件中其尺寸在 \\((\\mu-3\\sigma,\\mu+3\\sigma)\\) 之外的零件数，求 \\(P(X\\ge1)\\) 及 \\(X\\) 的数学期望；\n\n（2） 一天内抽检零件中，如果出现了尺寸在 \\((\\mu-3\\sigma,\\mu+3\\sigma)\\) 之外的零件，就认为这条生产线在这一天的生产过程可能出现了异常情况，需对当天的生产过程进行检查.\n\n\n（3） 试说明上述监控生产过程方法的合理性；\n\n（4） 下面是检验员在一天内抽取的 \\(16\\) 个零件的尺寸：\n\n{\\renewcommand{\\arraystretch}{0.8}\n\n\\begin{tabular}{cccccccc}\n\\(9.95\\) & \\(10.12\\) & \\(9.96\\) & \\(9.96\\) & \\(10.01\\) & \\(9.92\\) & \\(9.98\\) & \\(10.04\\) \\\\\n\\(10.26\\) & \\(9.91\\) & \\(10.13\\) & \\(10.02\\) & \\(9.22\\) & \\(10.04\\) & \\(10.05\\) & \\(9.95\\)\n\\end{tabular}\n}\n\n经计算得 \\(\\bar x=\\dfrac1{16}\\sum_{i=1}^{16}x_i=9.97\\)，\n\\(s=\\sqrt{\\dfrac1{16}\\sum_{i=1}^{16}(x_i-\\bar x)^2}\n=\\sqrt{\\dfrac1{16}\\left(\\sum_{i=1}^{16}x_i^2-16\\bar x^2\\right)}\\approx0.212\\)，\n其中 \\(x_i\\) 为抽取的第 \\(i\\) 个零件的尺寸，\\(i=1\\)，\\(2\\)，\\(\\dots\\)，\\(16\\).\n\n用样本平均数作为 \\(\\mu\\) 的估计值，用样本标准差 \\(s\\) 作为 \\(\\sigma\\) 的估计值，利用估计值判断是否需对当天的生产过程进行检查？剔除 \\((\\hat\\mu-3\\hat\\sigma,\\hat\\mu+3\\hat\\sigma)\\) 之外的数据，用剩下的数据估计 \\(\\mu\\) 和 \\(\\sigma\\)（精确到 \\(0.01\\)）.\n\n\n\n附：若随机变量 \\(Z\\) 服从正态分布 \\(N(\\mu,\\sigma^2)\\)，则 \\(P(\\mu-3\\sigma<Z<\\mu+3\\sigma)=0.9974\\)，\\(0.9974^{16}\\approx0.9592\\)，\\(\\sqrt{0.008}\\approx0.09\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 单个零件的尺寸落在区间 \\((\\mu-3\\sigma,\\mu+3\\sigma)\\) 外的概率为\n\\[\np=1-0.9974=0.0026\n\\]\n因此 \\(X\\sim B(16,0.0026)\\)，从而\n\\[\nP(X\\ge1)=1-P(X=0)=1-0.9974^{16}\\approx1-0.9592=0.0408\n\\]\n二项分布的数学期望为\n\\[\nE(X)=16\\times0.0026=0.0416\n\\]\n\n\n（子项）\n\n\n（子项） 若生产线处于正常状态，一天抽取的 \\(16\\) 个零件中至少有一个尺寸落在上述区间外的概率仅为 \\(0.0408\\)，约为 \\(4.08\\%\\). 因此出现区间外数据是小概率事件，以此作为异常预警并要求检查，能够在正常状态下保持较低的误报概率，方法是合理的.\n\n\n（子项） 用样本估计值时，区间为\n\\[\n(\\hat\\mu-3\\hat\\sigma,\\hat\\mu+3\\hat\\sigma)\n=(9.97-3\\times0.212,\\;9.97+3\\times0.212)\n=(9.334,\\;10.606)\n\\]\n给出的数据中只有 \\(9.22\\) 不在此区间内，所以应对当天生产过程进行检查.\n\n剔除 \\(9.22\\) 后，剩余 \\(15\\) 个数据的和为\n\\[\n16\\times9.97-9.22=150.30\n\\]\n故新的样本平均数为\n\\[\n\\hat\\mu=\\frac{150.30}{15}=10.02\n\\]\n又\n\\[\n\\sum_{i=1}^{15}(x_i-10.02)^2=0.1222\n\\]\n所以按题给标准差的定义，\n\\[\n\\hat\\sigma=\\sqrt{\\frac{0.1222}{15}}\\approx0.0903\\approx0.09\n\\]",
+      "position": {
+        "start": 492,
+        "end": 520,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 522,
+            "end": 567
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "为了监控某种零件的一条生产线的生产过程，检验员每天从该生产线上随机抽取 \\(16\\) 个零件，并测量其尺寸（单位：\\(\\mathrm{cm}\\)）. 根据长期生产经验，可以认为这条生产线正常状态下生产的零件的尺寸服从正态分布 \\(N(\\mu,\\sigma^2)\\).\n\n\\begin{enumerate}\n\\item 假设生产状态正常，记 \\(X\\) 表示一天内抽取的 \\(16\\) 个零件中其尺寸在 \\((\\mu-3\\sigma,\\mu+3\\sigma)\\) 之外的零件数，求 \\(P(X\\ge1)\\) 及 \\(X\\) 的数学期望；\n\\item 一天内抽检零件中，如果出现了尺寸在 \\((\\mu-3\\sigma,\\mu+3\\sigma)\\) 之外的零件，就认为这条生产线在这一天的生产过程可能出现了异常情况，需对当天的生产过程进行检查.\n\\begin{enumerate}\n\\item 试说明上述监控生产过程方法的合理性；\n\\item 下面是检验员在一天内抽取的 \\(16\\) 个零件的尺寸：\n\n{\\renewcommand{\\arraystretch}{0.8}\n\\begin{center}\n\\begin{tabular}{cccccccc}\n\\(9.95\\) & \\(10.12\\) & \\(9.96\\) & \\(9.96\\) & \\(10.01\\) & \\(9.92\\) & \\(9.98\\) & \\(10.04\\) \\\\\n\\(10.26\\) & \\(9.91\\) & \\(10.13\\) & \\(10.02\\) & \\(9.22\\) & \\(10.04\\) & \\(10.05\\) & \\(9.95\\)\n\\end{tabular}\n\\end{center}}\n\n经计算得 \\(\\bar x=\\dfrac1{16}\\sum_{i=1}^{16}x_i=9.97\\)，\n\\(s=\\sqrt{\\dfrac1{16}\\sum_{i=1}^{16}(x_i-\\bar x)^2}\n=\\sqrt{\\dfrac1{16}\\left(\\sum_{i=1}^{16}x_i^2-16\\bar x^2\\right)}\\approx0.212\\)，\n其中 \\(x_i\\) 为抽取的第 \\(i\\) 个零件的尺寸，\\(i=1\\)，\\(2\\)，\\(\\dots\\)，\\(16\\).\n\n用样本平均数作为 \\(\\mu\\) 的估计值，用样本标准差 \\(s\\) 作为 \\(\\sigma\\) 的估计值，利用估计值判断是否需对当天的生产过程进行检查？剔除 \\((\\hat\\mu-3\\hat\\sigma,\\hat\\mu+3\\hat\\sigma)\\) 之外的数据，用剩下的数据估计 \\(\\mu\\) 和 \\(\\sigma\\)（精确到 \\(0.01\\)）.\n\\end{enumerate}\n\\end{enumerate}\n\n附：若随机变量 \\(Z\\) 服从正态分布 \\(N(\\mu,\\sigma^2)\\)，则 \\(P(\\mu-3\\sigma<Z<\\mu+3\\sigma)=0.9974\\)，\\(0.9974^{16}\\approx0.9592\\)，\\(\\sqrt{0.008}\\approx0.09\\).",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q019",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "b5af522d2829a7c46724a54a7e89d64f9cc8b283f8bab84abceb2e26b10b67a8",
+      "version_sha256": "26fea224958ca751592923fb06b9c3799cdba19b02bdea3a57294f9a6ce10199"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)），四点 \\(P_1(1,1)\\)，\\(P_2(0,1)\\)，\\(P_3\\left(-1,\\dfrac{\\sqrt3}{2}\\right)\\)，\\(P_4\\left(1,\\dfrac{\\sqrt3}{2}\\right)\\) 中恰有三点在椭圆 \\(C\\) 上.\n\n\n\n（1） 求 \\(C\\) 的方程；\n\n（2） 设直线 \\(l\\) 不经过 \\(P_2\\) 点且与 \\(C\\) 相交于 \\(A\\)，\\(B\\) 两点. 若直线 \\(P_2A\\) 与直线 \\(P_2B\\) 的斜率的和为 \\(-1\\)，证明：\\(l\\) 过定点.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 点 \\(P_3\\) 与 \\(P_4\\) 关于 \\(y\\) 轴对称，代入椭圆方程所得值相同. 若这两个点都不在椭圆上，则至多只有 \\(P_1\\)，\\(P_2\\) 两点在椭圆上，与恰有三点在椭圆上矛盾，所以 \\(P_3\\)，\\(P_4\\) 都在椭圆上. 又 \\(P_1\\) 与 \\(P_3\\) 同时在椭圆上会导致\n\\[\n\\frac1{a^2}+\\frac1{b^2}\n=\\frac1{a^2}+\\frac{3}{4b^2}\n\\]\n从而 \\(1=\\dfrac34\\)，矛盾，故 \\(P_1\\) 不在椭圆上，\\(P_2\\) 在椭圆上. 代入 \\(P_2(0,1)\\) 得 \\(b^2=1\\)，再代入 \\(P_3\\) 得\n\\[\n\\frac1{a^2}+\\frac34=1\n\\]\n所以 \\(a^2=4\\). 因此椭圆方程为\n\\[\n\\frac{x^2}{4}+y^2=1\n\\]\n\n\n（子项） 先考虑非竖直直线，设 \\(l:y=kx+b\\). 因为 \\(l\\) 不经过 \\(P_2(0,1)\\)，所以 \\(b\\ne1\\). 设 \\(l\\) 与椭圆交点 \\(A\\)，\\(B\\) 的横坐标为 \\(x_1\\)，\\(x_2\\)，代入椭圆方程得\n\\[\n(1+4k^2)x^2+8kbx+4b^2-4=0\n\\]\n由韦达定理，\n\\(x_1+x_2=-\\frac{8kb}{1+4k^2}\\)，\\(x_1x_2=\\frac{4b^2-4}{1+4k^2}\\).\n两条直线 \\(P_2A\\)，\\(P_2B\\) 的斜率分别为\n\\(k+\\frac{b-1}{x_1}\\)，\\(k+\\frac{b-1}{x_2}\\).\n题设的斜率存在，故 \\(b\\ne-1\\)；于是由斜率和为 \\(-1\\)，得\n\\[\n2k+(b-1)\\frac{x_1+x_2}{x_1x_2}\n=2k-\\frac{2kb}{b+1}\n=\\frac{2k}{b+1}\n=-1\n\\]\n所以 \\(b=-2k-1\\)，从而 \\(2k+b=-1\\). 因此点 \\((2,-1)\\) 在直线 \\(l:y=kx+b\\) 上.\n\n若 \\(l\\) 为竖直直线，设其方程为 \\(x=t\\). 因其为过两点的割线，\\(-2<t<2\\)，交点的纵坐标互为相反数，故两条连线的斜率之和为\n\\[\n\\frac{y_1-1}{t}+\\frac{y_2-1}{t}=-\\frac2t\n\\]\n令其等于 \\(-1\\) 得 \\(t=2\\)，这与 \\(-2<t<2\\) 矛盾. 因此不存在满足条件的竖直割线. 综上，\\(l\\) 必过定点 \\((2,-1)\\).",
+      "position": {
+        "start": 569,
+        "end": 576,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 578,
+            "end": 617
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "35728a95bb570eb88dfbb971d5de5c131f9b8826d9e619ca6a2dde5850d8af08",
+      "version_sha256": "3fef826a4cea2cd4299105bc486172f3320dfe8bac8c4ec2d2b7fcd2e05c237e"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "已知函数 \\(f(x)=ae^{2x}+(a-2)e^x-x\\).\n\n\n\n（1） 讨论 \\(f(x)\\) 的单调性；\n\n（2） 若 \\(f(x)\\) 有两个零点，求 \\(a\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 求导得\n\\[\nf'(x)=2ae^{2x}+(a-2)e^x-1=(2e^x+1)(ae^x-1)\n\\]\n若 \\(a\\le0\\)，则 \\(2e^x+1>0\\) 且 \\(ae^x-1<0\\)，所以 \\(f'(x)<0\\)，\\(f(x)\\) 在 \\(\\mathbb{R}\\) 上单调递减.\n\n若 \\(a>0\\)，则 \\(ae^x-1=0\\) 等价于 \\(x=\\ln\\dfrac1a\\). 因此\n\\(f'(x)<0\\)，（\\(x<\\ln\\frac1a\\)），\\(f'(x)>0\\)，（\\(x>\\ln\\frac1a\\)）.\n故 \\(f(x)\\) 在 \\(\\left(-\\infty,\\ln\\dfrac1a\\right)\\) 上单调递减，在 \\(\\left(\\ln\\dfrac1a,+\\infty\\right)\\) 上单调递增.\n\n\n（子项） 当 \\(a\\le0\\) 时，\\(f\\) 单调递减，至多有一个零点，所以必须 \\(a>0\\). 当 \\(a>0\\) 时，函数在\n\\[\nx_0=\\ln\\frac1a\n\\]\n处取得最小值，且 \\(f(x)\\to+\\infty\\)（当 \\(x\\to\\pm\\infty\\)）. 因此有两个零点当且仅当 \\(f(x_0)<0\\). 计算得\n\\[\nf(x_0)=1-\\frac1a+\\ln a\n\\]\n令 \\(t=\\dfrac1a>0\\)，则条件化为\n\\[\n1-t-\\ln t<0\n\\]\n设 \\(h(t)=1-t-\\ln t\\)，则 \\(h'(t)=-1-\\dfrac1t<0\\)，且 \\(h(1)=0\\)，所以 \\(h(t)<0\\) 当且仅当 \\(t>1\\)，即 \\(0<a<1\\).",
+      "position": {
+        "start": 619,
+        "end": 626,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 628,
+            "end": 654
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "cc5a0b471e49368c343fc56825f93a7b29dd957808802e462ba9e95766c030a6",
+      "version_sha256": "8323537253f4ce3a5da4b6dcacc1261c15ee7f6eef69d5cfdf1242b0dbe50d36"
+    },
+    {
+      "number": 22,
+      "original_number": "22",
+      "kind": "optional_response",
+      "stem": "在直角坐标系 \\(xOy\\) 中，曲线 \\(C\\) 的参数方程为\n\\(\\begin{cases}\nx=3\\cos\\theta,\\\\\ny=\\sin\\theta\n\\end{cases}\\)（\\(\\theta\\) 为参数），直线 \\(l\\) 的参数方程为\n\\(\\begin{cases}\nx=a+4t,\\\\\ny=1-t\n\\end{cases}\\)（\\(t\\) 为参数）.\n\n\n\n（1） 若 \\(a=-1\\)，求 \\(C\\) 与 \\(l\\) 的交点坐标；\n\n（2） 若 \\(C\\) 上的点到 \\(l\\) 距离的最大值为 \\(\\sqrt{17}\\)，求 \\(a\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 消去参数得曲线 \\(C\\) 的普通方程\n\\[\n\\frac{x^2}{9}+y^2=1\n\\]\n当 \\(a=-1\\) 时，直线 \\(l\\) 的方程为\n\\[\nx+4y-3=0\n\\]\n联立两式，得\n\\[\n25x^2-54x-63=0\n\\]\n所以 \\(x=3\\) 或 \\(x=-\\dfrac{21}{25}\\). 代回直线方程，分别得到 \\(y=0\\) 和 \\(y=\\dfrac{24}{25}\\)，故交点为\n\\((3,0)\\)，\\(\\left(-\\frac{21}{25},\\frac{24}{25}\\right)\\).\n\n\n（子项） 由直线参数方程消去 \\(t\\)，得\n\\[\nl:x+4y-a-4=0\n\\]\n曲线 \\(C\\) 上任一点可写为 \\(P(3\\cos\\theta,\\sin\\theta)\\)，点 \\(P\\) 到直线 \\(l\\) 的距离为\n\\[\nd=\\frac{\\left|3\\cos\\theta+4\\sin\\theta-a-4\\right|}{\\sqrt{17}}\n\\]\n因为 \\(3\\cos\\theta+4\\sin\\theta\\) 的取值范围为 \\([-5,5]\\)，所以分子绝对值的最大值为\n\\[\n\\max\\left\\{\\left|-5-a-4\\right|,\\left|5-a-4\\right|\\right\\}\n=5+\\lvert a+4\\rvert\n\\]\n题设最大距离为 \\(\\sqrt{17}\\)，故\n\\[\n\\frac{5+\\lvert a+4\\rvert}{\\sqrt{17}}=\\sqrt{17}\n\\]\n即 \\(\\lvert a+4\\rvert=12\\). 因此 \\(a=8\\) 或 \\(a=-16\\).",
+      "position": {
+        "start": 658,
+        "end": 673,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 675,
+            "end": 711
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "极坐标与参数方程（选修4-4）",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q022",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "difficulty_band": "advanced",
+      "content_fingerprint": "9190d604fbe9eb43093288f06d86855a449c3e1252c1422de54495e79a9abbfa",
+      "version_sha256": "222a54e2427dcf5c89d4f534f6dc8575c4c5a7d6f2bbdd33ed061df9ba9cefc9"
+    },
+    {
+      "number": 23,
+      "original_number": "23",
+      "kind": "optional_response",
+      "stem": "已知函数 \\(f(x)=-x^2+ax+4\\)，\\(g(x)=\\lvert x+1\\rvert+\\lvert x-1\\rvert\\).\n\n\n\n（1） 当 \\(a=1\\) 时，求不等式 \\(f(x)\\ge g(x)\\) 的解集；\n\n（2） 若不等式 \\(f(x)\\ge g(x)\\) 的解集包含 \\([-1,1]\\)，求 \\(a\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项）\n\\[\ng(x)=\n\\begin{cases}\n-2x,&x\\le-1,\\\\\n2,&-1\\le x\\le1,\\\\\n2x,&x\\ge1.\n\\end{cases}\n\\]\n当 \\(x\\le-1\\) 时，\\(f(x)\\ge g(x)\\) 等价于\n\\[\n-x^2+3x+4\\ge0\n\\quad\\Longleftrightarrow\\quad\n(x-4)(x+1)\\le0\n\\]\n与 \\(x\\le-1\\) 合得 \\(x=-1\\). 当 \\(-1\\le x\\le1\\) 时，不等式等价于\n\\[\n-x^2+x+2\\ge0\n\\quad\\Longleftrightarrow\\quad\n(x-2)(x+1)\\le0\n\\]\n故该区间内全部满足. 当 \\(x\\ge1\\) 时，不等式等价于\n\\[\n-x^2-x+4\\ge0\n\\quad\\Longleftrightarrow\\quad\nx^2+x-4\\le0\n\\]\n解方程 \\(x^2+x-4=0\\)，得\n\\[\nx\\in\\left[\\frac{-1-\\sqrt{17}}2,\\frac{-1+\\sqrt{17}}2\\right]\n\\]\n与 \\(x\\ge1\\) 取交集后为 \\(\\left[1,\\dfrac{-1+\\sqrt{17}}2\\right]\\). 合并三段，解集为\n\\[\n\\left[-1,\\frac{-1+\\sqrt{17}}2\\right]\n\\]\n\n\n（子项） 对任意 \\(x\\in[-1,1]\\)，有 \\(g(x)=2\\). 因此题设等价于 \\(f(x)\\ge2\\) 在 \\([-1,1]\\) 上恒成立. 函数 \\(f(x)=-x^2+ax+4\\) 为开口向下的二次函数，在闭区间上的最小值取在端点，所以只需\n\\(f(-1)=3-a\\ge2\\)，\\(f(1)=3+a\\ge2\\).\n这给出 \\(a\\le1\\) 且 \\(a\\ge-1\\)，即 \\(a\\in[-1,1]\\). 反之在此范围内两端点不等式成立，故整个区间上的不等式均成立.",
+      "position": {
+        "start": 713,
+        "end": 720,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 722,
+            "end": 764
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "不等式选讲（旧卷选考）",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2017-archive-math-national-paper-1-science:q023",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理",
+        "函数与导数"
+      ],
+      "difficulty_band": "advanced",
+      "content_fingerprint": "64695999518316ac2981fb298fa4bf76dda4b3f7d219af8bc7fd5990fe2c70a1",
+      "version_sha256": "160b0cbd4a358605feb58d03fd06b73acf0fec8851be112f19e3febf4f96fc6a"
+    }
+  ],
+  "question_count": 23,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "4c5f8325277c6f5be521568ae62b6f271c711498234447d90153ecd4d6af4eb7"
+}

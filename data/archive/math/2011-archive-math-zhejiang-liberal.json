@@ -1,0 +1,1154 @@
+{
+  "id": "2011-archive-math-zhejiang-liberal",
+  "subject": "math",
+  "title": "2011年浙江卷（文）",
+  "year": 2011,
+  "exam_kind": "official_exam",
+  "series_id": "cn-zhejiang",
+  "regions": [
+    "浙江"
+  ],
+  "track": "liberal",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2011/zhejiang_liberal.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2011/zhejiang_liberal.tex",
+    "git_blob_sha": "ffc979598cf444e1f50a4bd3c799af68725264af",
+    "sha256": "bcf126591b0f3edd9dfee5f91bd5aaf00b157de30c2b61e0c5a1c243c1e9cfc6",
+    "title": "2011年浙江卷（文）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2011/2011%E6%B5%99%E6%B1%9F%E6%96%87.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2011/2011浙江文.pdf",
+      "git_blob_sha": "dbbf03d61374ead53e85bb4ad1dc0dda69b9cd7e",
+      "sha256": "d881607d515a7a83b27a0fdfde1657d5df79281b912d8d9c411bdc5eaf53687e",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "若 \\(P = \\{x \\mid x < 1\\}\\)，\\(Q = \\{x \\mid x > -1\\}\\)，则（\\quad）",
+      "options": {
+        "A": "\\(P \\subseteq Q\\)",
+        "B": "\\(Q \\subseteq P\\)",
+        "C": "\\(\\complement_{\\mathbb{R}} P\\subseteq Q\\)",
+        "D": "\\(Q \\subseteq \\complement_{\\mathbb{R}} P\\)"
+      },
+      "answer": "C",
+      "explanation": "由 \\(P=\\{x\\in\\mathbb{R}\\mid x<1\\}\\)，得 \\(\\complement_{\\mathbb{R}}P=\\{x\\in\\mathbb{R}\\mid x\\geqslant 1\\}\\). 任取 \\(x\\in\\complement_{\\mathbb{R}}P\\)，都有 \\(x\\geqslant 1>-1\\)，所以 \\(x\\in Q\\)，从而 \\(\\complement_{\\mathbb{R}}P\\subseteq Q\\). 另外，取 \\(x=-2\\) 可知 \\(P\\not\\subseteq Q\\)，取 \\(x=2\\) 可知 \\(Q\\not\\subseteq P\\)，且 \\(0\\in Q\\) 但 \\(0\\notin\\complement_{\\mathbb{R}}P\\)，故只有第三个选项 正确.",
+      "position": {
+        "start": 8,
+        "end": 16,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 18,
+            "end": 20
+          },
+          {
+            "kind": "solution",
+            "start": 22,
+            "end": 24
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "79a22bf9c61fa41a67cb902e531012ff474ed67542a608773bcdb9a36b699369",
+      "version_sha256": "95ccdae3e93f97e916c74ad43f62ee792d4877faea566fafa9fc41f351e94f9a"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "若复数 \\(z = 1 + i\\)，\\(i\\) 为虚数单位，则 \\((1 + z)\\cdot z =\\)（\\quad）",
+      "options": {
+        "A": "\\(1 + 3i\\)",
+        "B": "\\(3 + 3i\\)",
+        "C": "\\(3 - i\\)",
+        "D": "\\(3\\)"
+      },
+      "answer": "A",
+      "explanation": "因为 \\(1+z=2+i\\)，所以 \\((1+z)z=(2+i)(1+i)=2+2i+i+i^2=1+3i\\)，故第一个选项 正确.",
+      "position": {
+        "start": 26,
+        "end": 34,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 36,
+            "end": 38
+          },
+          {
+            "kind": "solution",
+            "start": 40,
+            "end": 42
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "15f2c48f4d893a4ee691c32c5700c8fdd64cdfa75d9fb12fbee26f9e4d1128c7",
+      "version_sha256": "587b5f7735724437defb98725a0d996a362debec3ee02a72791187c8f8bc3127"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "若实数 \\(x\\)，\\(y\\) 满足不等式组 \\(\\begin{cases}\nx + 2y - 5 \\geqslant 0,\\\\\n2x + y - 7 \\geqslant 0,\\\\\nx \\geqslant 0,\\\\\ny \\geqslant 0,\n\\end{cases}\\) 则 \\(3x + 4y\\) 的最小值是（\\quad）",
+      "options": {
+        "A": "\\(13\\)",
+        "B": "\\(15\\)",
+        "C": "\\(20\\)",
+        "D": "\\(28\\)"
+      },
+      "answer": "A",
+      "explanation": "可行域由 \\(x+2y\\geqslant 5\\)，\\(2x+y\\geqslant 7\\)，\\(x\\geqslant 0\\)，\\(y\\geqslant 0\\) 确定. 目标函数的等值线斜率为 \\(-\\frac34\\)，沿可行域向左下方移动时，最小值出现在下边界的顶点. 两条斜边界的交点满足 \\(x+2y=5\\)，\\(2x+y=7\\)，解得 \\((x,y)=(3,1)\\). 可行域下边界的另外两个顶点为 \\((5,0)\\) 和 \\((0,7)\\). 于是 \\(3x+4y\\) 在这三个点的值分别为 \\(13\\)，\\(15\\)，\\(28\\)，最小值为 \\(13\\)，故第一个选项 正确.",
+      "position": {
+        "start": 44,
+        "end": 57,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 59,
+            "end": 61
+          },
+          {
+            "kind": "solution",
+            "start": 63,
+            "end": 65
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q003",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "d9c6b2ce6cb5a48564692c9f2dd43d611d91757ad66572b6fd19603771768c6b",
+      "version_sha256": "3136fbb18f23de8aa96265a95f4172be1a323a126ff2699b5c61e4817956e456"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "若直线 \\(l\\) 不平行于平面 \\(\\alpha\\)，且 \\(l \\not\\subset \\alpha\\)，则（\\quad）",
+      "options": {
+        "A": "\\(\\alpha\\) 内的所有直线与 \\(l\\) 异面",
+        "B": "\\(\\alpha\\) 内不存在与 \\(l\\) 平行的直线",
+        "C": "\\(\\alpha\\) 内存在唯一的直线与 \\(l\\) 平行",
+        "D": "\\(\\alpha\\) 内的直线与 \\(l\\) 都相交"
+      },
+      "answer": "B",
+      "explanation": "直线 \\(l\\) 不平行于平面 \\(\\alpha\\)，所以 \\(l\\) 的方向不可能平行于平面 \\(\\alpha\\) 内的直线. 因此，平面 \\(\\alpha\\) 内不存在与 \\(l\\) 平行的直线. 又因为 \\(l\\not\\subset\\alpha\\)，这不改变上述方向关系，故第二个选项 正确.",
+      "position": {
+        "start": 67,
+        "end": 75,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 77,
+            "end": 79
+          },
+          {
+            "kind": "solution",
+            "start": 81,
+            "end": 83
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "ed81d04fcf840b485cb5af2154f9a3e6f178727ad744579e7c93e83f8a80c943",
+      "version_sha256": "f35ff13f1d4ab685fdcbdc3cb77f31f31e7bef5d2a45b6ccf3aabb0dd43331de"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(a \\cos A = b \\sin B\\)，则 \\(\\sin A \\cos A + \\cos^2 B =\\)（\\quad）",
+      "options": {
+        "A": "\\(-\\frac{1}{2}\\)",
+        "B": "\\(\\frac{1}{2}\\)",
+        "C": "\\(-1\\)",
+        "D": "\\(1\\)"
+      },
+      "answer": "D",
+      "explanation": "由正弦定理，存在 \\(k>0\\)，使 \\(a=k\\sin A\\)，\\(b=k\\sin B\\). 代入条件 \\(a\\cos A=b\\sin B\\)，得 \\(k\\sin A\\cos A=k\\sin^2B\\)，从而 \\(\\sin A\\cos A=\\sin^2B\\). 因此 \\(\\sin A\\cos A+\\cos^2B=\\sin^2B+\\cos^2B=1\\)，故第四个选项 正确.",
+      "position": {
+        "start": 85,
+        "end": 93,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 95,
+            "end": 97
+          },
+          {
+            "kind": "solution",
+            "start": 99,
+            "end": 101
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "1b7efb18cd712669d176d3dec629434fee7136fe3afc4cc41f74f1b15de175a3",
+      "version_sha256": "b0d893c2e3f0efec5f3e0bdc9c9a32f33312c906faedd4cad1bf000deb2231ce"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "若 \\(a\\)，\\(b\\) 为实数，则“\\(0 < ab < 1\\)”是“\\(b < \\frac{1}{a}\\)”的（\\quad）",
+      "options": {
+        "A": "充分而不必要条件",
+        "B": "必要而不充分条件",
+        "C": "充分必要条件",
+        "D": "既不充分也不必要条件"
+      },
+      "answer": "D",
+      "explanation": "若 \\(0<ab<1\\)，则 \\(a\\neq 0\\). 当 \\(a>0\\) 时，除以 \\(a\\) 得 \\(0<b<\\frac1a\\)，因而 \\(b<\\frac1a\\)；当 \\(a<0\\) 时，除以 \\(a\\) 时不等号反向，得 \\(\\frac1a<b<0\\)，此时 \\(b<\\frac1a\\) 反而不成立，所以该条件不是充分条件. 反过来，取 \\(a=1\\)，\\(b=-1\\)，有 \\(b<\\frac1a\\)，但 \\(ab=-1\\notin(0,1)\\)，所以它也不是必要条件. 故第四个选项 正确.",
+      "position": {
+        "start": 103,
+        "end": 111,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 113,
+            "end": 115
+          },
+          {
+            "kind": "solution",
+            "start": 117,
+            "end": 119
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "32b6bee304b5f7272e287f7d0544a80367d870a38b58d79db6bda09a999616fe",
+      "version_sha256": "b71097dc22038ed935c78ae2f74ebda0e3d7b535fc4ce55246adfce499812fc9"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "若某几何体的三视图如图所示，则这个几何体的直观图可以是（\\quad）\n\n图1",
+      "options": {
+        "A": "图2",
+        "B": "图3",
+        "C": "图4",
+        "D": "图5"
+      },
+      "answer": "B",
+      "explanation": "由三视图可知，正视图和俯视图均为带有水平分界线的矩形，而侧视图的上边界含有一条斜线. 逐一对照四个直观图，只有第二个选项在正面和顶面投影中同时形成相应的矩形分界，并在侧面投影中形成题图所示的斜边. 第一个选项和第三个选项会在正视图或俯视图中产生三角形轮廓，第四个选项的侧视图没有该斜边，故第二个选项正确.",
+      "position": {
+        "start": 121,
+        "end": 131,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 133,
+            "end": 135
+          },
+          {
+            "kind": "solution",
+            "start": 137,
+            "end": 139
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/zhejiang_liberal/q7_fig1.png",
+          "git_blob_sha": "460b9a662b0bc12764f3b59f6505ae4c45c08059",
+          "png_sha256": "28425b3610934ced952a6d89a61ef03e1f4fbe916159032ca53cac26cd3a1c1d"
+        },
+        {
+          "path": "img/2011/zhejiang_liberal/q7_optA.png",
+          "git_blob_sha": "a926690fac032e37e9d8db332da028e0efd7d378",
+          "png_sha256": "012539d45d0d7b7b2edd3bf17750ea3f6682dcce97aa2a01e822e6c11f2135f2"
+        },
+        {
+          "path": "img/2011/zhejiang_liberal/q7_optB.png",
+          "git_blob_sha": "d373c07bf559dae97a078a18acb75c7c35314d32",
+          "png_sha256": "e021afb7d86fab2369b16317c704157a617f7ab85b6d782f3e9168132c9e7825"
+        },
+        {
+          "path": "img/2011/zhejiang_liberal/q7_optC.png",
+          "git_blob_sha": "202e0e771e0b4f32b9fb0ab45856e55e6a7b099e",
+          "png_sha256": "4ef6f1806a9339e28cf33b1f9c9a5795f04c4fbabd8abcb3f51181e515b7990c"
+        },
+        {
+          "path": "img/2011/zhejiang_liberal/q7_optD.png",
+          "git_blob_sha": "f6ceb764a14e3381fc79494a101418be82cb5c02",
+          "png_sha256": "ab99aa026772313b2f37e7fffc3466a78e1e0fb7826a2c6146c8c5b82e8408f8"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/28425b3610934ced952a6d89a61ef03e1f4fbe916159032ca53cac26cd3a1c1d.png",
+          "sha256": "28425b3610934ced952a6d89a61ef03e1f4fbe916159032ca53cac26cd3a1c1d",
+          "caption": "图1"
+        },
+        {
+          "path": "assets/012539d45d0d7b7b2edd3bf17750ea3f6682dcce97aa2a01e822e6c11f2135f2.png",
+          "sha256": "012539d45d0d7b7b2edd3bf17750ea3f6682dcce97aa2a01e822e6c11f2135f2",
+          "caption": "图2"
+        },
+        {
+          "path": "assets/e021afb7d86fab2369b16317c704157a617f7ab85b6d782f3e9168132c9e7825.png",
+          "sha256": "e021afb7d86fab2369b16317c704157a617f7ab85b6d782f3e9168132c9e7825",
+          "caption": "图3"
+        },
+        {
+          "path": "assets/4ef6f1806a9339e28cf33b1f9c9a5795f04c4fbabd8abcb3f51181e515b7990c.png",
+          "sha256": "4ef6f1806a9339e28cf33b1f9c9a5795f04c4fbabd8abcb3f51181e515b7990c",
+          "caption": "图4"
+        },
+        {
+          "path": "assets/ab99aa026772313b2f37e7fffc3466a78e1e0fb7826a2c6146c8c5b82e8408f8.png",
+          "sha256": "ab99aa026772313b2f37e7fffc3466a78e1e0fb7826a2c6146c8c5b82e8408f8",
+          "caption": "图5"
+        }
+      ],
+      "id": "2011-archive-math-zhejiang-liberal:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "三视图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "f1ab834dfff9c631b9f36fd49be3de885fc0f1b2b384811e07032826f55485a4",
+      "version_sha256": "a602baa633aa887b38a2fa4e5dbdc211f68aa0a263f51f006d7b9ec0e639ca4e"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "从装有 3 个红球，2 个白球的袋中任取 3 个球，则所取的 3 个球中至少有 1 个白球的概率是（\\quad）",
+      "options": {
+        "A": "\\( \\frac{1}{10} \\)",
+        "B": "\\( \\frac{3}{10} \\)",
+        "C": "\\( \\frac{3}{5} \\)",
+        "D": "\\( \\frac{9}{10} \\)"
+      },
+      "answer": "D",
+      "explanation": "从 \\(5\\) 个球中任取 \\(3\\) 个球的取法数为 \\(\\mathrm C_5^3\\). 所取的 \\(3\\) 个球中至少有 \\(1\\) 个白球的对立事件是取到 \\(3\\) 个红球，其取法数为 \\(\\mathrm C_3^3\\). 所以所求概率为 \\(1-\\frac{\\mathrm C_3^3}{\\mathrm C_5^3}=1-\\frac1{10}=\\frac9{10}\\)，故第四个选项 正确.",
+      "position": {
+        "start": 141,
+        "end": 149,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 151,
+            "end": 153
+          },
+          {
+            "kind": "solution",
+            "start": 155,
+            "end": 157
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "c69c34f81a06ef26ca42d96a18ff998e2fc1ee9e42cc07fdece0b2a3e9dd04e3",
+      "version_sha256": "2327f9e80989ca815aa8398ec5e12c0d9fd9ffb4ef28735abfe550dedfd8b0f1"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "single_choice",
+      "stem": "已知椭圆 \\(C_{1}: \\frac{x^{2}}{a^{2}} + \\frac{y^{2}}{b^{2}} = 1\\) （\\(a>b>0\\)） 与双曲线 \\(C_2: x^{2} - \\frac{y^{2}}{4} = 1\\) 有公共的焦点， \\(C_2\\) 的一条渐近线与以 \\(C_1\\) 的长轴为直径的圆相交于 \\(A\\)，\\(B\\) 两点. 若 \\(C_1\\) 恰好将线段 \\(AB\\) 三等分，则（\\quad）",
+      "options": {
+        "A": "\\(a^2 = \\frac{13}{2}\\)",
+        "B": "\\(a^2 = 13\\)",
+        "C": "\\(b^{2} = \\frac{1}{2}\\)",
+        "D": "\\(b^{2} = 2\\)"
+      },
+      "answer": "C",
+      "explanation": "双曲线 \\(C_2\\) 的实半轴平方为 \\(1\\)，虚半轴平方为 \\(4\\)，所以其焦半距平方为 \\(1+4=5\\). 椭圆 \\(C_1\\) 与它有公共焦点，故 \\(a^2-b^2=5\\). 取 \\(C_2\\) 的渐近线 \\(y=2x\\)，它与圆 \\(x^2+y^2=a^2\\) 的交点横坐标为 \\(\\pm\\frac{a}{\\sqrt5}\\). 由于 \\(C_1\\) 将线段 \\(AB\\) 三等分，且图形关于原点中心对称，椭圆与该直线的两个交点横坐标为 \\(\\pm\\frac{a}{3\\sqrt5}\\). 将 \\(y=2x\\) 代入椭圆方程，得 \\(\\frac{x^2}{a^2}+\\frac{4x^2}{b^2}=1\\). 代入 \\(x^2=\\frac{a^2}{45}\\)，得到 \\(\\frac1{45}+\\frac{4a^2}{45b^2}=1\\)，即 \\(a^2=11b^2\\). 与 \\(a^2-b^2=5\\) 联立，得 \\(10b^2=5\\)，所以 \\(b^2=\\frac12\\)，故第三个选项 正确.",
+      "position": {
+        "start": 159,
+        "end": 167,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 169,
+            "end": 171
+          },
+          {
+            "kind": "solution",
+            "start": 173,
+            "end": 175
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "6778d937fd4d8a9e69459a447661c382b408afb25dc9c9b878815a80546f02b6",
+      "version_sha256": "f277e5626351bcf3a60dc1555cb18d6bea8fe924cf38c8a8aba02f5d3ac91be6"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "single_choice",
+      "stem": "设函数 \\( f(x) = ax^2 + bx + c \\)，（\\(a\\)，\\(b\\)，\\(c\\in\\mathbb{R}\\)）. 若 \\(x = -1\\) 为函数 \\( y = f(x)e^x \\) 的一个极值点，则下列图象不可能为 \\( y = f(x) \\) 图象的是（\\quad）",
+      "options": {
+        "A": "图1",
+        "B": "图2",
+        "C": "图3",
+        "D": "图4"
+      },
+      "answer": "D",
+      "explanation": "令 \\(g(x)=f(x)e^x\\). 因为 \\(e^x>0\\)，有 \\(g'(x)=e^x\\bigl(f'(x)+f(x)\\bigr)\\). 由 \\(x=-1\\) 是极值点，首先有 \\(g'(-1)=0\\)，于是 \\(f'(-1)+f(-1)=(-2a+b)+(a-b+c)=c-a=0\\)，即 \\(c=a\\). 因此所有可能的抛物线都满足 \\(f(x)=ax^2+bx+a\\). 若第四个选项 的图象成立，则其开口向上，且两个零点都在 \\(-1\\) 的左侧. 设两个零点为 \\(x_1\\)，\\(x_2\\)，由韦达定理 \\(x_1x_2=\\frac{a}{a}=1\\)，但 \\(x_1<-1\\)，\\(x_2<-1\\) 会推出 \\(x_1x_2>1\\)，矛盾. 因此第四个选项 的图象不可能.",
+      "position": {
+        "start": 177,
+        "end": 185,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 187,
+            "end": 189
+          },
+          {
+            "kind": "solution",
+            "start": 191,
+            "end": 193
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/zhejiang_liberal/q10_optA.png",
+          "git_blob_sha": "dce761189e0f485e134dbfe559768187ef75484e",
+          "png_sha256": "62213c2002f5c09eee5d7986f0d2a46c10f4c96d6a14d6ca66117a2fae8c51d7"
+        },
+        {
+          "path": "img/2011/zhejiang_liberal/q10_optB.png",
+          "git_blob_sha": "1f5fc79243802103eb9269ee31b670bf04ade7f2",
+          "png_sha256": "59d2c314f292b5fc035c4401ded1dbaee31524e1da67fa4d71b9ab76e031b995"
+        },
+        {
+          "path": "img/2011/zhejiang_liberal/q10_optC.png",
+          "git_blob_sha": "77666c55a144caf434ad3962675512efdef8f4fd",
+          "png_sha256": "4dfbe1514a1afd9be5b8b6ba87f06d1ee905cc0190dfda0feff3b4dfd246d887"
+        },
+        {
+          "path": "img/2011/zhejiang_liberal/q10_optD.png",
+          "git_blob_sha": "82ad2091bc1f4313e6c24f8c65731a77d934c425",
+          "png_sha256": "bed2f68ccc26ebb53f2f13e18e258dd7d1a102d93488d1adc5741056b4757289"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/62213c2002f5c09eee5d7986f0d2a46c10f4c96d6a14d6ca66117a2fae8c51d7.png",
+          "sha256": "62213c2002f5c09eee5d7986f0d2a46c10f4c96d6a14d6ca66117a2fae8c51d7",
+          "caption": "图1"
+        },
+        {
+          "path": "assets/59d2c314f292b5fc035c4401ded1dbaee31524e1da67fa4d71b9ab76e031b995.png",
+          "sha256": "59d2c314f292b5fc035c4401ded1dbaee31524e1da67fa4d71b9ab76e031b995",
+          "caption": "图2"
+        },
+        {
+          "path": "assets/4dfbe1514a1afd9be5b8b6ba87f06d1ee905cc0190dfda0feff3b4dfd246d887.png",
+          "sha256": "4dfbe1514a1afd9be5b8b6ba87f06d1ee905cc0190dfda0feff3b4dfd246d887",
+          "caption": "图3"
+        },
+        {
+          "path": "assets/bed2f68ccc26ebb53f2f13e18e258dd7d1a102d93488d1adc5741056b4757289.png",
+          "sha256": "bed2f68ccc26ebb53f2f13e18e258dd7d1a102d93488d1adc5741056b4757289",
+          "caption": "图4"
+        }
+      ],
+      "id": "2011-archive-math-zhejiang-liberal:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "426881b543d3ea3f4aaf137a99aba67ad496e07c50dd21c95210b3978508380f",
+      "version_sha256": "b8f0f7a73924e99d0849b05b92d00ba1be79b5e503116af3f8b10f085637e42a"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "fill_in",
+      "stem": "设函数 \\( f(x) = \\frac{4}{1 - x} \\). 若 \\( f(a) = 2 \\)，则实数 \\( a = \\)________.",
+      "options": {},
+      "answer": "\\(-1\\)",
+      "explanation": "由 \\(f(a)=2\\)，得 \\(\\frac4{1-a}=2\\). 由于右端非零，分母不为零，整理得 \\(4=2-2a\\)，所以 \\(a=-1\\)，且此时 \\(1-a=2\\neq0\\)，满足定义域要求.",
+      "position": {
+        "start": 197,
+        "end": 199,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 201,
+            "end": 203
+          },
+          {
+            "kind": "solution",
+            "start": 205,
+            "end": 207
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "b202434992637acb9e9dee283a0ad55688fbe01b4989f08f3f225a68d1f17bd0",
+      "version_sha256": "7c7d4f2885a9268a1d36be7f6a76cc4ac2d4c80d764406b2dc88d9e5a5808105"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "fill_in",
+      "stem": "若直线 \\(x - 2y + 5 = 0\\) 与直线 \\(2x + my - 6 = 0\\) 互相垂直，则实数 \\(m = \\)________.",
+      "options": {},
+      "answer": "\\(1\\)",
+      "explanation": "第一条直线可化为 \\(y=\\frac12x+\\frac52\\)，斜率为 \\(\\frac12\\). 当 \\(m\\neq0\\) 时，第二条直线的斜率为 \\(-\\frac2m\\). 两直线垂直，所以 \\(\\frac12\\left(-\\frac2m\\right)=-1\\)，解得 \\(m=1\\). 当 \\(m=0\\) 时第二条直线为竖直线，与第一条直线不垂直，故答案为 \\(1\\).",
+      "position": {
+        "start": 209,
+        "end": 211,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 213,
+            "end": 215
+          },
+          {
+            "kind": "solution",
+            "start": 217,
+            "end": 219
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "3dbbc95e1efba18a676af1daec2a90ae78afe9612a027950cb3b0fedbfad9af6",
+      "version_sha256": "865222a4effc9f136af06e14e2554cd5223956cc1a410ecd0a318c930fb282ce"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "某小学为了解学生数学课程的学习情况，在 \\(3000\\) 名学生中随机抽取 \\(200\\) 名，并统计这 \\(200\\) 名学生的某次数学考试成绩，得到了样本的频率分布直方图（如图）. 根据频率分布直方图，\\(3000\\) 名学生在该次数学考试中成绩小于 \\(60\\) 分的学生数是________.\n图1",
+      "options": {},
+      "answer": "\\(600\\)",
+      "explanation": "由直方图，成绩在 \\(30\\) 至 \\(40\\)，\\(40\\) 至 \\(50\\)，\\(50\\) 至 \\(60\\) 分组的频率分别为 \\(10\\times0.002=0.02\\)，\\(10\\times0.006=0.06\\)，\\(10\\times0.012=0.12\\). 所以成绩小于 \\(60\\) 分的样本频率为 \\(0.02+0.06+0.12=0.20\\). 据此估计 \\(3000\\) 名学生中成绩小于 \\(60\\) 分的人数为 \\(3000\\times0.20=600\\).",
+      "position": {
+        "start": 221,
+        "end": 224,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 226,
+            "end": 228
+          },
+          {
+            "kind": "solution",
+            "start": 230,
+            "end": 232
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/zhejiang_liberal/q13_fig1.png",
+          "git_blob_sha": "407041bdc00030cba03320c54478304183e8d328",
+          "png_sha256": "6b797985df6b28b16576bdb512094302e894106fada93f448a66b0d5167f62b9"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/6b797985df6b28b16576bdb512094302e894106fada93f448a66b0d5167f62b9.png",
+          "sha256": "6b797985df6b28b16576bdb512094302e894106fada93f448a66b0d5167f62b9",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-zhejiang-liberal:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "72125908fb7801c39e334d46dedc35658a1d535b7162d714920d2809d51dc132",
+      "version_sha256": "716c886210d97b18e0e758d73ac13b270e55d394166f62ca237e31d0279db902"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "某程序框图如图所示，则该程序运行后输出的 \\(k\\) 的值是________.\n图1",
+      "options": {},
+      "answer": "\\(5\\)",
+      "explanation": "程序开始时 \\(k=2\\)，执行一次 \\(k\\leftarrow k+1\\) 后得到 \\(k=3\\)，此时 \\(4^3=64<3^4=81\\)，继续循环. 随后 \\(k=4\\) 时 \\(4^4=4^4\\)，仍不满足 \\(4^k>k^4\\). 再执行一次循环得到 \\(k=5\\)，此时 \\(4^5=1024>5^4=625\\)，程序输出 \\(k=5\\).",
+      "position": {
+        "start": 234,
+        "end": 237,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 239,
+            "end": 241
+          },
+          {
+            "kind": "solution",
+            "start": 243,
+            "end": 245
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/zhejiang_liberal/q14_fig1.png",
+          "git_blob_sha": "9a97cd16ba0323a999c149e4415bdfddbc448e6a",
+          "png_sha256": "740e79a74e2db694789ff8e92e8818a7551123a9b6aa61bccb46bf9fcf99f5d1"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/740e79a74e2db694789ff8e92e8818a7551123a9b6aa61bccb46bf9fcf99f5d1.png",
+          "sha256": "740e79a74e2db694789ff8e92e8818a7551123a9b6aa61bccb46bf9fcf99f5d1",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-zhejiang-liberal:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "程序框图",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "8f5d87db39432d24bf94a69a94acc29b378a83c6887038f894d3ffbf4ebd4872",
+      "version_sha256": "243673d3941d5e685654c35359b31c8dad7360fc3e4db12436163f4099d81cd3"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "fill_in",
+      "stem": "若平面向量 \\(\\boldsymbol{\\alpha}\\)，\\(\\boldsymbol{\\beta}\\) 满足 \\(|\\boldsymbol{\\alpha}| = 1\\)，\\(|\\boldsymbol{\\beta}| \\leqslant 1\\)，且以向量 \\(\\boldsymbol{\\alpha}\\)，\\(\\boldsymbol{\\beta}\\) 为邻边的平行四边形的面积为 \\(\\frac{1}{2}\\)，则 \\(\\boldsymbol{\\alpha}\\) 和 \\(\\boldsymbol{\\beta}\\) 的夹角 \\(\\theta\\) 的取值范围是________.",
+      "options": {},
+      "answer": "\\(\\left[\\frac{\\pi}{6},\\frac{5\\pi}{6}\\right]\\)",
+      "explanation": "平行四边形的面积满足 \\(|\\boldsymbol{\\alpha}|\\,|\\boldsymbol{\\beta}|\\sin\\theta=\\frac12\\). 由 \\(|\\boldsymbol{\\alpha}|=1\\) 及 \\(|\\boldsymbol{\\beta}|\\leqslant1\\)，得 \\(\\sin\\theta=\\frac1{2|\\boldsymbol{\\beta}|}\\geqslant\\frac12\\). 面积为正，故 \\(0<\\theta<\\pi\\). 因此 \\(\\sin\\theta\\geqslant\\frac12\\) 等价于 \\(\\frac\\pi6\\leqslant\\theta\\leqslant\\frac{5\\pi}6\\). 反之，对该区间内任意的 \\(\\theta\\)，取 \\(|\\boldsymbol{\\beta}|=\\frac1{2\\sin\\theta}\\leqslant1\\) 即可满足面积条件，所以取值范围正是上述闭区间.",
+      "position": {
+        "start": 247,
+        "end": 249,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 251,
+            "end": 253
+          },
+          {
+            "kind": "solution",
+            "start": 255,
+            "end": 257
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "ecf08e4575e6e48741d53599124ed76121c7d90f3491a7f807b870737ee927e5",
+      "version_sha256": "9d6068b1de082ea5e7d2a2e8b5d0ce04574d7a7198b72a5865909d626b3bdd3f"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "fill_in",
+      "stem": "若实数 \\(x\\)，\\(y\\) 满足 \\(x^{2} + y^{2} + xy = 1\\)，则 \\(x + y\\) 的最大值是________.",
+      "options": {},
+      "answer": "\\(\\frac{2\\sqrt{3}}{3}\\)",
+      "explanation": "令 \\(s=x+y\\)，\\(d=x-y\\). 则 \\(x=\\frac{s+d}{2}\\)，\\(y=\\frac{s-d}{2}\\)，从而 \\(x^2+y^2+xy=\\frac{3s^2+d^2}{4}=1\\). 因此 \\(3s^2\\leqslant4\\)，所以 \\(s\\leqslant\\frac2{\\sqrt3}=\\frac{2\\sqrt3}{3}\\). 当且仅当 \\(d=0\\)，即 \\(x=y\\)，等号成立；此时取 \\(x=y=\\frac1{\\sqrt3}\\) 即满足原条件. 因此 \\(x+y\\) 的最大值为 \\(\\frac{2\\sqrt3}{3}\\).",
+      "position": {
+        "start": 259,
+        "end": 261,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 263,
+            "end": 265
+          },
+          {
+            "kind": "solution",
+            "start": 267,
+            "end": 269
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "2238563b341e053da06fc5e4b3dc2f6ecff234a593be5b0da6da61e744629aa9",
+      "version_sha256": "5fd9feb71aeaa0ec5c4c20bd2336adb3d6d3ddd573f4ec4e2303fafc017cf0db"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "fill_in",
+      "stem": "若数列 \\(\\left\\{n(n + 4)\\left(\\frac{2}{3}\\right)^n\\right\\}\\) 中的最大项是第 \\(k\\) 项，则 \\(k = \\)________.",
+      "options": {},
+      "answer": "\\(4\\)",
+      "explanation": "记 \\(u_n=n(n+4)\\left(\\frac23\\right)^n\\). 因为 \\(u_n>0\\)，考察相邻两项之比，得 \\(\\frac{u_{n+1}}{u_n}=\\frac{(n+1)(n+5)}{n(n+4)}\\cdot\\frac23\\). 当 \\(n\\in\\mathbb{N}^*\\) 时，\\(\\frac{u_{n+1}}{u_n}>1\\) 等价于 \\(2(n+1)(n+5)>3n(n+4)\\)，即 \\(n^2<10\\). 所以 \\(u_1<u_2<u_3<u_4\\)，而从 \\(n=4\\) 开始相邻两项之比小于 \\(1\\)，数列递减. 故最大项为第 \\(4\\) 项，即 \\(k=4\\).",
+      "position": {
+        "start": 271,
+        "end": 273,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 275,
+            "end": 277
+          },
+          {
+            "kind": "solution",
+            "start": 279,
+            "end": 281
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q017",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "573e1be220efe2f21b427034207c339a2f35c62e9d0042b52ba5018626e80304",
+      "version_sha256": "3659d3a90f5bdcf70cf561a65ab982d91566abb695c490dc956a0fa42e7f4fd4"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "已知函数 \\( f(x) = A \\sin \\left( \\frac{\\pi}{3} x + \\varphi \\right) \\)，\\( x \\in \\mathbb{R} \\)，\\(A > 0\\)，\\(0 < \\varphi < \\frac{\\pi}{2}\\). \\( y = f(x) \\) 的部分图象如图所示，\\(P\\)，\\(Q\\) 分别为该图象的最高点和最低点，点 \\(P\\) 的坐标为 \\((1,A)\\).\n\n\n\n（1） 求 \\( f(x) \\) 的最小正周期及 \\( \\varphi \\) 的值；\n\n（2） 若点 \\(R\\) 的坐标为 \\((1,0)\\)，\\(\\angle PRQ = \\frac{2\\pi}{3}\\)，求 \\(A\\) 的值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 函数的角频率为 \\(\\frac\\pi3\\)，所以最小正周期 \\(T=\\frac{2\\pi}{\\frac{\\pi}{3}}=6\\). 又因为 \\(P=(1,A)\\) 是最高点，所以 \\(\\sin\\left(\\frac\\pi3+\\varphi\\right)=1\\). 由 \\(0<\\varphi<\\frac\\pi2\\)，有 \\(\\frac\\pi3<\\frac\\pi3+\\varphi<\\frac{5\\pi}6\\)，故只能取 \\(\\frac\\pi3+\\varphi=\\frac\\pi2\\)，从而 \\(\\varphi=\\frac\\pi6\\).\n\n（子项） 由 \\(\\varphi=\\frac\\pi6\\)，函数最低点的横坐标满足 \\(\\frac\\pi3x+\\frac\\pi6=\\frac{3\\pi}2\\)，结合图中所示位置得 \\(Q=(4,-A)\\). 于是 \\(\\overrightarrow{RP}=(0,A)\\)，\\(\\overrightarrow{RQ}=(3,-A)\\). 由夹角公式，\n\\[\n\\cos\\angle PRQ=\\frac{\\overrightarrow{RP}\\cdot\\overrightarrow{RQ}}{|\\overrightarrow{RP}|\\,|\\overrightarrow{RQ}|}=-\\frac{A}{\\sqrt{9+A^2}}\n\\]\n代入 \\(\\angle PRQ=\\frac{2\\pi}{3}\\)，得 \\(-\\frac{A}{\\sqrt{9+A^2}}=-\\frac12\\)，所以 \\(4A^2=9+A^2\\). 因为 \\(A>0\\)，故 \\(A=\\sqrt3\\).",
+      "position": {
+        "start": 285,
+        "end": 294,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 296,
+            "end": 305
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/zhejiang_liberal/q18_fig1.png",
+          "git_blob_sha": "a73a930c64e9c7f14a9a107483740fecb2819000",
+          "png_sha256": "2faac59812864ad24e1712c0a1674ed4198a0c72dc3b556f8de63a238954f7da"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/2faac59812864ad24e1712c0a1674ed4198a0c72dc3b556f8de63a238954f7da.png",
+          "sha256": "2faac59812864ad24e1712c0a1674ed4198a0c72dc3b556f8de63a238954f7da",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-zhejiang-liberal:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "6d318617f045507a73f9bdaee314556791d6a3018194eb33d11c71fd038fa956",
+      "version_sha256": "a5806c0f3c8733c4cff1dff02da55fc0463f6ee084a7dc5df81c18a4adae3b1c"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "已知公差不为 0 的等差数列 \\(\\{a_{n}\\}\\) 的首项 \\(a_{1}\\) 为 \\(a\\) （\\(a \\in \\mathbb{R}\\)），且 \\(\\frac{1}{a_1}\\)，\\(\\frac{1}{a_2}\\)，\\(\\frac{1}{a_4}\\) 成等比数列.\n\n\n（1） 求数列 \\( \\{a_{n}\\} \\) 的通项公式；\n\n（2） 对 \\(n \\in \\mathbb{N}^*\\)，试比较 \\(\\frac{1}{a_2} + \\frac{1}{a_{2^2}} + \\frac{1}{a_{2^3}} + \\cdots + \\frac{1}{a_{2^n}}\\) 与 \\(\\frac{1}{a_1}\\) 的大小.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设公差为 \\(d\\)，则 \\(a_1=a\\)，\\(a_2=a+d\\)，\\(a_4=a+3d\\). 因为三个倒数成等比数列，所以 \\(\\left(\\frac1{a_2}\\right)^2=\\frac1{a_1a_4}\\)，即 \\(a(a+3d)=(a+d)^2\\). 整理得 \\(d(a-d)=0\\). 由 \\(d\\neq0\\)，得 \\(d=a\\)，于是 \\(a_n=a+(n-1)d=na\\). 由于 \\(\\frac1{a_1}\\) 有意义，所以 \\(a\\neq0\\).\n\n（子项） 由 \\(a_{2^j}=2^j a\\)，所求和为 \\(S_n=\\frac1a\\left(\\frac12+\\frac1{2^2}+\\cdots+\\frac1{2^n}\\right)=\\frac1a\\left(1-\\frac1{2^n}\\right)\\). 因此 \\(S_n-\\frac1a=-\\frac1{a2^n}\\). 当 \\(a>0\\) 时，\\(S_n<\\frac1a\\)；当 \\(a<0\\) 时，\\(S_n>\\frac1a\\).",
+      "position": {
+        "start": 307,
+        "end": 313,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 315,
+            "end": 320
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "f2513fb8c7f9b7edea8acd4e8eb83b606c3da8eedc14cd318dee86b9ee61bc94",
+      "version_sha256": "f80f4b5e561640bb11dc617cd189d4598afe0017cad83794bec3669bbd1d9cb0"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "如图，在三棱锥 \\(P - ABC\\) 中，\\(AB = AC\\)，\\(D\\) 为 \\(BC\\) 的中点，\\(PO \\perp\\) 平面 \\(ABC\\)，垂足 \\(O\\) 落在线段 \\(AD\\) 上.\n\n\n（1） 证明： \\(AP \\perp BC\\)；\n\n（2） 已知 \\(BC = 8\\)，\\(PO = 4\\)，\\(AO = 3\\)，\\(OD = 2\\). 求二面角 \\(B - AP - C\\) 的大小.\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 在等腰三角形 \\(ABC\\) 中，\\(D\\) 是 \\(BC\\) 的中点，所以 \\(AD\\perp BC\\). 又因为 \\(PO\\perp\\) 平面 \\(ABC\\)，所以 \\(PO\\perp BC\\). 直线 \\(AD\\) 与 \\(PO\\) 相交且都在平面 \\(APO\\) 内，故 \\(BC\\perp\\) 平面 \\(APO\\)，从而 \\(AP\\perp BC\\).\n\n（子项） 由 \\(AO=3\\)，\\(OD=2\\) 且 \\(O\\) 在线段 \\(AD\\) 上，得 \\(AD=5\\). 在等腰三角形 \\(ABC\\) 中，\\(BD=DC=4\\)，所以 \\(AB^2=AD^2+BD^2=25+16=41\\). 为计算二面角，建立直角坐标系，取 \\(O\\) 为原点，令 \\(OD\\) 为 \\(x\\) 轴正向，令 \\(DB\\) 为 \\(y\\) 轴正向的反向，令 \\(OP\\) 为 \\(z\\) 轴正向，则可取 \\(A=(-3,0,0)\\)，\\(D=(2,0,0)\\)，\\(B=(2,-4,0)\\)，\\(C=(2,4,0)\\)，\\(P=(0,0,4)\\). 于是 \\(\\overrightarrow{AP}=(3,0,4)\\)，\\(\\overrightarrow{AB}=(5,-4,0)\\)，\\(\\overrightarrow{AC}=(5,4,0)\\). 在平面 \\(PAB\\) 和 \\(PAC\\) 内分别取\n\\(\\boldsymbol u=5\\overrightarrow{AB}-3\\overrightarrow{AP}=(16,-20,-12)\\)，\\(\\boldsymbol v=5\\overrightarrow{AC}-3\\overrightarrow{AP}=(16,20,-12)\\)\n有 \\(\\boldsymbol u\\cdot\\overrightarrow{AP}=\\boldsymbol v\\cdot\\overrightarrow{AP}=0\\)，所以 \\(\\boldsymbol u\\)，\\(\\boldsymbol v\\) 分别是两个面内垂直于棱 \\(AP\\) 的直线方向向量. 又 \\(\\boldsymbol u\\cdot\\boldsymbol v=16^2-20^2+(-12)^2=0\\)，故两条截线互相垂直，二面角 \\(B-AP-C\\) 的大小为 \\(90^\\circ\\).",
+      "position": {
+        "start": 322,
+        "end": 329,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 331,
+            "end": 338
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/zhejiang_liberal/q20_fig1.png",
+          "git_blob_sha": "a15bf903ef3460a07ae6a941f08f2b4412f1db02",
+          "png_sha256": "a496f1327b5915da2a15d89e97f7f96884921d0296dc78cd48d1e030af58ad37"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/a496f1327b5915da2a15d89e97f7f96884921d0296dc78cd48d1e030af58ad37.png",
+          "sha256": "a496f1327b5915da2a15d89e97f7f96884921d0296dc78cd48d1e030af58ad37",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-zhejiang-liberal:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "15f4c9976be3a94f078327229d0523cfeb314a5d10ad78a80285692ede5f19af",
+      "version_sha256": "b89ee8d63555815f1213607928f792ce4f36b63e74ba3e68ff5480c94921a776"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "设函数 \\(f(x) = a^2 \\ln x - x^2 + ax\\)，\\(a > 0\\).\n\n\n（1） 求 \\( f(x) \\) 的单调区间；\n\n（2） 求所有实数 \\(a\\)，使 \\(e - 1 \\leqslant f(x) \\leqslant e^{2}\\) 对 \\(x \\in [1, e]\\) 恒成立. 注：\\(e\\) 为自然对数的底数.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 函数定义域为 \\(x>0\\)，且 \\(f'(x)=\\frac{a^2}{x}-2x+a=\\frac{(a+2x)(a-x)}{x}\\). 因为 \\(a>0\\)，\\(x>0\\)，所以 \\(a+2x>0\\)，导数符号由 \\(a-x\\) 决定. 因此 \\(f(x)\\) 在 \\((0,a)\\) 上单调递增，在 \\((a,+\\infty)\\) 上单调递减.\n\n（子项） 由 \\(x=1\\) 时的不等式，得 \\(f(1)=a-1\\geqslante-1\\)，所以 \\(a\\geqslante\\). 于是区间 \\([1,e]\\) 位于 \\((0,a]\\) 内，函数在该区间上单调递增，最大值为 \\(f(e)=a^2-e^2+ae\\). 要使上界成立，必须有 \\(a^2+ae-e^2\\leqslante^2\\)，即 \\((a-e)(a+2e)\\leqslant0\\). 结合 \\(a>0\\)，得到 \\(a\\leqslante\\). 与 \\(a\\geqslante\\) 联立，得 \\(a=e\\). 此时 \\(f(1)=e-1\\)，\\(f(e)=e^2\\)，且 \\(f\\) 在 \\([1,e]\\) 上递增，故 \\(a=e\\) 确实满足条件.",
+      "position": {
+        "start": 340,
+        "end": 346,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 348,
+            "end": 353
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-zhejiang-liberal:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "fdb0d722b9822ab9d9a633e0f203362ef0b1f1a06f46c71f435cc9b182620b42",
+      "version_sha256": "9f5b414003e1530736498a5dadf5d22dee17e960c627aa6c1b4fc3865ae4932d"
+    },
+    {
+      "number": 22,
+      "original_number": "22",
+      "kind": "constructed_response",
+      "stem": "如图，设 \\(P\\) 为抛物线 \\(C_1: x^2 = y\\) 上的动点，过点 \\(P\\) 做圆 \\(C_2: x^2 + (y + 3)^2 = 1\\) 的两条切线，交直线 \\(l: y = -3\\) 于 \\(A\\)，\\(B\\) 两点.\n\n\n（1） 求 \\(C_{2}\\) 的圆心 \\(M\\) 到抛物线 \\(C_{1}\\) 准线的距离.\n\n（2） 是否存在点 \\(P\\)，使线段 \\(AB\\) 被抛物线 \\(C_1\\) 在点 \\(P\\) 处的切线平分，若存在，求出点 \\(P\\) 的坐标；若不存在，请说明理由.\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 抛物线 \\(x^2=y\\) 可写为 \\(x^2=4py\\)，所以 \\(4p=1\\)，其准线为 \\(y=-\\frac14\\). 圆 \\(C_2\\) 的圆心为 \\(M=(0,-3)\\)，故 \\(M\\) 到准线的距离为 \\(\\left|-3+\\frac14\\right|=\\frac{11}{4}\\).\n\n（子项） 设 \\(P=(t,t^2)\\)，其中 \\(t\\in\\mathbb{R}\\)，并设直线 \\(l\\) 上任意一点为 \\(X=(u,-3)\\). 过 \\(P\\)，\\(X\\) 的直线可写为 \\((t^2+3)(x-u)-(t-u)(y+3)=0\\). 圆心 \\(M=(0,-3)\\) 到此直线的距离为\n\\[\n\\frac{(t^2+3)|u|}{\\sqrt{(t^2+3)^2+(t-u)^2}}\n\\]\n该直线为圆 \\(C_2\\) 的切线，当且仅当上述距离等于半径 \\(1\\)，即\n\\[\n(t^2+3)^2u^2=(t^2+3)^2+(t-u)^2\n\\]\n记 \\(K=(t^2+3)^2\\)，整理得 \\((K-1)u^2+2tu-(K+t^2)=0\\). 设两条切线与 \\(l\\) 的交点横坐标为 \\(u_1\\)，\\(u_2\\)，由韦达定理，\\(\\frac{u_1+u_2}{2}=-\\frac{t}{K-1}\\)，所以线段 \\(AB\\) 的中点横坐标为 \\(-\\frac{t}{K-1}\\).\n\n当 \\(t=0\\) 时，抛物线在 \\(P\\) 处的切线为 \\(y=0\\)，与 \\(l\\) 平行，不能平分线段 \\(AB\\). 当 \\(t\\neq0\\) 时，抛物线在 \\(P\\) 处的切线为 \\(y=2tx-t^2\\)，它与 \\(l\\) 的交点横坐标为 \\(\\frac{t^2-3}{2t}\\). 因此平分条件为\n\\[\n\\frac{t^2-3}{2t}=-\\frac{t}{K-1}\n\\]\n因 \\(K-1=(t^2+2)(t^2+4)\\)，整理得\n\\[\n(t^2-3)(t^2+2)(t^2+4)+2t^2=0\n\\]\n令 \\(s=t^2\\)，则 \\(s\\geqslant0\\)，上式化为 \\(s^3+3s^2-8s-24=0\\)，即 \\((s+3)(s^2-8)=0\\). 所以 \\(s=2\\sqrt2\\)，从而 \\(t=\\pm\\sqrt[4]{8}\\). 对应的 \\(y\\) 坐标为 \\(t^2=2\\sqrt2\\)，故存在这样的点，且\n\\[\nP=\\left(\\sqrt[4]{8},2\\sqrt2\\right)\\quad\\text{或}\\quad P=\\left(-\\sqrt[4]{8},2\\sqrt2\\right)\n\\]\n这两个 \\(t\\) 均不为 \\(0\\)，且对应点 \\(P\\) 到圆心 \\(M\\) 的距离满足 \\(PM^2=t^2+(t^2+3)^2>1\\)，所以两条切线确实存在，所得点均符合题意.",
+      "position": {
+        "start": 355,
+        "end": 362,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 364,
+            "end": 391
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/zhejiang_liberal/q22_fig1.png",
+          "git_blob_sha": "7eefb336bebbe84188177691b7546aecfb37c88a",
+          "png_sha256": "d87c6604ffae65b8a3d178a207820f8219e4dd46d1437365c3954aa327232bc5"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/d87c6604ffae65b8a3d178a207820f8219e4dd46d1437365c3954aa327232bc5.png",
+          "sha256": "d87c6604ffae65b8a3d178a207820f8219e4dd46d1437365c3954aa327232bc5",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-zhejiang-liberal:q022",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "a2621d0909fa296702011a6a6a4ac85758ba440546626f762eb20cc30bb3e5c9",
+      "version_sha256": "0bc9ca08a1a0b756ebe884d968ef92d84b59d54a9fe4e7e9ee1a953bd017b050"
+    }
+  ],
+  "question_count": 22,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "8cc2b0d31dc8f8b17ed9f019b3237e08590baea4dce2aac9eb71627e273645f5"
+}

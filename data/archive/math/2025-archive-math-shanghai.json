@@ -1,0 +1,967 @@
+{
+  "id": "2025-archive-math-shanghai",
+  "subject": "math",
+  "title": "2025年上海卷（秋）",
+  "year": 2025,
+  "exam_kind": "official_exam",
+  "series_id": "cn-shanghai",
+  "regions": [
+    "上海"
+  ],
+  "track": "unified",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2025/shanghai.tex",
+    "git_blob_sha": "4af014836a263a94c188fcc1a6ac9b3b7fa1e79d",
+    "sha256": "824b896bb99e6971940dc3b62c02daff57bf5d546186b5329441c402fafc3a81",
+    "title": "2025年上海卷（秋）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2025/2025%E4%B8%8A%E6%B5%B7.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2025/2025上海.pdf",
+      "git_blob_sha": "b0de34b9cd5b83a0c3ca1ca9546d9572d323d434",
+      "sha256": "fee6f9318df74c02db0fff35d9069baa765b56d2668e135e25a5adf80acad8de",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "fill_in",
+      "stem": "已知全集 \\(U = \\{x \\mid 2 \\le x \\le 5, x \\in \\mathbb{R}\\}\\)，集合 \\(A = \\{x \\mid 2 \\le x < 4, x \\in \\mathbb{R}\\}\\)，则 \\(\\bar{A} =\\)________.",
+      "options": {},
+      "answer": "\\(\\bar{A} = \\{x \\mid 4 \\le x \\le 5, x \\in \\mathbb{R}\\}=[4,5]\\)",
+      "explanation": "根据补集定义，\\(\\bar{A} = \\{x \\mid x \\in U, x \\notin A\\}\\). 又 \\(U=\\{x\\mid2\\le x\\le5\\}\\)，所以 \\(\\bar{A}=\\{x\\mid4\\le x\\le5\\}\\).",
+      "position": {
+        "start": 5,
+        "end": 7,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 9,
+            "end": 11
+          },
+          {
+            "kind": "solution",
+            "start": 13,
+            "end": 15
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "0434c0218ee2d783135c42811dda761ea26c3f82564fe4cd0fd020ec118c9a1f",
+      "version_sha256": "dd997d3c6dd9bdd562bc7f5ef3db4a21a8e95680f3aaaaee0cbda47f6b3ceaae"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "fill_in",
+      "stem": "设 \\(x\\in\\mathbb{R}\\)，不等式 \\(\\frac{x-1}{x-3}<0\\) 的解集为________.",
+      "options": {},
+      "answer": "\\((1,3)\\)",
+      "explanation": "由 \\(\\frac{x-1}{x-3}<0\\)，得 \\(1<x<3\\).",
+      "position": {
+        "start": 17,
+        "end": 19,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 21,
+            "end": 23
+          },
+          {
+            "kind": "solution",
+            "start": 25,
+            "end": 27
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "4022ee67b232525679df0f39b8e62fc23d412eef91c4bc98221523819cda7099",
+      "version_sha256": "01aa3a3030ddbf471ba238dd49b510b213504281ea68660d2bf8aa7053e97ead"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "fill_in",
+      "stem": "已知等差数列 \\(\\{a_n\\}\\) 的首项 \\(a_1 = -3\\)，公差 \\(d = 2\\)，则该数列的前 \\(6\\) 项和为________.",
+      "options": {},
+      "answer": "\\(12\\)",
+      "explanation": "由等差数列求和公式，\\(S_6 = \\frac{6(a_1+a_6)}{2}=3(a_1+a_6)\\)，其中 \\(a_6=a_1+5d=7\\)，故 \\(S_6=3(-3+7)=12\\).",
+      "position": {
+        "start": 29,
+        "end": 31,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 33,
+            "end": 35
+          },
+          {
+            "kind": "solution",
+            "start": 37,
+            "end": 39
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "684a0a06eb4ba120e5428349a62ad79113e57613f8c98ee86ffb44dbe14155fb",
+      "version_sha256": "7d7c97dfed514f45d4c27eb0f304b93adaa2c21f54146f07e722e450d9679eb6"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "fill_in",
+      "stem": "在二项式 \\((2x-1)^5\\) 的展开式中，\\(x^3\\) 的系数为________.",
+      "options": {},
+      "answer": "\\(80\\)",
+      "explanation": "二项式 \\((2x-1)^5\\) 中 \\(x^3\\) 的系数对应 \\(r=2\\)，\\(\\mathrm{T}_{3}=\\mathrm C_5^2(2)^3(-1)^2=80\\).",
+      "position": {
+        "start": 41,
+        "end": 43,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 45,
+            "end": 47
+          },
+          {
+            "kind": "solution",
+            "start": 49,
+            "end": 51
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "dacdcf71f8d41c5bc34e6d4c74699fdb895d34790a87a4dd717901bbc40e3742",
+      "version_sha256": "31ed0b459e99e2188222f064facbf619c9b6ea72a3e665e01ae3e98a077b0759"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "fill_in",
+      "stem": "函数 \\(y=\\cos x\\) 在 \\([-\\frac{\\pi}{2},\\frac{\\pi}{4}]\\) 上的值域为________.",
+      "options": {},
+      "answer": "\\([0,1]\\)",
+      "explanation": "函数 \\(y=\\cos x\\) 在 \\([-\\frac{\\pi}{2},0]\\) 上递增，在 \\([0,\\frac{\\pi}{4}]\\) 上递减. 并且 \\(y(-\\frac{\\pi}{2})=0\\)，\\(y(0)=1\\)，\\(y(\\frac{\\pi}{4})=\\frac{\\sqrt2}{2}\\). 故值域为 \\([0,1]\\).",
+      "position": {
+        "start": 53,
+        "end": 55,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 57,
+            "end": 59
+          },
+          {
+            "kind": "solution",
+            "start": 61,
+            "end": 63
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "b41d726c2ebe8b785b6b4e81b66a5a98947938064a428d98df1f5359ac29879d",
+      "version_sha256": "87047ffc76f0d6963f5f9559892e62ca675b8159d8e0159041be4b046806a028"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "fill_in",
+      "stem": "已知随机变量 \\(X\\) 的分布为\n\\(\\begin{pmatrix}5&6&7\\\\0.2&0.3&0.5\\end{pmatrix}\\)，则期望 \\(E(X)=\\)________.",
+      "options": {},
+      "answer": "\\(6.3\\)",
+      "explanation": "由题意，\\(E(X)=5\\times0.2+6\\times0.3+7\\times0.5=1+1.8+3.5=6.3\\).",
+      "position": {
+        "start": 65,
+        "end": 68,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 70,
+            "end": 72
+          },
+          {
+            "kind": "solution",
+            "start": 74,
+            "end": 76
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q006",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "200b9b0acfc3c4428f711f560ca9dc2c3a817e2e9166007bd548714a31d0281e",
+      "version_sha256": "a6410f93d884ddfbb4bd546f51b076712153e338c0db00e90422691ee589ed44"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "fill_in",
+      "stem": "如图，在正四棱柱 \\(ABCD-A_1B_1C_1D_1\\) 中，\\(AC=4\\sqrt2\\)，\\(BD_1=9\\)，则该正四棱柱的体积为________.\n\n图1",
+      "options": {},
+      "answer": "\\(112\\)",
+      "explanation": "因为 \\(AC=4\\sqrt2\\)，且 \\(ABCD\\) 为正方形，所以 \\(BA=4\\)，从而 \\(BD=4\\sqrt2\\). 又 \\(BD_1=9\\)，所以 \\(BB_1^2+BD^2=9^2\\)，得 \\(BB_1=7\\). 底面积为 \\(BA\\cdot BC=16\\)，体积 \\(=16\\times7=112\\).",
+      "position": {
+        "start": 78,
+        "end": 82,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 84,
+            "end": 86
+          },
+          {
+            "kind": "solution",
+            "start": 88,
+            "end": 90
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2025/shanghai/q7_fig1.png",
+          "git_blob_sha": "ae1ef9e4949f80cf008f78692be731cb8abc794c",
+          "png_sha256": "924b05accfbbed553c03b271aa4a8d2e1d4eece97dfbabb017b17307cb37730e"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/924b05accfbbed553c03b271aa4a8d2e1d4eece97dfbabb017b17307cb37730e.png",
+          "sha256": "924b05accfbbed553c03b271aa4a8d2e1d4eece97dfbabb017b17307cb37730e",
+          "caption": "图1"
+        }
+      ],
+      "id": "2025-archive-math-shanghai:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "905ca9c0a248b606752204c03bcb3e52b1558257b8111247d87abde952510ca0",
+      "version_sha256": "888070a8bf04729a02303d2bcefb654c0b1236f927182926c8e6ea20aae24f67"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "fill_in",
+      "stem": "设 \\(a\\)，\\(b>0\\)，若 \\(a+\\frac1b=1\\)，则 \\(b+\\frac1a\\) 的最小值为________.",
+      "options": {},
+      "answer": "\\(4\\)",
+      "explanation": "由题设 \\(a+\\frac1b=1\\)，得 \\(0<a<1\\)，且 \\(b=\\frac1{1-a}\\). 因此\n\\(b+\\frac1a=\\frac1{1-a}+\\frac1a=\\frac1{a(1-a)}\\ge4\\).\n当 \\(a=\\frac12\\)，\\(b=2\\) 时取等号，故最小值为4.",
+      "position": {
+        "start": 92,
+        "end": 94,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 96,
+            "end": 98
+          },
+          {
+            "kind": "solution",
+            "start": 100,
+            "end": 104
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "e9e9f575b38bf1fea14784ba38b486610f532eefa15449ae987904b80620e1c4",
+      "version_sha256": "083adba300e036326fc6590b0f90300b9292d22562bc121cb00f27369cb86189"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "fill_in",
+      "stem": "\\(4\\) 个家长和 \\(2\\) 个儿童去郊游爬山，\\(6\\) 个人需要排成一条队列，要求队列的头和尾均是家长，则不同的排列个数有________.",
+      "options": {},
+      "answer": "\\(288\\)",
+      "explanation": "先安排首尾两位家长，有 \\(\\mathrm A_4^2=12\\) 种；再安排中间 \\(4\\) 人，有 \\(\\mathrm A_4^4=24\\) 种，故共 \\(12\\times24=288\\) 种.",
+      "position": {
+        "start": 106,
+        "end": 108,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 110,
+            "end": 112
+          },
+          {
+            "kind": "solution",
+            "start": 114,
+            "end": 116
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a7bb7cb7f45a5510bd6e96f53183e34e08281cfa552971e06b7cb014efe5dc15",
+      "version_sha256": "0acd6970647aece34ba91f32405eaa170a0f4aa4ea39f05c3b1d34aa16444acb"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "fill_in",
+      "stem": "\\(i\\) 为虚数单位，若复数 \\(z\\) 满足 \\(z^2=(\\bar z)^2\\)，且 \\(|z|\\le1\\)，则 \\(|z-2-3i|\\) 的最小值是________.",
+      "options": {},
+      "answer": "\\(2\\sqrt2\\)",
+      "explanation": "设 \\(z=a+bi\\)（\\(a\\)，\\(b\\in\\mathbb{R}\\)），则 \\(\\bar z=a-bi\\). 由\n\\(z^2=a^2+2abi-b^2\\)，\\((\\bar z)^2=a^2-2abi-b^2\\)，\n可得 \\(4abi=0\\)，所以 \\(ab=0\\).\n因此 \\(a=0\\) 或 \\(b=0\\)，即复数 \\(z\\) 对应的点 \\(Z(a,b)\\) 在线段 \\([-1,1]\\) 的实轴部分或线段 \\([-1,1]\\) 的虚轴部分上.\n\n设 \\(E(2,3)\\)，则 \\(|z-2-3i|=|ZE|\\).\n\n当 \\(b=0\\) 时，\\(|ZE|^2=(a-2)^2+9\\)（\\(a\\in[-1,1]\\)）. 因为 \\(a\\le1\\)，所以当 \\(a=1\\) 时取最小值，此时 \\(|ZE|_{\\min}=\\sqrt{(1-2)^2+9}=\\sqrt{10}\\).\n\n当 \\(a=0\\) 时，\\(|ZE|^2=4+(b-3)^2\\)（\\(b\\in[-1,1]\\)）. 因为 \\(b\\le1\\)，所以当 \\(b=1\\) 时取最小值，此时\n\\(\n|ZE|_{\\min}=\\sqrt{4+(1-3)^2}=2\\sqrt2\n\\)\n比较 \\(\\sqrt{10}\\) 与 \\(2\\sqrt2\\)，得 \\(2\\sqrt2<\\sqrt{10}\\).\n故 \\(|z-2-3i|\\) 的最小值为 \\(2\\sqrt2\\).",
+      "position": {
+        "start": 118,
+        "end": 120,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 122,
+            "end": 124
+          },
+          {
+            "kind": "solution",
+            "start": 126,
+            "end": 142
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a1717e671d4a2ac7a4acf42033a9e26dde9899970a86687ea71d1f052331485d",
+      "version_sha256": "2000395df9b3755190da9b4608defa4a465683dcd8b77ed1051b529b334228f5"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "fill_in",
+      "stem": "小申同学观察发现，生活中有时候影子可以完全投射在斜面上. 某斜面上有两根长为 \\(1\\) 米且垂直于水平面放置的杆子，与斜面的接触点分别为 \\(A\\)，\\(B\\)，它们在阳光的照射下呈现出影子，阳光可视为平行光，其中 \\(A\\) 处杆子的影子在水平面上，长度为 \\(0.4\\) 米，\\(B\\) 处杆子的影子完全在斜面上，长度为 \\(0.45\\) 米. 则斜面的坡角 \\(\\theta=\\)________（结果精确到 \\(0.01^\\circ\\)）.\n\n图1",
+      "options": {},
+      "answer": "\\(12.58^\\circ\\)",
+      "explanation": "先由 \\(A\\) 点杆子算出太阳光线与水平面的夹角 \\(x\\)，有 \\(\\tan x=\\frac{1}{0.4}=2.5\\).\n在包含 \\(B\\) 点杆子和阳光方向的竖直截面内，设 \\(C\\) 为 \\(B\\) 点杆顶，\\(E\\) 为影子在斜面上的终点，过 \\(E\\) 作水平线交 \\(B\\) 点杆所在竖线于 \\(D\\). 设 \\(BD=y\\)，则 \\(CD=1+y\\)，且 \\(\\angle CED=x\\)，所以 \\(ED=\\frac{1+y}{2.5}\\).\n由 \\(CE=0.45\\) 及勾股定理得\n\\(\ny^2+\\left(\\frac{1+y}{2.5}\\right)^2=0.45^2\n\\)\n解得 \\(y\\approx0.098\\).\n故\n\\(\n\\theta=\\arcsin\\frac{y}{0.45}\\approx12.58^\\circ\n\\)",
+      "position": {
+        "start": 144,
+        "end": 148,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 150,
+            "end": 152
+          },
+          {
+            "kind": "solution",
+            "start": 154,
+            "end": 166
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2025/shanghai/q11_fig1.png",
+          "git_blob_sha": "793d9bef77369d372881a3612b584015e441100b",
+          "png_sha256": "c0467d3bb9526d2f48ea6033ec57833fe1f816287a0480062431e240dcc2306c"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/c0467d3bb9526d2f48ea6033ec57833fe1f816287a0480062431e240dcc2306c.png",
+          "sha256": "c0467d3bb9526d2f48ea6033ec57833fe1f816287a0480062431e240dcc2306c",
+          "caption": "图1"
+        }
+      ],
+      "id": "2025-archive-math-shanghai:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "9eac0a793bee68455931e2dc2ca6942e24a54b9dfc5d757c7b39a50302cf7478",
+      "version_sha256": "c009edfd26d8525aecc1cc0a446d991ddbd7544fe80b899c7066e1cd4e4e06cd"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "fill_in",
+      "stem": "已知函数 \\(f(x)\\) 满足：当 \\(x>0\\) 时 \\(f(x)=1\\)，当 \\(x=0\\) 时 \\(f(x)=0\\)，当 \\(x<0\\) 时 \\(f(x)=-1\\). \\(\\boldsymbol{a}\\)，\\(\\boldsymbol{b}\\)，\\(\\boldsymbol{c}\\) 分别为平面内三个不同的单位向量. 若 \\(f(\\boldsymbol{a}\\cdot\\boldsymbol{b})+f(\\boldsymbol{b}\\cdot\\boldsymbol{c})+f(\\boldsymbol{c}\\cdot\\boldsymbol{a})=0\\)，则 \\(|\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}|\\) 的可取值范围是________.",
+      "options": {},
+      "answer": "\\((1,\\sqrt5)\\)",
+      "explanation": "由题设，\\(f(\\boldsymbol{a}\\cdot\\boldsymbol{b})\\)，\\(f(\\boldsymbol{b}\\cdot\\boldsymbol{c})\\)，\\(f(\\boldsymbol{c}\\cdot\\boldsymbol{a})\\in\\{-1,0,1\\}\\). 若三者都等于 \\(0\\)，则\n\\(\\boldsymbol{a}\\cdot\\boldsymbol{b}=0\\)，\\(\\boldsymbol{b}\\cdot\\boldsymbol{c}=0\\)，\\(\\boldsymbol{c}\\cdot\\boldsymbol{a}=0\\).\n这说明 \\(\\boldsymbol{a}\\)，\\(\\boldsymbol{b}\\)，\\(\\boldsymbol{c}\\) 两两垂直. 但 \\(\\boldsymbol{a}\\)，\\(\\boldsymbol{b}\\)，\\(\\boldsymbol{c}\\) 是平面内三个不同的单位向量，不可能两两垂直，矛盾.\n故 \\(f(\\boldsymbol{a}\\cdot\\boldsymbol{b})\\)，\\(f(\\boldsymbol{b}\\cdot\\boldsymbol{c})\\)，\\(f(\\boldsymbol{c}\\cdot\\boldsymbol{a})\\) 必为 \\(-1\\)，\\(0\\)，\\(1\\) 的一个排列. 不妨设\n\\(f(\\boldsymbol{a}\\cdot\\boldsymbol{b})=1\\)，\\(f(\\boldsymbol{b}\\cdot\\boldsymbol{c})=0\\)，\\(f(\\boldsymbol{c}\\cdot\\boldsymbol{a})=-1\\).\n则\n\\(\\boldsymbol{a}\\cdot\\boldsymbol{b}>0\\)，\\(\\boldsymbol{b}\\cdot\\boldsymbol{c}=0\\)，\\(\\boldsymbol{c}\\cdot\\boldsymbol{a}<0\\).\n不妨设 \\(\\boldsymbol{b}=(1,0)\\)，\\(\\boldsymbol{c}=(0,1)\\)，\\(\\boldsymbol{a}=(\\cos\\theta,\\sin\\theta)\\)，则 \\(\\theta\\in(3\\frac{\\pi}{2},2\\pi)\\). 此时\n\\(\n|\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}|=\\sqrt{(1+\\cos\\theta)^2+(1+\\sin\\theta)^2}=\\sqrt{3+2\\sqrt2\\sin\\left(\\theta+\\frac{\\pi}{4}\\right)}\n\\)\n又有 \\(\\sin\\left(\\theta+\\frac{\\pi}{4}\\right)\\in\\left(-1,\\frac{\\sqrt2}{2}\\right)\\)，故\n\\(\n|\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}|\\in(1,\\sqrt5)\n\\)",
+      "position": {
+        "start": 168,
+        "end": 170,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 172,
+            "end": 174
+          },
+          {
+            "kind": "solution",
+            "start": 176,
+            "end": 192
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "ecc37e585bb3b4aa5d0578aa91bed07b64c6481f6e8aece8a5d8eebb61b63979",
+      "version_sha256": "ce2783fee73020ef93730458e3d29917805447e62373bcd388baab369962ac10"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "single_choice",
+      "stem": "已知事件 \\(A\\)，\\(B\\) 相互独立，若 \\(P(A)=P(B)=\\frac{1}{2}\\)，则 \\(P(A\\cap B)\\) 的值为（\\quad）",
+      "options": {
+        "A": "\\(0\\)",
+        "B": "\\(\\frac{1}{4}\\)",
+        "C": "\\(\\frac{1}{2}\\)",
+        "D": "\\(1\\)"
+      },
+      "answer": "B",
+      "explanation": "因为 \\(A\\)，\\(B\\) 相互独立，所以 \\(P(A\\cap B)=P(A)P(B)=\\frac{1}{2}\\times\\frac{1}{2}=\\frac{1}{4}\\). 故选 B.",
+      "position": {
+        "start": 196,
+        "end": 204,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 206,
+            "end": 208
+          },
+          {
+            "kind": "solution",
+            "start": 210,
+            "end": 212
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "f6bdae05ac33f29146c02dcb7be5f1fe7d5ec7e2bcc40713be76689da7303f0a",
+      "version_sha256": "e9c497faa4aea8f77cced0ef18e24a9a591d0014b095ca5ea0fe05587b46ee06"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "single_choice",
+      "stem": "已知 \\(a>0\\) 且 \\(a\\ne1\\)，\\(s\\in\\mathbb{R}\\)，下列各项中，能推出 \\(a^s>a\\) 的是（\\quad）",
+      "options": {
+        "A": "\\(a>1\\) 且 \\(s>0\\)",
+        "B": "\\(a>1\\) 且 \\(s<0\\)",
+        "C": "\\(0<a<1\\) 且 \\(s>0\\)",
+        "D": "\\(0<a<1\\) 且 \\(s<0\\)"
+      },
+      "answer": "D",
+      "explanation": "因为\n\\(\na^s>a\\iff a^{s-1}>1=a^0\n\\)\n若 \\(0<a<1\\)，\\(a^x\\) 在 \\(\\mathbb{R}\\) 上严格减函数，因此要使 \\(a^{s-1}>1\\) 需 \\(s-1<0\\). 故 \\(s<1\\). 又 \\(0<a<1\\) 时 \\(a^0=1\\) 为最大值，故该条件与 \\(a\\in(0,1)\\)，\\(s<0\\) 对应的 D 正确.",
+      "position": {
+        "start": 214,
+        "end": 222,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 224,
+            "end": 226
+          },
+          {
+            "kind": "solution",
+            "start": 228,
+            "end": 234
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "34eb671c46f42885773604ebb5c7a730fbeccc290eb9b8628d69b994f622d440",
+      "version_sha256": "097b6a0896fb21f531134670b1e1c17822bd30e3df0ccbcd7c4796b07809850e"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "single_choice",
+      "stem": "已知 \\(A(0,1)\\)，\\(B(1,2)\\)，\\(C\\) 在 \\(\\Gamma:x^2-y^2=1\\)（\\(x\\ge1\\)，\\(y\\ge0\\)） 上，则 \\(\\triangle ABC\\) 的面积（\\quad）",
+      "options": {
+        "A": "有最大值，但没有最小值",
+        "B": "没有最大值，但有最小值",
+        "C": "既有最大值，也有最小值",
+        "D": "既没有最大值，也没有最小值"
+      },
+      "answer": "A",
+      "explanation": "设 \\(C(a,b)\\in\\Gamma\\)，则 \\(a=\\sqrt{b^2+1}\\)，\\(AB: y=x-1\\). \\(\\triangle ABC\\) 的高为 \\(h=\\frac{|a-b+1|}{\\sqrt2}\\).\n设 \\(f(b)=\\sqrt{b^2+1}-b\\)（\\(b\\ge0\\)），则 \\(h=\\frac{1}{\\sqrt2}f(b)\\)，且 \\(f'(b)=\\frac{b}{\\sqrt{b^2+1}}-1<0\\)，故 \\(h\\) 最大于 \\(b=0\\)，无最小值，故面积有最大值而无最小值.",
+      "position": {
+        "start": 236,
+        "end": 244,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 246,
+            "end": 248
+          },
+          {
+            "kind": "solution",
+            "start": 250,
+            "end": 253
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "93ed2f8ebaf7d20cb388acd428161a2848aaefcd3fa379596a8b1fa7ad7ff5fc",
+      "version_sha256": "eb977d0a1bea803d21d859a91087a7e28738b75f2295afa17f91bc143f6044c0"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "single_choice",
+      "stem": "设 \\(\\lambda\\in\\mathbb{R}\\)，数列 \\(\\{a_n\\}\\)，\\(\\{b_n\\}\\)，\\(\\{c_n\\}\\) 的通项分别为 \\(a_n=10n-9\\)，\\(b_n=2^n\\)，\\(c_n=\\lambda a_n+(1-\\lambda)b_n\\). 若对任意 \\(\\lambda\\in[0,1]\\)，\\(a_n\\)，\\(b_n\\)，\\(c_n\\) 均能作为三角形的三边长，则满足条件的正整数 \\(n\\) 有（\\quad）",
+      "options": {
+        "A": "1个",
+        "B": "3个",
+        "C": "4个",
+        "D": "无穷多个"
+      },
+      "answer": "B",
+      "explanation": "由\n\\(c_n=\\lambda a_n+(1-\\lambda)b_n\\)，\\(\\lambda\\in[0,1]\\)，\n可得\n\\(\n\\min\\{a_n,b_n\\}\\le c_n\\le \\max\\{a_n,b_n\\}<a_n+b_n\n\\)，\n因此对任意 \\(\\lambda\\in[0,1]\\)，都有 \\(c_n<a_n+b_n\\).\n要使 \\(a_n\\)，\\(b_n\\)，\\(c_n\\) 对任意 \\(\\lambda\\in[0,1]\\) 都能构成三角形，只需再保证较大的那一边恒小于另外两边之和.\n\n令 \\(f(x)=2^x-10x+9\\)，则 \\(f'(x)=2^x\\ln2-10\\). 因为 \\(f'(x)\\) 单调递增，且 \\(f'(3)<0\\)，\\(f'(4)>0\\)，\n所以存在 \\(x_0\\in(3,4)\\)，使得 \\(f'(x_0)=0\\). 于是 \\(f(x)\\) 先减后增，至多有两个零点.\n又 \\(f(1)>0\\)，\\(f(2)<0\\)，\\(f(5)<0\\)，\\(f(6)>0\\)，所以 \\(f(x)\\) 恰有两个零点，分别位于 \\((1,2)\\) 与 \\((5,6)\\) 内. 于是对正整数 \\(n\\)，有\n\\(\n10n-9\\le 2^n \\iff n=1 \\text{\\ 或\\ } n\\ge 6\n\\)\n\\(\n10n-9\\ge 2^n \\iff n=2,3,4,5\n\\)\n\n分两类讨论.\n\n当 \\(a_n\\le b_n\\) 时，即 \\(n=1\\) 或 \\(n\\ge 6\\)，有 \\(a_n\\le c_n\\le b_n\\). 此时要构成三角形，只需 \\(a_n+c_n>b_n\\) 对任意 \\(c_n\\) 成立. 因为 \\(c_n\\) 的最小值为 \\(a_n\\)，所以只需\n\\(\n2a_n>b_n\n\\)\n即 \\(2(10n-9)>2^n\\). 与 \\(a_n\\le b_n\\) 合并，只有 \\(n=6\\) 满足条件.\n\n当 \\(a_n\\ge b_n\\) 时，即 \\(n=2\\)，\\(3\\)，\\(4\\)，\\(5\\)，有 \\(b_n\\le c_n\\le a_n\\). 此时要构成三角形，只需 \\(b_n+c_n>a_n\\) 对任意 \\(c_n\\) 成立. 因为 \\(c_n\\) 的最小值为 \\(b_n\\)，所以只需\n\\(\n2b_n>a_n\n\\)\n即 \\(2^{n+1}>10n-9\\). 在 \\(n=2\\)，\\(3\\)，\\(4\\)，\\(5\\) 中，满足该不等式的只有 \\(n=4\\)，\\(\\ 5\\).\n\n综上，满足条件的正整数 \\(n\\) 为 \\(4\\)，\\(5\\)，\\(6\\)，共有 \\(3\\) 个，故选 B.",
+      "position": {
+        "start": 255,
+        "end": 263,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 265,
+            "end": 267
+          },
+          {
+            "kind": "solution",
+            "start": 269,
+            "end": 304
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "f6c3bb43f43b7b5e6dd51611177f4d1966c1f99384fcac087253e2578a68ee1c",
+      "version_sha256": "b4c7e91aa15fdd48d6d632240556a1feba4a85de18aad2b1fa7ca4e3d8549a82"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "2024 年巴黎奥运会，中国获得了男子 \\(4\\times100\\) 米混合泳接力金牌，以下是历届奥运会男子 \\(4\\times100\\) 米混合泳接力项目冠军成绩（单位：秒），数据按照升序排列.\n\n\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\n206.78 & 207.46 & 207.95 & 209.34 & 209.35 \\\\\n\\hline\n210.68 & 213.73 & 214.84 & 216.93 & 216.93 \\\\\n\\hline\n\\end{tabular}\n\n\n\n\n（1） 求这组数据的极差与中位数；\n\n（2） 从这 10 个数据中任选 3 个，求恰有 2 个数据大于 \\(211\\) 的概率；\n\n（3） 若比赛成绩 \\(y\\) 关于年份 \\(x\\) 的回归方程为 \\(y=-0.311x+\\hat b\\)，年份 \\(x\\) 的平均数为 \\(2006\\)，预测 \\(2028\\) 年男子 \\(4\\times100\\) 米混合泳接力项目冠军队的成绩（精确到 \\(0.01\\) 秒）.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 数据的最小值为 \\(206.78\\)，最大值为 \\(216.93\\)，故极差 \\(216.93-206.78=10.15\\)；中间两数为 \\(209.35,210.68\\)，中位数为 \\(\\frac{209.35+210.68}{2}=210.015\\).\n\n\n（子项） 设恰有 2 个数据大于 \\(211\\)，事件 \\(A\\). 则从 \\(4\\) 个大于 \\(211\\) 的数中选两个，且从剩下 \\(6\\) 个中选一个：\n\\(P(A)=\\frac{\\mathrm C_4^2\\mathrm C_6^1}{\\mathrm C_{10}^3}=\\frac{36}{120}=\\frac3{10}\\).\n\n\n（子项） 先求样本均值\n\\[\n\\begin{aligned}\n\\bar y\n&=\\frac{206.78+207.46+207.95+209.34+209.35}{10}\\\\\n&\\quad+\\frac{210.68+213.73+214.84+216.93+216.93}{10}=211.399.\n\\end{aligned}\n\\]\n由 \\((\\bar x,\\bar y)=(2006,211.399)\\) 在回归线上，得 \\(\\hat b=835.265\\)，故回归方程为\n\\(\ny=-0.311x+835.265\n\\)\n代入 \\(x=2028\\)，得\n\\(\ny=-0.311\\times2028+835.265 =204.557\\approx204.56\n\\)",
+      "position": {
+        "start": 308,
+        "end": 326,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 328,
+            "end": 352
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "2024 年巴黎奥运会，中国获得了男子 \\(4\\times100\\) 米混合泳接力金牌，以下是历届奥运会男子 \\(4\\times100\\) 米混合泳接力项目冠军成绩（单位：秒），数据按照升序排列.\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\n206.78 & 207.46 & 207.95 & 209.34 & 209.35 \\\\\n\\hline\n210.68 & 213.73 & 214.84 & 216.93 & 216.93 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 求这组数据的极差与中位数；\n\\item 从这 10 个数据中任选 3 个，求恰有 2 个数据大于 \\(211\\) 的概率；\n\\item 若比赛成绩 \\(y\\) 关于年份 \\(x\\) 的回归方程为 \\(y=-0.311x+\\hat b\\)，年份 \\(x\\) 的平均数为 \\(2006\\)，预测 \\(2028\\) 年男子 \\(4\\times100\\) 米混合泳接力项目冠军队的成绩（精确到 \\(0.01\\) 秒）.\n\\end{enumerate}",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q017",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计",
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "392a3590ffab1727f2770675edbde5d8e61d347ab538e80e3214322577e29bef",
+      "version_sha256": "ac5582e1059d6c64877f8ce528480928f9a215e0e207f5553a9e5305ef30a3db"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "如图，\\(P\\) 是圆锥顶点，\\(O\\) 为底面圆心，\\(AB\\) 为底面直径，且 \\(AB=2\\).\n\n\n（1） 若直线 \\(PA\\) 与圆锥底面所成角为 \\(\\frac{\\pi}{3}\\)，求圆锥侧面积；\n\n（2） 已知 \\(Q\\) 是母线 \\(PA\\) 中点，点 \\(C\\)，\\(D\\) 在底面圆周上，且弧 \\(AC\\) 长为 \\(\\frac{\\pi}{3}\\)，\\(CD\\parallel AB\\). 设点 \\(T\\) 在线段 \\(OC\\) 上，证明 \\(QT\\parallel PBD\\) 所在平面.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(\\angle PAB=\\frac{\\pi}{3}\\)，轴截面 \\(\\triangle ABP\\) 为等边三角形，所以 \\(PA=AB=2\\). 底面半径 \\(r=1\\)，故母线 \\(=2\\). 侧面积 \\(S=\\pi r l=2\\pi\\).\n\n\n（子项） 在三角形 \\(PAB\\) 中，\\(Q\\) 与 \\(O\\) 分别是 \\(PA\\) 与 \\(AB\\) 的中点，所以\n\\(QO\\parallel PB\\).\n又 \\(AB\\perp AO\\) 且 \\(AB\\parallel CD\\). 设 \\(\\angle AOC=\\frac{\\pi}{3}\\)，则 \\(CD=1\\)，且\n\\(OC\\parallel BD\\).\n由于 \\(QO\\)，\\(OC\\) 是平面 \\(\\Pi_{QOC}\\) 内的两条相交直线，\\(PB\\)，\\(BD\\) 是平面 \\(\\Pi_{PBD}\\) 内的两条相交直线，且\n\\(QO\\parallel PB\\)，\\(OC\\parallel BD\\)，\n所以\n\\(\\Pi_{QOC}\\parallel\\Pi_{PBD}\\).\n又 \\(T\\in OC\\)，故 \\(QT\\subset\\Pi_{QOC}\\)，从而\n\\(QT\\parallel\\Pi_{PBD}\\).",
+      "position": {
+        "start": 354,
+        "end": 362,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 364,
+            "end": 379
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2025/shanghai/q18_fig1.png",
+          "git_blob_sha": "e503c67c07b33dc804f23b0484629f5609474de1",
+          "png_sha256": "9c3b4e7631fc775b605b4c0cadfd2c56fd448fc666c67fd30c9ceba2c2033adc"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/9c3b4e7631fc775b605b4c0cadfd2c56fd448fc666c67fd30c9ceba2c2033adc.png",
+          "sha256": "9c3b4e7631fc775b605b4c0cadfd2c56fd448fc666c67fd30c9ceba2c2033adc",
+          "caption": "图1"
+        }
+      ],
+      "id": "2025-archive-math-shanghai:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "c4f0dbe76fbbdd43b010dca47fcdae2c6691eee964c698a7fe95e35657e4b02d",
+      "version_sha256": "770d310e06913cd185a32478d3e6f9e9d18d863aa78087eb60fb222964d6a8c3"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "已知 \\(f(x)=x^2-(m+2)x+m\\ln x\\)，\\(m\\in\\mathbb{R}\\).\n\n\n（1） 若 \\(f(1)=0\\)，求不等式 \\(f(x)\\le x^2-1\\) 的解集；\n\n（2） 若 \\(f(x)\\) 在 \\((0,+\\infty)\\) 上存在极大值，求 \\(m\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(f(1)=0\\) 得 \\(m=-1\\)，故\n\\(f(x)=x^2-x-\\ln x\\).\n则\n\\(\nf(x)\\le x^2-1\\iff x+\\ln x\\ge1\n\\)\n设 \\(s(x)=x+\\ln x\\)，\\(x>0\\)，\\(s'(x)=1+\\frac1x>0\\)，故 \\(s\\) 在 \\((0,+\\infty)\\) 上增，且 \\(s(1)=1\\)，解集为 \\([1,+\\infty)\\).\n\n\n（子项） 由\n\\[\nf'(x)=2x-m-2+\\frac{m}{x}=\\frac{2x^2-(m+2)x+m}{x}=\\frac{\\left(2x-m\\right)\\left(x-1\\right)}{x}\n\\]\n\n当 \\(m\\le0\\) 时，\\(\\frac{m}{2}\\le0\\)，在 \\(x>0\\) 上只有零点 \\(x=1\\). 当 \\(x\\in(0,1)\\) 时 \\(f'(x)<0\\)，当 \\(x\\in(1,+\\infty)\\) 时 \\(f'(x)>0\\)，故 \\(x=1\\) 为极小值点，不符合题意.\n\n当 \\(0<m<2\\) 时，\\(0<\\frac{m}{2}<1\\). 当 \\(x\\in\\left(0,\\frac{m}{2}\\right)\\cup(1,+\\infty)\\) 时 \\(f'(x)>0\\)，当 \\(x\\in\\left(\\frac{m}{2},1\\right)\\) 时 \\(f'(x)<0\\)，故 \\(x=\\frac{m}{2}\\) 为极大值点，符合题意.\n\n当 \\(m=2\\) 时，\\(f'(x)=\\frac{2\\left(x-1\\right)^2}{x}\\ge0\\)，故 \\(f(x)\\) 无极大值点，不符合题意.\n\n当 \\(m>2\\) 时，\\(\\frac{m}{2}>1\\). 当 \\(x\\in(0,1)\\cup\\left(\\frac{m}{2},+\\infty\\right)\\) 时 \\(f'(x)>0\\)，当 \\(x\\in\\left(1,\\frac{m}{2}\\right)\\) 时 \\(f'(x)<0\\)，故 \\(x=1\\) 为极大值点，符合题意.\n\n综上，\\(m\\) 的取值范围为 \\(m>0\\) 且 \\(m\\ne2\\).",
+      "position": {
+        "start": 381,
+        "end": 387,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 389,
+            "end": 414
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "b6c7cbddc7c0df7d327943c956c9de2c93e89bd56a4fda07304036ef3e8e9036",
+      "version_sha256": "9d6228b35b1f2de8484e36f3cd1c0954be563fd3653fdd31d9689b17d92059df"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "已知椭圆 \\(\\Gamma:\\frac{x^2}{a^2}+\\frac{y^2}{5}=1\\)（\\(a>\\sqrt5\\)），\\(M(0,m)\\)（\\(m>0\\)），\\(A\\) 为 \\(\\Gamma\\) 的右顶点.\n\n\n（1） 若 \\(\\Gamma\\) 的焦点为 \\((2,0)\\)，求离心率 \\(e\\)；\n\n（2） 若 \\(a=4\\)，且 \\(\\Gamma\\) 上存在一点 \\(P\\) 满足 \\(\\overrightarrow{PA}=2\\overrightarrow{MP}\\)，求 \\(m\\)；\n\n（3） 若线段 \\(AM\\) 的中垂线 \\(l\\) 的斜率为2， \\(l\\) 与 \\(\\Gamma\\) 交于 \\(C\\)，\\(D\\)，且 \\(\\angle CMD\\) 为钝角，求 \\(a\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(b^2=5\\)，焦点 \\((\\pm c,0)\\) 有 \\(c=2\\)，所以 \\(a=\\sqrt{c^2+b^2}=\\sqrt9=3\\)，故 \\(e=\\frac{c}{a}=\\frac23\\).\n\n\n（子项） 此时 \\(A(4,0)\\)，设 \\(P(x_P,y_P)\\). 由 \\(\\overrightarrow{PA}=2\\overrightarrow{MP}\\) 得\n\\(4-x_P=2x_P\\)，\\(-y_P=2(y_P-m)\\).\n所以 \\(x_P=\\frac43\\)，\\(y_P=\\frac{2m}{3}\\). 代入椭圆方程 \\(\\frac{x^2}{16}+\\frac{y^2}{5}=1\\) 得 \\(\\frac{1}{9}+\\frac{4m^2}{45}=1\\)，故 \\(m=\\sqrt{10}\\).\n\n\n（子项） 由 \\(l\\) 为 \\(AM\\) 的中垂线且斜率为 \\(2\\)，知 \\(AM\\) 的斜率为 \\(-\\frac12\\). 又 \\(k_{AM}=\\frac{m-0}{0-a}=-\\frac{m}{a}\\)，故 \\(m=\\frac a2\\). 于是 \\(AM\\) 的中点为 \\(\\left(\\frac a2,\\frac a4\\right)\\)，直线 \\(l\\) 的方程为 \\(y-\\frac a4=2\\left(x-\\frac a2\\right)\\)，即 \\(y=2x-\\frac{3a}{4}\\).\n联立\n\\(\n\\begin{cases}\n\\frac{x^2}{a^2}+\\frac{y^2}{5}=1,\\\\\ny=2x-\\frac{3a}{4},\n\\end{cases}\n\\)\n得\n\\((4a^2+5)x^2-3a^3x+\\frac{9a^4-80a^2}{16}=0\\).\n设两交点横坐标为 \\(x_1\\)，\\(x_2\\)，则由韦达定理可得\n\\(x_1+x_2=\\frac{3a^3}{4a^2+5}\\)，\\(x_1x_2=\\frac{a^2(9a^2-80)}{16(4a^2+5)}\\).\n又 \\(M\\left(0,\\frac a2\\right)\\)，且 \\(y_i=2x_i-\\frac{3a}{4}\\)（\\(i=1\\)，\\(2\\)）. \\(\\angle CMD\\) 为钝角当且仅当 \\(\\overrightarrow{MC}\\cdot\\overrightarrow{MD}<0\\)，即 \\(x_1x_2+\\left(y_1-\\frac a2\\right)\\left(y_2-\\frac a2\\right)<0\\).\n代入 \\(y_i=2x_i-\\frac{3a}{4}\\) 得\n\\(\n5x_1x_2-\\frac{5a}{2}(x_1+x_2)+\\frac{25a^2}{16}<0\n\\)\n再代入韦达定理，化简得\n\\(\n\\frac{25a^2(a^2-11)}{16(4a^2+5)}<0\n\\)\n因为 \\(a>\\sqrt5\\)，所以 \\(16(4a^2+5)>0\\)，从而 \\(a^2<11\\). 再结合 \\(a>\\sqrt5\\)，得\n\\(\n\\sqrt5<a<\\sqrt{11}\n\\)",
+      "position": {
+        "start": 416,
+        "end": 423,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 425,
+            "end": 459
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q020",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线",
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "e906d634cfc471ea9ee0996131d0fe51d61a0c707bf6122d4a4b45aa9ec6e2ec",
+      "version_sha256": "c634bd2daed3a84bc3150d620b19971f9f6e197da8392013b9d74a565e826a16"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "已知函数 \\(y=f(x)\\) 定义域为 \\(\\mathbb{R}\\). 对于正实数 \\(a\\)，定义集合 \\(M_a=\\{x\\mid f(x+a)=f(x)\\}\\).\n\n\n（1） 若 \\(f(x)=\\sin x\\)，判断 \\(\\dfrac{\\pi}{3}\\) 是否是 \\(M_{\\pi}\\) 的元素，请说明理由；\n\n（2） 若 \\(f(x)=x+2\\)（\\(x<0\\)），\\(f(0)=0\\)，且当 \\(x>0\\) 时 \\(f(x)=\\sqrt{x}\\)，\\(M_a\\neq\\varnothing\\)，求 \\(a\\) 的取值范围；\n\n（3） 若 \\(y=f(x)\\) 是偶函数，当 \\(x\\in(0,1]\\) 时 \\(f(x)=1-x\\)，且对任意 \\(a\\in(0,2)\\)，有 \\(M_a\\subset M_2\\). 写出 \\(f(x)\\) 在 \\(x\\in(1,2)\\) 的解析式，并证明：对任意实数 \\(c\\)，函数 \\(f(x)-c\\) 在 \\([-3,3]\\) 上至多有9个零点.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 计算得 \\(f\\left(\\frac{\\pi}{3}\\right)=\\sin\\frac{\\pi}{3}=\\frac{\\sqrt{3}}{2}\\)，且 \\(f\\left(\\frac{\\pi}{3}+\\pi\\right)=-\\sin\\frac{\\pi}{3}=-\\frac{\\sqrt{3}}{2}\\). 所以 \\(\\dfrac{\\pi}{3}\\notin M_{\\pi}\\).\n\n\n（子项） 取 \\(x_0\\in M_a\\)，则 \\(f(x_0+a)=f(x_0)\\) 且 \\(a>0\\).\n\n若 \\(x_0<0\\) 且 \\(x_0+a<0\\)，则 \\(f(x_0+a)=x_0+a+2\\ne x_0+2=f(x_0)\\)，矛盾；若 \\(x_0\\ge0\\)，则 \\(x_0+a>0\\)，从而 \\(f(x_0+a)=\\sqrt{x_0+a}\\ne\\sqrt{x_0}=f(x_0)\\)，也矛盾.\n\n故必有 \\(x_0<0\\le x_0+a\\). 于是 \\(x_0+2=\\sqrt{x_0+a}\\).\n\n因为 \\(-2\\le x_0<0\\)，所以\n\\(\na=(x_0+2)^2-x_0=\\left(x_0+\\frac{3}{2}\\right)^2+\\frac{7}{4}\\in\\left[\\frac{7}{4},4\\right)\n\\)，\n故 \\(a\\in\\left[\\frac{7}{4},4\\right)\\).\n\n\n（子项） 任取 \\(x_0\\in(1,2)\\)，则 \\(x_0-2\\in(-1,0)\\). 由于 \\(f\\) 为偶函数，\\(f(x_0-2)=f(2-x_0)\\). 又 \\((2-x_0)-(x_0-2)=4-2x_0\\in(0,2)\\)，所以 \\(x_0-2\\in M_{4-2x_0}\\subset M_2\\)，从而\n\\[\nf(x_0)=f(x_0-2)=f(2-x_0)=1-(2-x_0)=x_0-1\n\\]\n故当 \\(x\\in(1,2)\\) 时，\\(f(x)=x-1\\).\n当 \\(s\\in(0,1)\\) 时，\\(1-s\\in(0,1)\\)，\\(1+s\\in(1,2)\\)，于是 \\(f(1-s)=1-(1-s)=s\\)，\\(f(1+s)=(1+s)-1=s\\). 故 \\(1-s\\in M_{2s}\\subset M_2\\)，从而 \\(f(3-s)=f(1-s)=s\\). 由于 \\(3-s\\in(2,3)\\)，所以当 \\(x\\in(2,3)\\) 时，\\(f(x)=3-x\\).\n\n再由偶性可得\n\\(f(x)=x+1\\)，\\(x\\in(-1,0)\\)，\\(f(x)=-x-1\\)，\\(x\\in(-2,-1)\\)，\\(f(x)=x+3\\)，\\(x\\in(-3,-2)\\).\n\n设 \\(f(-3)=n\\). 若 \\(n\\in(0,1)\\)，则 \\(-3+n\\in(-3,-2)\\)，从而 \\(f(-3+n)=(-3+n)+3=n=f(-3)\\)，故 \\(-3\\in M_n\\subset M_2\\)，于是 \\(f(-1)=f(-3)=n\\).\n但由偶性及 \\(f(1)=0\\)，得 \\(f(-1)=0\\)，矛盾. 所以 \\(f(-3)\\notin(0,1)\\). 再由偶性，得 \\(f(3)\\notin(0,1)\\).\n\n令 \\(f(x)-c=0\\)，即 \\(f(x)=c\\).\n\n若 \\(c\\notin(0,1)\\)，则六个开区间\n\\((-3,-2)\\)，\\((-2,-1)\\)，\\((-1,0)\\)，\\((0,1)\\)，\\((1,2)\\)，\\((2,3)\\)\n内均无零点，此时零点只可能出现在 \\(-3\\)，\\(-2\\)，\\(0\\)，\\(2\\)，\\(3\\) 这 5 个点上；特别地，当 \\(c=0\\) 时，又有 \\(x=\\pm1\\) 两个零点，所以此时零点至多有 7 个.\n\n若 \\(0<c<1\\)，则上述 6 个开区间内各至多有 1 个零点；又 \\(f(\\pm3)\\notin(0,1)\\)，所以只可能在 \\(-2\\)，\\(0\\)，\\(2\\) 这 3 个点处再出现零点，从而零点总数不超过 \\(6+3=9\\).\n\n综上，函数 \\(f(x)-c\\) 在 \\([-3,3]\\) 上至多有 9 个零点.",
+      "position": {
+        "start": 461,
+        "end": 468,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 470,
+            "end": 509
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2025-archive-math-shanghai:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "5f7c2dfa1d5e2dd82b90e0de9b6bf107fc090a02afa74fe0354494a21d797a79",
+      "version_sha256": "646b8ba06f1acf8e942b4b832c09e4dffe165adcabdef88364df99edc2b096ba"
+    }
+  ],
+  "question_count": 21,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "9518c2ce2b4035dd29b9812acdfe822e56cd3593d065e368c4b15081841de3ad"
+}

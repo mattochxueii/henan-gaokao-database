@@ -1,0 +1,1013 @@
+{
+  "id": "2012-archive-math-syllabus-liberal",
+  "subject": "math",
+  "title": "2012年大纲卷（文）",
+  "year": 2012,
+  "exam_kind": "official_exam",
+  "series_id": "cn-syllabus",
+  "regions": [
+    "贵州",
+    "甘肃",
+    "青海",
+    "西藏",
+    "广西"
+  ],
+  "track": "liberal",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2012/syllabus_liberal.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2012/syllabus_liberal.tex",
+    "git_blob_sha": "f06b9ea1fa714ed873a4352eb627b613586df578",
+    "sha256": "0b4c7b655c8999564ac4ddbc4e62831cab381768f0d740e7c918e61677e2c7e2",
+    "title": "2012年大纲卷（文）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2012/2012%E5%A4%A7%E7%BA%B2%E6%96%87%28%E8%B4%B5%E5%B7%9E%2C%E7%94%98%E8%82%83%2C%E9%9D%92%E6%B5%B7%2C%E8%A5%BF%E8%97%8F%2C%E5%B9%BF%E8%A5%BF%29.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2012/2012大纲文(贵州,甘肃,青海,西藏,广西).pdf",
+      "git_blob_sha": "fa5f3a1b63bad0fe754116ac972ad08242fd58a3",
+      "sha256": "f8501ee8f42f61b813e640543e044906c4bcbcfded5eae465297f9ac654090b5",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "已知集合 \\(A = \\{x \\mid x\\text{ 是平行四边形}\\}\\)，\\(B = \\{x \\mid x\\text{ 是矩形}\\}\\)，\\(C = \\{x \\mid x\\text{ 是正方形}\\}\\)，\\(D = \\{x \\mid x\\text{ 是菱形}\\}\\)，则（\\quad）",
+      "options": {
+        "A": "\\(A \\subseteq B\\)",
+        "B": "\\(C \\subseteq B\\)",
+        "C": "\\(D \\subseteq C\\)",
+        "D": "\\(A \\subseteq D\\)"
+      },
+      "answer": "B",
+      "explanation": "正方形的两组对边分别平行且四个角都是直角，所以正方形一定是矩形，即 \\(C\\subseteq B\\). 一般的平行四边形不一定有直角，菱形也不一定是正方形，也存在不是菱形的平行四边形，因此其余包含关系不成立，故选 B.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 21
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "ca22bf4ba54db8873c78a6382f9770532552e19fb72a6ff323a5eff3dd6c781a",
+      "version_sha256": "8af69bb048518da34d04989ca4fd5f9b0aa05e87bb6219b76bbdc4ed46c27e5d"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "函数 \\( y = \\sqrt{x + 1} \\) （\\(x \\geqslant -1\\)）的反函数为（\\quad）",
+      "options": {
+        "A": "\\( y = x^{2} - 1 \\)（\\(x \\geqslant 0\\)）",
+        "B": "\\( y = x^{2} - 1 \\)（\\(x \\geqslant 1\\)）",
+        "C": "\\( y = x^{2} + 1 \\)（\\(x \\geqslant 0\\)）",
+        "D": "\\( y = x^{2} + 1 \\)（\\(x \\geqslant 1\\)）"
+      },
+      "answer": "A",
+      "explanation": "由 \\(y=\\sqrt{x+1}\\) 可知 \\(y\\geqslant0\\). 交换 \\(x\\)，\\(y\\) 得 \\(x=\\sqrt{y+1}\\)，两边平方可得 \\(y=x^{2}-1\\)，并且由原函数的值域得到反函数的定义域 \\(x\\geqslant0\\). 因此反函数为选项 A，故选 A.",
+      "position": {
+        "start": 23,
+        "end": 31,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 33,
+            "end": 35
+          },
+          {
+            "kind": "solution",
+            "start": 37,
+            "end": 39
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "2e78043fca37c6677bcd2abe767f76c17e97380cb5c8bce9f62eba797ff672ec",
+      "version_sha256": "b3fe1d66b731d08c071bdb2e9371027d92bb839ab9e4392bb2c9f8c07a803c1a"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "若函数 \\( f(x) = \\sin \\frac{x + \\varphi}{3} \\)（\\(\\varphi \\in [0, 2\\pi]\\)）是偶函数，则 \\( \\varphi = \\)（\\quad）",
+      "options": {
+        "A": "\\(\\frac{\\pi}{2}\\)",
+        "B": "\\(\\frac{2\\pi}{3}\\)",
+        "C": "\\(\\frac{3\\pi}{2}\\)",
+        "D": "\\(\\frac{5\\pi}{3}\\)"
+      },
+      "answer": "C",
+      "explanation": "令 \\(u=\\frac{x}{3}\\)，则\n\\[\nf(x)=\\sin\\left(u+\\frac{\\varphi}{3}\\right)\n\\]\n\\[\nf(-x)=\\sin\\left(-u+\\frac{\\varphi}{3}\\right)\n\\]\n函数为偶函数要求两式对任意 \\(u\\) 相等. 利用正弦的和差公式，\n\\[\nf(x)-f(-x)=2\\cos\\frac{\\varphi}{3}\\sin u\n\\]\n要使其恒为零，必须有 \\(\\cos\\frac{\\varphi}{3}=0\\). 又 \\(\\varphi\\in[0,2\\pi]\\)，所以 \\(\\frac{\\varphi}{3}=\\frac{\\pi}{2}\\)，从而 \\(\\varphi=\\frac{3\\pi}{2}\\)，故选 C.\n此时 \\(f(x)=\\cos\\frac{x}{3}\\)，确为偶函数，所以该值满足题设.",
+      "position": {
+        "start": 41,
+        "end": 49,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 51,
+            "end": 53
+          },
+          {
+            "kind": "solution",
+            "start": 55,
+            "end": 69
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "93e5a104cc47f2991ce65492f151c127d5660592020ab378a33d806eb681064e",
+      "version_sha256": "b230ca9b92390d39166fcb848e4246cb77fb3dacd7b832e3819b4a60acf7db8e"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "已知 \\(\\alpha\\) 为第二象限角，\\(\\sin \\alpha = \\frac{3}{5}\\)，则 \\(\\sin 2\\alpha =\\)（\\quad）",
+      "options": {
+        "A": "\\(-\\frac{24}{25}\\)",
+        "B": "\\(-\\frac{12}{25}\\)",
+        "C": "\\(\\frac{12}{25}\\)",
+        "D": "\\(\\frac{24}{25}\\)"
+      },
+      "answer": "A",
+      "explanation": "因为 \\(\\alpha\\) 是第二象限角，所以\n\\[\n\\cos\\alpha=-\\sqrt{1-\\sin^{2}\\alpha}=-\\sqrt{1-\\frac{9}{25}}=-\\frac45\n\\]\n于是\n\\[\n\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha\n=2\\times\\frac35\\times\\left(-\\frac45\\right)=-\\frac{24}{25}\n\\]\n故选 A.",
+      "position": {
+        "start": 71,
+        "end": 79,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 81,
+            "end": 83
+          },
+          {
+            "kind": "solution",
+            "start": 85,
+            "end": 96
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "b7151895fca30ca834ec7dd1eba338d5e2eef048441448505d8520b546b1b1bb",
+      "version_sha256": "331e04871251ca1ca12566f26e496c65f238620c669a6b84b3f6fb75102eafd9"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "椭圆的中心在原点，焦距为 \\(4\\)，一条准线为 \\(x = -4\\)，则该椭圆的方程为（\\quad）",
+      "options": {
+        "A": "\\(\\frac{x^2}{16} +\\frac{y^2}{12} = 1\\)",
+        "B": "\\(\\frac{x^2}{12} +\\frac{y^2}{8} = 1\\)",
+        "C": "\\(\\frac{x^2}{8} +\\frac{y^2}{4} = 1\\)",
+        "D": "\\(\\frac{x^2}{12} +\\frac{y^2}{4} = 1\\)"
+      },
+      "answer": "C",
+      "explanation": "设椭圆的半长轴、半短轴和半焦距分别为 \\(a\\)，\\(b\\)，\\(c\\)，离心率为 \\(e=\\frac{c}{a}\\). 焦距为 \\(4\\) 给出 \\(2c=4\\)，所以 \\(c=2\\). 由于准线为 \\(x=-4\\)，椭圆的长轴在 \\(x\\) 轴上，准线到原点的距离满足\n\\[\n\\frac{a}{e}=\\frac{a^{2}}{c}=4\n\\]\n因此 \\(a^{2}=8\\)，再由 \\(b^{2}=a^{2}-c^{2}\\) 得 \\(b^{2}=4\\). 所以椭圆方程为\n\\[\n\\frac{x^{2}}8+\\frac{y^{2}}4=1\n\\]\n故选 C.",
+      "position": {
+        "start": 98,
+        "end": 106,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 108,
+            "end": 110
+          },
+          {
+            "kind": "solution",
+            "start": 112,
+            "end": 122
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "f997a60a418f786f70672493166bd9e6d5f3cf2a408247cec84136e63a98e287",
+      "version_sha256": "5ce2e7afbe3f2db5c1f7c5f0c14e9be80f3b916fc9a2d85d353043b0fa4bc00a"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "已知数列 \\(\\{a_{n}\\}\\) 的前 \\(n\\) 项和为 \\(S_{n}\\)，\\(a_{1} = 1\\)，\\(S_{n} = 2a_{n+1}\\)，则 \\(S_{n} =\\)（\\quad）",
+      "options": {
+        "A": "\\(2^{n - 1}\\)",
+        "B": "\\(\\left(\\frac{3}{2}\\right)^{n - 1}\\)",
+        "C": "\\(\\left(\\frac{2}{3}\\right)^{n - 1}\\)",
+        "D": "\\(\\frac{1}{2^{n - 1}}\\)"
+      },
+      "answer": "B",
+      "explanation": "当 \\(n\\geqslant2\\) 时，\\(a_n=S_n-S_{n-1}\\)，而由已知关系有 \\(a_n=\\frac12S_{n-1}\\). 所以\n\\[\nS_n=S_{n-1}+a_n=\\frac32S_{n-1}\n\\]\n又 \\(S_1=a_1=1\\)，递推得到\n\\[\nS_n=\\left(\\frac32\\right)^{n-1}\n\\]\n故选 B.",
+      "position": {
+        "start": 124,
+        "end": 132,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 134,
+            "end": 136
+          },
+          {
+            "kind": "solution",
+            "start": 138,
+            "end": 148
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "bb2bb32b62d3c2a0bef820778c93be715db0055849ec458f4dcf340bc5d4a5b3",
+      "version_sha256": "817df7cae057742e9e4dbb7649d1793269146d4c630ed82e447cadd8f0d4a10b"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "\\(6\\) 位选手依次演讲，其中选手甲不在第一个也不在最后一个演讲，则不同的演讲次序共有（\\quad）",
+      "options": {
+        "A": "\\(240\\) 种",
+        "B": "\\(360\\) 种",
+        "C": "\\(480\\) 种",
+        "D": "\\(720\\) 种"
+      },
+      "answer": "C",
+      "explanation": "选手甲可以安排在第 \\(2\\)，\\(3\\)，\\(4\\)，\\(5\\) 个位置，共有 \\(4\\) 种选择. 确定甲的位置后，其余 \\(5\\) 位选手可以任意排列，有 \\(5!=120\\) 种. 因此不同演讲次序共有\n\\[\n4\\times5!=4\\times120=480\n\\]\n种，故选 C.",
+      "position": {
+        "start": 150,
+        "end": 158,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 160,
+            "end": 162
+          },
+          {
+            "kind": "solution",
+            "start": 164,
+            "end": 170
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "f5551a6d1013d0f149bc759ac38a763fb6eb82d9ef9784449fe906f8e6c06386",
+      "version_sha256": "6b687b4ba4261af2cfc1a733f5cd8c9aa012f4050aa2fae2a91cd103ba5c8616"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "已知正四棱柱 \\(ABCD - A_{1}B_{1}C_{1}D_{1}\\) 中，\\(AB = 2\\)，\\(CC_{1} = 2\\sqrt{2}\\)，\\(E\\) 为 \\(CC_{1}\\) 的中点，则直线 \\(AC_{1}\\) 到平面 \\(BED\\) 的距离为（\\quad）",
+      "options": {
+        "A": "\\(2\\)",
+        "B": "\\(\\sqrt{3}\\)",
+        "C": "\\(\\sqrt{2}\\)",
+        "D": "\\(1\\)"
+      },
+      "answer": "D",
+      "explanation": "取正四棱柱的坐标为 \\(A(0,0,0)\\)，\\(B(2,0,0)\\)，\\(C(2,2,0)\\)，\\(D(0,2,0)\\)，\n\\(C_1(2,2,2\\sqrt2)\\)，\\(E(2,2,\\sqrt2)\\).\n平面 \\(BED\\) 的两个方向向量可取 \\(\\overrightarrow{DB}=(2,-2,0)\\) 和 \\(\\overrightarrow{DE}=(2,0,\\sqrt2)\\)，其法向量可取 \\((\\sqrt2,\\sqrt2,-2)\\). 故平面方程为\n\\[\n\\sqrt2x+\\sqrt2y-2z-2\\sqrt2=0\n\\]\n直线 \\(AC_1\\) 的方向向量为 \\((2,2,2\\sqrt2)\\)，与该法向量的内积为零，所以直线 \\(AC_1\\) 平行于平面 \\(BED\\). 因此所求距离等于点 \\(A\\) 到平面的距离：\n\\[\nd=\\frac{|-2\\sqrt2|}{\\sqrt{(\\sqrt2)^2+(\\sqrt2)^2+(-2)^2}}=\\frac{2\\sqrt2}{2\\sqrt2}=1\n\\]\n故选 D.",
+      "position": {
+        "start": 172,
+        "end": 180,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 182,
+            "end": 184
+          },
+          {
+            "kind": "solution",
+            "start": 186,
+            "end": 198
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "e22af21b0ff276fa431f71a5b8d45a911e6ca18774d74160d09456676ade2b05",
+      "version_sha256": "98ac7c4d7a29025e59d55287fbc1d9f4209b2deb0a1ee419c1576359d60d9bba"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "single_choice",
+      "stem": "\\(\\triangle ABC\\) 中，\\(AB\\) 边的高为 \\(CD\\)，若 \\(\\overrightarrow{CB} = \\boldsymbol{a}\\)，\\(\\overrightarrow{CA} = \\boldsymbol{b}\\)，\\(\\boldsymbol{a} \\cdot \\boldsymbol{b} = 0\\)，\\(|\\boldsymbol{a}| = 1\\)，\\(|\\boldsymbol{b}| = 2\\)，则 \\(\\overrightarrow{AD} =\\)（\\quad）",
+      "options": {
+        "A": "\\(\\frac{1}{3}\\boldsymbol{a} - \\frac{1}{3}\\boldsymbol{b}\\)",
+        "B": "\\(\\frac{2}{3}\\boldsymbol{a} - \\frac{2}{3}\\boldsymbol{b}\\)",
+        "C": "\\(\\frac{3}{5}\\boldsymbol{a} - \\frac{3}{5}\\boldsymbol{b}\\)",
+        "D": "\\(\\frac{4}{5}\\boldsymbol{a} - \\frac{4}{5}\\boldsymbol{b}\\)"
+      },
+      "answer": "D",
+      "explanation": "以 \\(C\\) 为原点，则 \\(B\\) 的位置向量为 \\(\\boldsymbol a\\)，\\(A\\) 的位置向量为 \\(\\boldsymbol b\\). 直线 \\(AB\\) 的方向向量为 \\(\\boldsymbol a-\\boldsymbol b\\). 设垂足 \\(D\\) 满足\n\\[\n\\overrightarrow{CD}=\\boldsymbol b+t(\\boldsymbol a-\\boldsymbol b)\n\\]\n因为 \\(CD\\perp AB\\)，有\n\\[\n\\bigl[\\boldsymbol b+t(\\boldsymbol a-\\boldsymbol b)\\bigr]\\cdot(\\boldsymbol a-\\boldsymbol b)=0\n\\]\n利用 \\(\\boldsymbol a\\cdot\\boldsymbol b=0\\)，\\(|\\boldsymbol a|=1\\)，\\(|\\boldsymbol b|=2\\)，可得\n\\[\n-4+5t=0\n\\]\n所以 \\(t=\\frac45\\). 因此\n\\[\n\\overrightarrow{AD}=t\\overrightarrow{AB}=\\frac45(\\boldsymbol a-\\boldsymbol b)=\\frac45\\boldsymbol a-\\frac45\\boldsymbol b\n\\]\n故选 D.",
+      "position": {
+        "start": 200,
+        "end": 208,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 210,
+            "end": 212
+          },
+          {
+            "kind": "solution",
+            "start": 214,
+            "end": 232
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "94f1e71be1db7a86ef865913de004bce5a04e33c061adc3b031a7780c53417c3",
+      "version_sha256": "95b098b4266f59508a418564453eead0442a22026f395a62410c2c99e3da47ea"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "single_choice",
+      "stem": "已知 \\(F_{1}\\)，\\(F_{2}\\) 为双曲线 \\(C: x^{2} - y^{2} = 2\\) 的左、右焦点，点 \\(P\\) 在 \\(C\\) 上，\\(|PF_{1}| = 2|PF_{2}|\\)，则 \\(\\cos \\angle F_{1}PF_{2} =\\)（\\quad）",
+      "options": {
+        "A": "\\(\\frac{1}{4}\\)",
+        "B": "\\(\\frac{3}{5}\\)",
+        "C": "\\(\\frac{3}{4}\\)",
+        "D": "\\(\\frac{4}{5}\\)"
+      },
+      "answer": "C",
+      "explanation": "双曲线可写为 \\(\\frac{x^2}{2}-\\frac{y^2}{2}=1\\)，所以 \\(a=\\sqrt2\\)，焦半距 \\(c=2\\)，从而 \\(|F_1F_2|=4\\). 由于 \\(|PF_1|>|PF_2|\\)，点 \\(P\\) 在右支上，双曲线定义给出\n\\[\n|PF_1|-|PF_2|=2a=2\\sqrt2\n\\]\n设 \\(|PF_2|=t\\)，由 \\(|PF_1|=2|PF_2|\\) 得 \\(t=2\\sqrt2\\)，即 \\(|PF_1|=4\\sqrt2\\). 在三角形 \\(F_1PF_2\\) 中使用余弦定理，\n\\[\n\\cos\\angle F_1PF_2\n=\\frac{(4\\sqrt2)^2+(2\\sqrt2)^2-4^2}{2\\cdot4\\sqrt2\\cdot2\\sqrt2}\n=\\frac{24}{32}=\\frac34\n\\]\n故选 C.",
+      "position": {
+        "start": 234,
+        "end": 242,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 244,
+            "end": 246
+          },
+          {
+            "kind": "solution",
+            "start": 248,
+            "end": 260
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "aae9fb8dbd2c21d5592b0f1eacb7d3c20bd6d10acda123c8c57416f2692ea34b",
+      "version_sha256": "1978292ecd043b49ecdc3e80cc7af3c9490d83f7ad0eeff6a25d657b0b83d385"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "single_choice",
+      "stem": "已知 \\(x = \\ln \\pi\\)，\\(y = \\log_5 2\\)，\\(z = e^{-\\frac{1}{2}}\\)，则（\\quad）",
+      "options": {
+        "A": "\\(x < y < z\\)",
+        "B": "\\(z < x < y\\)",
+        "C": "\\(z < y < x\\)",
+        "D": "\\(y < z < x\\)"
+      },
+      "answer": "D",
+      "explanation": "因为 \\(5>1\\)，所以对数函数 \\(\\log_5x\\) 单调递增. 又 \\(2<\\sqrt5\\)，故\n\\[\ny=\\log_52<\\frac12\n\\]\n由 \\(e<4\\) 得 \\(z=e^{-\\frac{1}{2}}>\\frac12\\)，所以 \\(y<z\\). 此外 \\(e<3<\\pi\\)，从而 \\(x=\\ln\\pi>1\\)，而 \\(z<1\\)，故 \\(z<x\\). 综上 \\(y<z<x\\)，故选 D.",
+      "position": {
+        "start": 262,
+        "end": 270,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 272,
+            "end": 274
+          },
+          {
+            "kind": "solution",
+            "start": 276,
+            "end": 282
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "93e9660e9991a2f8b6dd2f35c24062e6851f3cd1a6afce20d558c65c36f0c18a",
+      "version_sha256": "b53609d9c7650575aca1443b2805dcd62f45225d6ce75eb399afa27434b52824"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "single_choice",
+      "stem": "正方形 \\(ABCD\\) 的边长为 \\(1\\)，点 \\(E\\) 在边 \\(AB\\) 上，点 \\(F\\) 在边 \\(BC\\) 上，\\(AE = BF = \\frac{1}{3}\\). 动点 \\(P\\) 从 \\(E\\) 出发沿直线向 \\(F\\) 运动，每当碰到正方形的边时反弹，反弹时反射角等于入射角，当点 \\(P\\) 第一次碰到 \\(E\\) 时，\\(P\\) 与正方形的边碰撞的次数为（\\quad）",
+      "options": {
+        "A": "\\(8\\)",
+        "B": "\\(6\\)",
+        "C": "\\(4\\)",
+        "D": "\\(3\\)"
+      },
+      "answer": "B",
+      "explanation": "取正方形为 \\(0\\leqslant x\\leqslant1\\)，\\(0\\leqslant y\\leqslant1\\)，令 \\(A=(0,0)\\). 则 \\(E=(\\frac13,0)\\)，\\(F=(1,\\frac13)\\)，运动方向的斜率为 \\(\\frac12\\). 将正方形关于边反射展开后，运动轨迹仍是一条直线，可取其方向向量为 \\((2,1)\\).\n\n从 \\(E\\) 出发，轨迹第一次回到 \\(E\\) 的镜像点时，纵坐标增加 \\(2\\)，横坐标增加 \\(4\\)，即到达展开图中的 \\(E'=(\\frac{13}{3},2)\\). 在这段展开轨迹中依次穿过竖直网格线 \\(x=1\\)，\\(2\\)，\\(3\\)，\\(4\\)，穿过水平网格线 \\(y=1\\)，最后到达 \\(E'\\). 前五次是四次竖直边和一次水平边，最后回到原正方形的 \\(E\\) 时又碰到一次边，共碰撞 \\(6\\) 次，故选 B.",
+      "position": {
+        "start": 284,
+        "end": 292,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 294,
+            "end": 296
+          },
+          {
+            "kind": "solution",
+            "start": 298,
+            "end": 302
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "aaa32446d76f8aadb1294cb0ddbeb0d343b01a7b0a7e0b678c22dc918af7c220",
+      "version_sha256": "32436baed511c5b9456fe29b7a9c6701ec471ea2ec8d22b2561eed9bad6c3c96"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "\\(\\left(x + \\frac{1}{2x}\\right)^8\\) 的展开式中 \\(x^2\\) 的系数为________.",
+      "options": {},
+      "answer": "\\(7\\)",
+      "explanation": "展开式的通项为\n\\[\n\\mathrm C_8^k x^{8-k}\\left(\\frac{1}{2x}\\right)^k\n=\\mathrm C_8^k\\frac{1}{2^k}x^{8-2k}\n\\]\n要得到 \\(x^2\\)，必须满足 \\(8-2k=2\\)，所以 \\(k=3\\). 因此所求系数为\n\\[\n\\mathrm C_8^3\\frac{1}{2^3}=\\frac{56}{8}=7\n\\]",
+      "position": {
+        "start": 306,
+        "end": 308,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 310,
+            "end": 312
+          },
+          {
+            "kind": "solution",
+            "start": 314,
+            "end": 324
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "f1ffca7ce159c58861486725d20be047017b990970ed26b8d71ac8018ae3d38e",
+      "version_sha256": "be6c2bb75e6b0633cdac4bb501c742b83b4c4e47dcf5ff06e8375dea7a9de25f"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "若 \\(x\\)，\\(y\\) 满足约束条件 \\(\\begin{cases}\nx - y + 1 \\geqslant 0,\\\\\nx + y - 3 \\leqslant 0,\\\\\nx + 3y - 3 \\geqslant 0,\n\\end{cases}\\) 则 \\(z = 3x - y\\) 的最小值为________.",
+      "options": {},
+      "answer": "\\(-1\\)",
+      "explanation": "三个约束分别化为\n\\[\n\\begin{cases}\ny\\leqslant x+1,\\\\\ny\\leqslant3-x,\\\\\ny\\geqslant1-\\frac{x}{3}.\n\\end{cases}\n\\]\n可行域是由这三条直线围成的三角形. 求交点得\n\\(y=x+1\\)，\\(\\ y=3-x\\Longrightarrow (x,y)=(1,2)\\)\n\\(y=x+1\\)，\\(\\ y=1-\\frac{x}{3}\\Longrightarrow (x,y)=(0,1)\\)\n\\(y=3-x\\)，\\(\\ y=1-\\frac{x}{3}\\Longrightarrow (x,y)=(3,0)\\).\n目标函数 \\(z=3x-y\\) 为线性函数，最小值在顶点取得. 代入三个顶点分别得到\n \\(z(1,2)=1\\)，\\(z(0,1)=-1\\)，\\(z(3,0)=9\\).\n所以最小值为 \\(-1\\).",
+      "position": {
+        "start": 326,
+        "end": 332,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 334,
+            "end": 336
+          },
+          {
+            "kind": "solution",
+            "start": 338,
+            "end": 354
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q014",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "线性规划",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a28fb0d1e433b15b96982db29d32f7a6bf062560947211dcb9f86ce2b9f6ace3",
+      "version_sha256": "f14b9281d4af72d1cc92c86530b1f0633d7505e3b9da2f1762baebe0b1380cbc"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "fill_in",
+      "stem": "当函数 \\( y = \\sin x - \\sqrt{3}\\cos x \\)（\\(0 \\leqslant x < 2\\pi\\)）取得最大值时，\\( x = \\)________.",
+      "options": {},
+      "answer": "\\(\\frac{5\\pi}{6}\\)",
+      "explanation": "利用辅助角公式，\n\\[\n\\sin x-\\sqrt3\\cos x\n=2\\left(\\frac12\\sin x-\\frac{\\sqrt3}{2}\\cos x\\right)\n=2\\sin\\left(x-\\frac{\\pi}{3}\\right)\n\\]\n函数最大值为 \\(2\\)，且取最大值时\n\\[\nx-\\frac{\\pi}{3}=\\frac{\\pi}{2}+2k\\pi\n\\]\n结合 \\(0\\leqslant x<2\\pi\\)，唯一可取的 \\(x\\) 为 \\(\\frac{5\\pi}{6}\\).",
+      "position": {
+        "start": 356,
+        "end": 358,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 360,
+            "end": 362
+          },
+          {
+            "kind": "solution",
+            "start": 364,
+            "end": 376
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形",
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "e043041b834946d7229b65d11433613b96b780a9a14f5a279c9cc94da46701bb",
+      "version_sha256": "e2a0fee5d37295e7e4f632ceb8ede0719c60c4da2fdf6a744a1dcca5a5eedc54"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "fill_in",
+      "stem": "已知正方体 \\(ABCD - A_{1}B_{1}C_{1}D_{1}\\) 中，\\(E\\)，\\(F\\) 分别为 \\(BB_{1}\\)，\\(CC_{1}\\) 的中点，那么异面直线 \\(AE\\) 与 \\(D_{1}F\\) 所成角的余弦值为________.",
+      "options": {},
+      "answer": "\\(\\frac{3}{5}\\)",
+      "explanation": "设正方体棱长为 \\(1\\)，取坐标 \\(A(0,0,0)\\)，\\(B(1,0,0)\\)，\\(C(1,1,0)\\)，\n\\(D_1(0,1,1)\\). 则 \\(E\\left(1,0,\\frac12\\right)\\)，\n\\(F\\left(1,1,\\frac12\\right)\\).\n可取两条异面直线的方向向量\n\\[\n\\overrightarrow{AE}=\\left(1,0,\\frac12\\right)\n\\]\n\\[\n\\overrightarrow{D_1F}=\\left(1,0,-\\frac12\\right)\n\\]\n它们的内积为 \\(\\frac34\\)，两向量长度均为 \\(\\frac{\\sqrt5}{2}\\)，所以所成锐角的余弦为\n\\[\n\\frac{\\frac34}{\\frac{\\sqrt5}{2}\\cdot\\frac{\\sqrt5}{2}}=\\frac35\n\\]",
+      "position": {
+        "start": 378,
+        "end": 380,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 382,
+            "end": 384
+          },
+          {
+            "kind": "solution",
+            "start": 386,
+            "end": 401
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "bce76f859b1d92dfeac18e28938335daedebe68da4969761fb4f71628fdd3b2c",
+      "version_sha256": "0c59889e56083d4915a3e9cee14edda45571b1eb0a04900e8a69149e59aea688"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 成等差数列，其对边 \\(a\\)，\\(b\\)，\\(c\\) 满足 \\(2b^{2} = 3ac\\)，求 \\(A\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "由 \\(A\\)，\\(B\\)，\\(C\\) 成等差数列，得 \\(A+C=2B\\). 又 \\(A+B+C=\\pi\\)，所以 \\(3B=\\pi\\)，即\n\\[\nB=\\frac{\\pi}{3}\n\\]\n由余弦定理，\n\\[\nb^2=a^2+c^2-2ac\\cos B=a^2+c^2-ac\n\\]\n代入 \\(2b^2=3ac\\)，得\n\\[\n2a^2+2c^2-2ac=3ac\n\\]\n即\n\\[\n2a^2-5ac+2c^2=0\n\\]\n因为 \\(a\\)，\\(c>0\\)，令 \\(t=\\frac{a}{c}\\)，则\n\\[\n2t^2-5t+2=0\n\\]\n所以 \\(t=2\\) 或 \\(t=\\frac12\\).\n\n当 \\(a=2c\\) 时，\\(b^2=3c^2\\)，由余弦定理\n\\[\n\\cos A=\\frac{b^2+c^2-a^2}{2bc}\n=\\frac{3c^2+c^2-4c^2}{2\\sqrt3c^2}=0\n\\]\n故 \\(A=\\frac{\\pi}{2}\\).\n\n当 \\(a=\\frac12c\\) 时，\\(b^2=\\frac34c^2\\)，于是\n\\[\n\\cos A=\\frac{\\frac34c^2+c^2-\\frac14c^2}\n{2\\cdot\\frac{\\sqrt3}{2}c^2}\n=\\frac{\\sqrt3}{2}\n\\]\n由于 \\(0<A<\\pi\\)，故 \\(A=\\frac{\\pi}{6}\\).",
+      "position": {
+        "start": 405,
+        "end": 407,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 409,
+            "end": 446
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q017",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "70fb7c3a002fc3c172e2a1d651b12a718eba9f8c81f1419715595074516f093f",
+      "version_sha256": "83bec7a8ea52441f8e1f0e612ac460fa34f9ab5b3eb76e3f070c22b89f100ee8"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "已知数列 \\( \\{a_{n}\\} \\) 中， \\( a_{1}=1 \\)，前 \\(n\\) 项和 \\( S_{n}=\\frac{n+2}{3}a_{n} \\).\n\n\n（1） 求 \\(a_{2}\\)，\\(a_{3}\\).\n\n（2） 求 \\( \\{a_{n}\\} \\) 的通项公式.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(S_2=1+a_2=\\frac43a_2\\)，得 \\(a_2=3\\). 再由 \\(S_3=1+3+a_3=\\frac53a_3\\)，得 \\(a_3=6\\).\n\n（子项） 当 \\(n\\geqslant2\\) 时，利用 \\(S_n-S_{n-1}=a_n\\)，有\n\\[\n\\frac{n+2}{3}a_n-\\frac{n+1}{3}a_{n-1}=a_n\n\\]\n整理得\n\\[\n(n-1)a_n=(n+1)a_{n-1}\n\\]\n所以\n\\[\na_n=\\frac{n+1}{n-1}a_{n-1}\n\\]\n因此\n\\[\na_n=a_1\\prod_{k=2}^{n}\\frac{k+1}{k-1}\n=\\frac{3\\cdot4\\cdots(n+1)}{1\\cdot2\\cdots(n-1)}\n=\\frac{n(n+1)}{2}\n\\]",
+      "position": {
+        "start": 448,
+        "end": 454,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 456,
+            "end": 478
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "951b1a6f6617a87d76b018be09a75cfbbbac6c8d0d0130a0c0600c9134e239f8",
+      "version_sha256": "9425a353aae9c2b959a7055c2838fd9d4e7172d6d219b113d24a28a9996fb245"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "如图，四棱锥 \\(P - ABCD\\) 中，底面 \\(ABCD\\) 为菱形，\\(PA \\perp\\) 底面 \\(ABCD\\)，\\(AC = 2\\sqrt{2}\\)，\\(PA = 2\\)，\\(E\\) 是 \\(PC\\) 上的一点，\\(PE = 2EC\\).\n\n\n（1） 证明：\\(PC \\perp\\) 平面 \\(BED\\).\n\n（2） 设二面角 \\(A - PB - C\\) 为 \\(90^{\\circ}\\)，求 \\(PD\\) 与平面 \\(PBC\\) 所成角的大小.\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 以 \\(A\\) 为原点建立空间直角坐标系. 由于菱形的两条对角线互相垂直且互相平分，可设\n\\(A(0,0,0)\\)，\\(C(2\\sqrt2,0,0)\\)，\\(B(\\sqrt2,-b,0)\\)，\\(D(\\sqrt2,b,0)\\)，\n其中 \\(b>0\\). 由 \\(PA\\perp\\) 底面且 \\(PA=2\\)，可取 \\(P(0,0,2)\\). 由 \\(PE=2EC\\)，点 \\(E\\) 将 \\(PC\\) 按 \\(2:1\\) 分割，所以\n\\[\nE=P+\\frac23(C-P)=\\left(\\frac{4\\sqrt2}{3},0,\\frac23\\right)\n\\]\n于是\n\\[\n\\overrightarrow{PC}=(2\\sqrt2,0,-2)\n\\]\n\\[\n\\overrightarrow{BE}=\\left(\\frac{\\sqrt2}{3},b,\\frac23\\right)\n\\]\n\\[\n\\overrightarrow{DE}=\\left(\\frac{\\sqrt2}{3},-b,\\frac23\\right)\n\\]\n直接计算得\n\\[\n\\overrightarrow{PC}\\cdot\\overrightarrow{BE}\n=2\\sqrt2\\cdot\\frac{\\sqrt2}{3}-2\\cdot\\frac23=0\n\\]\n\\[\n\\overrightarrow{PC}\\cdot\\overrightarrow{DE}\n=2\\sqrt2\\cdot\\frac{\\sqrt2}{3}-2\\cdot\\frac23=0\n\\]\n直线 \\(BE\\) 与 \\(DE\\) 相交于 \\(E\\)，且都在平面 \\(BED\\) 内，所以 \\(PC\\perp\\) 平面 \\(BED\\).\n\n\n（子项） 平面 \\(PAB\\) 的一个法向量可取\n\\[\n\\boldsymbol{p}=(b,\\sqrt2,0)\n\\]\n平面 \\(PBC\\) 的一个法向量可取\n\\[\n\\boldsymbol{n}=\\left(1,-\\frac{\\sqrt2}{b},\\sqrt2\\right)\n\\]\n因为它分别与 \\(\\overrightarrow{PC}\\) 和 \\(\\overrightarrow{BE}\\) 垂直. 二面角 \\(A-PB-C\\) 为 \\(90^{\\circ}\\)，即平面 \\(PAB\\perp\\) 平面 \\(PBC\\)，所以\n\\[\n\\boldsymbol{p}\\cdot\\boldsymbol{n}\n=b-\\frac{2}{b}=0\n\\]\n由 \\(b>0\\) 得 \\(b=\\sqrt2\\)，此时可取平面 \\(PBC\\) 的法向量为\n\\[\n\\boldsymbol{n}=(1,-1,\\sqrt2)\n\\]\n又\n\\[\n\\overrightarrow{DP}=P-D=(-\\sqrt2,-\\sqrt2,2)\n\\]\n因此\n\\[\n\\frac{\\left|\\overrightarrow{DP}\\cdot\\boldsymbol{n}\\right|}\n{|\\overrightarrow{DP}|\\,|\\boldsymbol{n}|}\n=\\frac{2\\sqrt2}{(2\\sqrt2)\\cdot2}=\\frac12\n\\]\n若 \\(PD\\) 与平面 \\(PBC\\) 所成的角为 \\(\\theta\\)，则上式为 \\(\\sin\\theta\\)，所以\n\\[\n\\sin\\theta=\\frac12\n\\]\n所以 \\(\\theta=30^{\\circ}\\).",
+      "position": {
+        "start": 480,
+        "end": 487,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 489,
+            "end": 551
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/syllabus_liberal/q19_fig1.png",
+          "git_blob_sha": "bc75c1db53861f3c072c98e0f030c360888427a6",
+          "png_sha256": "89aa83f8a15afbddaa4fcc1b6a9871453451b590f2fc84443dffde8b5ecb87f9"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/89aa83f8a15afbddaa4fcc1b6a9871453451b590f2fc84443dffde8b5ecb87f9.png",
+          "sha256": "89aa83f8a15afbddaa4fcc1b6a9871453451b590f2fc84443dffde8b5ecb87f9",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-syllabus-liberal:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "f452ba51b34e644f210c0fb690b42ef3e696e58c5bf847a4238dcdc7ba5dae0d",
+      "version_sha256": "4137f8a0def7b66f428bc1c04c148235c64dd7007382c271ac54f5a50c778ecd"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "乒乓球比赛规则规定：一局比赛，双方比分在\\(10\\)平前，一方连续发球\\(2\\)次后，对方再连续发球\\(2\\)次，依次轮换. 每次发球，胜方得\\(1\\)分，负方得\\(0\\)分. 设在甲，乙的比赛中，每次发球，发球方得\\(1\\)分的概率为\\(0.6\\)，各次发球的胜负结果相互独立. 甲，乙的一局比赛中，甲先发球.\n\n\n（1） 求开始第 \\(4\\) 次发球时，甲，乙的比分为 \\(1\\) 比 \\(2\\) 的概率.\n\n（2） 求开始第 \\(5\\) 次发球时，甲得分领先的概率.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 前两次由甲发球，甲每次得分的概率为 \\(0.6\\)；第三次由乙发球，甲得分的概率为 \\(0.4\\). 记前两次中甲得分的次数为 \\(X\\)，则\n\\[\nP(X=1)=\\mathrm C_2^1(0.6)(0.4)=0.48\n\\]\n\\[\nP(X=0)=(0.4)^2=0.16\n\\]\n三次发球后比分为 \\(1:2\\) 有两种互斥情形：前两次甲得 \\(1\\) 分且第三次乙得分，或前两次甲没有得分且第三次甲得分. 因此所求概率为\n\\[\n0.48\\times0.6+0.16\\times0.4=0.288+0.064=0.352\n\\]\n\n（子项） 设前两次发球中甲得分次数为 \\(X\\)，后两次发球中甲得分次数为 \\(Y\\). 则\n\\[\nP(X=1)=0.48\n\\]\n\\[\nP(X=2)=0.6^2=0.36\n\\]\n\\[\nP(Y=1)=\\mathrm C_2^1(0.4)(0.6)=0.48\n\\]\n\\[\nP(Y=2)=0.4^2=0.16\n\\]\n开始第五次发球时已经完成四次发球，甲得分领先等价于 \\(X+Y>2\\). 所以\n\\[\nP(X+Y>2)\n=P(X=1,Y=2)+P(X=2,Y=1)+P(X=2,Y=2)\n\\]\n\\[\n=0.48\\times0.16+0.36\\times0.48+0.36\\times0.16\n=0.0768+0.1728+0.0576=0.3072\n\\]",
+      "position": {
+        "start": 553,
+        "end": 559,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 561,
+            "end": 597
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "f94c3cf037d79fdbe7bd0f3434bfddcf9220b936c8a9892f6eb9de33064259b5",
+      "version_sha256": "3bf92598227690b041e21726f153d16223c2cb890252d702d4fef67e219c2459"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "已知函数 \\( f(x) = \\frac{1}{3} x^3 + x^2 + ax \\).\n\n\n（1） 讨论 \\( f(x) \\) 的单调性.\n\n（2） 设 \\( f(x) \\) 有两个极值点 \\(x_{1}\\)，\\(x_{2}\\)，若过两点 \\((x_{1}, f(x_{1}))\\)，\\((x_{2}, f(x_{2}))\\) 的直线 \\( l \\) 与 \\( x \\) 轴的交点在曲线 \\( f(x) \\) 上，求 \\( a \\) 的值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项）\n\\[\nf'(x)=x^2+2x+a=(x+1)^2+a-1\n\\]\n当 \\(a\\geqslant1\\) 时，\\(f'(x)\\geqslant0\\) 对一切 \\(x\\) 成立，且仅在 \\(a=1\\) 时于 \\(x=-1\\) 处为零，因此 \\(f(x)\\) 在 \\(\\mathbb{R}\\) 上单调递增.\n\n当 \\(a<1\\) 时，令 \\(u=-1-\\sqrt{1-a}\\)，\\(v=-1+\\sqrt{1-a}\\)，\n则 \\(u<v\\) 且 \\(f'(x)\\) 在 \\((-\\infty,u)\\) 和 \\((v,+\\infty)\\) 上为正，在 \\((u,v)\\) 上为负. 因此 \\(f(x)\\) 在 \\((-\\infty,u)\\)，\\((v,+\\infty)\\) 上单调递增，在 \\((u,v)\\) 上单调递减.\n\n\n（子项） 由“有两个极值点”知 \\(a<1\\). 设 \\(u=-1-s\\)，\\(v=-1+s\\)，\n\\(s=\\sqrt{1-a}>0\\)，\n则 \\(u\\)，\\(v\\) 是 \\(f'(x)=0\\) 的两个根，且 \\(u+v=-2\\)，\\(uv=a\\). 在极值点处 \\(a=-u^2-2u\\)，故\n\\[\nf(u)=-\\frac23u^3-u^2\n\\]\n\\[\nf(v)=-\\frac23v^3-v^2\n\\]\n过两极值点的直线斜率为\n\\[\nm=\\frac{f(v)-f(u)}{v-u}\n=\\frac13(u^2+uv+v^2)+u+v+a\n=\\frac{2(a-1)}3=-\\frac{2s^2}{3}\n\\]\n由 \\(u=-1-s\\) 及 \\(f(u)=\\frac{(1+s)^2(2s-1)}3\\)，该直线与 \\(x\\) 轴的交点横坐标为\n\\[\nt=u-\\frac{f(u)}m\n=-1-s+\\frac{(1+s)^2(2s-1)}{2s^2}\n=\\frac12-\\frac{1}{2s^2}\n=-\\frac{a}{2(1-a)}\n\\]\n由于 \\(f(x)=x\\left(\\frac13x^2+x+a\\right)\\)，条件“交点在曲线 \\(y=f(x)\\) 上”等价于\n\\(t=0\\) 或 \\(t^2+3t+3a=0\\).\n当 \\(t=0\\) 时，\\(a=0\\). 当 \\(t\\ne0\\) 时，代入 \\(t=-\\frac{a}{2(1-a)}\\)，得\n\\[\n12a^2-17a+6=0\n\\]\n所以 \\(a=\\frac23\\) 或 \\(a=\\frac34\\).\n这三个值都小于 \\(1\\)，均满足有两个极值点，故 \\(a=0\\)，\\(a=\\frac23\\) 或 \\(a=\\frac34\\).",
+      "position": {
+        "start": 599,
+        "end": 605,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 607,
+            "end": 649
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "ef73c79c90baadf4943b3db4eb8730daf8a9e4f321d6a9be22513f332cb61ef6",
+      "version_sha256": "4f633650d2abd290550b25e1b2cee73ac990410554c82d785c5a6d38f96ec5c5"
+    },
+    {
+      "number": 22,
+      "original_number": "22",
+      "kind": "constructed_response",
+      "stem": "已知抛物线 \\(C: y = (x + 1)^2\\) 与圆 \\(M: (x - 1)^2 + (y - \\frac{1}{2})^2 = r^2\\)（\\(r > 0\\)）有一个公共点 \\(A\\)，且在 \\(A\\) 处两曲线的切线为同一直线 \\(l\\).\n\n\n（1） 求 \\(r\\).\n\n（2） 设 \\(m\\)，\\(n\\) 是异于 \\(l\\) 且与 \\(C\\) 及 \\(M\\) 都相切的两条直线，\\(m\\)，\\(n\\) 的交点为 \\(D\\)，求 \\(D\\) 到 \\(l\\) 的距离.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设公共点 \\(A=(x,(x+1)^2)\\). 抛物线在 \\(A\\) 处的切向量可取 \\((1,2(x+1))\\). 圆心为 \\(M=(1,\\frac12)\\)，而圆的半径 \\(AM\\) 垂直于切线，所以\n\\[\n(x-1)+2(x+1)\\left((x+1)^2-\\frac12\\right)=0\n\\]\n令 \\(t=x+1\\)，上式化为\n\\[\nt-2+2t\\left(t^2-\\frac12\\right)=2t^3-2=0\n\\]\n因此 \\(t=1\\)，即 \\(A=(0,1)\\). 所以\n\\[\nr=AM=\\sqrt{(0-1)^2+\\left(1-\\frac12\\right)^2}\n=\\frac{\\sqrt5}{2}\n\\]\n此时抛物线在 \\(A\\) 处的切线斜率为 \\(2\\)，故\n\\[\nl:y=2x+1\n\\]\n\n\n（子项） 设抛物线在点 \\(Q=(a,(a+1)^2)\\) 处的切线为 \\(L_a\\). 由导数或切线公式，\n\\[\nL_a:y=2(a+1)x+1-a^2\n\\]\n它与圆相切，当且仅当圆心 \\(M=(1,\\frac12)\\) 到该直线的距离等于 \\(r=\\frac{\\sqrt5}{2}\\)，即\n\\[\n\\frac{\\left|2(a+1)-\\frac12+1-a^2\\right|}\n{\\sqrt{4(a+1)^2+1}}=\\frac{\\sqrt5}{2}\n\\]\n两边平方并化简，得\n\\[\na^2(a^2-4a-6)=0\n\\]\n其中 \\(a=0\\) 对应已知切线 \\(l\\)，其余两个切点参数为\n\\[\na_1=2-\\sqrt{10}\n\\]\n\\[\na_2=2+\\sqrt{10}\n\\]\n相应的两条公切线 \\(m\\)，\\(n\\) 为\n\\[\ny=2(a_1+1)x+1-a_1^2\n\\]\n\\[\ny=2(a_2+1)x+1-a_2^2\n\\]\n由 \\(a_i^2-4a_i-6=0\\)，将 \\(x=2\\) 代入任一条直线的右端得到\n\\[\n4(a_i+1)+1-a_i^2=4a_i+5-a_i^2=-1\n\\]\n所以 \\(m\\)，\\(n\\) 的交点为 \\(D=(2,-1)\\). 直线 \\(l\\) 的一般式为 \\(2x-y+1=0\\)，故\n\\[\nD\\text{ 到 }l\\text{ 的距离}\n=\\frac{|2\\cdot2-(-1)+1|}{\\sqrt{2^2+(-1)^2}}\n=\\frac6{\\sqrt5}\n=\\frac{6\\sqrt5}{5}\n\\]",
+      "position": {
+        "start": 653,
+        "end": 659,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 661,
+            "end": 720
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "section_review": {
+        "tex_heading": "选考题：解答题",
+        "comparison_pdf_heading": "三、解答题"
+      },
+      "asset_refs": [],
+      "id": "2012-archive-math-syllabus-liberal:q022",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "b9b218cbada00ab5722c900f872302ac557ac27235911f3d0457ac9a7dfe5050",
+      "version_sha256": "912f4a971f2cfc6b7b5b64737a1137e69e95f8d0191270d3d008587716c95a09"
+    }
+  ],
+  "question_count": 22,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "79002249fde1f5169d43fe4ef10d3b205b66fe51381b3e6fa33e8eccee98da7a"
+}

@@ -1,0 +1,1114 @@
+{
+  "id": "2018-archive-math-national-paper-2-science",
+  "subject": "math",
+  "title": "2018年全国II卷（理）",
+  "year": 2018,
+  "exam_kind": "official_exam",
+  "series_id": "cn-national-2",
+  "regions": [
+    "甘肃",
+    "青海",
+    "内蒙古",
+    "黑龙江",
+    "吉林",
+    "辽宁",
+    "海南",
+    "宁夏",
+    "新疆",
+    "陕西",
+    "重庆"
+  ],
+  "track": "science",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_2_science.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2018/national_paper_2_science.tex",
+    "git_blob_sha": "e1962bbc3df19136612fb105790979d5c97305ab",
+    "sha256": "4b35d5125bd94a2d0095331b6485954ef17289278d3d1dc707780bc98dcad60a",
+    "title": "2018年全国II卷（理）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2018/2018%E5%85%A8%E5%9B%BD2%E7%90%86%28%E7%94%98%E8%82%83%2C%E9%9D%92%E6%B5%B7%2C%E5%86%85%E8%92%99%E5%8F%A4%2C%E9%BB%91%E9%BE%99%E6%B1%9F%2C%E5%90%89%E6%9E%97%2C%E8%BE%BD%E5%AE%81%2C%E6%B5%B7%E5%8D%97.%E5%AE%81%E5%A4%8F%2C%E6%96%B0%E7%96%86%2C%E9%99%95%E8%A5%BF%2C%E9%87%8D%E5%BA%86%29.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2018/2018全国2理(甘肃,青海,内蒙古,黑龙江,吉林,辽宁,海南.宁夏,新疆,陕西,重庆).pdf",
+      "git_blob_sha": "c4064c01af34246064dbf726a6a169cfa2ce1004",
+      "sha256": "9f0ff5caee995813b61c47d4c3f2aca8f82a8c262e6134a0e0c63f2ae1e67b85",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "\\(\\dfrac{1+2i}{1-2i}=\\)（\\quad）",
+      "options": {
+        "A": "\\(-\\dfrac45-\\dfrac35i\\)",
+        "B": "\\(-\\dfrac45+\\dfrac35i\\)",
+        "C": "\\(-\\dfrac35-\\dfrac45i\\)",
+        "D": "\\(-\\dfrac35+\\dfrac45i\\)"
+      },
+      "answer": "D",
+      "explanation": "分子分母同乘以分母的共轭复数，得\n\\[\n\\frac{1+2i}{1-2i}=\\frac{(1+2i)^2}{(1-2i)(1+2i)}=\\frac{-3+4i}{5}=-\\frac35+\\frac45i\n\\]\n故选：D.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 25
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "e17c6901cc0cd6b59c3502994f0b1938c5600478f4bcd96bfd496342cd9424f9",
+      "version_sha256": "23fb8fe8c187c42dede8f515e26a42982d2f5b11844053d0ddf727823826ed42"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "已知集合 \\(A=\\{(x,y)\\mid x^2+y^2\\le 3,\\ x\\in\\mathbb{Z},\\ y\\in\\mathbb{Z}\\}\\)，则 \\(A\\) 中元素的个数为（\\quad）",
+      "options": {
+        "A": "\\(9\\)",
+        "B": "\\(8\\)",
+        "C": "\\(5\\)",
+        "D": "\\(4\\)"
+      },
+      "answer": "A",
+      "explanation": "由 \\(x^2+y^2\\le3\\) 且 \\(x\\)，\\(y\\) 为整数，得\n\\(x\\)，\\(y\\in\\{-1,0,1\\}\\). 这九个整数点中，最大的 \\(x^2+y^2\\) 为\n\\(1^2+1^2=2\\le3\\)，所以它们都属于集合 \\(A\\). 因此\n\\(|A|=3\\times3=9\\).\n故选：A.",
+      "position": {
+        "start": 27,
+        "end": 35,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 37,
+            "end": 39
+          },
+          {
+            "kind": "solution",
+            "start": 41,
+            "end": 47
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "da4f85c08fa28b3c898f49d064796a946829fc696227ea92ad900d537ec87959",
+      "version_sha256": "afc02ac92d370f3435b6a8098f1662e1f279cfea9265b940a6d4ee8cf7e116eb"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "函数 \\(f(x)=\\dfrac{e^x-e^{-x}}{x^2}\\) 的图象大致为（\\quad）",
+      "options": {
+        "A": "图1",
+        "B": "图2",
+        "C": "图3",
+        "D": "图4"
+      },
+      "answer": "B",
+      "explanation": "函数的定义域为 \\(x\\ne0\\). 当 \\(x>0\\) 时，\n\\(e^x-e^{-x}>0\\)，故 \\(f(x)>0\\)；当 \\(x<0\\) 时，\n\\(e^x-e^{-x}<0\\)，故 \\(f(x)<0\\). 又当 \\(x\\to0^+\\) 时，\n\\(f(x)\\to+\\infty\\)，当 \\(x\\to0^-\\) 时，\\(f(x)\\to-\\infty\\)，且\n\\(\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty\\)，\n\\(\\displaystyle\\lim_{x\\to-\\infty}f(x)=-\\infty\\). 因此图象的右支在 \\(x\\) 轴上方并在两端趋于正无穷，左支在 \\(x\\) 轴下方并在两端趋于负无穷. 这与选项 B 的图象相符.\n故选：B.",
+      "position": {
+        "start": 49,
+        "end": 57,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 59,
+            "end": 61
+          },
+          {
+            "kind": "solution",
+            "start": 63,
+            "end": 71
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2018/national_paper_2_science/q3_fig1.png",
+          "git_blob_sha": "12fd42b9ce5419bace595e6e46c15c5b8eff113b",
+          "png_sha256": "769b37be262815db58dd3adfca3db222c3e821c7794f385692abe11b5e46efc6"
+        },
+        {
+          "path": "img/2018/national_paper_2_science/q3_fig2.png",
+          "git_blob_sha": "66bd18a107564add1a880bee2061981e6e355839",
+          "png_sha256": "0128444a8452174069a55c14b136f5b31b2157704a2ae4e92c4aa7136f26482a"
+        },
+        {
+          "path": "img/2018/national_paper_2_science/q3_fig3.png",
+          "git_blob_sha": "c9fba40a854520f4033ceba3534c5a853ee82238",
+          "png_sha256": "1529b8a488311e540d74993ce83c2d56d781da0a044ab01abb5a80309e96dc30"
+        },
+        {
+          "path": "img/2018/national_paper_2_science/q3_fig4.png",
+          "git_blob_sha": "11339379450ae85717441def11690fbf95ac7c63",
+          "png_sha256": "ea7f112e760ebe91ab94e2d2b311e7b537ba3d772442e0a2ab3ee66f321442c4"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/769b37be262815db58dd3adfca3db222c3e821c7794f385692abe11b5e46efc6.png",
+          "sha256": "769b37be262815db58dd3adfca3db222c3e821c7794f385692abe11b5e46efc6",
+          "caption": "图1"
+        },
+        {
+          "path": "assets/0128444a8452174069a55c14b136f5b31b2157704a2ae4e92c4aa7136f26482a.png",
+          "sha256": "0128444a8452174069a55c14b136f5b31b2157704a2ae4e92c4aa7136f26482a",
+          "caption": "图2"
+        },
+        {
+          "path": "assets/1529b8a488311e540d74993ce83c2d56d781da0a044ab01abb5a80309e96dc30.png",
+          "sha256": "1529b8a488311e540d74993ce83c2d56d781da0a044ab01abb5a80309e96dc30",
+          "caption": "图3"
+        },
+        {
+          "path": "assets/ea7f112e760ebe91ab94e2d2b311e7b537ba3d772442e0a2ab3ee66f321442c4.png",
+          "sha256": "ea7f112e760ebe91ab94e2d2b311e7b537ba3d772442e0a2ab3ee66f321442c4",
+          "caption": "图4"
+        }
+      ],
+      "id": "2018-archive-math-national-paper-2-science:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "f65fbf4ec8067b68734a5c7463fce92910c3f0a1fe133510dc6e4dac0b6db36b",
+      "version_sha256": "be05b73bb1ef42135fbb32934ed991b570fc536d770de80e3fc9519e2e489778"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "已知向量 \\(\\boldsymbol a\\)，\\(\\boldsymbol b\\) 满足 \\(|\\boldsymbol a|=1\\)，\\(\\boldsymbol a\\cdot\\boldsymbol b=-1\\)，则 \\(\\boldsymbol a\\cdot(2\\boldsymbol a-\\boldsymbol b)=\\)（\\quad）",
+      "options": {
+        "A": "\\(4\\)",
+        "B": "\\(3\\)",
+        "C": "\\(2\\)",
+        "D": "\\(0\\)"
+      },
+      "answer": "B",
+      "explanation": "\\[\n\\boldsymbol a\\cdot(2\\boldsymbol a-\\boldsymbol b)=2|\\boldsymbol a|^2-\\boldsymbol a\\cdot\\boldsymbol b=2\\times1^2-(-1)=3\n\\]\n故选：B.",
+      "position": {
+        "start": 73,
+        "end": 81,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 83,
+            "end": 85
+          },
+          {
+            "kind": "solution",
+            "start": 87,
+            "end": 92
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "ce324a3f72a7eae7b7b2eed89df3f7cf7fed493e1ef8e2163a699f468e1d1a96",
+      "version_sha256": "89b16ed66fbb99345297d01c75547db3a1b8412a480adfba90b6394f17a99416"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "双曲线 \\(\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的离心率为 \\(\\sqrt3\\)，则其渐近线方程为（\\quad）",
+      "options": {
+        "A": "\\(y=\\pm\\sqrt2\\,x\\)",
+        "B": "\\(y=\\pm\\sqrt3\\,x\\)",
+        "C": "\\(y=\\pm\\dfrac{\\sqrt2}{2}x\\)",
+        "D": "\\(y=\\pm\\dfrac{\\sqrt3}{2}x\\)"
+      },
+      "answer": "A",
+      "explanation": "双曲线满足 \\(c^2=a^2+b^2\\)，且离心率\n\\(e=\\dfrac ca=\\sqrt3\\)，所以 \\(c^2=3a^2\\). 因而\n\\(b^2=c^2-a^2=2a^2\\)，即 \\(\\dfrac ba=\\sqrt2\\). 双曲线的渐近线方程为\n\\(y=\\pm\\dfrac ba x=\\pm\\sqrt2\\,x\\).\n故选：A.",
+      "position": {
+        "start": 94,
+        "end": 102,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 104,
+            "end": 106
+          },
+          {
+            "kind": "solution",
+            "start": 108,
+            "end": 114
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "be509b0989e18148c092b8de084dcfd51c98691adc24b2285004adfc133ed0dc",
+      "version_sha256": "600123d0152efc3dc5a2dc428bf0867446825f6e91cdfd5c933f4deaecff562a"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(\\cos\\dfrac C2=\\dfrac{\\sqrt5}{5}\\)，\\(BC=1\\)，\\(AC=5\\)，则 \\(AB=\\)（\\quad）",
+      "options": {
+        "A": "\\(4\\sqrt2\\)",
+        "B": "\\(\\sqrt{30}\\)",
+        "C": "\\(\\sqrt{29}\\)",
+        "D": "\\(2\\sqrt5\\)"
+      },
+      "answer": "A",
+      "explanation": "由半角公式，\n\\[\n\\cos C=2\\cos^2\\frac C2-1=2\\left(\\frac{\\sqrt5}{5}\\right)^2-1=-\\frac35\n\\]\n由余弦定理，\n\\[\nAB^2=AC^2+BC^2-2AC\\cdot BC\\cos C=25+1-2\\times5\\times1\\times\\left(-\\frac35\\right)=32\n\\]\n因为 \\(AB>0\\)，所以 \\(AB=4\\sqrt2\\).\n故选：A.",
+      "position": {
+        "start": 116,
+        "end": 124,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 126,
+            "end": 128
+          },
+          {
+            "kind": "solution",
+            "start": 130,
+            "end": 141
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "87d37f7799573a5a1b38a582d69fce7fdccd172d8ddb0de736a856405c814e20",
+      "version_sha256": "b971b1e395ae4e5b68f792231f229123c49c0c77952be98fc061f6c646c9ae12"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "为计算 \\(S=1-\\dfrac12+\\dfrac13-\\dfrac14+\\cdots+\\dfrac1{99}-\\dfrac1{100}\\)，设计了如图的程序框图，则在空白框中应填入（\\quad）\n\n图1",
+      "options": {
+        "A": "\\(i=i+1\\)",
+        "B": "\\(i=i+2\\)",
+        "C": "\\(i=i+3\\)",
+        "D": "\\(i=i+4\\)"
+      },
+      "answer": "B",
+      "explanation": "每次循环中，程序先把 \\(\\dfrac1i\\) 加入 \\(N\\)，再把\n\\(\\dfrac1{i+1}\\) 加入 \\(T\\)，于是 \\(N-T\\) 增加\n\\(\\dfrac1i-\\dfrac1{i+1}\\). 初始时 \\(i=1\\)，若空白框填入\n\\(i=i+2\\)，则各次循环依次得到\n\\[\n\\left(1-\\frac12\\right)+\\left(\\frac13-\\frac14\\right)+\\cdots+\\left(\\frac1{99}-\\frac1{100}\\right)\n\\]\n循环条件为 \\(i<100\\)，最后一次 \\(i=99\\)，正好得到题设中的 \\(S\\). 因此应填 \\(i=i+2\\).\n故选：B.",
+      "position": {
+        "start": 143,
+        "end": 153,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 155,
+            "end": 157
+          },
+          {
+            "kind": "solution",
+            "start": 159,
+            "end": 169
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2018/national_paper_2_science/q7_fig1.png",
+          "git_blob_sha": "a4aa7003e30a9f6a21939d039fdce282f73d2a50",
+          "png_sha256": "7aa40f8c3bfa1003404afd27bec736d94c47428c674fc2802b6069c488a59b72"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/7aa40f8c3bfa1003404afd27bec736d94c47428c674fc2802b6069c488a59b72.png",
+          "sha256": "7aa40f8c3bfa1003404afd27bec736d94c47428c674fc2802b6069c488a59b72",
+          "caption": "图1"
+        }
+      ],
+      "id": "2018-archive-math-national-paper-2-science:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "程序框图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "74bc061a66a58073f1e4e8532bc230861706978fd729d288b8d42dc94f8b0d31",
+      "version_sha256": "e88c2cf0276e34f385017caff241034d8fa5ce5712102eb92618f02833d27fe1"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "我国数学家陈景润在哥德巴赫猜想的研究中取得了世界领先的成果. 哥德巴赫猜想是“每个大于 \\(2\\) 的偶数可以表示为两个素数的和”，如 \\(30=7+23\\). 在不超过 \\(30\\) 的素数中，随机选取两个不同的数，其和等于 \\(30\\) 的概率是（\\quad）",
+      "options": {
+        "A": "\\(\\dfrac1{12}\\)",
+        "B": "\\(\\dfrac1{14}\\)",
+        "C": "\\(\\dfrac1{15}\\)",
+        "D": "\\(\\dfrac1{18}\\)"
+      },
+      "answer": "C",
+      "explanation": "不超过 \\(30\\) 的素数共有\n\\(2\\)，\\(3\\)，\\(5\\)，\\(7\\)，\\(11\\)，\\(13\\)，\\(17\\)，\\(19\\)，\\(23\\)，\\(29\\)，共 \\(10\\) 个. 任取两个不同的素数的取法数为\n\\(\\mathrm C_{10}^{2}=45\\). 和为 \\(30\\) 的取法为\n\\((7,23)\\)、\\((11,19)\\)、\\((13,17)\\)，共 \\(3\\) 种. 所以所求概率为\n\\[\n\\frac{3}{\\mathrm C_{10}^{2}}=\\frac3{45}=\\frac1{15}\n\\]\n故选：C.",
+      "position": {
+        "start": 171,
+        "end": 179,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 181,
+            "end": 183
+          },
+          {
+            "kind": "solution",
+            "start": 185,
+            "end": 194
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "af95694a78dfe117b38b18a44587ea046454a9e68f1e2d5ded0bb2444a2b3245",
+      "version_sha256": "1ec433fcdf9e9ca07ff3a0520f2d6011d2deed682c0c9bb3d2c6b6e20f269586"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "single_choice",
+      "stem": "在长方体 \\(ABCD-A_1B_1C_1D_1\\) 中，\\(AB=BC=1\\)，\\(AA_1=\\sqrt3\\)，则异面直线 \\(AD_1\\) 与 \\(DB_1\\) 所成角的余弦值为（\\quad）",
+      "options": {
+        "A": "\\(\\dfrac15\\)",
+        "B": "\\(\\dfrac{\\sqrt5}{6}\\)",
+        "C": "\\(\\dfrac{\\sqrt5}{5}\\)",
+        "D": "\\(\\dfrac{\\sqrt2}{2}\\)"
+      },
+      "answer": "C",
+      "explanation": "以 \\(D\\) 为原点，分别以 \\(\\overrightarrow{DA}\\)、\\(\\overrightarrow{DC}\\)、\\(\\overrightarrow{DD_1}\\) 的方向为三个坐标轴正方向，则\n\\(A(1,0,0)\\)、\\(D_1(0,0,\\sqrt3)\\)、\\(B_1(1,1,\\sqrt3)\\). 因此可取\n\\(\\overrightarrow{AD_1}=(-1,0,\\sqrt3)\\)，\\(\\overrightarrow{DB_1}=(1,1,\\sqrt3)\\).\n两向量的内积为 \\(2\\)，长度分别为 \\(2\\) 和 \\(\\sqrt5\\). 异面直线所成的角取锐角，故其余弦值为\n\\[\n\\frac{|\\overrightarrow{AD_1}\\cdot\\overrightarrow{DB_1}|}{|\\overrightarrow{AD_1}|\\,|\\overrightarrow{DB_1}|}=\\frac2{2\\sqrt5}=\\frac{\\sqrt5}{5}\n\\]\n故选：C.",
+      "position": {
+        "start": 196,
+        "end": 204,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 206,
+            "end": 208
+          },
+          {
+            "kind": "solution",
+            "start": 210,
+            "end": 219
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "3ced2e7d725170b3190586003d66936d70b107ae8c6258878a4d37bdd1d191ce",
+      "version_sha256": "9e323c55f05049749dbd169ab4b648098caed21a375de37a04bf86a6d27f5f1a"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "single_choice",
+      "stem": "若 \\(f(x)=\\cos x-\\sin x\\) 在 \\([-a,a]\\) 是减函数，则 \\(a\\) 的最大值是（\\quad）",
+      "options": {
+        "A": "\\(\\dfrac{\\pi}{4}\\)",
+        "B": "\\(\\dfrac{\\pi}{2}\\)",
+        "C": "\\(\\dfrac{3\\pi}{4}\\)",
+        "D": "\\(\\pi\\)"
+      },
+      "answer": "A",
+      "explanation": "\\[\nf'(x)=-\\sin x-\\cos x=-\\sqrt2\\sin\\left(x+\\frac\\pi4\\right)\n\\]\n要使 \\(f(x)\\) 在 \\([-a,a]\\) 上为减函数，需使该区间内始终有\n\\(f'(x)\\le0\\)，即 \\(\\sin\\left(x+\\dfrac\\pi4\\right)\\ge0\\). 包含点 \\(x=0\\) 的最大连续区间为\n\\(-\\dfrac\\pi4\\le x\\le\\dfrac{3\\pi}4\\). 因为区间关于原点对称，必须有\n\\([-a,a]\\subseteq\\left[-\\dfrac\\pi4,\\dfrac{3\\pi}4\\right]\\)，从而\n\\(a\\le\\dfrac\\pi4\\). 当 \\(a=\\dfrac\\pi4\\) 时条件确实成立，所以 \\(a\\) 的最大值为\n\\(\\dfrac\\pi4\\).\n故选：A.",
+      "position": {
+        "start": 221,
+        "end": 229,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 231,
+            "end": 233
+          },
+          {
+            "kind": "solution",
+            "start": 235,
+            "end": 246
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形",
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "0b0789f4342ac2ce550b15d526bdb49204619e26f77f62f6cb637cc283135d23",
+      "version_sha256": "3d19696eddbe8df853efa2d6c35c0f54bc4654009026e506ea13735267c4f139"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "single_choice",
+      "stem": "已知 \\(f(x)\\) 是定义域为 \\((-\\infty,+\\infty)\\) 的奇函数，满足 \\(f(1-x)=f(1+x)\\)，若 \\(f(1)=2\\)，则 \\(f(1)+f(2)+f(3)+\\cdots+f(50)=\\)（\\quad）",
+      "options": {
+        "A": "\\(-50\\)",
+        "B": "\\(0\\)",
+        "C": "\\(2\\)",
+        "D": "\\(50\\)"
+      },
+      "answer": "C",
+      "explanation": "因为 \\(f\\) 是奇函数，所以 \\(f(0)=0\\) 且 \\(f(-x)=-f(x)\\). 由\n\\(f(1-x)=f(1+x)\\)，令 \\(1-x=t\\)，得\n\\(f(t)=f(2-t)\\). 令 \\(t=-x\\)，则\n\\[\nf(2+x)=f(-x)=-f(x)\n\\]\n再次使用上式可得 \\(f(4+x)=-f(2+x)=f(x)\\)，所以 \\(4\\) 是 \\(f\\) 的一个周期. 另外\n\\(f(2)=-f(0)=0\\)，\\(f(3)=-f(1)=-2\\)，\\(f(4)=f(0)=0\\). 因此每四项的和为\n\\(f(1)+f(2)+f(3)+f(4)=2+0-2+0=0\\). 前 \\(48\\) 项由 \\(12\\) 个周期组成，故\n\\[\n\\sum_{n=1}^{50}f(n)=12\\times0+f(49)+f(50)=f(1)+f(2)=2\n\\]\n故选：C.",
+      "position": {
+        "start": 248,
+        "end": 256,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 258,
+            "end": 260
+          },
+          {
+            "kind": "solution",
+            "start": 262,
+            "end": 276
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "22b8887f14666eedb1ffd7692772bc1341fed71466dca1fa29220dbd63b4d986",
+      "version_sha256": "c19d2d9661502eaa6ca7417b0d9b13c9200d164a74e4c12302a51cddec9a9842"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "single_choice",
+      "stem": "已知 \\(F_1\\)，\\(F_2\\) 是椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的左，右焦点，\\(A\\) 是 \\(C\\) 的左顶点，点 \\(P\\) 在过 \\(A\\) 且斜率为 \\(\\dfrac{\\sqrt3}{6}\\) 的直线上，\\(\\triangle PF_1F_2\\) 为等腰三角形，\\(\\angle F_1F_2P=120^\\circ\\)，则 \\(C\\) 的离心率为（\\quad）",
+      "options": {
+        "A": "\\(\\dfrac23\\)",
+        "B": "\\(\\dfrac12\\)",
+        "C": "\\(\\dfrac13\\)",
+        "D": "\\(\\dfrac14\\)"
+      },
+      "answer": "D",
+      "explanation": "设椭圆焦半距为 \\(c\\)，则 \\(F_1(-c,0)\\)、\\(F_2(c,0)\\)，且\n\\(A(-a,0)\\). 在等腰三角形 \\(\\triangle PF_1F_2\\) 中，\n\\(\\angle F_1F_2P=120^\\circ\\) 不可能是底角，因此它是顶角，故\n\\(PF_2=F_1F_2=2c\\). 由直线斜率为正，点 \\(P\\) 位于 \\(x\\) 轴上方. 以 \\(F_2\\) 为顶点，\n\\(\\overrightarrow{F_2F_1}\\) 与 \\(\\overrightarrow{F_2P}\\) 的夹角为 \\(120^\\circ\\)，所以\n\\[\nP=(c+2c\\cos60^\\circ,2c\\sin60^\\circ)=(2c,\\sqrt3c)\n\\]\n又 \\(P\\) 在过 \\(A\\) 且斜率为 \\(\\dfrac{\\sqrt3}{6}\\) 的直线上，故\n\\[\n\\sqrt3c=\\frac{\\sqrt3}{6}(2c+a)\n\\]\n从而 \\(a=4c\\). 因此椭圆的离心率为\n\\(e=\\dfrac ca=\\dfrac14\\).\n故选：D.",
+      "position": {
+        "start": 278,
+        "end": 286,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 288,
+            "end": 290
+          },
+          {
+            "kind": "solution",
+            "start": 292,
+            "end": 308
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "0ff65992e3ff762d05ff3d9879cd1fbe04b2d5b212b06e0890a956e4b64bbae5",
+      "version_sha256": "744b7c85f721a7bebc0e2d5cfad3330af69d6eac7f78e4ec6b0a11625e9fa6c0"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "曲线 \\(y=2\\ln(x+1)\\) 在点 \\((0,0)\\) 处的切线方程为________.",
+      "options": {},
+      "answer": "\\(y=2x\\)",
+      "explanation": "函数的导数为 \\(y'=\\dfrac2{x+1}\\)，所以在 \\(x=0\\) 处的切线斜率为 \\(2\\). 由于切点为 \\((0,0)\\)，切线方程为\n\\(y-0=2(x-0)\\)，即 \\(y=2x\\).",
+      "position": {
+        "start": 312,
+        "end": 314,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 316,
+            "end": 318
+          },
+          {
+            "kind": "solution",
+            "start": 320,
+            "end": 323
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "e1bc1fb430a9f59fcf43de9a0d7fab2884b908b901ad09a21ebb5c08c7f96e46",
+      "version_sha256": "14e2a08c84e12ddaf94b4acaaf1be44529c246ddc5004066165fb419d4e2f7d2"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "若变量 \\(x\\)，\\(y\\) 满足约束条件\n\\examdisplaycases{}{\nx+2y-5\\ge0,\\\\\nx-2y+3\\ge0,\\\\\nx-5\\le0\n}\n则 \\(z=x+y\\) 的最大值为________.",
+      "options": {},
+      "answer": "\\(9\\)",
+      "explanation": "由约束条件得\n\\(y\\ge\\dfrac{5-x}{2}\\)、\\(y\\le\\dfrac{x+3}{2}\\)，所以可行时必须有\n\\(\\dfrac{5-x}{2}\\le\\dfrac{x+3}{2}\\)，即 \\(x\\ge1\\). 再结合 \\(x\\le5\\)，得\n\\(1\\le x\\le5\\). 对固定的 \\(x\\)，\\(z=x+y\\) 随 \\(y\\) 增大而增大，故取\n\\(y=\\dfrac{x+3}{2}\\) 时，\n\\[\nz\\le x+\\frac{x+3}{2}=\\frac{3x+3}{2}\\le\\frac{3\\times5+3}{2}=9\n\\]\n当 \\((x,y)=(5,4)\\) 时三个约束均满足，且 \\(z=9\\)，所以最大值为 \\(9\\).",
+      "position": {
+        "start": 325,
+        "end": 333,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 335,
+            "end": 337
+          },
+          {
+            "kind": "solution",
+            "start": 339,
+            "end": 349
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "线性规划",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "b41d5da61e29ea77678a4f4d286c8402902948eced0b91347fec064703c15951",
+      "version_sha256": "8827c061759f53dee58a77e7d9e86eb99a074e1a06389493b893662cd6436bbd"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "fill_in",
+      "stem": "已知 \\(\\sin\\alpha+\\cos\\beta=1\\)，\\(\\cos\\alpha+\\sin\\beta=0\\)，则 \\(\\sin(\\alpha+\\beta)=________\\).",
+      "options": {},
+      "answer": "\\(-\\dfrac12\\)",
+      "explanation": "将题设两式分别平方后相加，得\n\\[\n(\\sin\\alpha+\\cos\\beta)^2+(\\cos\\alpha+\\sin\\beta)^2=1\n\\]\n展开并利用平方和公式，得到\n\\[\n2+2(\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta)=1\n\\]\n因此 \\(2+2\\sin(\\alpha+\\beta)=1\\)，即\n\\(\\sin(\\alpha+\\beta)=-\\dfrac12\\).",
+      "position": {
+        "start": 351,
+        "end": 353,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 355,
+            "end": 357
+          },
+          {
+            "kind": "solution",
+            "start": 359,
+            "end": 370
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "67087e49d121bdf4e919ede8e71206bd2521172262ad3c9a28ef251261ba08dc",
+      "version_sha256": "3fa62c382de7d4c573b6a8cdcf5fbf8cbaadf38cc41dd1c8a653b92936abdf53"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "fill_in",
+      "stem": "已知圆锥的顶点为 \\(S\\)，母线 \\(SA\\)，\\(SB\\) 所成角的余弦值为 \\(\\dfrac78\\)，\\(SA\\) 与圆锥底面所成角为 \\(45^\\circ\\)，若 \\(\\triangle SAB\\) 的面积为 \\(5\\sqrt{15}\\)，则该圆锥的侧面积为________.",
+      "options": {},
+      "answer": "\\(40\\sqrt2\\pi\\)",
+      "explanation": "设圆锥母线长为 \\(\\ell=SA=SB\\). 由\n\\(\\cos\\angle ASB=\\dfrac78\\)，得\n\\(\\sin\\angle ASB=\\sqrt{1-\\dfrac{49}{64}}=\\dfrac{\\sqrt{15}}8\\). 由三角形面积公式，\n\\[\n5\\sqrt{15}=\\frac12\\ell^2\\sin\\angle ASB=\\frac12\\ell^2\\cdot\\frac{\\sqrt{15}}8\n\\]\n所以 \\(\\ell^2=80\\)，即 \\(\\ell=4\\sqrt5\\).\n\n设顶点 \\(S\\) 在底面的射影为 \\(S'\\)，则 \\(AS'\\) 是底面半径. 因为母线 \\(SA\\) 与底面所成角为 \\(45^\\circ\\)，在直角三角形 \\(SAS'\\) 中，\n\\[\nAS'=SA\\cos45^\\circ=4\\sqrt5\\cdot\\frac{\\sqrt2}{2}=2\\sqrt{10}\n\\]\n所以圆锥的侧面积为\n\\[\n\\pi\\cdot AS'\\cdot SA=\\pi\\cdot2\\sqrt{10}\\cdot4\\sqrt5=40\\sqrt2\\pi\n\\]",
+      "position": {
+        "start": 372,
+        "end": 374,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 376,
+            "end": 378
+          },
+          {
+            "kind": "solution",
+            "start": 380,
+            "end": 397
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "827ec61672d1f3091779e478cdbfe0bc1b8bb40c2f33048660c7e916339754b4",
+      "version_sha256": "ab5e4beb6ec0e9c634709bb005638d6a3d3fb54643eb86dd5a7beb4c3556c5a0"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，已知 \\(a_1=-7\\)，\\(S_3=-15\\).\n\n\n\n（1） 求 \\(\\{a_n\\}\\) 的通项公式；\n\n（2） 求 \\(S_n\\)，并求 \\(S_n\\) 的最小值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设等差数列 \\(\\{a_n\\}\\) 的公差为 \\(d\\). 由\n\\(S_3=3a_1+3d=-15\\) 和 \\(a_1=-7\\)，得\n\\[\n3(-7)+3d=-15\n\\]\n所以 \\(d=2\\). 因此\n\\[\na_n=a_1+(n-1)d=-7+2(n-1)=2n-9\n\\]\n\n（子项） 由等差数列前 \\(n\\) 项和公式，\n\\[\nS_n=\\frac n2\\bigl[2a_1+(n-1)d\\bigr]\n=\\frac n2[-14+2(n-1)]\n=n^2-8n=(n-4)^2-16\n\\]\n因为 \\(n\\) 为正整数，\\(n=4\\) 时 \\((n-4)^2\\) 取得最小值 \\(0\\)，所以 \\(S_n\\) 的最小值为 \\(-16\\).",
+      "position": {
+        "start": 401,
+        "end": 408,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 410,
+            "end": 429
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q017",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "8437cc41a994c47709edfdc9fe8c6af9c560b031eb5f5377c61a572ecdab452f",
+      "version_sha256": "c628612b407bb6b75a64bf2ed4a3c28362eaa362e7eeacbcabda162abfc168e6"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "如图是某地区 \\(2000\\) 年至 \\(2016\\) 年环境基础设施投资额 \\(y\\)（单位：亿元）的折线图.\n\n为了预测该地区 \\(2018\\) 年的环境基础设施投资额，建立了 \\(y\\) 与时间变量 \\(t\\) 的两个线性回归模型. 根据 \\(2000\\) 年至 \\(2016\\) 年的数据（时间变量 \\(t\\) 的值依次为 \\(1\\)，\\(2\\)，\\(\\cdots\\)，\\(17\\)）建立模型（1）：\\(\\hat y=-30.4+13.5t\\)；根据 \\(2010\\) 年至 \\(2016\\) 年的数据（时间变量 \\(t\\) 的值依次为 \\(1\\)，\\(2\\)，\\(\\cdots\\)，\\(7\\)）建立模型（2）：\\(\\hat y=99+17.5t\\).\n\n\n\n（1） 分别利用这两个模型，求该地区 \\(2018\\) 年的环境基础设施投资额的预测值；\n\n（2） 你认为用哪个模型得到的预测值更可靠？并说明理由.\n\n\n{\\begingroup\n \\leftskip=0pt\\relax\n \\examfiguregroup[float=inline]{img/2018/national_paper_2_science/q18_fig1.png}{\n \\adjustbox{scale=0.9}{\n \\texinclude{img_repaint/2018/national_paper_2_science/q18_fig1.tex}\n }\n }\n\\endgroup}",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 模型（1）中 \\(2000\\) 年对应 \\(t=1\\)，所以 \\(2018\\) 年对应 \\(t=19\\). 因此预测值为\n\\[\n\\hat y_1=-30.4+13.5\\times19=226.1\n\\]\n模型（2）中 \\(2010\\) 年对应 \\(t=1\\)，所以 \\(2018\\) 年对应 \\(t=9\\). 因此预测值为\n\\[\n\\hat y_2=99+17.5\\times9=256.5\n\\]\n\n（子项） 模型（2）得到的预测值更可靠. 从折线图看，\\(2010\\) 年至 \\(2016\\) 年的数据点大致分布在一条直线附近，呈现出较明显的线性增长趋势；而 \\(2000\\) 年至 \\(2009\\) 年的数据与 \\(2010\\) 年后的增长阶段差异较大，把它们全部用于建立模型（1）会削弱对近期趋势的反映. 模型（2）使用了较近时期的数据，且其预测的 \\(2018\\) 年投资额相对于 \\(2016\\) 年的 \\(220\\) 亿元继续保持近期增长趋势，因此更可靠.",
+      "position": {
+        "start": 431,
+        "end": 449,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 451,
+            "end": 463
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "requires_figure": true,
+      "missing_figure": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q018",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "86c1c03e2f3904ee4dfa9504070055d33acfcc3ab984fc5f5b70f77ef3478f35",
+      "version_sha256": "8127243f38c012f79bcc9a97ba674e49e9cba6bdf5ddfe288bf7f22ab821fa97"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "设抛物线 \\(C:y^2=4x\\) 的焦点为 \\(F\\)，过 \\(F\\) 且斜率为 \\(k\\)（\\(k>0\\)）的直线 \\(l\\) 与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，\\(|AB|=8\\).\n\n\n\n（1） 求 \\(l\\) 的方程；\n\n（2） 求过点 \\(A\\)，\\(B\\) 且与 \\(C\\) 的准线相切的圆的方程.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(C:y^2=4x\\) 可知焦点为 \\(F(1,0)\\)，所以直线 \\(l\\) 的方程为\n\\(y=k(x-1)\\)，其中 \\(k>0\\). 设直线与抛物线交点的横坐标为 \\(x_1\\)，\\(x_2\\)，则\n\\[\nk^2(x-1)^2=4x\n\\]\n即\n\\[\nk^2x^2-(2k^2+4)x+k^2=0\n\\]\n该方程的判别式为\n\\[\n(2k^2+4)^2-4k^4=16(k^2+1)>0\n\\]\n所以确有两个交点. 由求根公式或根与系数的关系，\n\\[\n|x_1-x_2|=\\frac{4\\sqrt{k^2+1}}{k^2}\n\\]\n又因为 \\(y_i=k(x_i-1)\\)，所以\n\\[\n|AB|=|x_1-x_2|\\sqrt{1+k^2}\n=\\frac{4(k^2+1)}{k^2}\n\\]\n由 \\(|AB|=8\\)，得\n\\(\\dfrac{4(k^2+1)}{k^2}=8\\)，即 \\(k^2=1\\). 结合 \\(k>0\\)，得 \\(k=1\\)，故\n\\[\nl:y=x-1\n\\]\n\n（子项） 当 \\(k=1\\) 时，交点横坐标满足 \\(x^2-6x+1=0\\)，所以\n\\(x_1+x_2=6\\). 由 \\(y=x-1\\) 得交点的中点为\n\\(M(3,2)\\). 由于 \\(AB\\) 的斜率为 \\(1\\)，其垂直平分线为\n\\[\ny-2=-(x-3),\\qquad\\text{即}\\qquad y=-x+5\n\\]\n设所求圆的圆心为 \\(O(u,v)\\)，则 \\(v=5-u\\). 又\n\\(|AB|=8\\)，故圆半径 \\(R\\) 满足\n\\[\nR^2=OM^2+\\left(\\frac{|AB|}{2}\\right)^2\n=(u-3)^2+(v-2)^2+16\n=2(u-3)^2+16\n\\]\n抛物线的准线为 \\(x=-1\\). 圆与此直线相切，当且仅当\n\\(R=|u+1|\\). 因而\n\\[\n2(u-3)^2+16=(u+1)^2\n\\]\n化简得\n\\[\nu^2-14u+33=0\n\\]\n所以 \\(u=3\\) 或 \\(u=11\\). 对应的圆心和半径分别为\n\\((3,2)\\)，\\(4\\) 以及 \\((11,-6)\\)，\\(12\\). 所求圆的方程为\n\\[\n(x-3)^2+(y-2)^2=16\n\\]\n或\n\\[\n(x-11)^2+(y+6)^2=144\n\\]",
+      "position": {
+        "start": 465,
+        "end": 472,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 474,
+            "end": 535
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "1ea4c404f1e46f37029ec3aaa169871a58808e2bf7236a6bc137b399c801c230",
+      "version_sha256": "d2054350b9b58de3a54076a7226739c6332ca624481ac620b93cb136a610b90d"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "如图，在三棱锥 \\(P-ABC\\) 中，\\(AB=BC=2\\sqrt2\\)，\\(PA=PB=PC=AC=4\\)，\\(O\\) 为 \\(AC\\) 的中点.\n\n\n\n（1） 证明：\\(PO\\perp\\) 平面 \\(ABC\\)；\n\n（2） 若点 \\(M\\) 在棱 \\(BC\\) 上，且二面角 \\(M-PA-C\\) 为 \\(30^\\circ\\)，求 \\(PC\\) 与平面 \\(PAM\\) 所成角的正弦值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 因为 \\(PA=PC=AC=4\\)，所以 \\(\\triangle PAC\\) 为等边三角形. \\(O\\) 是 \\(AC\\) 的中点，故\n\\(PO\\perp AC\\)，且\n\\(PO=2\\sqrt3\\). 又\n\\[\nAB^2+BC^2=(2\\sqrt2)^2+(2\\sqrt2)^2=16=AC^2\n\\]\n所以 \\(\\triangle ABC\\) 为等腰直角三角形，直角在 \\(B\\). 于是 \\(O\\) 为斜边 \\(AC\\) 的中点，得\n\\(OB\\perp AC\\) 且 \\(OB=\\dfrac{AC}{2}=2\\). 在三角形 \\(POB\\) 中，\n\\[\nPO^2+OB^2=(2\\sqrt3)^2+2^2=16=PB^2\n\\]\n所以 \\(PO\\perp OB\\). 直线 \\(AC\\)、\\(OB\\) 是平面 \\(ABC\\) 内相交的两条直线，且 \\(PO\\) 同时垂直于它们，因此\n\\(PO\\perp\\) 平面 \\(ABC\\).\n\n（子项） 以 \\(O\\) 为原点，\\(\\overrightarrow{OB}\\) 的方向为 \\(x\\) 轴正方向，\\(\\overrightarrow{OC}\\) 的方向为 \\(y\\) 轴正方向，建立空间直角坐标系，则\n\\(O(0,0,0)\\)，\\(B(2,0,0)\\)，\\(A(0,-2,0)\\)，\\(C(0,2,0)\\)，\\(P(0,0,2\\sqrt3)\\).\n设 \\(M(a,2-a,0)\\)，其中 \\(0\\le a\\le2\\). 则\n\\[\n\\overrightarrow{AP}=(0,2,2\\sqrt3)\n\\]\n\\(\\overrightarrow{AM}=(a,4-a,0)\\).\n平面 \\(PAC\\) 的一个法向量为 \\(\\boldsymbol n_1=(1,0,0)\\). 由\n\\(\\overrightarrow{AP}\\times\\overrightarrow{AM}\\) 可取平面 \\(PAM\\) 的法向量为\n\\[\n\\boldsymbol n=(\\sqrt3(a-4),\\sqrt3a,-a)\n\\]\n由于 \\(0\\le a\\le2\\)，二面角为 \\(30^\\circ\\) 给出\n\\[\n\\frac{\\sqrt3(4-a)}{\\sqrt{3(4-a)^2+4a^2}}=\\cos30^\\circ=\\frac{\\sqrt3}{2}\n\\]\n平方并化简得\n\\((4-a)^2=4a^2\\)，所以 \\(a=\\frac{4}{3}\\) 或 \\(a=-4\\). 舍去不满足 \\(0\\le a\\le2\\) 的 \\(a=-4\\)，故 \\(a=\\frac{4}{3}\\). 此时可取\n\\[\n\\boldsymbol n=\\left(-\\frac{8\\sqrt3}{3},\\frac{4\\sqrt3}{3},-\\frac43\\right)\n\\]\n又\n\\(\\overrightarrow{PC}=(0,2,-2\\sqrt3)\\)，\\(|\\overrightarrow{PC}|=4\\)，\\(|\\boldsymbol n|=\\frac{16}{3}\\)，\n且\n\\[\n\\left|\\overrightarrow{PC}\\cdot\\boldsymbol n\\right|\n=\\frac{16\\sqrt3}{3}\n\\]\n设 \\(PC\\) 与平面 \\(PAM\\) 所成的角为 \\(\\theta\\)，则\n\\[\n\\sin\\theta=\\frac{|\\overrightarrow{PC}\\cdot\\boldsymbol n|}{|\\overrightarrow{PC}|\\,|\\boldsymbol n|}\n=\\frac{\\frac{16\\sqrt3}{3}}{4\\cdot\\frac{16}{3}}\n=\\frac{\\sqrt3}{4}\n\\]",
+      "position": {
+        "start": 537,
+        "end": 546,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 548,
+            "end": 598
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2018/national_paper_2_science/q20_fig1.png",
+          "git_blob_sha": "0471fd8bec928ebdbbfaf1b4a219ab902c029512",
+          "png_sha256": "57e23b64a04b0d0f65d1a728caaed990ac86d5be65a450ba4db912abc08c196d"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/57e23b64a04b0d0f65d1a728caaed990ac86d5be65a450ba4db912abc08c196d.png",
+          "sha256": "57e23b64a04b0d0f65d1a728caaed990ac86d5be65a450ba4db912abc08c196d",
+          "caption": "图1"
+        }
+      ],
+      "id": "2018-archive-math-national-paper-2-science:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "12d22d5fdb7970a9e0e3b999647efa2961419941074901e86000fea2f89e5228",
+      "version_sha256": "851b124f117938be8289af39dd20bf577aea25d6cd2cc75e712463929980dc79"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "已知函数 \\(f(x)=e^x-ax^2\\).\n\n\n\n（1） 若 \\(a=1\\)，证明：当 \\(x\\ge0\\) 时，\\(f(x)\\ge1\\)；\n\n（2） 若 \\(f(x)\\) 在 \\((0,+\\infty)\\) 只有一个零点，求 \\(a\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 当 \\(a=1\\) 时，\n\\(f(x)-1=e^x-x^2-1\\). 令\n\\(g(x)=(x^2+1)e^{-x}\\)，则\n\\[\ng'(x)=e^{-x}(2x-x^2-1)=-e^{-x}(x-1)^2\\le0\n\\]\n所以 \\(g(x)\\) 在 \\([0,+\\infty)\\) 上单调递减，从而\n\\(g(x)\\le g(0)=1\\). 因此\n\\[\nf(x)-1=e^x\\bigl[1-(x^2+1)e^{-x}\\bigr]=e^x[1-g(x)]\\ge0\n\\]\n即当 \\(x\\ge0\\) 时，\\(f(x)\\ge1\\).\n\n（子项） 当 \\(x>0\\) 时，\\(f(x)=0\\) 等价于\n\\[\na=\\frac{e^x}{x^2}=:h(x)\n\\]\n函数 \\(h\\) 的导数为\n\\[\nh'(x)=\\frac{e^x(x-2)}{x^3}\n\\]\n所以 \\(h(x)\\) 在 \\((0,2)\\) 上单调递减，在 \\((2,+\\infty)\\) 上单调递增. 又\n\\(\\lim_{x\\to0^+}h(x)=+\\infty\\)，\\(\\lim_{x\\to+\\infty}h(x)=+\\infty\\)，故 \\(h\\) 在 \\(x=2\\) 处取得唯一最小值\n\\[\nh(2)=\\frac{e^2}{4}\n\\]\n当 \\(a<\\dfrac{e^2}{4}\\) 时无零点，当 \\(a=\\dfrac{e^2}{4}\\) 时只有 \\(x=2\\) 一个零点，当 \\(a>\\dfrac{e^2}{4}\\) 时有两个零点. 因此满足题意的 \\(a\\) 为\n\\[\na=\\frac{e^2}{4}\n\\]",
+      "position": {
+        "start": 600,
+        "end": 607,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 609,
+            "end": 641
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "82e0ed3a3a943f018613833f4f16eb7bb5bd366d23fb9b4064555c6a3bcb81f9",
+      "version_sha256": "16464afc9435699a3eebc997ffd16e3410a2f84a61510019f958ad1eccf49831"
+    },
+    {
+      "number": 22,
+      "original_number": "22",
+      "kind": "optional_response",
+      "stem": "在直角坐标系 \\(xOy\\) 中，曲线 \\(C\\) 的参数方程为\n\\examdisplaycases{}{\nx=2\\cos\\theta,\\\\\ny=4\\sin\\theta\n}\n（\\(\\theta\\) 为参数），直线 \\(l\\) 的参数方程为\n\\examdisplaycases{}{\nx=1+t\\cos\\alpha,\\\\\ny=2+t\\sin\\alpha\n}\n（\\(t\\) 为参数）.\n\n\n\n（1） 求 \\(C\\) 和 \\(l\\) 的直角坐标方程；\n\n（2） 若曲线 \\(C\\) 截直线 \\(l\\) 所得线段的中点坐标为 \\((1,2)\\)，求 \\(l\\) 的斜率.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(x=2\\cos\\theta\\)、\\(y=4\\sin\\theta\\)，得\n\\(\\cos\\theta=\\dfrac x2\\)、\\(\\sin\\theta=\\dfrac y4\\). 利用\n\\(\\sin^2\\theta+\\cos^2\\theta=1\\)，得到曲线 \\(C\\) 的直角坐标方程\n\\[\n\\frac{x^2}{4}+\\frac{y^2}{16}=1\n\\]\n当 \\(\\cos\\alpha\\ne0\\) 时，由直线参数方程消去 \\(t\\)，得\n\\[\ny-2=(x-1)\\tan\\alpha\n\\]\n即 \\(l\\) 的直角坐标方程为\n\\(y=(\\tan\\alpha)x+2-\\tan\\alpha\\). 当 \\(\\cos\\alpha=0\\) 时，\\(\\sin\\alpha=\\pm1\\)，直线方程为 \\(x=1\\).\n\n（子项） 点 \\((1,2)\\) 在曲线 \\(C\\) 内部，因为\n\\[\n\\frac{1^2}{4}+\\frac{2^2}{16}=\\frac12<1\n\\]\n将直线的参数方程代入 \\(C\\) 的方程，得\n\\[\n\\frac{(1+t\\cos\\alpha)^2}{4}+\\frac{(2+t\\sin\\alpha)^2}{16}=1\n\\]\n即\n\\[\n(1+3\\cos^2\\alpha)t^2+4(2\\cos\\alpha+\\sin\\alpha)t-8=0\n\\]\n由于 \\((1,2)\\) 是弦的中点，而它对应参数 \\(t=0\\)，设两个交点对应的参数为 \\(t_1\\)，\\(t_2\\)，则\n\\(t_1+t_2=0\\). 由韦达定理，\n\\[\nt_1+t_2=-\\frac{4(2\\cos\\alpha+\\sin\\alpha)}{1+3\\cos^2\\alpha}=0\n\\]\n所以 \\(2\\cos\\alpha+\\sin\\alpha=0\\). 这里 \\(\\cos\\alpha\\ne0\\)，故直线 \\(l\\) 的斜率为\n\\[\n\\tan\\alpha=-2\n\\]",
+      "position": {
+        "start": 645,
+        "end": 662,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 664,
+            "end": 700
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "极坐标与参数方程（选修4-4）",
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q022",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "difficulty_band": "advanced",
+      "content_fingerprint": "eb92c57af607bab0f8156b2b43d2f12047a4bc18f792c84f63614dd9c62b024e",
+      "version_sha256": "6296ec7576c5974152efe5a1b4e3bce2c9cc056799bbc98ee97cb751105deec7"
+    },
+    {
+      "number": 23,
+      "original_number": "23",
+      "kind": "optional_response",
+      "stem": "设函数 \\(f(x)=5-|x+a|-|x-2|\\).\n\n\n\n（1） 当 \\(a=1\\) 时，求不等式 \\(f(x)\\ge0\\) 的解集；\n\n（2） 若 \\(f(x)\\le1\\)，求 \\(a\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 当 \\(a=1\\) 时，\n\\[\n|x+1|+|x-2|=\n\\begin{cases}\n1-2x,&x\\le-1,\\\\\n3,&-1\\le x\\le2,\\\\\n2x-1,&x\\ge2.\n\\end{cases}\n\\]\n由 \\(f(x)\\ge0\\) 得 \\(|x+1|+|x-2|\\le5\\). 分三段求解：当 \\(x\\le-1\\) 时，\\(1-2x\\le5\\)，得 \\(x\\ge-2\\)；当 \\(-1\\le x\\le2\\) 时恒有 \\(3\\le5\\)；当 \\(x\\ge2\\) 时，\\(2x-1\\le5\\)，得 \\(x\\le3\\). 合并得解集为\n\\[\n[-2,3]\n\\]\n\n（子项） 要使 \\(f(x)\\le1\\)，等价于\n\\[\n|x+a|+|x-2|\\ge4\n\\]\n由三角不等式，\n\\[\n|x+a|+|x-2|\\ge|(x+a)-(x-2)|=|a+2|\n\\]\n当 \\(x=2\\) 时等号成立，所以左侧关于 \\(x\\) 的最小值恰为 \\(|a+2|\\). 因此\n\\(f(x)\\le1\\) 对所有 \\(x\\) 成立，当且仅当\n\\[\n5-|a+2|\\le1\n\\]\n即 \\(|a+2|\\ge4\\). 解得 \\(a\\le-6\\) 或 \\(a\\ge2\\).",
+      "position": {
+        "start": 702,
+        "end": 709,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 711,
+            "end": 741
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "不等式选讲（旧卷选考）",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2018-archive-math-national-paper-2-science:q023",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "不等式与计数原理"
+      ],
+      "difficulty_band": "advanced",
+      "content_fingerprint": "51dd87ce1720b4dad9c434a3a7d37cbc608942e00d175ec8a5b05379071d595b",
+      "version_sha256": "3e73bd042d8d998962e51b963ec1771fd64e684f88dc5b6f0698ca65e3c12918"
+    }
+  ],
+  "question_count": 23,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "0deb836ded158c31ba5a88d47dbbe7ee895fd25a1c456826e94d2df67039aa11"
+}

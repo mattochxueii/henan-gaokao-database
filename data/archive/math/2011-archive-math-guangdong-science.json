@@ -1,0 +1,980 @@
+{
+  "id": "2011-archive-math-guangdong-science",
+  "subject": "math",
+  "title": "2011年广东卷（理）",
+  "year": 2011,
+  "exam_kind": "official_exam",
+  "series_id": "cn-guangdong",
+  "regions": [
+    "广东"
+  ],
+  "track": "science",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2011/guangdong_science.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2011/guangdong_science.tex",
+    "git_blob_sha": "4f72d325394f2bfedc4ab45c6bdb2872efb5797c",
+    "sha256": "edd448b8d84884970250aabd4dc8ccaeb5ce52dbcfb98f6c3ca4bd77ea19bcd8",
+    "title": "2011年广东卷（理）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2011/2011%E5%B9%BF%E4%B8%9C%E7%90%86.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2011/2011广东理.pdf",
+      "git_blob_sha": "965f81e6982190e28f4325826b14c62675607a3b",
+      "sha256": "35e52a7214d192eb3ef8974e6f1f22083f00c3ac0972f115abaf899e3b5f54ae",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "设复数 \\(z\\) 满足 \\((1 + i)z = 2\\)，其中 \\(i\\) 为虚数单位，则 \\(z =\\)（\\quad）",
+      "options": {
+        "A": "\\(1 + i\\)",
+        "B": "\\(1 - i\\)",
+        "C": "\\(2 + 2i\\)",
+        "D": "\\(2 - 2i\\)"
+      },
+      "answer": "B",
+      "explanation": "两边同除以 \\(1+i\\)，得 \\(z=\\dfrac{2}{1+i}=\\dfrac{2(1-i)}{(1+i)(1-i)}=1-i\\)，故选 B.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 21
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "6b16b1bdfdb83d677424166246ec1c36686dce95a1b852a8963b177b1e5bef3f",
+      "version_sha256": "dddf83965f97c8fb1836d69dda63f5d329c22276fdc0595ba50665ab3dbcce6d"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "已知集合 \\(A = \\{(x, y) | x, y\\) 为实数，且 \\(x^2 + y^2 = 1\\}\\)，\\(B = \\{(x, y) | x, y\\) 为实数，且 \\(y = x\\}\\)，则 \\(A \\cap B\\) 的元素个数为（\\quad）",
+      "options": {
+        "A": "\\(0\\)",
+        "B": "\\(1\\)",
+        "C": "\\(2\\)",
+        "D": "\\(3\\)"
+      },
+      "answer": "C",
+      "explanation": "点 \\((x,y)\\) 同时属于 \\(A\\) 和 \\(B\\) 时，满足 \\(y=x\\) 以及 \\(x^2+y^2=1\\)，所以 \\(2x^2=1\\)，从而 \\(x=\\pm\\frac{\\sqrt{2}}{2}\\)，且 \\(y=x\\).因此交点为 \\(\\left(\\frac{\\sqrt{2}}{2},\\frac{\\sqrt{2}}{2}\\right)\\) 和 \\(\\left(-\\frac{\\sqrt{2}}{2},-\\frac{\\sqrt{2}}{2}\\right)\\)，共有 \\(2\\) 个，故选 C.",
+      "position": {
+        "start": 23,
+        "end": 31,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 33,
+            "end": 35
+          },
+          {
+            "kind": "solution",
+            "start": 37,
+            "end": 39
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "76e2ecf47fea7e9ded89e98c746a4cc8b1a82e7fb4d3674df8efb21aa743a5a9",
+      "version_sha256": "caec58e15d09af21b355f26874c77a37c4b3f54c28ec679dec12a8928018f09f"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "若非零向量 \\(a\\)，\\(b\\)，\\(c\\) 满足 \\(a \\parallel b\\) 且 \\(a \\perp c\\)，则 \\(c \\cdot (a + 2b) =\\)（\\quad）",
+      "options": {
+        "A": "\\(4\\)",
+        "B": "\\(3\\)",
+        "C": "\\(2\\)",
+        "D": "\\(0\\)"
+      },
+      "answer": "D",
+      "explanation": "因为 \\(a\\parallel b\\)，且 \\(a\\perp c\\)，所以 \\(b\\perp c\\)，从而 \\(c\\cdot a=0\\) 且 \\(c\\cdot b=0\\).因此 \\(c\\cdot(a+2b)=c\\cdot a+2c\\cdot b=0\\)，故选 D.",
+      "position": {
+        "start": 41,
+        "end": 49,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 51,
+            "end": 53
+          },
+          {
+            "kind": "solution",
+            "start": 55,
+            "end": 57
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "4ad245a3b564659be1f3b54cf000c3ae380bc61c02fa17e1fdeb7530578ccbef",
+      "version_sha256": "9223638f772c04297acc3d53d2ba9d806dbcc99760a8e7de6193361bb43082d4"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "设函数 \\( f(x) \\) 和 \\( g(x) \\) 分别是 \\( \\mathbb{R} \\) 上的偶函数和奇函数，则下列结论恒成立的是（\\quad）",
+      "options": {
+        "A": "\\(f(x) + |g(x)|\\) 是偶函数",
+        "B": "\\(f(x) - |g(x)|\\) 是奇函数",
+        "C": "\\(|f(x)| + g(x)\\) 是偶函数",
+        "D": "\\( |f(x)| - g(x) \\) 是奇函数"
+      },
+      "answer": "A",
+      "explanation": "因为 \\(f(x)\\) 是偶函数，\\(g(x)\\) 是奇函数，所以 \\(f(-x)=f(x)\\)，\\(g(-x)=-g(x)\\)，进而 \\(\\lvert g(-x)\\rvert=\\lvert g(x)\\rvert\\).于是 \\(f(x)+\\lvert g(x)\\rvert\\) 在 \\(-x\\) 处的值仍为 \\(f(x)+\\lvert g(x)\\rvert\\)，它恒为偶函数.取 \\(f(x)=1\\)，\\(g(x)=0\\)，则 \\(f(x)-\\lvert g(x)\\rvert=1\\) 不是奇函数，\\(\\lvert f(x)\\rvert-g(x)=1\\) 也不是奇函数；取 \\(f(x)=0\\)，\\(g(x)=x\\)，则 \\(\\lvert f(x)\\rvert+g(x)=x\\) 不是偶函数.因此只有 A 恒成立，故选 A.",
+      "position": {
+        "start": 59,
+        "end": 67,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 69,
+            "end": 71
+          },
+          {
+            "kind": "solution",
+            "start": 73,
+            "end": 75
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "1f7a9c13db37fb409638e1765623d71d78d9cc530c8727026e982fdc15652335",
+      "version_sha256": "436d84b66d3440704b72e2b0c9f3d4ecf0030f76ce5169a7ae26c6f5bec21809"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "已知平面直角坐标系 \\(xOy\\) 上的区域 \\(D\\) 由不等式组 \\(\\begin{cases}\n0 \\leqslant x \\leqslant \\sqrt{2},\\\\\ny \\leqslant 2,\\\\\nx \\leqslant \\sqrt{2} y\n\\end{cases}\\) 给定. 若 \\(M(x,y)\\) 为 \\(D\\) 上的动点，点 \\(A\\) 的坐标为 \\((\\sqrt{2},1)\\)，则 \\(z = \\overrightarrow{OM} \\cdot \\overrightarrow{OA}\\) 的最大值为（\\quad）",
+      "options": {
+        "A": "\\(4\\sqrt{2}\\)",
+        "B": "\\(3\\sqrt{2}\\)",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "由区域条件知 \\(0\\leqslant x\\leqslant\\sqrt{2}\\)，且 \\(y\\leqslant2\\).又因为 \\(z=\\overrightarrow{OM}\\cdot\\overrightarrow{OA}=\\sqrt{2}x+y\\)，所以 \\(z\\leqslant\\sqrt{2}\\cdot\\sqrt{2}+2=4\\).点 \\((\\sqrt{2},2)\\) 满足 \\(x\\leqslant\\sqrt{2}y\\)，属于 \\(D\\)，并且在该点取得上界，故最大值为 \\(4\\)，选 C.",
+      "position": {
+        "start": 77,
+        "end": 89,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 91,
+            "end": 93
+          },
+          {
+            "kind": "solution",
+            "start": 95,
+            "end": 97
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q005",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量",
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "8064d8a12a6013af5762921a497f1acb54d3faf4d5e7065d239c6d0f7b587546",
+      "version_sha256": "48270a81af13a6b6c0b2c23672a855b1ca19c246f76368b977dbee1f60ce6d23"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "甲，乙两队进行排球决赛. 现在的情形是甲队只要再赢一局就获冠军，乙队需要再赢两局才能得冠军. 若两队胜每局的概率相同，则甲队获得冠军的概率为（\\quad）",
+      "options": {
+        "A": "\\(\\frac{1}{2}\\)",
+        "B": "\\( \\frac{3}{5} \\)",
+        "C": "\\( \\frac{2}{3} \\)",
+        "D": "\\( \\frac{3}{4} \\)"
+      },
+      "answer": "D",
+      "explanation": "甲队在第一局获胜的概率为 \\(\\frac{1}{2}\\).若第一局乙队获胜，甲队必须在第二局获胜，才能先达到所需的胜局数，这一事件的概率为 \\(\\frac{1}{2}\\cdot\\frac{1}{2}=\\frac{1}{4}\\).因此甲队获得冠军的概率为 \\(\\frac{1}{2}+\\frac{1}{4}=\\frac{3}{4}\\)，故选 D.",
+      "position": {
+        "start": 99,
+        "end": 107,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 109,
+            "end": 111
+          },
+          {
+            "kind": "solution",
+            "start": 113,
+            "end": 115
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "cba71e124e72844c5a1cbc89447b0371d8cdd9c8c3cefd145d55fef498676f87",
+      "version_sha256": "f5b37d139412763618788f6bc802399a6d947e484ada7c1370d21fe4df566af7"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "如图，某几何体的正视图（主视图）是平行四边形，侧视图（左视图）和俯视图都是矩形，则该几何体的体积为（\\quad）\n\n图1",
+      "options": {
+        "A": "\\(6\\sqrt{3}\\)",
+        "B": "\\(9\\sqrt{3}\\)",
+        "C": "\\(12\\sqrt{3}\\)",
+        "D": "\\(18\\sqrt{3}\\)"
+      },
+      "answer": "B",
+      "explanation": "由三视图可知，该几何体可看作以正视图中的平行四边形为底面的斜四棱柱.俯视图表明平行四边形的上、下边在水平方向错开 \\(1\\)，而其斜边长为 \\(2\\)，所以平行四边形的高为 \\(\\sqrt{2^2-1^2}=\\sqrt{3}\\)，底面积为 \\(3\\sqrt{3}\\).侧视图给出两底面之间的距离为 \\(3\\)，故几何体体积为 \\(3\\sqrt{3}\\times3=9\\sqrt{3}\\)，选 B.",
+      "position": {
+        "start": 117,
+        "end": 127,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 129,
+            "end": 131
+          },
+          {
+            "kind": "solution",
+            "start": 133,
+            "end": 135
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/guangdong_science/q7_fig1.png",
+          "git_blob_sha": "e95fc9ef40011eb9c4d230dc27140948328e48c7",
+          "png_sha256": "8509faf7809b28f108020c73a87ee9ecba1a834da0d0f75fcf4cdf1135824b31"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/8509faf7809b28f108020c73a87ee9ecba1a834da0d0f75fcf4cdf1135824b31.png",
+          "sha256": "8509faf7809b28f108020c73a87ee9ecba1a834da0d0f75fcf4cdf1135824b31",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-guangdong-science:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "三视图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "3b900ef5d1a047f41ffaeff5d44bf02a4ba9eac0edf9a73834fbccd63f55cefd",
+      "version_sha256": "97ced50a30d5c652f7cea8e46a8e49de060d01fa17ab9ff15359c21b65e66f2c"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "设 \\(S\\) 是整数集 \\(\\mathbb{Z}\\) 的非空子集，如果对于 \\(\\forall a\\)，\\(b\\in S\\)，有 \\(ab \\in S\\)，则称 \\(S\\) 关于数的乘法是封闭的. 若 \\(T\\)，\\(V\\) 是 \\(\\mathbb{Z}\\) 的两个不相交的非空子集，\\(T \\cup V = \\mathbb{Z}\\). 且对于 \\(\\forall a\\)，\\(b\\)，\\(c\\in T\\)，有 \\(abc \\in T\\)，\\(\\forall x\\)，\\(y\\)，\\(z\\in V\\)，有 \\(xyz \\in V\\). 则下列结论恒成立的是（\\quad）",
+      "options": {
+        "A": "\\(T\\)，\\( V\\) 中至少有一个关于乘法是封闭的",
+        "B": "\\(T\\)，\\(V\\) 中至多有一个关于乘法是封闭的",
+        "C": "\\(T\\)，\\(V\\) 中有且只有一个关于乘法是封闭的",
+        "D": "\\(T\\)，\\(V\\) 中每一个关于乘法都是封闭的"
+      },
+      "answer": "A",
+      "explanation": "整数 \\(1\\) 必属于 \\(T\\) 或 \\(V\\) 中的一个.若 \\(1\\in T\\)，则任取 \\(a\\)，\\(b\\in T\\)，由题设关于三个元素的乘积的条件，取第三个元素为 \\(1\\)，得 \\(ab=ab\\cdot1\\in T\\)，所以 \\(T\\) 关于乘法封闭.若 \\(1\\in V\\)，则任取 \\(x\\)，\\(y\\in V\\)，取三个元素为 \\(x\\)，\\(y\\)，\\(1\\)，得 \\(xy=xy\\cdot1\\in V\\)，所以 \\(V\\) 关于乘法封闭.因此 \\(T\\)，\\(V\\) 中至少有一个关于乘法是封闭的，故选 A.",
+      "position": {
+        "start": 137,
+        "end": 145,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 147,
+            "end": 149
+          },
+          {
+            "kind": "solution",
+            "start": 151,
+            "end": 153
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "5fc7240444f693992dc6e20f4ce3a6f10c7e57e6bd4ab062638bd5a4dfb8ad56",
+      "version_sha256": "1fcedc13fabd8013a94188d99fb7ccf79921b58fd8ae3a449446009ea69e4ff7"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "fill_in",
+      "stem": "不等式 \\(|x + 1| - |x - 3| \\geqslant 0\\) 的解集是________.",
+      "options": {},
+      "answer": "\\(\\left[1,+\\infty\\right)\\)",
+      "explanation": "两边都是非负数，所以原不等式等价于 \\(\\lvert x+1\\rvert\\geqslant\\lvert x-3\\rvert\\).两边平方得 \\((x+1)^2\\geqslant(x-3)^2\\)，即 \\(8x\\geqslant8\\)，所以 \\(x\\geqslant1\\).故解集为 \\(\\left[1,+\\infty\\right)\\).",
+      "position": {
+        "start": 157,
+        "end": 159,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 161,
+            "end": 163
+          },
+          {
+            "kind": "solution",
+            "start": 165,
+            "end": 167
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "0f495dd22d5a18126823aa70c8471197604b77edfc66a405def7721c42dec30c",
+      "version_sha256": "c31a1053b71737aa278ea3b191522fd3c5a00afe2d41312700c14811ac12e430"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "fill_in",
+      "stem": "\\(x\\left(x - \\frac{2}{x}\\right)^7\\) 的展开式中，\\(x^4\\) 的系数是________. （用数字作答）",
+      "options": {},
+      "answer": "84",
+      "explanation": "由二项式定理，\\(\\left(x-\\frac{2}{x}\\right)^7\\) 的通项为 \\(\\mathrm C_7^k x^{7-k}\\left(-\\frac{2}{x}\\right)^k=\\mathrm C_7^k(-2)^k x^{7-2k}\\).乘以外面的 \\(x\\) 后，通项的幂次为 \\(8-2k\\).令 \\(8-2k=4\\)，得 \\(k=2\\)，所以 \\(x^4\\) 的系数为 \\(\\mathrm C_7^2(-2)^2=21\\times4=84\\).",
+      "position": {
+        "start": 169,
+        "end": 171,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 173,
+            "end": 175
+          },
+          {
+            "kind": "solution",
+            "start": 177,
+            "end": 179
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "b255ceb8a78362cd88e0f62d850a4181d19cf82efce292103885c5ec51fd8e82",
+      "version_sha256": "cec9300a6991aaf2c26e3e7be8978764ae9093cff216caa58a1a9a93216eb6e3"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "fill_in",
+      "stem": "等差数列 \\(\\{a_{n}\\}\\) 前9项的和等于前4项的和. 若 \\(a_{1} = 1\\)，\\(a_{k} + a_{4} = 0\\)，则 \\(k = \\)________.",
+      "options": {},
+      "answer": "10",
+      "explanation": "设公差为 \\(d\\).由 \\(S_9=S_4\\) 及等差数列前 \\(n\\) 项和公式，得 \\(\\frac{9}{2}(2+8d)=\\frac{4}{2}(2+3d)\\)，从而 \\(d=-\\frac{1}{6}\\).于是 \\(a_4=1+3d=\\frac{1}{2}\\)，且 \\(a_k=1+(k-1)d=\\frac{7-k}{6}\\).由 \\(a_k+a_4=0\\)，得 \\(\\frac{7-k}{6}+\\frac{1}{2}=0\\)，所以 \\(k=10\\).",
+      "position": {
+        "start": 181,
+        "end": 183,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 185,
+            "end": 187
+          },
+          {
+            "kind": "solution",
+            "start": 189,
+            "end": 191
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "8b6343b6656c26e5768bcd63939bdcc4f08d2c14622245d6255a26ecf582a63c",
+      "version_sha256": "55a700becac2b6540b1465a4b067e092eebdc941051a03ee775e852a37869706"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "fill_in",
+      "stem": "函数 \\( f(x) = x^3 - 3x^2 + 1 \\) 在 \\( x =________ \\) 处取得极小值.",
+      "options": {},
+      "answer": "2",
+      "explanation": "\\(f'(x)=3x^2-6x=3x(x-2)\\).当 \\(x<0\\) 或 \\(x>2\\) 时，\\(f'(x)>0\\)；当 \\(0<x<2\\) 时，\\(f'(x)<0\\).因此函数在 \\(x=2\\) 处由减变增，取得极小值.",
+      "position": {
+        "start": 193,
+        "end": 195,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 197,
+            "end": 199
+          },
+          {
+            "kind": "solution",
+            "start": 201,
+            "end": 203
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "281640016c588f5d68f21e215a873b73746af8e29d53aadae106b0e7ec95e16c",
+      "version_sha256": "6ebb9cf95810e2cddba0695722b005537d947a3e3050e54b6e4a249302de7bba"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "某数学老师身高 \\(176\\mathrm{~cm}\\)，他爷爷，父亲和儿子的身高分别是 \\(173\\mathrm{~cm}\\)，\\(170\\mathrm{~cm}\\) 和 \\(182\\mathrm{~cm}\\). 因儿子的身高与父亲的身高有关，该老师用线性回归分析的方法预测他孙子的身高为________\\(\\mathrm{cm}\\).",
+      "options": {},
+      "answer": "185",
+      "explanation": "把父亲身高作为自变量、儿子身高作为因变量，得到三组数据 \\((173,170)\\)，\\((170,176)\\)，\\((176,182)\\).其平均值分别为 \\(\\bar x=173\\)，\\(\\bar y=176\\).因此回归直线斜率为\n\\(\\hat b=\\dfrac{(173-173)(170-176)+(170-173)(176-176)+(176-173)(182-176)}{(173-173)^2+(170-173)^2+(176-173)^2}=1\\)，截距为 \\(\\hat a=\\bar y-\\hat b\\bar x=3\\).回归方程为 \\(\\hat y=x+3\\).老师的儿子身高为 \\(182\\mathrm{~cm}\\)，所以预测孙子身高为 \\(182+3=185\\mathrm{~cm}\\).",
+      "position": {
+        "start": 205,
+        "end": 207,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 209,
+            "end": 211
+          },
+          {
+            "kind": "solution",
+            "start": 213,
+            "end": 216
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "4cb7e59756101e4771bc4df2956cd34bbb7f4410002c75ead8c5a58d9d91ec40",
+      "version_sha256": "32db83b432341bd89d8d452501314b112f0c278651c89772a69064a88a56c269"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "已知两曲线参数方程分别为 \\(\\begin{cases}\nx = \\sqrt{5} \\cos \\theta,\\\\\ny = \\sin \\theta,\n\\end{cases}\\)（\\(0 \\leqslant \\theta < \\pi\\)）和 \\(\\begin{cases}\nx = \\frac{5}{4} t^2,\\\\\ny = t,\n\\end{cases}\\)（\\(t \\in \\mathbb{R}\\)），它们的交点坐标为________.",
+      "options": {},
+      "answer": "\\(\\left(1,\\frac{2\\sqrt{5}}{5}\\right)\\)",
+      "explanation": "由第一条曲线的参数方程得 \\(x^2=5\\cos^2\\theta=5(1-y^2)\\)，所以其普通方程为 \\(\\frac{x^2}{5}+y^2=1\\)，并且由 \\(0\\leqslant\\theta<\\pi\\) 知 \\(y\\geqslant0\\).第二条曲线满足 \\(x=\\frac54y^2\\).代入第一条曲线的方程，得 \\(\\frac{1}{5}\\left(\\frac54y^2\\right)^2+y^2=1\\)，即 \\(5y^4+16y^2-16=0\\).令 \\(u=y^2\\)，则 \\(5u^2+16u-16=0\\)，解得 \\(u=\\frac45\\) 或 \\(u=-4\\).因 \\(y\\geqslant0\\)，所以 \\(y=\\frac{2\\sqrt{5}}{5}\\)，进而 \\(x=\\frac54y^2=1\\).故交点坐标为 \\(\\left(1,\\frac{2\\sqrt{5}}{5}\\right)\\).",
+      "position": {
+        "start": 220,
+        "end": 228,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 230,
+            "end": 232
+          },
+          {
+            "kind": "solution",
+            "start": 234,
+            "end": 236
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "极坐标与参数方程（选修4-4）",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q014",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "1bcd91a9fa396405f4ff3f9f44fb7443487221fcb821c46702464112f45e1d99",
+      "version_sha256": "61eaa27175164c9e9d306896d35dde14b3836337fd22b63d2791b70f34811ee9"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "fill_in",
+      "stem": "如图，过圆 \\(O\\) 外一点 \\(P\\) 分别作圆的切线和割线，交于 \\(A\\)，\\(B\\)，且 \\(PB = 7\\)，\\(C\\) 是圆上一点，使得 \\(BC = 5\\)，\\(\\angle BAC = \\angle APB\\)，则 \\(AB =________\\).\n\n\n图1",
+      "options": {},
+      "answer": "\\(\\sqrt{35}\\)",
+      "explanation": "由切线与弦所成的角等于弦所对的圆周角，得 \\(\\angle PAB=\\angle ACB\\).结合题设 \\(\\angle APB=\\angle BAC\\)，可知 \\(\\triangle PAB\\sim\\triangle ACB\\).对应边给出 \\(\\dfrac{PB}{AB}=\\dfrac{AB}{BC}\\)，所以 \\(AB^2=PB\\cdot BC=7\\times5=35\\).由于长度为正，故 \\(AB=\\sqrt{35}\\).",
+      "position": {
+        "start": 238,
+        "end": 243,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 245,
+            "end": 247
+          },
+          {
+            "kind": "solution",
+            "start": 249,
+            "end": 251
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "几何证明选讲",
+      "image_sources": [
+        {
+          "path": "img/2011/guangdong_science/q15_fig1.png",
+          "git_blob_sha": "d8cb04dab2b381e8515d3ab1c06fd11e7667624a",
+          "png_sha256": "ad8cf4a019ba73daaa8cc4ad1f2a1ad43a695c8d7b47f5898a6263864982d9c4"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/ad8cf4a019ba73daaa8cc4ad1f2a1ad43a695c8d7b47f5898a6263864982d9c4.png",
+          "sha256": "ad8cf4a019ba73daaa8cc4ad1f2a1ad43a695c8d7b47f5898a6263864982d9c4",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-guangdong-science:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "30f090b7eecde3fddbf00ffa152cd8daf7db9792111b58c9bf32594cafeed0c1",
+      "version_sha256": "32e343f41ddf7081749dc9ceece7508363e2c4a00306de6f357e1b427fc76ed2"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "constructed_response",
+      "stem": "（1） 已知函数 \\(f(x) = 2\\sin \\left(\\frac{1}{3} x - \\frac{\\pi}{6}\\right)\\)，\\(x \\in \\mathbb{R}\\). 求 \\( f\\left(\\frac{5\\pi}{4}\\right) \\) 的值.\n\n（2） 设 \\(\\alpha\\)，\\(\\beta \\in \\left[0, \\frac{\\pi}{2}\\right]\\)，\\(f\\left(3\\alpha + \\frac{\\pi}{2}\\right) = \\frac{10}{13}\\)，\\(f(3\\beta + 2\\pi) = \\frac{6}{5}\\)，求 \\(\\cos (\\alpha + \\beta)\\) 的值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） \\(f\\left(\\frac{5\\pi}{4}\\right)=2\\sin\\left(\\frac{5\\pi}{12}-\\frac{\\pi}{6}\\right)=2\\sin\\frac{\\pi}{4}=\\sqrt{2}\\).\n\n（子项） 由 \\(f\\left(3\\alpha+\\frac{\\pi}{2}\\right)=2\\sin\\alpha=\\frac{10}{13}\\)，得 \\(\\sin\\alpha=\\frac{5}{13}\\).因 \\(\\alpha\\in\\left[0,\\frac{\\pi}{2}\\right]\\)，所以 \\(\\cos\\alpha=\\frac{12}{13}\\).又由 \\(f(3\\beta+2\\pi)=2\\sin\\left(\\beta+\\frac{\\pi}{2}\\right)=2\\cos\\beta=\\frac{6}{5}\\)，得 \\(\\cos\\beta=\\frac35\\)，从而 \\(\\sin\\beta=\\frac45\\).因此 \\(\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta=\\frac{12}{13}\\cdot\\frac35-\\frac5{13}\\cdot\\frac45=\\frac{16}{65}\\).",
+      "position": {
+        "start": 255,
+        "end": 260,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 262,
+            "end": 267
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形",
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "88233377baff8d7d89de032ba1baf01d1c2e19cf0e76e2987940c13043ec7f15",
+      "version_sha256": "f4951dd5e1d746350d50c3b13415333a8faae6c28d81962b18cf674bed95538f"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "为了解甲，乙两厂的产品质量，采用分层抽样的方法从甲，乙两厂生产的产品中分别抽取 14 件和 5 件，测量产品中微量元素 \\(x\\)，\\(y\\) 的含量（单位：毫克）. 下表是乙厂的 5 件产品的测量数据：\n\n\n\\begin{tabular}{|c|c|c|c|c|c|}\n\\hline\n编号 & 1 & 2 & 3 & 4 & 5 \\\\\n\\hline\n\\(x\\) & 169 & 178 & 166 & 175 & 180 \\\\\n\\hline\n\\(y\\) & 75 & 80 & 77 & 70 & 81 \\\\\n\\hline\n\\end{tabular}\n\n\n\n\n（1） 已知甲厂生产的产品共有 98 件，求乙厂生产的产品数量.\n\n（2） 当产品中的微量元素 \\(x\\)，\\(y\\) 满足 \\(x \\geqslant 175\\) 且 \\(y \\geqslant 75\\) 时，该产品为优等品. 用上述样本数据估计乙厂生产的优等品的数量.\n\n（3） 从乙厂抽出的上述 5 件产品中，随机抽取 2 件，求抽取的 2 件产品中优等品数 \\(\\xi\\) 的分布列及其均值（即数学期望）.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 分层抽样中各层的抽样比相同.设乙厂有 \\(N\\) 件产品，则 \\(\\frac{14}{98}=\\frac{5}{N}\\)，解得 \\(N=35\\).\n\n（子项） 样本中同时满足 \\(x\\geqslant175\\) 和 \\(y\\geqslant75\\) 的是第 2 件和第 5 件，共 2 件，样本频率为 \\(\\frac25\\).因此估计乙厂优等品数量为 \\(35\\times\\frac25=14\\) 件.\n\n（子项） 5 件产品中有 2 件优等品和 3 件非优等品.随机抽取 2 件时，\\(\\xi\\) 的可能取值为 \\(0\\)，\\(1\\)，\\(2\\)，且\n\n\\begin{tabular}{c|ccc}\n\\hline\n\\(\\xi\\) & 0 & 1 & 2 \\\\\n\\hline\n\\(P\\) & \\(\\dfrac{\\mathrm C_3^2}{\\mathrm C_5^2}=\\dfrac3{10}\\) & \\(\\dfrac{\\mathrm C_2^1\\mathrm C_3^1}{\\mathrm C_5^2}=\\dfrac35\\) & \\(\\dfrac{\\mathrm C_2^2}{\\mathrm C_5^2}=\\dfrac1{10}\\) \\\\\n\\hline\n\\end{tabular}\n\n所以 \\(E(\\xi)=0\\cdot\\frac3{10}+1\\cdot\\frac35+2\\cdot\\frac1{10}=\\frac45\\).",
+      "position": {
+        "start": 269,
+        "end": 289,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 291,
+            "end": 307
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "为了解甲，乙两厂的产品质量，采用分层抽样的方法从甲，乙两厂生产的产品中分别抽取 14 件和 5 件，测量产品中微量元素 \\(x\\)，\\(y\\) 的含量（单位：毫克）. 下表是乙厂的 5 件产品的测量数据：\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|c|c|}\n\\hline\n编号 & 1 & 2 & 3 & 4 & 5 \\\\\n\\hline\n\\(x\\) & 169 & 178 & 166 & 175 & 180 \\\\\n\\hline\n\\(y\\) & 75 & 80 & 77 & 70 & 81 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 已知甲厂生产的产品共有 98 件，求乙厂生产的产品数量.\n\\item 当产品中的微量元素 \\(x\\)，\\(y\\) 满足 \\(x \\geqslant 175\\) 且 \\(y \\geqslant 75\\) 时，该产品为优等品. 用上述样本数据估计乙厂生产的优等品的数量.\n\\item 从乙厂抽出的上述 5 件产品中，随机抽取 2 件，求抽取的 2 件产品中优等品数 \\(\\xi\\) 的分布列及其均值（即数学期望）.\n\\end{enumerate}",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q017",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "874f5fd0959725f9c04dfc3f759f8b3a7f0ecdd7f74776cf916c2636604068c2",
+      "version_sha256": "644396f619b5915c1ffa8f8971e4cb378970a4a21db04889e6ec9f3274e61b21"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "如图，在锥体 \\(P - ABCD\\) 中，\\(ABCD\\) 是边长为 1 的菱形，且 \\(\\angle DAB = 60^{\\circ}\\)，\\(PA = PD = \\sqrt{2}\\)，\\(PB = 2\\)，\\(E\\)，\\(F\\) 分别是 \\(BC\\)，\\(PC\\) 的中点.\n\n\n\n（1） 证明：\\(AD \\perp\\) 平面 \\(DEF\\).\n\n（2） 求二面角 \\(P-AD-B\\) 的余弦值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "建立空间直角坐标系，令 \\(A=(0,0,0)\\)，\\(B=(1,0,0)\\)，\\(D=\\left(\\frac12,\\frac{\\sqrt3}{2},0\\right)\\)，则 \\(C=\\left(\\frac32,\\frac{\\sqrt3}{2},0\\right)\\).设 \\(P=(u,v,w)\\).由 \\(PA=PD\\) 得 \\(u+\\sqrt3v=1\\).又由 \\(PB^2-PA^2=4-2=2\\)，即 \\((u-1)^2-u^2=2\\)，得 \\(u=-\\frac12\\)，所以 \\(v=\\frac{\\sqrt3}{2}\\).再由 \\(PA^2=2\\) 得 \\(w^2=1\\).图形关于底面反射不影响结论，取 \\(w=1\\)，即 \\(P=\\left(-\\frac12,\\frac{\\sqrt3}{2},1\\right)\\).于是 \\(E=\\left(\\frac54,\\frac{\\sqrt3}{4},0\\right)\\)，\\(F=\\left(\\frac12,\\frac{\\sqrt3}{2},\\frac12\\right)\\).\n\n\n\n（子项） 有 \\(\\overrightarrow{AD}=\\left(\\frac12,\\frac{\\sqrt3}{2},0\\right)\\)，\\(\\overrightarrow{DE}=\\left(\\frac34,-\\frac{\\sqrt3}{4},0\\right)\\)，\\(\\overrightarrow{DF}=\\left(0,0,\\frac12\\right)\\).因此 \\(\\overrightarrow{AD}\\cdot\\overrightarrow{DE}=\\frac38-\\frac38=0\\)，且 \\(\\overrightarrow{AD}\\cdot\\overrightarrow{DF}=0\\).由于 \\(DE\\) 与 \\(DF\\) 是平面 \\(DEF\\) 内相交的两条直线，所以 \\(AD\\perp\\) 平面 \\(DEF\\).\n\n（子项） 设 \\(G\\) 为 \\(AD\\) 的中点.因为 \\(PA=PD\\)，所以 \\(PG\\perp AD\\)；又因为 \\(\\triangle ABD\\) 是边长为 \\(1\\) 的等边三角形，所以 \\(BG\\perp AD\\).故 \\(\\angle PGB\\) 是二面角 \\(P-AD-B\\) 的平面角.由 \\(AG=\\frac12\\)，得 \\(PG^2=PA^2-AG^2=2-\\frac14=\\frac74\\)，\\(BG^2=AB^2-AG^2=1-\\frac14=\\frac34\\).在 \\(\\triangle PGB\\) 中，\\(PB=2\\)，由余弦定理得\n\\[\n\\cos\\angle PGB=\\frac{PG^2+BG^2-PB^2}{2PG\\cdot BG}=\\frac{\\frac74+\\frac34-4}{2\\cdot\\frac{\\sqrt7}{2}\\cdot\\frac{\\sqrt3}{2}}=-\\frac{\\sqrt{21}}{7}\n\\]",
+      "position": {
+        "start": 309,
+        "end": 318,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 320,
+            "end": 330
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2011/guangdong_science/q18_fig1.png",
+          "git_blob_sha": "6f6325ff5db8113ccdc501835649b00dd89c7f96",
+          "png_sha256": "2ffd358e8cde2b38b63c796b5c37e2c682bdd02e6ddef028c1f7b40688b9fc26"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/2ffd358e8cde2b38b63c796b5c37e2c682bdd02e6ddef028c1f7b40688b9fc26.png",
+          "sha256": "2ffd358e8cde2b38b63c796b5c37e2c682bdd02e6ddef028c1f7b40688b9fc26",
+          "caption": "图1"
+        }
+      ],
+      "id": "2011-archive-math-guangdong-science:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "a158e08ed0d656e6db33380bd2f911fcf4ad898a836d9431599e455acfe5912f",
+      "version_sha256": "9ad362f9b7f3280f4c6da382d8ca3cfb648eb62d399da37495c50f8b5ad3ca01"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "（1） 设圆 \\(C\\) 与两圆 \\((x + \\sqrt{5})^2 + y^2 = 4\\)，\\((x - \\sqrt{5})^2 + y^2 = 4\\) 中的一个内切，另一个外切. 求 \\(C\\) 的圆心轨迹 \\(L\\) 的方程.\n\n（2） 已知点 \\(M\\left(\\frac{3\\sqrt{5}}{5}, \\frac{4\\sqrt{5}}{5}\\right)\\)，\\(F(\\sqrt{5}, 0)\\)，且 \\(P\\) 为 \\(L\\) 上动点，求 \\(\\|MP\\| - \\|FP\\|\\) 的最大值及此时点 \\(P\\) 的坐标.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设圆 \\(C\\) 的圆心为 \\(C_0\\)，半径为 \\(r\\)，两定圆的圆心分别为 \\(F_1=(-\\sqrt5,0)\\) 和 \\(F_2=(\\sqrt5,0)\\)，半径均为 \\(2\\).内切关系给出两圆心距为 \\(\\lvert r-2\\rvert\\)，外切关系给出另一圆心距为 \\(r+2\\).若 \\(0<r\\leqslant2\\)，则两圆心距之和为 \\(4\\)，但 \\(F_1F_2=2\\sqrt5>4\\)，不可能.因此 \\(r>2\\)，从而 \\(\\bigl\\lvert C_0F_1\\bigr\\rvert\\) 与 \\(\\bigl\\lvert C_0F_2\\bigr\\rvert\\) 之差的绝对值为 \\(4\\).所以轨迹是以 \\(F_1\\)，\\(F_2\\) 为焦点、实轴长为 \\(4\\) 的双曲线.其半焦距为 \\(c=\\sqrt5\\)，半实轴长为 \\(a=2\\)，故 \\(b^2=c^2-a^2=1\\)，轨迹方程为 \\(\\dfrac{x^2}{4}-y^2=1\\).\n\n（子项） 点 \\(M\\) 与 \\(F\\) 的距离为 \\(\\lVert MF\\rVert=2\\)，直线 \\(MF\\) 的方程为 \\(y=-2(x-\\sqrt5)\\).将其与 \\(L\\) 联立，得 \\(15x^2-32\\sqrt5x+84=0\\)，解得 \\(x=\\frac{6\\sqrt5}{5}\\) 或 \\(x=\\frac{14\\sqrt5}{15}\\).代入直线方程，得到两个交点分别为 \\(P_1=\\left(\\frac{6\\sqrt5}{5},-\\frac{2\\sqrt5}{5}\\right)\\) 和 \\(P_2=\\left(\\frac{14\\sqrt5}{15},\\frac{2\\sqrt5}{15}\\right)\\).沿直线的横坐标顺序为 \\(M\\)，\\(P_2\\)，\\(F\\)，\\(P_1\\)，所以 \\(F\\) 在线段 \\(MP_1\\) 上.对任意 \\(P\\in L\\)，三角不等式给出 \\(\\lVert MP\\rVert-\\lVert FP\\rVert\\leqslant\\lVert MF\\rVert=2\\).在 \\(P=P_1\\) 时取等号，故最大值为 \\(2\\)，此时 \\(P=\\left(\\frac{6\\sqrt5}{5},-\\frac{2\\sqrt5}{5}\\right)\\).",
+      "position": {
+        "start": 332,
+        "end": 337,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 339,
+            "end": 344
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "ffa1240d6b4551daec47328c8722c3504652659fccccd69fded04a967e46323d",
+      "version_sha256": "67dfd0be48469b0f7492efbbc4b24909115baef32ce4688c5225755b9c048be6"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "（1） 设 \\(b > 0\\)，数列 \\(\\{a_{n}\\}\\) 满足 \\(a_{1} = b\\)，\\(a_{n} = \\frac{nba_{n-1}}{a_{n-1} + 2n - 2}\\)（\\(n \\geqslant 2\\)）. 求数列 \\(\\{a_{n}\\}\\) 的通项公式.\n\n（2） 证明：对于一切正整数 \\(n\\)，\\(a_{n} \\leqslant \\frac{b^{n+1}}{2^{n+1}} + 1\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "令 \\(u_n=\\frac{a_n}{n}\\)，则由递推式得 \\(u_1=b\\)，且 \\(u_n=\\frac{b u_{n-1}}{u_{n-1}+2}\\)（\\(n\\geqslant2\\)）.\n\n当 \\(b=2\\) 时，归纳可得 \\(u_n=\\frac2n\\)：当 \\(n=1\\) 时成立，若 \\(u_{n-1}=\\frac{2}{n-1}\\)，则 \\(u_n=\\frac{2\\cdot\\frac2{n-1}}{\\frac2{n-1}+2}=\\frac2n\\).所以此时 \\(a_n=2\\).\n\n当 \\(b\\neq2\\) 时，先由 \\(u_1=b=\\frac{b(2-b)}{2-b}\\) 知公式对 \\(n=1\\) 成立.若 \\(u_{n-1}=\\frac{b^{n-1}(2-b)}{2^{n-1}-b^{n-1}}\\)，则\n\\[\nu_n=\\frac{b\\,u_{n-1}}{u_{n-1}+2}=\\frac{b^n(2-b)}{b^{n-1}(2-b)+2(2^{n-1}-b^{n-1})}=\\frac{b^n(2-b)}{2^n-b^n}\n\\]\n因此\n\\[\na_n=\\begin{cases}\n2,&b=2,\\\\\n\\dfrac{n b^n(2-b)}{2^n-b^n},&b\\neq2.\n\\end{cases}\n\\]\n\n再证不等式.令 \\(t=\\frac b2>0\\).当 \\(b\\neq2\\) 时，利用等比数列求和可将上式写成 \\(a_n=\\dfrac{2nt^n}{1+t+t^2+\\cdots+t^{n-1}}\\)；当 \\(b=2\\) 时该表达式也给出 \\(a_n=2\\).由算术平均数不小于几何平均数，得 \\(1+t+\\cdots+t^{n-1}\\geqslant n t^{\\frac{(n-1)}{2}}\\)，所以 \\(a_n\\leqslant2t^{\\frac{(n+1)}{2}}\\).又由基本不等式 \\(1+t^{n+1}\\geqslant2t^{\\frac{(n+1)}{2}}\\)，故 \\(a_n\\leqslant1+t^{n+1}=1+\\frac{b^{n+1}}{2^{n+1}}\\)，结论成立.",
+      "position": {
+        "start": 346,
+        "end": 351,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 353,
+            "end": 371
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q020",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "478b0faf328fca9c2665b1fc6b782dd6636db2f68a4414cda14825796c0e9b07",
+      "version_sha256": "0bd3daab7337015e33624c4f5a37f245795ea2de8136d408e803bfdadb844f66"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "（1） 在平面直角坐标系 \\(xOy\\) 上，给定抛物线 \\(L: y = \\frac{1}{4} x^2\\). 实数 \\(p\\)，\\(q\\) 满足 \\(p^2 - 4q \\geqslant 0\\)，\\(x_1\\)，\\(x_2\\) 是方程 \\(x^2 - px + q = 0\\) 的两根. 记 \\(\\varphi(p, q) = \\max \\{|x_1|, |x_2|\\}\\). 过点 \\(A\\left(p_0, \\frac{1}{4} p_0^2\\right)\\)（\\(p_0 \\neq 0\\)）作 \\(L\\) 的切线交 \\(y\\) 轴于点 \\(B\\). 证明：对线段 \\(AB\\) 上的任一点 \\(Q(p, q)\\)，有 \\(\\varphi(p, q) = \\frac{|p_0|}{2}\\).\n\n（2） 设 \\(M(a, b)\\) 是定点，其中 \\(a\\)，\\(b\\) 满足 \\(a^2 - 4b > 0\\)，\\(a \\neq 0\\). 过点 \\(M(a, b)\\) 作 \\(L\\) 的两条切线 \\(l_1\\)，\\(l_2\\)，切点分别为 \\(E\\left(p_1, \\frac{1}{4} p_1^2\\right)\\)，\\(E'\\left(p_2, \\frac{1}{4} p_2^2\\right)\\)，\\(l_1\\)，\\(l_2\\) 与 \\(y\\) 分别交于 \\(F\\)，\\(F'\\). 线段 \\(EF\\) 上异于两端点的点集记为 \\(X\\). 证明：\\(M(a, b) \\in X \\Leftrightarrow |p_1| > |p_2| \\Leftrightarrow \\varphi(a, b) = \\frac{|p_1|}{2}\\).\n\n（3） 设 \\(D = \\left\\{(x, y) \\mid y \\leqslant x - 1, y \\geqslant \\frac{1}{4} (x + 1)^2 - \\frac{5}{4}\\right\\}\\). 当点 \\((p, q)\\) 取遍 D 时，求 \\(\\varphi(p, q)\\) 的最小值（记为 \\(\\varphi_{\\min}\\)）和最大值（记为 \\(\\varphi_{\\max}\\)）.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 抛物线在 \\(A\\) 处的切线斜率为 \\(\\frac{p_0}{2}\\)，所以切线方程为 \\(y=\\frac{p_0}{2}x-\\frac{p_0^2}{4}\\)，从而 \\(B=\\left(0,-\\frac{p_0^2}{4}\\right)\\).任取线段 \\(AB\\) 上的点 \\(Q(p,q)\\)，有 \\(q=\\frac{p_0}{2}p-\\frac{p_0^2}{4}\\)，且 \\(p\\) 位于 \\(0\\) 与 \\(p_0\\) 之间.于是\n\\[\nx^2-px+q=x^2-px+\\frac{p_0}{2}p-\\frac{p_0^2}{4}=\\left(x-\\frac{p_0}{2}\\right)\\left(x-p+\\frac{p_0}{2}\\right)\n\\]\n方程的两个根为 \\(\\frac{p_0}{2}\\) 和 \\(p-\\frac{p_0}{2}\\).因为 \\(p\\) 位于 \\(0\\) 与 \\(p_0\\) 之间，所以 \\(\\left\\lvert p-\\frac{p_0}{2}\\right\\rvert\\leqslant\\frac{|p_0|}{2}\\).因此 \\(\\varphi(p,q)=\\frac{|p_0|}{2}\\).\n\n（子项） 抛物线在参数为 \\(p_i\\) 的切点处的切线方程为 \\(y=\\frac{p_i}{2}x-\\frac{p_i^2}{4}\\).因其经过 \\(M(a,b)\\)，故 \\(p_1\\)，\\(p_2\\) 是方程 \\(p^2-2ap+4b=0\\) 的两个根，即 \\(p_1+p_2=2a\\).直线 \\(EF\\) 的端点横坐标分别为 \\(p_1\\) 和 \\(0\\)，而点 \\(M\\) 的横坐标为 \\(a=\\frac{p_1+p_2}{2}\\).\n\n当 \\(p_1>0\\) 时，\\(M\\) 在线段 \\(EF\\) 内部等价于 \\(0<a<p_1\\)，即 \\(-p_1<p_2<p_1\\)，等价于 \\(|p_2|<|p_1|\\). 当 \\(p_1<0\\) 时，\\(M\\) 在线段 \\(EF\\) 内部等价于 \\(p_1<a<0\\)，而 \\(a=\\frac{p_1+p_2}{2}\\)，所以 \\(p_1<\\frac{p_1+p_2}{2}<0\\)，即 \\(p_1<p_2<-p_1\\). 因为 \\(p_1<0\\)，这又等价于 \\(|p_2|<|p_1|\\). 若 \\(p_1=0\\)，则由 \\(a\\neq0\\) 有 \\(p_2=2a\\neq0\\)，三者均不成立. 因此 \\(M(a,b)\\in X\\Longleftrightarrow |p_1|>|p_2|\\).\n\n又由 \\(p_1+p_2=2a\\) 以及 \\(p_1p_2=4b\\)，方程 \\(x^2-ax+b=0\\) 的两个根正是 \\(\\frac{p_1}{2}\\) 和 \\(\\frac{p_2}{2}\\).由于 \\(a^2-4b>0\\)，有 \\(p_1\\ne p_2\\)；又 \\(a\\ne0\\)，故 \\(p_1+p_2\\ne0\\)，从而 \\(|p_1|\\ne|p_2|\\).所以 \\(\\varphi(a,b)=\\frac12\\max\\{|p_1|,|p_2|\\}\\)，因此 \\(|p_1|>|p_2|\\Longleftrightarrow\\varphi(a,b)=\\frac{|p_1|}{2}\\).\n\n（子项） 区域 \\(D\\) 非空要求 \\(\\frac14(p+1)^2-\\frac54\\leqslant p-1\\)，化简得 \\(0\\leqslant p\\leqslant2\\).又因 \\(q\\leqslant p-1\\)，有 \\(p^2-4q\\geqslant p^2-4p+4=(p-2)^2\\geqslant0\\).在固定的 \\(p\\in[0,2]\\) 下，\\(\\varphi(p,q)=\\frac{p+\\sqrt{p^2-4q}}{2}\\)，并且它随 \\(q\\) 增大而减小.\n\n当 \\(q=p-1\\) 时，\\(\\sqrt{p^2-4q}=2-p\\)，所以 \\(\\varphi(p,q)=1\\)，从而 \\(\\varphi_{\\min}=1\\).当 \\(q=\\frac14(p+1)^2-\\frac54\\) 时，令 \\(t=\\sqrt{4-2p}\\)，则 \\(0\\leqslant t\\leqslant2\\)，且 \\(p=2-\\frac{t^2}{2}\\).此时\n\\[\n\\varphi(p,q)=\\frac{p+t}{2}=1+\\frac{t}{2}-\\frac{t^2}{4}=\\frac54-\\frac{(t-1)^2}{4}\\leqslant\\frac54\n\\]\n当 \\(t=1\\)，即 \\(p=\\frac32\\)，\\(q=\\frac5{16}\\) 时取等号.因此 \\(\\varphi_{\\max}=\\frac54\\).",
+      "position": {
+        "start": 373,
+        "end": 379,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 381,
+            "end": 401
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2011-archive-math-guangdong-science:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "724b0668d312aee83ed278e50e10a034fb51496cdee0618abfa9cbdfcfd3f5cf",
+      "version_sha256": "3df683d23c8aaff73e5673f26ffc168ae1baea7e68d8aded5a2fc9cb6bd3c3a9"
+    }
+  ],
+  "question_count": 21,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "b9694606ca0368ad8710d9e7c81505cc7161168f2f953a541acac434f027186f"
+}

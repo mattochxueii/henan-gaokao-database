@@ -1,0 +1,1051 @@
+{
+  "id": "2014-archive-math-shanghai-science",
+  "subject": "math",
+  "title": "2014年上海卷（秋理）",
+  "year": 2014,
+  "exam_kind": "official_exam",
+  "series_id": "cn-shanghai",
+  "regions": [
+    "上海"
+  ],
+  "track": "science",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/shanghai_science.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2014/shanghai_science.tex",
+    "git_blob_sha": "e51bbbceb2b41887f71117099c4916f777014b36",
+    "sha256": "a2b708f66cd62fdde4e31ab6148c4453c9250c1507131b1a5897ab5e57b93508",
+    "title": "2014年上海卷（秋理）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2014/2014%E4%B8%8A%E6%B5%B7%E7%90%86.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2014/2014上海理.pdf",
+      "git_blob_sha": "6534330d9834aaea56ee1cfa8498f82ca33c1c9e",
+      "sha256": "1314d6c092356357f0fea807a57d02ace5c1a5a28ff210986c22d083a02cfd35",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "fill_in",
+      "stem": "函数 \\( y = 1 - 2\\cos^2(2x) \\) 的最小正周期是________.",
+      "options": {},
+      "answer": "\\(\\frac{\\pi}{2}\\)",
+      "explanation": "利用 \\(2\\cos^2(2x)=1+\\cos(4x)\\)，得\n\\[\ny=1-\\bigl(1+\\cos(4x)\\bigr)=-\\cos(4x)\n\\]\n因此函数的最小正周期为 \\(\\dfrac{2\\pi}{4}=\\dfrac{\\pi}{2}\\).",
+      "position": {
+        "start": 5,
+        "end": 7,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 9,
+            "end": 11
+          },
+          {
+            "kind": "solution",
+            "start": 13,
+            "end": 19
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "50e9dfe012d3df2799ee6179a2fe5f0042090c2cf64555d617f7916e6fc77327",
+      "version_sha256": "fdfda3ef2b157a60a7ef7c580cda153345dfe2012f3b821a07fa60da1dccb595"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "fill_in",
+      "stem": "若复数 \\(z = 1 + 2i\\)，其中 \\(i\\) 是虚数单位，则 \\(\\left(z + \\frac{1}{\\overline{z}}\\right) \\cdot \\overline{z} =\\)________.",
+      "options": {},
+      "answer": "\\(6\\)",
+      "explanation": "由 \\(z=1+2i\\)，得 \\(\\overline{z}=1-2i\\)，且\n\\[\n\\left(z+\\frac{1}{\\overline z}\\right)\\overline z\n=z\\overline z+1=5+1=6\n\\]\n因此填 \\(6\\).",
+      "position": {
+        "start": 21,
+        "end": 23,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 25,
+            "end": 27
+          },
+          {
+            "kind": "solution",
+            "start": 29,
+            "end": 36
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "b03c6adf38df7e3fe50bc63716466969d02cb12ed2d09b60c020a25c12d7f859",
+      "version_sha256": "9db813e394722b74a44fec462bd35365ab41f6655e7897abff950f7ff2f6543c"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "fill_in",
+      "stem": "若抛物线 \\( y^{2}=2px \\) 的焦点与椭圆 \\( \\frac{x^{2}}{9}+\\frac{y^{2}}{5}=1 \\) 的右焦点重合，则该抛物线的准线方程为________.",
+      "options": {},
+      "answer": "\\(x=-2\\)",
+      "explanation": "椭圆的半长轴为 \\(3\\)，半短轴为 \\(\\sqrt5\\)，所以其焦距的一半为\n\\[\nc=\\sqrt{3^2-(\\sqrt5)^2}=2\n\\]\n椭圆的右焦点为 \\((2,0)\\). 抛物线 \\(y^2=2px\\) 的焦点为 \\(\\left(\\dfrac p2,0\\right)\\)，由焦点重合得 \\(p=4\\). 因此准线方程为\n\\[\nx=-\\frac p2=-2\n\\]",
+      "position": {
+        "start": 38,
+        "end": 40,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 42,
+            "end": 44
+          },
+          {
+            "kind": "solution",
+            "start": 46,
+            "end": 55
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "fb3328ff441247036f6eef5c634efb4590dd2f449330b10c9242a343381fad8f",
+      "version_sha256": "22332c82f1a5d71c9cc16510ba5762b314b90582c2b2863cb04510d106fa08d4"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "fill_in",
+      "stem": "设 \\( f(x) = \\begin{cases}\nx, & x \\in (-\\infty, a),\\\\\nx^2, & x \\in [a, +\\infty),\n\\end{cases} \\) 若 \\( f(2) = 4 \\)，则 \\( a \\) 的取值范围为________.",
+      "options": {},
+      "answer": "\\((-\\infty,2]\\)",
+      "explanation": "若 \\(a>2\\)，则 \\(2\\in(-\\infty,a)\\)，从而 \\(f(2)=2\\)，与题设矛盾.\n\n若 \\(a\\leqslant2\\)，则 \\(2\\in[a,+\\infty)\\)，从而 \\(f(2)=2^2=4\\)，满足题设. 因此\n\\[\na\\in(-\\infty,2]\n\\]",
+      "position": {
+        "start": 57,
+        "end": 62,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 64,
+            "end": 66
+          },
+          {
+            "kind": "solution",
+            "start": 68,
+            "end": 75
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q004",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "89aa71ea1447eb8da162fff7b2615cd24fa318b3e338ac5f395d5ea2e9884efd",
+      "version_sha256": "31de31834b2575cf2a346c81f69cceb2f2a30c674edfd8fa295918324db55271"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "fill_in",
+      "stem": "若实数 \\(x\\)，\\(y\\) 满足 \\(xy = 1\\)，则 \\(x^2 + 2y^2\\) 的最小值为________.",
+      "options": {},
+      "answer": "\\(2\\sqrt{2}\\)",
+      "explanation": "由 \\(xy=1\\) 可知 \\(x\\neq0\\)，且 \\(y=\\dfrac1x\\). 令 \\(t=x^2>0\\)，则\n\\[\nx^2+2y^2=t+\\frac2t\\geqslant2\\sqrt{t\\cdot\\frac2t}=2\\sqrt2\n\\]\n当且仅当 \\(t=\\dfrac2t\\)，即 \\(t=\\sqrt2\\) 时等号成立，此时可取 \\(x=\\pm\\sqrt[4]{2}\\)，并取 \\(y=\\frac{1}{x}\\). 所以最小值为 \\(2\\sqrt2\\).",
+      "position": {
+        "start": 77,
+        "end": 79,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 81,
+            "end": 83
+          },
+          {
+            "kind": "solution",
+            "start": 85,
+            "end": 91
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "72e4104682d8f5a6ae4d5dcd6ca391c273a464365dd6eb49b5da1d523e5d4456",
+      "version_sha256": "0929decb9d4f9124a0c9b0ca9563c8e91e70989b13b899b0e103c8418ab4b80d"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "fill_in",
+      "stem": "若圆锥的侧面积是底面积的 \\(3\\text{ 倍}\\)，则其母线与底面夹角的大小为________.（结果用反三角函数值表示）",
+      "options": {},
+      "answer": "\\(\\arccos\\frac{1}{3}\\)",
+      "explanation": "设圆锥底面半径为 \\(r\\)，母线长为 \\(l\\). 由侧面积是底面积的 \\(3\\) 倍，得\n\\[\n\\pi rl=3\\pi r^2\n\\]\n所以 \\(l=3r\\).\n\n设母线与底面的夹角为 \\(\\varphi\\). 母线在底面上的射影长为半径 \\(r\\)，故\n\\[\n\\cos\\varphi=\\frac rl=\\frac13\n\\]\n由于夹角为锐角，得 \\(\\varphi=\\arccos\\dfrac13\\).",
+      "position": {
+        "start": 93,
+        "end": 95,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 97,
+            "end": 99
+          },
+          {
+            "kind": "solution",
+            "start": 101,
+            "end": 113
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "6b3171fe624b3e072f076868ed5b1982333b05fbf0cecdecf25a08d70c916390",
+      "version_sha256": "eda353ab01e121d8e65e4538b0d2ae1b8251dbd56cb889fb86be6b54de445c2c"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "fill_in",
+      "stem": "已知曲线 \\(C\\) 的极坐标方程为 \\( \\rho(3\\cos\\theta-4\\sin\\theta)=1 \\)，则 \\(C\\) 与极轴的交点到极点的距离是________.",
+      "options": {},
+      "answer": "\\(\\frac{1}{3}\\)",
+      "explanation": "由 \\(x=\\rho\\cos\\theta\\)，\\(y=\\rho\\sin\\theta\\)，原方程化为\n\\[\n3x-4y=1\n\\]\n极轴为 \\(x\\) 轴，令 \\(y=0\\)，得交点横坐标为 \\(x=\\dfrac13\\). 所以该点到极点的距离为 \\(\\dfrac13\\).",
+      "position": {
+        "start": 115,
+        "end": 117,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 119,
+            "end": 121
+          },
+          {
+            "kind": "solution",
+            "start": 123,
+            "end": 129
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "极坐标与参数方程（选修4-4）",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "9e8258414552c97d07ae36b62a57843bdca69af5146ca78ca263c4ee946c539d",
+      "version_sha256": "c3b2cce275a68cbdb61fdd1ee1e31110e5b75346812dd456d7fe0296f7afcab0"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "fill_in",
+      "stem": "设无穷等比数列 \\(\\{a_{n}\\}\\) 的公比为 \\(q\\)，若 \\(a_{1} = \\displaystyle\\lim_{n\\to \\infty}(a_{3} + a_{4} + \\dots + a_{n})\\)，则 \\(q =\\)________.",
+      "options": {},
+      "answer": "\\(\\frac{\\sqrt{5}-1}{2}\\)",
+      "explanation": "按等比数列的定义，首项 \\(a_1\\neq0\\). 要使从第三项开始的无穷等比级数收敛，必须有 \\(\\lvert q\\rvert<1\\). 于是\n\\[\n\\lim_{n\\to\\infty}(a_3+a_4+\\cdots+a_n)\n=\\frac{a_3}{1-q}=\\frac{a_1q^2}{1-q}\n\\]\n由题设并约去非零的首项 \\(a_1\\)，得\n\\(1=\\frac{q^2}{1-q}\\)，\\(q^2+q-1=0\\).\n故 \\(q=\\dfrac{-1\\pm\\sqrt5}{2}\\). 其中 \\(\\dfrac{-1-\\sqrt5}{2}<-1\\)，不满足收敛条件，所以\n\\[\nq=\\frac{\\sqrt5-1}{2}\n\\]",
+      "position": {
+        "start": 131,
+        "end": 133,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 135,
+            "end": 137
+          },
+          {
+            "kind": "solution",
+            "start": 139,
+            "end": 151
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "6faa474ab71795bac8ac226ded5d50c61c5932ebf83fff428351fd4392c5b4ac",
+      "version_sha256": "494f791924fba9386711685dd2ecfae547c76f6b17351eb223fa3b3457de7cb7"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "fill_in",
+      "stem": "若 \\( f(x) = x^{\\frac{2}{3}} - x^{-\\frac{1}{2}} \\)，则满足 \\( f(x) < 0 \\) 的 \\( x \\) 的取值范围是________.",
+      "options": {},
+      "answer": "\\((0,1)\\)",
+      "explanation": "函数含有 \\(x^{-\\frac{1}{2}}\\)，要取实数值必须有 \\(x>0\\). 在此条件下，\n\\[\nx^{\\frac23}-x^{-\\frac12}<0\n\\iff x^{\\frac23}<x^{-\\frac12}\n\\]\n两边乘以正数 \\(x^{\\frac{1}{2}}\\)，得 \\(x^{\\frac{7}{6}}<1\\). 由于 \\(x^{\\frac{7}{6}}\\) 在正数范围内递增，故 \\(0<x<1\\).",
+      "position": {
+        "start": 153,
+        "end": 155,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 157,
+            "end": 159
+          },
+          {
+            "kind": "solution",
+            "start": 161,
+            "end": 168
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "176765c6325a008ff68154632e1ae3df7d36f8aba44c50c860fdc1b2b924f0a9",
+      "version_sha256": "6f37f0750ce3f80839988103e1fbb71277dc7ef480878cac5d5bf5d2e36ed252"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "fill_in",
+      "stem": "为强化安全意识，某商场拟在未来的连续 \\(10\\text{ 天}\\) 中随机选择 \\(3\\text{ 天}\\) 进行紧急疏散演练. 则选择的 \\(3\\text{ 天}\\) 恰好为连续 \\(3\\text{ 天}\\) 的概率是________.（结果用最简分数表示）",
+      "options": {},
+      "answer": "\\(\\frac{1}{15}\\)",
+      "explanation": "从连续的 \\(10\\) 天中任选 \\(3\\) 天，共有\n\\[\n\\mathrm C_{10}^{3}=120\n\\]\n种等可能的选择. 恰好连续的三天只能以第 \\(1\\)，\\(2\\)，\\(\\ldots\\)，\\(8\\) 天为起始日，共有 \\(8\\) 种. 因此所求概率为\n\\[\n\\frac8{120}=\\frac1{15}\n\\]",
+      "position": {
+        "start": 170,
+        "end": 172,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 174,
+            "end": 176
+          },
+          {
+            "kind": "solution",
+            "start": 178,
+            "end": 187
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "c4d065545a40271eb1c87064374328a280eb995b9c73fbda60b724e9e29547c3",
+      "version_sha256": "c14d73c47f9d49fa77aa80f051d0381ffb8c470e8fe3d2568da7a86acdb98b70"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "fill_in",
+      "stem": "已知互异的复数 \\(a\\)，\\(b\\) 满足 \\(ab \\neq 0\\)，集合 \\(\\{a, b\\} = \\{a^2, b^2\\}\\)，则 \\(a + b =\\)________.",
+      "options": {},
+      "answer": "\\(-1\\)",
+      "explanation": "由集合相等且 \\(a\\neq b\\)，元素只能按以下两种方式对应.\n\n若 \\(a^2=a\\) 且 \\(b^2=b\\)，由于 \\(ab\\neq0\\)，只能有 \\(a=b=1\\)，与 \\(a\\neq b\\) 矛盾.\n\n因此必有\n\\(a^2=b\\)，\\(b^2=a\\).\n代入得 \\(a^4=a\\). 因为 \\(a\\neq0\\)，所以 \\(a^3=1\\). 又因 \\(a\\neq b=a^2\\)，\\(a\\) 不是 \\(1\\)，故 \\(a\\)，\\(b\\) 是方程 \\(u^2+u+1=0\\) 的两个根. 于是\n\\[\na+b=-1\n\\]",
+      "position": {
+        "start": 189,
+        "end": 191,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 193,
+            "end": 195
+          },
+          {
+            "kind": "solution",
+            "start": 197,
+            "end": 208
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑",
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "6f60c3e99fc3ab4af1bdf152c6fe4a7331b18c16e5dfb972906af4fc00cf05ae",
+      "version_sha256": "7c1734e0b2a2fbc7354952643b2b55d8ad85c1a11f4bff9111e85299629a96d9"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "fill_in",
+      "stem": "设常数 \\(a\\) 使方程 \\(\\sin x + \\sqrt{3}\\cos x = a\\) 在区间 \\([0, 2\\pi]\\) 上恰有三个解 \\(x_1\\)，\\(x_2\\)，\\(x_3\\)，则 \\(x_1 + x_2 + x_3 =________\\).",
+      "options": {},
+      "answer": "\\(\\frac{7\\pi}{3}\\)",
+      "explanation": "将左边化为\n\\[\n\\sin x+\\sqrt3\\cos x=2\\sin\\left(x+\\frac\\pi3\\right)\n\\]\n在 \\([0,2\\pi]\\) 上恰有三个解时，水平线必须经过函数图像在区间两个端点的共同函数值. 因为\n\\[\n2\\sin\\frac\\pi3=2\\sin\\left(2\\pi+\\frac\\pi3\\right)=\\sqrt3\n\\]\n取 \\(a=\\sqrt3\\) 时，解为\n\\(x_1=0\\)，\\(x_2=\\frac\\pi3\\)，\\(x_3=2\\pi\\).\n确实共有三个不同解. 由于左端函数值的范围是 \\([-2,2]\\)，当 \\(\\lvert a\\rvert>2\\) 时方程无解；当 \\(a=\\pm2\\) 时方程各有一个解. 对于 \\(-2<a<2\\) 且 \\(a\\neq\\sqrt3\\) 的情形，区间 \\([\\frac\\pi3,\\frac{7\\pi}3]\\) 恰为一个周期，且两端函数值相同但不等于 \\(a\\)，所以方程有两个解. 因而只能是上述 \\(a=\\sqrt3\\) 的情形. 因此\n\\[\nx_1+x_2+x_3=0+\\frac\\pi3+2\\pi=\\frac{7\\pi}{3}\n\\]",
+      "position": {
+        "start": 210,
+        "end": 212,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 214,
+            "end": 216
+          },
+          {
+            "kind": "solution",
+            "start": 218,
+            "end": 233
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "5cf114bb6c6f24436cf37534f3dd52051574f37e4c209d89a68994af9582f205",
+      "version_sha256": "5eef1df73238d9bb46eaeb4f86b2afdd8e981a27893dbad1e57018546b384176"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "某游戏的得分为 \\(1\\)，\\(2\\)，\\(3\\)，\\(4\\)，\\(5\\)，随机变量 \\(\\xi\\) 表示小白玩该游戏的得分. 若 \\(E(\\xi) = 4.2\\)，则小白得 \\(5\\text{ 分}\\) 的概率至少为________.",
+      "options": {},
+      "answer": "\\(0.2\\)",
+      "explanation": "设得 \\(5\\) 分的概率为 \\(p_5\\). 其余得分均不超过 \\(4\\)，所以\n\\[\nE(\\xi)\\leqslant4(1-p_5)+5p_5=4+p_5\n\\]\n由 \\(E(\\xi)=4.2\\)，得 \\(p_5\\geqslant0.2\\).\n\n当得 \\(4\\) 分的概率为 \\(0.8\\)，得 \\(5\\) 分的概率为 \\(0.2\\)，其他得分的概率为 \\(0\\) 时，期望恰为 \\(4.2\\)，故下界可以取得. 因此至少为 \\(0.2\\).",
+      "position": {
+        "start": 235,
+        "end": 237,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 239,
+            "end": 241
+          },
+          {
+            "kind": "solution",
+            "start": 243,
+            "end": 251
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "fd9f317b5115d0eb3af7254dad8e15a21ecf6459632567d55923a752ec35ada7",
+      "version_sha256": "37413b84b3ed26b686a3241f130c1f29e6b54275f4c8738d5c9602907e8d4dd3"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "已知曲线 \\(C: x = -\\sqrt{4 - y^2}\\)，直线 \\(l: x = 6\\). 若对于点 \\(A(m,0)\\)，存在 \\(C\\) 上的点 \\(P\\) 和 \\(l\\) 上的 \\(Q\\) 使得 \\(\\overrightarrow{AP} + \\overrightarrow{AQ} = \\overrightarrow{0}\\)，则 \\(m\\) 的取值范围为________.",
+      "options": {},
+      "answer": "\\([2,3]\\)",
+      "explanation": "设 \\(P=(x,y)\\in C\\)，\\(Q=(6,t)\\in l\\)，且 \\(A=(m,0)\\). 条件\n\\(\\overrightarrow{AP}+\\overrightarrow{AQ}=\\overrightarrow0\\) 给出\n\\[\n(x-m,y)+(6-m,t)=(0,0)\n\\]\n因此\n\\(x=2m-6\\)，\\(t=-y\\).\n对任意满足第一个等式的 \\(P\\in C\\)，取 \\(Q=(6,-y)\\) 即可满足第二个等式.\n\n曲线 \\(C\\) 的点满足 \\(x=-\\sqrt{4-y^2}\\)，所以其横坐标恰好取遍 \\([-2,0]\\). 因而存在这样的点 \\(P\\)，\\(Q\\) 当且仅当\n\\[\n-2\\leqslant2m-6\\leqslant0\n\\]\n解得 \\(2\\leqslant m\\leqslant3\\)，故 \\(m\\) 的取值范围为 \\([2,3]\\).",
+      "position": {
+        "start": 253,
+        "end": 255,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 257,
+            "end": 259
+          },
+          {
+            "kind": "solution",
+            "start": 261,
+            "end": 276
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a947509a2e67201987935f6cc0d39bc0c87a1b1dc6e877b2a898b844b04e716b",
+      "version_sha256": "a67cd243ff859ac9535554a3efb16e5d36f90900dc510d2bdb64c9df06b52cc6"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "single_choice",
+      "stem": "设 \\(a\\)，\\(b \\in \\mathbb{R}\\)，则“\\(a + b > 4\\)”是“\\(a > 2\\) 且 \\(b > 2\\)”的（\\quad）",
+      "options": {
+        "A": "充分非必要条件",
+        "B": "必要非充分条件",
+        "C": "充要条件",
+        "D": "既不充分也不必要条件"
+      },
+      "answer": "B",
+      "explanation": "若 \\(a>2\\) 且 \\(b>2\\)，则 \\(a+b>4\\)，所以“\\(a>2\\) 且 \\(b>2\\)”是“\\(a+b>4\\)”的充分条件，即“\\(a+b>4\\)”是后者的必要条件.\n\n反之不成立. 例如取 \\(a=3\\)，\\(\\ b=\\dfrac32\\)，有 \\(a+b=\\dfrac92>4\\)，但 \\(b=\\dfrac32<2\\). 因此“\\(a+b>4\\)”不是“\\(a>2\\) 且 \\(b>2\\)”的充分条件.\n\n故选 B.",
+      "position": {
+        "start": 280,
+        "end": 288,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 290,
+            "end": 292
+          },
+          {
+            "kind": "solution",
+            "start": 294,
+            "end": 300
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "c32d17ba1439814cfa92f132f1a7848a1c49875f0354989efc27cc5a3db79529",
+      "version_sha256": "e06c66c73f5edf5649c0420f0d8db127ca73065c501bfad5419ab25d98863b1a"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "single_choice",
+      "stem": "如图，\\(4\\) 个棱长为 \\(1\\) 的正方体排成一个正四棱柱，\\(AB\\) 是一条侧棱，\\( P_{i} \\) （\\(i=1\\)，\\(2\\)，\\(\\cdots\\)，\\(8\\)） 是上底面上其余的八个点，则 \\( \\overrightarrow{AB} \\cdot \\overrightarrow{AP_{i}} \\) （\\(i=1\\)，\\(2\\)，\\(\\cdots\\)，\\(8\\)） 的不同值的个数为（\\quad）\n\n图1",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "4",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "四个单位正方体组成一个高为 \\(1\\) 的正四棱柱，\\(AB\\) 是其侧棱. 点 \\(P_i\\) 都在上底面上，所以从 \\(A\\) 到任意 \\(P_i\\) 的位移在 \\(AB\\) 方向上的分量均为 \\(1\\)，而其余分量与 \\(AB\\) 垂直. 因此\n\\(\\overrightarrow{AP_i}=\\overrightarrow{AB}+\\boldsymbol{v}_{i}\\)，\\(\\boldsymbol{v}_{i}\\perp\\overrightarrow{AB}\\).\n于是\n\\[\n\\overrightarrow{AB}\\cdot\\overrightarrow{AP_i}\n=\\overrightarrow{AB}\\cdot\\overrightarrow{AB}\n+\\overrightarrow{AB}\\cdot\\boldsymbol{v}_{i}\n=1^2+0=1\n\\]\n所有 \\(8\\) 个点所得的值都相同，故不同值的个数为 \\(1\\)，选 A.",
+      "position": {
+        "start": 302,
+        "end": 312,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 314,
+            "end": 316
+          },
+          {
+            "kind": "solution",
+            "start": 318,
+            "end": 329
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2014/shanghai_science/q16_fig1.png",
+          "git_blob_sha": "55c2529b8d0ac08cf51d4118018b4e5d1398d443",
+          "png_sha256": "9bc1642a4f5afc1a76f85773328f7311083615b2692e030726a8b781352649f6"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/9bc1642a4f5afc1a76f85773328f7311083615b2692e030726a8b781352649f6.png",
+          "sha256": "9bc1642a4f5afc1a76f85773328f7311083615b2692e030726a8b781352649f6",
+          "caption": "图1"
+        }
+      ],
+      "id": "2014-archive-math-shanghai-science:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何",
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "2eec5336662f8df75c3772175ce453b79588afb1fa736c2500f421ad40324891",
+      "version_sha256": "04c73c1a0ca9c52a7374a7ca3d5b9c51f3444b45cde19bd4c3db1bdba4b73e0f"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "single_choice",
+      "stem": "已知 \\(P_{1}(a_{1}, b_{1})\\) 与 \\(P_{2}(a_{2}, b_{2})\\) 是直线 \\(y = kx + 1\\)（\\(k\\) 为常数）上两个不同的点，则关于 \\(x\\) 和 \\(y\\) 的方程组 \\(\\begin{cases}\na_{1}x + b_{1}y = 1,\\\\\na_{2}x + b_{2}y = 1\n\\end{cases}\\) 的解的情况是（\\quad）",
+      "options": {
+        "A": "无论 \\(k, P_{1}, P_{2}\\) 如何，总是无解",
+        "B": "无论 \\(k\\)，\\(P_{1}\\)，\\(P_{2}\\) 如何，总有唯一解",
+        "C": "存在 \\(k\\)，\\(P_{1}\\)，\\(P_{2}\\)，使之恰有两解",
+        "D": "存在 \\(k\\)，\\(P_{1}\\)，\\(P_{2}\\)，使之有无穷多解"
+      },
+      "answer": "B",
+      "explanation": "由于 \\(P_i(a_i,b_i)\\) 在直线 \\(y=kx+1\\) 上，有\n\\(b_i=ka_i+1\\)，（\\(i=1,2\\)）.\n方程组的系数行列式为\n\\[\n\\begin{vmatrix}\na_1&b_1\\\\\na_2&b_2\n\\end{vmatrix}\n=a_1b_2-a_2b_1\n=a_1(ka_2+1)-a_2(ka_1+1)\n=a_1-a_2\n\\]\n直线上两个不同的点不可能有相同的横坐标，所以 \\(a_1\\neq a_2\\)，从而行列式不为零. 故方程组无论 \\(k\\)，\\(P_1\\)，\\(P_2\\) 如何取，始终有唯一解，选 B.",
+      "position": {
+        "start": 331,
+        "end": 342,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 344,
+            "end": 346
+          },
+          {
+            "kind": "solution",
+            "start": 348,
+            "end": 362
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q017",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "f2508e59c4b0cef41650b6abb76b7a5c7673d8d25aaeef4d8ed18957f13ae9c6",
+      "version_sha256": "73ba289caff0cd7a55386cf17691f645589743afb85d67a116dfd973d4377371"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "single_choice",
+      "stem": "设 \\( f(x) = \\begin{cases}\n(x - a)^2, & x \\leqslant 0,\\\\\nx + \\frac{1}{x} + a, & x > 0,\n\\end{cases} \\) 若 \\( f(0) \\) 是 \\( f(x) \\) 的最小值，则 \\( a \\) 的取值范围为（\\quad）",
+      "options": {
+        "A": "\\([-1, 2]\\)",
+        "B": "\\([-1,0]\\)",
+        "C": "\\([1, 2]\\)",
+        "D": "\\([0,2]\\)"
+      },
+      "answer": "D",
+      "explanation": "当 \\(a=0\\) 时，\\(f(0)=0\\). 对 \\(x\\leqslant0\\)，有 \\(f(x)=x^2\\geqslant0\\)；对 \\(x>0\\)，由基本不等式\n\\[\nx+\\frac1x\\geqslant2\n\\]\n得 \\(f(x)=x+\\dfrac1x\\geqslant2>0\\). 因此 \\(f(0)\\) 是最小值.\n\n当 \\(a<0\\) 时，\\(x=a\\leqslant0\\)，且 \\(f(a)=0<a^2=f(0)\\)，所以 \\(f(0)\\) 不是最小值.\n\n当 \\(a>0\\) 时，对 \\(x\\leqslant0\\)，有 \\(x-a\\leqslant-a<0\\)，从而\n\\[\n(x-a)^2\\geqslant a^2=f(0)\n\\]\n对 \\(x>0\\)，由基本不等式得\n\\[\nf(x)=x+\\frac1x+a\\geqslant a+2\n\\]\n所以还需且只需\n\\[\na^2\\leqslant a+2\n\\iff (a-2)(a+1)\\leqslant0\n\\]\n在 \\(a>0\\) 下得到 \\(0<a\\leqslant2\\). 与前两种情形合并，\\(a\\in[0,2]\\)，选 D.",
+      "position": {
+        "start": 364,
+        "end": 375,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 377,
+            "end": 379
+          },
+          {
+            "kind": "solution",
+            "start": 381,
+            "end": 404
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q018",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "6e612320a7375c9f341202a9f4940325336b6d0ff15e02a15a580d2d3aee3ec4",
+      "version_sha256": "8912c3df0a086f9e883bd2ccd153b20f435bfd21cc4b6f3a22b402c7523b30ca"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "底面边长为 \\(2\\) 的正三棱锥 \\(P-ABC\\)，其表面展开图是三角形 \\(P_{1}P_{2}P_{3}\\)，如图，求 \\( \\triangle P_{1}P_{2}P_{3} \\) 的各边长及此三棱锥的体积 \\(V\\).\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "设正三棱锥的侧棱长为 \\(l\\). 在展开图中，\\(P_1A=P_1B=P_2B=P_2C=P_3C=P_3A=l\\)，且 \\(P_1\\)，\\(B\\)，\\(P_2\\)，\\(P_2\\)，\\(C\\)，\\(P_3\\)，\\(P_3\\)，\\(A\\)，\\(P_1\\) 分别共线. 因此\n\\(P_1P_2=P_1B+BP_2=2l\\)，\\(P_2P_3=P_2C+CP_3=2l\\)，\\(P_3P_1=P_3A+AP_1=2l\\).\n所以 \\(\\triangle P_1P_2P_3\\) 是边长为 \\(2l\\) 的正三角形. 由共线关系，\\(A\\)，\\(B\\) 分别是 \\(P_1P_3\\)，\\(P_1P_2\\) 的中点，故 \\(AB\\) 是该正三角形的中位线，\\(AB=l\\). 由 \\(AB=2\\)，得 \\(l=2\\). 因此 \\(\\triangle P_1P_2P_3\\) 的各边长均为 \\(4\\)，且三棱锥 \\(P-ABC\\) 的三条侧棱均为 \\(2\\)，它是棱长为 \\(2\\) 的正四面体.\n\n设正四面体的高为 \\(h\\)，底面中心为 \\(O\\). 在正三角形 \\(ABC\\) 中，\n\\[\nAO=\\frac{2\\sqrt3}{3}\n\\]\n由 \\(PO\\perp\\text{平面 }ABC\\) 及 \\(PA=2\\)，得\n\\[\nh=PO=\\sqrt{PA^2-AO^2}\n=\\sqrt{4-\\frac43}\n=\\frac{2\\sqrt6}{3}\n\\]\n底面面积为 \\(S_{\\triangle ABC}=\\sqrt3\\)，所以\n\\[\nV=\\frac13S_{\\triangle ABC}\\cdot h\n=\\frac13\\cdot\\sqrt3\\cdot\\frac{2\\sqrt6}{3}\n=\\frac{2\\sqrt2}{3}\n\\]",
+      "position": {
+        "start": 408,
+        "end": 412,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 414,
+            "end": 435
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2014/shanghai_science/q19_fig1.png",
+          "git_blob_sha": "de45e3d25bec0069b21cccce5f8b1794fa0a7a93",
+          "png_sha256": "f043fae3fe73c4c71604c1cd8542a9d07556722bb82841cf210899fbbccf72b2"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/f043fae3fe73c4c71604c1cd8542a9d07556722bb82841cf210899fbbccf72b2.png",
+          "sha256": "f043fae3fe73c4c71604c1cd8542a9d07556722bb82841cf210899fbbccf72b2",
+          "caption": "图1"
+        }
+      ],
+      "id": "2014-archive-math-shanghai-science:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "b40dc631d0c97070bee7a8a3cdfd0aafce15931acab71401e0bae4330e7fb850",
+      "version_sha256": "4016e0af189202fb0dc78f20880754a7d07f9a482d4c4df9f1a9ac721daf6273"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "设常数 \\(a \\geqslant 0\\)，函数 \\(f(x) = \\frac{2^x + a}{2^x - a}\\).\n\n\n\n（1） 若 \\(a = 4\\)，求函数 \\(y = f(x)\\) 的反函数 \\(y = f^{-1}(x)\\)；\n\n（2） 根据 \\(a\\) 的不同取值，讨论函数 \\(y = f(x)\\) 的奇偶性，并说明理由.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 当 \\(a=4\\) 时，令 \\(y=f(x)\\)，则\n\\[\ny=\\frac{2^x+4}{2^x-4}\n\\]\n整理得\n\\[\ny(2^x-4)=2^x+4\n\\iff (y-1)2^x=4(y+1)\n\\]\n因此\n\\(2^x=\\frac{4(y+1)}{y-1}\\)，\\(x=\\log_2\\frac{4(y+1)}{y-1}\\).\n因为 \\(2^x>0\\)，必须有\n\\[\n\\frac{y+1}{y-1}>0\n\\]\n即 \\(y<-1\\) 或 \\(y>1\\). 所以\n\\(f^{-1}(x)=\\log_2\\frac{4(x+1)}{x-1}\\)，\\(x\\in(-\\infty,-1)\\cup(1,+\\infty)\\).\n\n（子项） 当 \\(a=0\\) 时，定义域为 \\(\\mathbb{R}\\)，且 \\(f(x)=1\\)，所以 \\(f(-x)=f(x)\\)，函数为偶函数.\n\n当 \\(a>0\\) 时，定义域为\n\\[\nD=\\mathbb{R}\\mathbin{\\backslash}\\{\\log_2a\\}\n\\]\n若函数为奇函数或偶函数，定义域必须关于原点对称. 因此除去点 \\(\\log_2a\\) 后仍关于原点对称，只可能有 \\(\\log_2a=0\\)，即 \\(a=1\\).\n\n直接计算\n\\[\nf(-x)=\\frac{2^{-x}+a}{2^{-x}-a}\n=\\frac{1+a2^x}{1-a2^x}\n\\]\n当 \\(a=1\\) 时，在定义域 \\(\\mathbb{R}\\mathbin{\\backslash}\\{0\\}\\) 上有\n\\[\nf(-x)=\\frac{1+2^x}{1-2^x}\n=-\\frac{2^x+1}{2^x-1}\n=-f(x)\n\\]\n所以函数为奇函数.\n\n当 \\(a>0\\)，\\(\\ a\\neq1\\) 时，定义域已经不关于原点对称，故函数既不是奇函数也不是偶函数.",
+      "position": {
+        "start": 437,
+        "end": 444,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 446,
+            "end": 488
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "855e8aa1669c2bb80c9783a3e809a8e56ed3c808c030ff780eefc0768c0814b7",
+      "version_sha256": "619edd091f929ea39c5ed1e1e6717250c1ccee2262d5cda156d8e889dc704afa"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "如图，某公司要在 \\(A\\)，\\(B\\) 两地连线上的定点 \\(C\\) 处建造广告牌 \\(CD\\)，其中 \\(D\\) 为顶端，\\(AC\\) 长 \\(35\\text{ 米}\\)，\\(CB\\) 长 \\(80\\text{ 米}\\). 设点 \\(A\\)，\\(B\\) 在同一水平面上，从 \\(A\\) 和 \\(B\\) 看 \\(D\\) 的仰角分别为 \\(\\alpha\\) 和 \\(\\beta\\).\n\n\n\n（1） 设计中 \\(CD\\) 是铅垂方向. 若要求 \\(\\alpha \\geqslant 2\\beta\\)，问 \\(CD\\) 的长至多为多少（结果精确到 0.01 米）？\n\n（2） 施工完成后，\\(CD\\) 与铅垂方向有偏差. 现在实测得 \\(\\alpha = 38.12^{\\circ}\\)，\\(\\beta = 18.45^{\\circ}\\)，求 \\(CD\\) 的长（结果精确到 0.01 米）.\n\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设 \\(CD=h>0\\). 因为 \\(CD\\) 垂直于 \\(AB\\)，所以\n\\(\\tan\\alpha=\\frac h{35}\\)，\\(\\tan\\beta=\\frac h{80}\\).\n若 \\(\\alpha\\geqslant2\\beta\\)，则 \\(2\\beta<\\dfrac\\pi2\\)，从而由正切函数在 \\(\\left(0,\\dfrac\\pi2\\right)\\) 上递增，\n\\[\n\\frac h{35}\\geqslant\\tan2\\beta\n=\\frac{2\\tan\\beta}{1-\\tan^2\\beta}\n=\\frac{\\frac{h}{40}}{1-\\frac{h^2}{6400}}\n\\]\n在 \\(h>0\\) 下约去 \\(h\\)，得\n\\[\n\\frac1{35}\\geqslant\\frac1{40(1-\\frac{h^2}{6400})}\n\\]\n此时分母为正，故\n\\[\n40\\left(1-\\frac{h^2}{6400}\\right)\\geqslant35\n\\iff h^2\\leqslant800\n\\]\n所以\n\\[\nh\\leqslant20\\sqrt2\\approx28.28\n\\]\n当 \\(h=20\\sqrt2\\) 时等号成立，故 \\(CD\\) 的长度至多为 \\(28.28\\mathrm{~m}\\).\n\n（子项） 在三角形 \\(ADB\\) 中，\n\\(\\angle ADB=180^\\circ-\\alpha-\\beta\\)，\\(AB=AC+CB=115\\).\n由正弦定理，\n\\[\n\\frac{BD}{\\sin\\alpha}\n=\\frac{AB}{\\sin(\\alpha+\\beta)}\n\\]\n所以\n\\[\nBD=\\frac{115\\sin38.12^\\circ}{\\sin56.57^\\circ}\n\\approx85.06\\mathrm{~m}\n\\]\n在三角形 \\(BCD\\) 中，\\(\\angle CBD=\\beta\\). 由余弦定理，\n\\[\nCD^2=CB^2+BD^2-2\\cdot CB\\cdot BD\\cos\\beta\n\\]\n代入 \\(CB=80\\)、\\(BD\\approx85.06\\)、\\(\\beta=18.45^\\circ\\)，得\n\\[\nCD\\approx\\sqrt{80^2+85.06^2-2\\cdot80\\cdot85.06\\cos18.45^\\circ}\n\\approx26.93\\mathrm{~m}\n\\]",
+      "position": {
+        "start": 490,
+        "end": 500,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 502,
+            "end": 548
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2014/shanghai_science/q21_fig1.png",
+          "git_blob_sha": "face25ff13aef41d8c4e0c0d6fda3983c81004f5",
+          "png_sha256": "2be29d3b4860f03a3e8cc7833332a95930c67c2ee857d4bdfa3716c4ea764a0f"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/2be29d3b4860f03a3e8cc7833332a95930c67c2ee857d4bdfa3716c4ea764a0f.png",
+          "sha256": "2be29d3b4860f03a3e8cc7833332a95930c67c2ee857d4bdfa3716c4ea764a0f",
+          "caption": "图1"
+        }
+      ],
+      "id": "2014-archive-math-shanghai-science:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "d4b34d2f554fa99c94fa8a0661e2af1a239716eb5071436304cb8d3e5982bf10",
+      "version_sha256": "5acc76f304119e1d2807d5a7f1cbae9e7fa1b07cb73c01fa68b250d704172bd9"
+    },
+    {
+      "number": 22,
+      "original_number": "22",
+      "kind": "constructed_response",
+      "stem": "在平面直角坐标系 \\(xOy\\) 中，对于直线 \\(l: ax + by + c = 0\\) 和点 \\(P_{1}(x_{1}, y_{1})\\)，\\(P_{2}(x_{2}, y_{2})\\)，记 \\(\\eta = (ax_{1} + by_{1} + c)(ax_{2} + by_{2} + c)\\). 若 \\(\\eta < 0\\)，则称点 \\(P_{1}\\)，\\(P_{2}\\) 被直线 \\(l\\) 分隔. 若曲线 \\(C\\) 与直线 \\(l\\) 没有公共点，且曲线 \\(C\\) 上存在点 \\(P_{1}\\)，\\(P_{2}\\) 被直线 \\(l\\) 分隔，则称直线 \\(l\\) 为曲线 \\(C\\) 的一条分隔线.\n\n\n\n（1） 求证：点 \\(A(1,2)\\)，\\(B(-1,0)\\) 被直线 \\(x + y - 1 = 0\\) 分隔；\n\n（2） 若直线 \\(y = kx\\) 是曲线 \\(x^2 - 4y^2 = 1\\) 的分隔线，求实数 \\(k\\) 的取值范围；\n\n（3） 动点 \\(M\\) 到点 \\(Q(0,2)\\) 的距离与到 \\(y\\) 轴的距离之积为 1，设点 \\(M\\) 的轨迹为 \\(E\\)，求证：通过原点的直线中，有且仅有一条直线是 \\(E\\) 的分隔线.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 对直线 \\(x+y-1=0\\)，有\n\\[\n\\eta=(1+2-1)(-1+0-1)=2\\cdot(-2)=-4<0\n\\]\n所以点 \\(A\\)，\\(B\\) 被该直线分隔.\n\n（子项） 将直线 \\(y=kx\\) 代入曲线方程，得\n\\[\nx^2-4k^2x^2=1\n\\iff (1-4k^2)x^2=1\n\\]\n当 \\(\\lvert k\\rvert<\\dfrac12\\) 时，\\(1-4k^2>0\\)，方程有实数解，直线与曲线有公共点，不能成为分隔线. 当 \\(\\lvert k\\rvert\\geqslant\\dfrac12\\) 时，方程无实数解，直线与曲线没有公共点.\n\n再取曲线上的两点 \\(P_1=(-1,0)\\)，\\(P_2=(1,0)\\). 对直线 \\(y-kx=0\\)，两点对应的值为\n\\(0-k(-1)=k\\)，\\(0-k(1)=-k\\)\n其乘积为 \\(-k^2<0\\). 因而当 \\(\\lvert k\\rvert\\geqslant\\dfrac12\\) 时，两点被直线分隔，直线确为分隔线. 因此\n\\[\nk\\in\\left(-\\infty,-\\frac12\\right]\\cup\\left[\\frac12,+\\infty\\right)\n\\]\n\n（子项） 设 \\(M=(x,y)\\). 由题意\n\\[\n\\sqrt{x^2+(y-2)^2}\\cdot\\lvert x\\rvert=1\n\\]\n平方后，轨迹 \\(E\\) 满足\n\\[\nx^2\\bigl[x^2+(y-2)^2\\bigr]=1\n\\]\n先考察直线 \\(x=0\\). 轨迹上所有点都满足 \\(x\\neq0\\)，所以该直线与 \\(E\\) 没有公共点. 点 \\((1,2)\\)、\\((-1,2)\\) 都在 \\(E\\) 上，且它们对直线 \\(x=0\\) 的取值乘积为 \\(1\\cdot(-1)<0\\)，故 \\(x=0\\) 是 \\(E\\) 的一条分隔线.\n\n再设通过原点的非竖直直线为 \\(y=kx\\). 代入轨迹方程，令\n\\[\nF_k(x)=x^2\\bigl[x^2+(kx-2)^2\\bigr]-1\n\\]\n则 \\(F_k(0)=-1\\)，且当 \\(x\\to+\\infty\\) 时，\\(F_k(x)\\to+\\infty\\). 由连续函数的介值定理，存在 \\(x_0>0\\) 使 \\(F_k(x_0)=0\\). 于是 \\((x_0,kx_0)\\in E\\)，该直线必与 \\(E\\) 有公共点，不能成为分隔线.\n\n所以通过原点的直线中，有且仅有 \\(x=0\\) 是 \\(E\\) 的分隔线.",
+      "position": {
+        "start": 550,
+        "end": 558,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 560,
+            "end": 598
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q022",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "55fa9daae4537917e378d8136064167c1d7bab20bdc1afc70c6001786cdde74f",
+      "version_sha256": "f3997be38d760b23a36c2b89cab9ae7727a3992d90aec5d65dd49b8df1ae6fdc"
+    },
+    {
+      "number": 23,
+      "original_number": "23",
+      "kind": "constructed_response",
+      "stem": "已知数列 \\(\\{a_{n}\\}\\) 满足 \\(\\frac{1}{3} a_{n} \\leqslant a_{n+1} \\leqslant 3a_{n}\\)，\\(n \\in \\mathbb{N}^{*}\\)，\\(a_{1} = 1\\).\n\n\n\n（1） 若 \\(a_{2} = 2\\)，\\(a_{3} = x\\)，\\(a_{4} = 9\\)，求 \\(x\\) 的取值范围；\n\n（2） 设 \\(\\{a_{n}\\}\\) 是公比为 \\(q\\) 的等比数列，\\(S_{n} = a_{1} + a_{2} + \\dots + a_{n}\\). 若 \\(\\frac{1}{3} S_{n} \\leqslant S_{n+1} \\leqslant 3S_{n}\\)，\\(n \\in \\mathbb{N}^{*}\\)，求 \\(q\\) 的取值范围；\n\n（3） 若 \\(a_{1}\\)，\\(a_{2}\\)，\\(\\cdots\\)，\\(a_{k}\\) 成等差数列，且 \\(a_{1} + a_{2} + \\cdots + a_{k} = 1000\\)，求正整数 \\(k\\) 的最大值，以及 \\(k\\) 取最大值时相应数列 \\(a_{1}\\)，\\(a_{2}\\)，\\(\\cdots\\)，\\(a_{k}\\) 的公差.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(a_2=2\\) 及题设不等式，得到\n\\[\n\\frac13a_2\\leqslant a_3\\leqslant3a_2\n\\iff \\frac23\\leqslant x\\leqslant6\n\\]\n由 \\(a_3=x\\)，\\(\\ a_4=9\\)，得到\n\\[\n\\frac13x\\leqslant9\\leqslant3x\n\\iff 3\\leqslant x\\leqslant27\n\\]\n合并两组条件，得\n\\[\nx\\in[3,6]\n\\]\n\n（子项） 因为 \\(a_1=1\\)，等比数列的各项为 \\(a_n=q^{n-1}\\). 原题的项间条件给出\n\\[\n\\frac13q^{n-1}\\leqslant q^n\\leqslant3q^{n-1}\n\\]\n由正项递推可知各项均为正，故\n\\[\n\\frac13\\leqslant q\\leqslant3\n\\]\n又 \\(S_1=1\\)，\\(\\ S_2=1+q\\)，由题设的和的上界\n\\[\nS_2\\leqslant3S_1\n\\]\n得 \\(q\\leqslant2\\). 因而必要条件为 \\(q\\in\\left[\\dfrac13,2\\right]\\).\n\n下面验证该范围内的每个 \\(q\\) 都满足和的条件. 由于 \\(q>0\\)，\\(S_n>0\\)，且\n\\[\nS_{n+1}=S_n+q^n>S_n>\\frac13S_n\n\\]\n当 \\(\\dfrac13\\leqslant q\\leqslant1\\) 时，\\(q^n\\leqslant1\\leqslant2S_n\\). 当 \\(1<q\\leqslant2\\) 时，\\(q^n\\leqslant2q^{n-1}\\leqslant2S_n\\). 两种情形都给出\n\\[\nS_{n+1}=S_n+q^n\\leqslant3S_n\n\\]\n所以\n\\[\nq\\in\\left[\\frac13,2\\right]\n\\]\n\n（子项） 设等差数列的公差为 \\(d\\)，则\n\\(a_n=1+(n-1)d\\)，\\(1000=\\sum_{n=1}^k a_n =k+\\frac{k(k-1)}2d\\).\n题设不等式从 \\(a_1=1>0\\) 出发递推可知所有相关项均为正.\n\n若 \\(d\\geqslant0\\)，则每项 \\(a_n\\geqslant1\\)，所以 \\(1000\\geqslant k\\).\n\n若 \\(d<0\\)，数列递减，约束中最严格的是最后一项处的下界：\n\\[\na_k\\geqslant\\frac13a_{k-1}\n\\]\n事实上，所有项均为正，且\n\\[\n\\frac{a_{n+1}}{a_n}=1+\\frac{d}{a_n}\n\\]\n随 \\(n\\) 增大而减小；同时上界 \\(a_{n+1}\\leqslant3a_n\\) 自动成立. 因此只需检查上述最后一项的下界.\n代入 \\(a_k=1+(k-1)d\\)，\\(\\ a_{k-1}=1+(k-2)d\\)，得\n\\[\n1+(k-1)d\\geqslant\\frac13\\bigl(1+(k-2)d\\bigr)\n\\iff d\\geqslant-\\frac2{2k-1}\n\\]\n当 \\(k>1\\) 时，由和式解得\n\\[\nd=\\frac{2(1000-k)}{k(k-1)}\n\\]\n结合上式并注意 \\(k(k-1)(2k-1)>0\\)，得\n\\[\n\\frac{2(1000-k)}{k(k-1)}\\geqslant-\\frac2{2k-1}\n\\iff k^2-2000k+1000\\leqslant0\n\\]\n因此\n\\[\nk\\leqslant1000+\\sqrt{999000}<2000\n\\]\n所以正整数 \\(k\\) 的最大值不超过 \\(1999\\).\n\n取 \\(k=1999\\)，由和式得到\n\\[\nd=\\frac{2(1000-1999)}{1999\\cdot1998}\n=-\\frac1{1999}\n\\]\n此时 \\(a_n=1-\\dfrac{n-1}{1999}>0\\)，且对递减数列只需检查最后一个下界；有\n\\[\na_{1999}=\\frac1{1999}\n\\geqslant\\frac13\\cdot\\frac2{1999}\n=\\frac2{5997}\n\\]\n上界自动成立. 因此该数列满足题设条件，最大值确为\n\\(k_{\\max}=1999\\)，\\(d=-\\frac1{1999}\\).",
+      "position": {
+        "start": 600,
+        "end": 608,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 610,
+            "end": 701
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2014-archive-math-shanghai-science:q023",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "811eec7d7faa06b7d5e122e41e784317d69129db9f56100ea27b191ab8b68292",
+      "version_sha256": "d2d4b1ce5163f1865fb7e57c2d52ef27973f4c11d88381cc9cf44f59896312ff"
+    }
+  ],
+  "question_count": 23,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "bdcd94e96e1afe4c30ec50ee4efd292c8ba5a373bb18899beae440a3baa705fd"
+}

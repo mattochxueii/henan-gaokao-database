@@ -138,4 +138,6 @@ class CorePapersTest(unittest.TestCase):
                               "consistent":True} for i in (1,2)]}
             with self.assertRaisesRegex(ValueError,"独立选择"):
                 review_workbook(folder,review)
-            self.assertFalse((folder/"solutions.pdf").exists())
+            from gaokao import digest
+            self.assertEqual(digest(folder/"solutions.pdf"), manifest["solutions_sha256"])
+            self.assertFalse((folder/"publication.json").exists())

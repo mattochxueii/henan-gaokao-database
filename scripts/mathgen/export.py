@@ -100,6 +100,9 @@ ANSWER_LABELS = {
 
 
 def chinese_font():
+    if os.environ.get("HENAN_MATH_FONT") == "STSong-Light":
+        pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+        return "STSong-Light"
     candidates = [
         os.environ.get("HENAN_MATH_FONT", ""),
         "C:/Windows/Fonts/simsun.ttc",

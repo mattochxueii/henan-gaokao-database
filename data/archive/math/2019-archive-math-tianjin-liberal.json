@@ -1,0 +1,936 @@
+{
+  "id": "2019-archive-math-tianjin-liberal",
+  "subject": "math",
+  "title": "2019年天津卷（文）",
+  "year": 2019,
+  "exam_kind": "official_exam",
+  "series_id": "cn-tianjin",
+  "regions": [
+    "天津"
+  ],
+  "track": "liberal",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/tianjin_liberal.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2019/tianjin_liberal.tex",
+    "git_blob_sha": "f538399e922df97ece104b57148253546033f866",
+    "sha256": "d131d6698e5094918426137f8e0aebf7911729f15b8833b3054553771dcebee1",
+    "title": "2019年天津卷（文）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2019/2019%E5%A4%A9%E6%B4%A5%E6%96%87.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2019/2019天津文.pdf",
+      "git_blob_sha": "c6d61b97bd74c90716d349b792c02e7690d84ce7",
+      "sha256": "5b349dc8b47e1111d3dbafa29811326ccccbf799bd5b98a62d1d5c93a61e6438",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "设集合 \\(A=\\{-1,1,2,3,5\\}\\)，\\(B=\\{2,3,4\\}\\)，\\(C=\\{x\\in\\mathbb{R}\\mid 1\\le x<3\\}\\)，则 \\((A\\cap C)\\cup B=\\)（\\quad）",
+      "options": {
+        "A": "\\(\\{2\\}\\)",
+        "B": "\\(\\{2,3\\}\\)",
+        "C": "\\(\\{-1,2,3\\}\\)",
+        "D": "\\(\\{1,2,3,4\\}\\)"
+      },
+      "answer": "D",
+      "explanation": "因为 \\(C=\\{x\\in\\mathbb{R}\\mid 1\\le x<3\\}\\)，所以 \\(A\\) 中满足 \\(1\\le x<3\\) 的元素为 \\(1\\)，\\(2\\)，即 \\(A\\cap C=\\{1,2\\}\\). 于是 \\(\\left(A\\cap C\\right)\\cup B=\\{1,2\\}\\cup\\{2,3,4\\}=\\{1,2,3,4\\}\\). 故选 D.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 21
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "eeddfb90551d02e0baa4452cb6665e169bd882036309a2411d437ee729b03873",
+      "version_sha256": "3b0e3f8f648f0be34850529315757dd69c222e734e457003660c96a33e83350d"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "设变量 \\(x\\)，\\(y\\) 满足约束条件\n\n图1\n\n则目标函数 \\(z=-4x+y\\) 的最大值为（\\quad）",
+      "options": {
+        "A": "\\(2\\)",
+        "B": "\\(3\\)",
+        "C": "\\(5\\)",
+        "D": "\\(6\\)"
+      },
+      "answer": "C",
+      "explanation": "因为可行域由直线 \\(x+y-2=0\\)，\\(x-y+2=0\\)，\\(x=-1\\)，\\(y=-1\\) 围成，所以联立每两条边界直线求交点，并检验是否满足全部约束条件，得可行域的顶点为 \\(\\left(-1,1\\right)\\)，\\(\\left(0,2\\right)\\)，\\(\\left(3,-1\\right)\\)，\\(\\left(-1,-1\\right)\\)，可行域是以它们为顶点的四边形. 目标函数 \\(z=-4x+y\\) 可化为 \\(y=4x+z\\)，斜率固定为 \\(4\\)，\\(z\\) 为该直线在 \\(y\\) 轴上的截距，所以线性目标函数在顶点处取得最值. 分别计算，在点 \\(A\\left(-1,1\\right)\\) 处 \\(z=-4\\times\\left(-1\\right)+1=5\\)，在点 \\(\\left(0,2\\right)\\) 处 \\(z=2\\)，在点 \\(\\left(3,-1\\right)\\) 处 \\(z=-13\\)，在点 \\(\\left(-1,-1\\right)\\) 处 \\(z=3\\). 比较得最大值是 \\(5\\)，在点 \\(A\\left(-1,1\\right)\\) 处取得. 故选 C.",
+      "position": {
+        "start": 23,
+        "end": 35,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 37,
+            "end": 39
+          },
+          {
+            "kind": "solution",
+            "start": 41,
+            "end": 43
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2019/tianjin_liberal/q2_fig1.png",
+          "git_blob_sha": "698602208604ce7fd1f497ee0a40a09f46299725",
+          "png_sha256": "46bb1d3060b1ef8b86653cf43be2dd52a66efdb1f6875c8421cb71d2071a1b73"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/46bb1d3060b1ef8b86653cf43be2dd52a66efdb1f6875c8421cb71d2071a1b73.png",
+          "sha256": "46bb1d3060b1ef8b86653cf43be2dd52a66efdb1f6875c8421cb71d2071a1b73",
+          "caption": "图1"
+        }
+      ],
+      "id": "2019-archive-math-tianjin-liberal:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "线性规划",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "b82fdfbab1bda867389d764e939015a37f5f4728797952fd11b73912f9b31b03",
+      "version_sha256": "e6ca17d954235f2947679bd0f8b1b2c7f6af40f3f769c6fc5159c5eab695e0ac"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "设 \\(x\\in\\mathbb{R}\\)，则“\\(0<x<5\\)”是“\\(|x-1|<1\\)”的（\\quad）",
+      "options": {
+        "A": "充分而不必要条件",
+        "B": "必要而不充分条件",
+        "C": "充要条件",
+        "D": "既不充分也不必要条件"
+      },
+      "answer": "B",
+      "explanation": "因为 \\(\\left|x-1\\right|<1\\) 等价于 \\(-1<x-1<1\\)，即 \\(0<x<2\\). 记 \\(P=\\{x\\in\\mathbb{R}\\mid 0<x<5\\}\\)，\\(Q=\\{x\\in\\mathbb{R}\\mid 0<x<2\\}\\)，则 \\(Q\\subsetneq P\\). 所以由 \\(x\\in Q\\) 能推出 \\(x\\in P\\)，反之由 \\(x\\in P\\) 推不出 \\(x\\in Q\\)，例如 \\(x=3\\) 满足 \\(0<x<5\\) 但 \\(\\left|3-1\\right|=2>1\\)，不满足 \\(\\left|x-1\\right|<1\\). 故“\\(0<x<5\\)”是“\\(\\left|x-1\\right|<1\\)”的必要而不充分条件. 故选 B.",
+      "position": {
+        "start": 45,
+        "end": 53,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 55,
+            "end": 57
+          },
+          {
+            "kind": "solution",
+            "start": 59,
+            "end": 61
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "0cb6689fbc88264d69b134e36feb6768e687b80a6189d8dd1ec56fc6edea639e",
+      "version_sha256": "04f73a4a17eb3070bfdb74c8499ecd3d77100597ac497533ecf1f29a9e2095c4"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "阅读右边的程序框图，运行相应的程序，输出 \\(S\\) 的值为（\\quad）\n\n图1",
+      "options": {
+        "A": "\\(5\\)",
+        "B": "\\(8\\)",
+        "C": "\\(24\\)",
+        "D": "\\(29\\)"
+      },
+      "answer": "B",
+      "explanation": "初始 \\(i=1\\)，\\(S=0\\). 当 \\(i=1\\) 时，因为 \\(1\\) 不是偶数，所以 \\(S=S+i=0+1=1\\)，\\(i\\) 变为 \\(2\\)，此时 \\(2\\ge 4\\) 不成立，返回判断. 当 \\(i=2\\) 时，因为 \\(2\\) 是偶数，所以 \\(j=\\dfrac{i}{2}=1\\)，\\(S=S+i\\cdot 2^{j}=1+2\\times 2=5\\)，\\(i\\) 变为 \\(3\\)，此时 \\(3\\ge 4\\) 不成立，返回判断. 当 \\(i=3\\) 时，因为 \\(3\\) 不是偶数，所以 \\(S=S+i=5+3=8\\)，\\(i\\) 变为 \\(4\\)，此时 \\(4\\ge 4\\) 成立，输出 \\(S=8\\). 故选 B.",
+      "position": {
+        "start": 63,
+        "end": 73,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 75,
+            "end": 77
+          },
+          {
+            "kind": "solution",
+            "start": 79,
+            "end": 81
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2019/tianjin_liberal/q4_fig1.png",
+          "git_blob_sha": "61b02e01104b8599e3bb8b6bc55e7739dc531586",
+          "png_sha256": "aadce4525923a4eaae781fc21d07a3df8fdbb680e908240f144602fd4a889d83"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/aadce4525923a4eaae781fc21d07a3df8fdbb680e908240f144602fd4a889d83.png",
+          "sha256": "aadce4525923a4eaae781fc21d07a3df8fdbb680e908240f144602fd4a889d83",
+          "caption": "图1"
+        }
+      ],
+      "id": "2019-archive-math-tianjin-liberal:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "程序框图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "a34fc6b662a94a2c2d9fbc6bac29d20bacb2d9798e8dc1a1426e00c4dc33432b",
+      "version_sha256": "a64c26c587a8713732b128260ed4033e48819a3f41c8aa5e0b13ccbac42b95c3"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "已知 \\(a=\\log_2 7\\)，\\(b=\\log_3 8\\)，\\(c=0.3^{0.2}\\)，则 \\(a\\)，\\(b\\)，\\(c\\) 的大小关系为（\\quad）",
+      "options": {
+        "A": "\\(c<b<a\\)",
+        "B": "\\(a<b<c\\)",
+        "C": "\\(b<c<a\\)",
+        "D": "\\(c<a<b\\)"
+      },
+      "answer": "A",
+      "explanation": "因为 \\(0<0.3<1\\) 且指数 \\(0.2>0\\)，所以 \\(c=0.3^{0.2}<0.3^{0}=1\\). 又 \\(b=\\log_{3}8\\)，因为 \\(3<8<9\\) 且 \\(y=\\log_{3}x\\) 在 \\(\\left(0,+\\infty\\right)\\) 上单调递增，所以 \\(1=\\log_{3}3<\\log_{3}8<\\log_{3}9=2\\). 又 \\(a=\\log_{2}7\\)，因为 \\(7>4\\) 且 \\(y=\\log_{2}x\\) 在 \\(\\left(0,+\\infty\\right)\\) 上单调递增，所以 \\(a=\\log_{2}7>\\log_{2}4=2\\). 于是 \\(c<1<b<2<a\\)，即 \\(c<b<a\\). 故选 A.",
+      "position": {
+        "start": 83,
+        "end": 91,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 93,
+            "end": 95
+          },
+          {
+            "kind": "solution",
+            "start": 97,
+            "end": 99
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "9a6ddd7728b34834b592c828ea2cd89b2809b2d778eb0372d8af35cc2488fde1",
+      "version_sha256": "e5a1321207cc59105e011cf53bb21e3279f58f2ec3f2172f490f9e9a55d6003c"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "已知抛物线 \\(y^2=4x\\) 的焦点为 \\(F\\)，准线为 \\(l\\). 若与双曲线 \\(\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)） 的两条渐近线分别交于点 \\(A\\) 和点 \\(B\\)，且 \\(|AB|=4|OF|\\)（\\(O\\) 为原点），则双曲线的离心率为（\\quad）",
+      "options": {
+        "A": "\\(\\sqrt2\\)",
+        "B": "\\(\\sqrt3\\)",
+        "C": "\\(2\\)",
+        "D": "\\(\\sqrt5\\)"
+      },
+      "answer": "D",
+      "explanation": "因为抛物线 \\(y^{2}=4x\\) 的焦点为 \\(F\\left(1,0\\right)\\)，所以 \\(\\left|OF\\right|=1\\)，准线 \\(l\\) 的方程为 \\(x=-1\\). 双曲线的渐近线方程为 \\(y=\\pm\\dfrac{b}{a}x\\)，联立 \\(x=-1\\) 得交点 \\(A\\left(-1,\\dfrac{b}{a}\\right)\\)，\\(B\\left(-1,-\\dfrac{b}{a}\\right)\\). 所以 \\(\\left|AB\\right|=\\dfrac{2b}{a}\\). 由 \\(\\left|AB\\right|=4\\left|OF\\right|=4\\) 得 \\(\\dfrac{2b}{a}=4\\)，即 \\(b=2a\\). 所以离心率 \\(e=\\sqrt{1+\\left(\\dfrac{b}{a}\\right)^{2}}=\\sqrt{1+4}=\\sqrt{5}\\). 故选 D.",
+      "position": {
+        "start": 101,
+        "end": 109,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 111,
+            "end": 113
+          },
+          {
+            "kind": "solution",
+            "start": 115,
+            "end": 117
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "33323cd73f1c61eb1b64fd2c5c5fb54709ff206baf0e860f1c1b9bb9d246cb3a",
+      "version_sha256": "daaa6c24370e4b0edff6be35f55a019e705587d1959b356c2599a05348878197"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "已知函数 \\(f(x)=A\\sin(\\omega x+\\varphi)\\)（\\(A>0\\)，\\(\\omega>0\\)，\\(|\\varphi|<\\pi\\)） 是奇函数，且 \\(f(x)\\) 的最小正周期为 \\(\\pi\\)，将 \\(y=f(x)\\) 的图象上所有点的横坐标伸长到原来的 2 倍（纵坐标不变），所得图象对应的函数为 \\(g(x)\\). 若 \\(g\\!\\left(\\dfrac{\\pi}{4}\\right)=\\sqrt2\\)，则 \\(f\\!\\left(\\dfrac{3\\pi}{8}\\right)=\\)（\\quad）",
+      "options": {
+        "A": "\\(-2\\)",
+        "B": "\\(-\\sqrt2\\)",
+        "C": "\\(\\sqrt2\\)",
+        "D": "\\(2\\)"
+      },
+      "answer": "C",
+      "explanation": "因为 \\(f\\left(x\\right)=A\\sin\\left(\\omega x+\\varphi\\right)\\) 在 \\(\\mathbb{R}\\) 上是奇函数，所以对一切 \\(x\\in\\mathbb{R}\\) 有 \\(f\\left(-x\\right)=-f\\left(x\\right)\\)，特别取 \\(x=0\\) 得 \\(f\\left(0\\right)=0\\)，即 \\(A\\sin\\varphi=0\\). 因为 \\(A>0\\)，所以 \\(\\sin\\varphi=0\\)，故 \\(\\varphi=k\\pi\\)，\\(k\\in\\mathbb{Z}\\). 结合 \\(\\left|\\varphi\\right|<\\pi\\) 得 \\(\\varphi=0\\)，若 \\(\\varphi=\\pm\\pi\\) 则 \\(\\left|\\varphi\\right|=\\pi\\)，不满足严格不等式，所以舍去. 于是 \\(f\\left(x\\right)=A\\sin\\left(\\omega x\\right)\\). 因为 \\(f\\left(x\\right)\\) 的最小正周期为 \\(\\pi\\)，所以 \\(\\dfrac{2\\pi}{\\omega}=\\pi\\)，故 \\(\\omega=2\\). 将横坐标伸长到原来的 \\(2\\) 倍得 \\(g\\left(x\\right)=f\\left(\\dfrac{x}{2}\\right)=A\\sin\\left(x\\right)\\). 因为 \\(g\\left(\\dfrac{\\pi}{4}\\right)=A\\sin\\left(\\dfrac{\\pi}{4}\\right)=A\\cdot\\dfrac{\\sqrt{2}}{2}=\\sqrt{2}\\)，所以 \\(A=2\\). 因此 \\(f\\left(x\\right)=2\\sin\\left(2x\\right)\\)，\\(f\\left(\\dfrac{3\\pi}{8}\\right)=2\\sin\\left(\\dfrac{3\\pi}{4}\\right)=2\\times\\dfrac{\\sqrt{2}}{2}=\\sqrt{2}\\). 故选 C.",
+      "position": {
+        "start": 119,
+        "end": 127,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 129,
+            "end": 131
+          },
+          {
+            "kind": "solution",
+            "start": 133,
+            "end": 135
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "d49d0566b78b29b87bc3db0ae4cadde867705193d555f27fb9fa4b1576a78eca",
+      "version_sha256": "9191d1b2d27aff6ba771a4be70856faa0c711c0cba0d2cf84384742478bce486"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "已知函数 \\(f(x)=2\\sqrt{x}\\)（\\(0\\le x\\le 1\\)），\\(f(x)=\\dfrac1x\\)（\\(x>1\\)）. 若关于 \\(x\\) 的方程 \\(f(x)=-\\dfrac14x+a\\)（\\(a\\in\\mathbb{R}\\)） 恰有两个互异的实数解，则 \\(a\\) 的取值范围为（\\quad）",
+      "options": {
+        "A": "\\(\\left[\\dfrac54,\\dfrac94\\right]\\)",
+        "B": "\\(\\left(\\dfrac54,\\dfrac94\\right]\\)",
+        "C": "\\(\\left(\\dfrac54,\\dfrac94\\right]\\cup\\{1\\}\\)",
+        "D": "\\(\\left[\\dfrac54,\\dfrac94\\right]\\cup\\{1\\}\\)"
+      },
+      "answer": "D",
+      "explanation": "记直线 \\(l\\) 的方程为 \\(y=-\\dfrac{1}{4}x+a\\). 先解左段，在 \\(0\\le x\\le 1\\) 上方程为 \\(2\\sqrt{x}=-\\dfrac{1}{4}x+a\\)，即 \\(a=2\\sqrt{x}+\\dfrac{1}{4}x\\). 令 \\(h_{1}\\left(x\\right)=2\\sqrt{x}+\\dfrac{1}{4}x\\)，因为 \\(h_{1}\\) 在 \\(\\left[0,1\\right]\\) 上连续且当 \\(x>0\\) 时导数为正，所以 \\(h_{1}\\) 在 \\(\\left[0,1\\right]\\) 上单调递增，又 \\(h_{1}\\left(0\\right)=0\\)，\\(h_{1}\\left(1\\right)=\\dfrac{9}{4}\\)，所以左段恰有一个解当且仅当 \\(0\\le a\\le\\dfrac{9}{4}\\)，否则左段无解，注意左段包含端点 \\(x=0\\) 与 \\(x=1\\). 再解右段，在 \\(x>1\\) 上方程为 \\(\\dfrac{1}{x}=-\\dfrac{1}{4}x+a\\)，即 \\(a=\\dfrac{1}{x}+\\dfrac{x}{4}\\). 令 \\(h_{2}\\left(x\\right)=\\dfrac{1}{x}+\\dfrac{x}{4}\\)，\\(x>1\\)，则 \\(h_{2}'\\left(x\\right)=-\\dfrac{1}{x^{2}}+\\dfrac{1}{4}=\\dfrac{x^{2}-4}{4x^{2}}\\)，所以 \\(h_{2}\\) 在 \\(\\left(1,2\\right)\\) 上单调递减，在 \\(\\left(2,+\\infty\\right)\\) 上单调递增，最小值为 \\(h_{2}\\left(2\\right)=1\\)，又 \\(\\displaystyle\\lim_{x\\to 1^{+}}h_{2}\\left(x\\right)=\\dfrac{5}{4}\\)，\\(\\displaystyle\\lim_{x\\to+\\infty}h_{2}\\left(x\\right)=+\\infty\\). 方程 \\(\\dfrac{1}{x}+\\dfrac{x}{4}=a\\) 化为 \\(x^{2}-4ax+4=0\\)，判别式 \\(\\Delta=16a^{2}-16\\). 当 \\(a=1\\) 时 \\(\\Delta=0\\)，切点为 \\(x=2\\)，右段恰有一个解；当 \\(a=\\dfrac{5}{4}\\) 时方程的根为 \\(x=1\\) 与 \\(x=4\\)，因 \\(x>1\\) 舍去 \\(x=1\\)，故右段恰有一个解，对应点 \\(\\left(4,\\dfrac{1}{4}\\right)\\)；当 \\(a=\\dfrac{9}{4}\\) 时直线过点 \\(\\left(1,2\\right)\\)，但 \\(x=1\\) 不属于右段，右段仍由单调性恰有一个解. 综上右段解的个数为，当 \\(a<1\\) 时为 \\(0\\) 个，当 \\(a=1\\) 时为 \\(1\\) 个，当 \\(1<a<\\dfrac{5}{4}\\) 时为 \\(2\\) 个，当 \\(a\\ge\\dfrac{5}{4}\\) 时为 \\(1\\) 个. 将左右两段相加，当 \\(0\\le a<1\\) 时总数为 \\(1\\) 个，当 \\(a=1\\) 时总数为 \\(2\\) 个，当 \\(1<a<\\dfrac{5}{4}\\) 时总数为 \\(3\\) 个，当 \\(\\dfrac{5}{4}\\le a\\le\\dfrac{9}{4}\\) 时总数为 \\(2\\) 个，当 \\(a>\\dfrac{9}{4}\\) 或 \\(a<0\\) 时总数不为 \\(2\\) 个. 故恰有两个互异实数解当且仅当 \\(\\dfrac{5}{4}\\le a\\le\\dfrac{9}{4}\\) 或 \\(a=1\\)，即 \\(a\\in\\left[\\dfrac{5}{4},\\dfrac{9}{4}\\right]\\cup\\{1\\}\\). 故选 D.",
+      "position": {
+        "start": 137,
+        "end": 145,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 147,
+            "end": 149
+          },
+          {
+            "kind": "solution",
+            "start": 151,
+            "end": 153
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "14b1908b2680f740b746bc3a3952949f8500366c1e70934877d8a3743e71255a",
+      "version_sha256": "fb27d85c001ba691a1e98e9be6d8d8141f59aa9e1c78b04fb342e937b06f874b"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "fill_in",
+      "stem": "\\(i\\) 是虚数单位，则 \\(\\left|\\dfrac{5-i}{1+i}\\right|=________\\).",
+      "options": {},
+      "answer": "\\(\\sqrt{13}\\)",
+      "explanation": "由复数模的性质，对分母不为零的复数有 \\(\\left|\\dfrac{z_{1}}{z_{2}}\\right|=\\dfrac{|z_{1}|}{|z_{2}|}\\)，故 \\(\\left|\\dfrac{5-i}{1+i}\\right|=\\dfrac{|5-i|}{|1+i|}\\). 又 \\(|5-i|=\\sqrt{5^{2}+\\left(-1\\right)^{2}}=\\sqrt{26}\\)，\\(|1+i|=\\sqrt{1^{2}+1^{2}}=\\sqrt{2}\\)，所以原式\\(=\\sqrt{\\dfrac{26}{2}}=\\sqrt{13}\\).",
+      "position": {
+        "start": 156,
+        "end": 158,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 160,
+            "end": 162
+          },
+          {
+            "kind": "solution",
+            "start": 164,
+            "end": 166
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "36a6681d73b5d35308d77d2a2f2af00fc0a4db152165de5e5596f0e1590b4c0e",
+      "version_sha256": "35719831df67c8c46716fadd630012eddf42e56ad6cb9d1bb4bd467637f4291e"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "fill_in",
+      "stem": "设 \\(x\\in\\mathbb{R}\\)，使不等式 \\(3x^2+x-2<0\\) 成立的 \\(x\\) 的取值范围为________.",
+      "options": {},
+      "answer": "\\(\\left(-1,\\dfrac{2}{3}\\right)\\)",
+      "explanation": "设 \\(x\\in\\mathbb{R}\\). 二次三项式 \\(3x^{2}+x-2\\) 的二次项系数为正. 将左边因式分解，\\(3x^{2}+x-2=\\left(x+1\\right)\\left(3x-2\\right)\\)，展开验算 \\(\\left(x+1\\right)\\left(3x-2\\right)=3x^{2}-2x+3x-2=3x^{2}+x-2\\)，分解正确. 于是原不等式等价于 \\(\\left(x+1\\right)\\left(3x-2\\right)<0\\)，即两因式异号. 相应二次方程的两根为 \\(x=-1\\)，\\(x=\\dfrac{2}{3}\\)，开口向上的抛物线在两根之间取负值，故 \\(-1<x<\\dfrac{2}{3}\\)，即取值范围为 \\(\\left(-1,\\dfrac{2}{3}\\right)\\).",
+      "position": {
+        "start": 168,
+        "end": 170,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 172,
+            "end": 174
+          },
+          {
+            "kind": "solution",
+            "start": 176,
+            "end": 178
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "734fe697a25b2518abb2f48aa85309c14d154e0a5617639a6017909d17f74154",
+      "version_sha256": "50e3da930ff25725916e82434d3b4207a605cee0c2f3a0c2304c4fcfd1665383"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "fill_in",
+      "stem": "曲线 \\(y=\\cos x-\\dfrac x2\\) 在点 \\((0,1)\\) 处的切线方程为________.",
+      "options": {},
+      "answer": "\\(x+2y-2=0\\)",
+      "explanation": "记 \\(f\\left(x\\right)=\\cos x-\\dfrac{x}{2}\\)，则 \\(f\\left(0\\right)=\\cos 0-0=1\\)，故点 \\(\\left(0,1\\right)\\) 在曲线上. 求导得 \\(f'\\left(x\\right)=-\\sin x-\\dfrac{1}{2}\\)，于是切线斜率为 \\(f'\\left(0\\right)=-\\sin 0-\\dfrac{1}{2}=-\\dfrac{1}{2}\\). 由点斜式，切线方程为 \\(y-1=-\\dfrac{1}{2}\\left(x-0\\right)\\)，即 \\(y-1=-\\dfrac{x}{2}\\)，整理得 \\(x+2y-2=0\\). 将 \\(x=0\\) 代入得 \\(y=1\\)，验算通过.",
+      "position": {
+        "start": 180,
+        "end": 182,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 184,
+            "end": 186
+          },
+          {
+            "kind": "solution",
+            "start": 188,
+            "end": 190
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "1170e38209855616af7942f0dfc4c6af7149ae7e809a81aff3b470b0fe8547ce",
+      "version_sha256": "0f1ae788b4c7b681f182cbd352f174e21c1bd6b7ce4c3bed01b3d01ea576bd25"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "fill_in",
+      "stem": "已知四棱锥的底面是边长为 \\(\\sqrt2\\) 的正方形，侧棱长均为 \\(\\sqrt5\\). 若圆柱的一个底面的圆周经过四棱锥四条侧棱的中点，另一个底面的圆心为四棱锥底面的中心，则该圆柱的体积为________.",
+      "options": {},
+      "answer": "\\(\\dfrac{\\pi}{4}\\)",
+      "explanation": "设正方形底面为 \\(ABCD\\)，中心为 \\(O\\)，锥顶为 \\(P\\). 因为四条侧棱长均为 \\(\\sqrt{5}\\)，所以顶点 \\(P\\) 在底面的投影必为底面中心 \\(O\\)，即 \\(PO\\) 为棱锥的高，记为 \\(h\\). 底面边长为 \\(\\sqrt{2}\\)，故对角线长为 \\(\\sqrt{2}\\times\\sqrt{2}=2\\)，对角线半长 \\(OA=1\\). 在直角三角形 \\(POA\\) 中由勾股定理，\\(h=PO=\\sqrt{PA^{2}-OA^{2}}=\\sqrt{5-1}=2\\). 设四条侧棱的中点为 \\(A_{1}\\)，\\(B_{1}\\)，\\(C_{1}\\)，\\(D_{1}\\)，它们共面且该平面平行于底面. 由三角形中位线，截面 \\(A_{1}B_{1}C_{1}D_{1}\\) 为边长 \\(\\dfrac{\\sqrt{2}}{2}\\) 的正方形，其中心在 \\(PO\\) 的中点上. 该截面的外接圆即圆柱的一个底面，其半径为截面对角线的一半，即 \\(\\dfrac{1}{2}\\times\\dfrac{\\sqrt{2}}{2}\\times\\sqrt{2}=\\dfrac{1}{2}\\). 圆柱的另一底面圆心为 \\(O\\)，故圆柱的高为 \\(PO\\) 的一半，即 \\(1\\). 于是体积 \\(V=\\pi\\left(\\dfrac{1}{2}\\right)^{2}\\times 1=\\dfrac{\\pi}{4}\\).",
+      "position": {
+        "start": 192,
+        "end": 194,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 196,
+            "end": 198
+          },
+          {
+            "kind": "solution",
+            "start": 200,
+            "end": 202
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "950587e1af611d8a35eef8348106dda381851f841ff88ab1831f423c1c69ccac",
+      "version_sha256": "f7e09a80f0485a0af247385888a1ed20aad0b6e9d166117b313d15e735447f16"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "设 \\(x>0\\)，\\(y>0\\)，\\(x+2y=5\\)，则 \\(\\dfrac{(x+1)(2y+1)}{xy}\\) 的最小值为________.",
+      "options": {},
+      "answer": "\\(\\dfrac{98}{25}\\)",
+      "explanation": "按本页现稿，分母为 \\(xy\\). 分子展开得 \\(\\left(x+1\\right)\\left(2y+1\\right)=2xy+x+2y+1\\). 由 \\(x+2y=5\\)，分子\\(=2xy+6\\)，故原式\\(=2+\\dfrac{6}{xy}\\)，其中 \\(x>0\\)，\\(y>0\\). 由均值不等式，\\(5=x+2y\\ge 2\\sqrt{\\left(x\\right)\\left(2y\\right)}=2\\sqrt{2xy}\\)，得 \\(xy\\le\\dfrac{25}{8}\\)，等号当且仅当 \\(x=2y\\)，即 \\(x=\\dfrac{5}{2}\\)，\\(y=\\dfrac{5}{4}\\) 时成立，满足 \\(x>0\\)，\\(y>0\\) 且 \\(x+2y=5\\). 因为 \\(xy>0\\) 且有上界，所以 \\(\\dfrac{6}{xy}\\ge\\dfrac{6}{\\frac{25}{8}}=\\dfrac{48}{25}\\)，原式\\(\\ge 2+\\dfrac{48}{25}=\\dfrac{98}{25}\\)，等号条件同上，故按本页现稿最小值为 \\(\\dfrac{98}{25}\\). 原PDF题面分母为 \\(\\sqrt{xy}\\). 此时分子同样为 \\(2xy+6\\)，原式\\(=\\dfrac{2xy+6}{\\sqrt{xy}}\\). 令 \\(s=\\sqrt{xy}>0\\)，则原式\\(=2s+\\dfrac{6}{s}\\). 由均值不等式，\\(2s+\\dfrac{6}{s}\\ge 2\\sqrt{\\left(2s\\right)\\cdot\\left(\\dfrac{6}{s}\\right)}=2\\sqrt{12}=4\\sqrt{3}\\)，等号当且仅当 \\(2s=\\dfrac{6}{s}\\)，即 \\(s=\\sqrt{3}\\)，亦即 \\(xy=3\\) 时成立. 方程组 \\(x+2y=5\\)，\\(xy=3\\) 在 \\(x>0\\)，\\(y>0\\) 下有解：由 \\(y=\\dfrac{5-x}{2}\\) 得 \\(x\\left(\\dfrac{5-x}{2}\\right)=3\\)，即 \\(x^{2}-5x+6=0\\)，亦即 \\(\\left(x-2\\right)\\left(x-3\\right)=0\\)，得 \\(x=2\\)，\\(y=\\dfrac{3}{2}\\) 或 \\(x=3\\)，\\(y=1\\)，均满足条件，故等号可以取到. 因此按原PDF题面最小值为 \\(4\\sqrt{3}\\).",
+      "position": {
+        "start": 204,
+        "end": 206,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 208,
+            "end": 210
+          },
+          {
+            "kind": "solution",
+            "start": 212,
+            "end": 214
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "conflict_severity": "material",
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q013",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "371b402e1b74397f9020024f2212fd311d76e923d10a800051e268c7fc08745e",
+      "version_sha256": "3bd187b35d25f9e12cc095c0da6eec4f3ac0761daee0d62a47bf6649c356a4c0"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "在四边形 \\(ABCD\\) 中，\\(AD//BC\\)，\\(|AB|=2\\sqrt3\\)，\\(|AD|=5\\)，\\(\\angle A=30^\\circ\\)，点 \\(E\\) 在线段 \\(CB\\) 的延长线上，且 \\(AE=BE\\)，则 \\(\\overrightarrow{BD}\\cdot\\overrightarrow{AE}=________\\).",
+      "options": {},
+      "answer": "\\(-1\\)",
+      "explanation": "以 \\(A\\) 为原点，\\(AD\\) 所在直线为 \\(x\\) 轴建立直角坐标系，记 \\(A\\left(0,0\\right)\\)，\\(D\\left(5,0\\right)\\)，其中 \\(D\\) 由 \\(|AD|=5\\) 且 \\(D\\) 在正半轴上得到. 因为 \\(|AB|=2\\sqrt{3}\\) 且 \\(\\angle A=30^{\\circ}\\)，所以 \\(B=\\left(2\\sqrt{3}\\cos 30^{\\circ},2\\sqrt{3}\\sin 30^{\\circ}\\right)=\\left(2\\sqrt{3}\\times\\dfrac{\\sqrt{3}}{2},2\\sqrt{3}\\times\\dfrac{1}{2}\\right)=\\left(3,\\sqrt{3}\\right)\\). 由 \\(AD//BC\\) 知 \\(BC\\) 为水平直线，故其上的点 \\(E\\) 纵坐标与 \\(B\\) 相同，可设 \\(E\\left(t,\\sqrt{3}\\right)\\). 由 \\(AE=BE\\) 得 \\(|AE|^{2}=|BE|^{2}\\)，即 \\(t^{2}+\\left(\\sqrt{3}\\right)^{2}=\\left(t-3\\right)^{2}\\)，展开得 \\(t^{2}+3=t^{2}-6t+9\\)，解得 \\(t=1\\)，故 \\(E\\left(1,\\sqrt{3}\\right)\\). 于是 \\(\\overrightarrow{BD}=\\left(5-3,0-\\sqrt{3}\\right)=\\left(2,-\\sqrt{3}\\right)\\)，\\(\\overrightarrow{AE}=\\left(1,\\sqrt{3}\\right)\\)，点积 \\(\\overrightarrow{BD}\\cdot\\overrightarrow{AE}=2\\times 1+\\left(-\\sqrt{3}\\right)\\times\\sqrt{3}=2-3=-1\\).",
+      "position": {
+        "start": 216,
+        "end": 218,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 220,
+            "end": 222
+          },
+          {
+            "kind": "solution",
+            "start": 224,
+            "end": 226
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "037fcb58a39437aa4c2a01f6a31ec45485a265f8489a9cdc530292e66926d188",
+      "version_sha256": "913a106d9fd375e475dafdeb6f972d5f6c9786eaa128a9888b25d0f81c4ec485"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "constructed_response",
+      "stem": "2019 年，我国施行个人所得税专项附加扣除办法，涉及子女教育，继续教育，大病医疗，住房贷款利息或者住房租金，赡养老人等六项专项附加扣除. 某单位老，中，青员工分别有 \\(72,108,120\\) 人，现采用分层抽样的方法，从该单位上述员工中抽取 \\(25\\) 人调查专项附加扣除的享受情况.\n\n\n\n（1） 应从老，中，青员工中分别抽取多少人？\n\n（2） 抽取的 \\(25\\) 人中，享受至少两项专项附加扣除的员工有 \\(6\\) 人，分别记为 \\(A\\)，\\(B\\)，\\(C\\)，\\(D\\)，\\(E\\)，\\(F\\). 享受情况如右表，其中“\\(\\circ\\)”表示享受，“\\(\\times\\)”表示不享受. 现从这 \\(6\\) 人中随机抽取 \\(2\\) 人接受采访.\n\n\\begin{tabular}{c|cccccc}\n员工项目 & \\(A\\) & \\(B\\) & \\(C\\) & \\(D\\) & \\(E\\) & \\(F\\) \\\\\n\\hline\n子女教育 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) \\\\\n继续教育 & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\circ\\) \\\\\n大病医疗 & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) \\\\\n住房贷款利息 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\circ\\) \\\\\n住房租金 & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) \\\\\n赡养老人 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\)\n\\end{tabular}\n\n\n\n\n（3） 试用列举法写出所有可能的抽取结果；\n\n（4） 设事件 \\(M\\) 为“从这 \\(6\\) 人中随机抽取 \\(2\\) 人享受的专项附加扣除至少有一项相同”，求事件 \\(M\\) 发生的概率.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由已知，老，中，青员工人数之比为 \\(72:108:120=6:9:10\\)，样本容量为 \\(25\\)，故应从老，中，青员工中分别抽取 \\(6\\) 人，\\(9\\) 人，\\(10\\) 人.\n\n（子项）\n\n\n（子项） 从 \\(A\\)，\\(B\\)，\\(C\\)，\\(D\\)，\\(E\\)，\\(F\\) 中随机抽取 \\(2\\) 人的所有结果为 \\(\\{A,B\\}\\)，\\(\\{A,C\\}\\)，\\(\\{A,D\\}\\)，\\(\\{A,E\\}\\)，\\(\\{A,F\\}\\)，\\(\\{B,C\\}\\)，\\(\\{B,D\\}\\)，\\(\\{B,E\\}\\)，\\(\\{B,F\\}\\)，\\(\\{C,D\\}\\)，\\(\\{C,E\\}\\)，\\(\\{C,F\\}\\)，\\(\\{D,E\\}\\)，\\(\\{D,F\\}\\)，\\(\\{E,F\\}\\)，共 \\(15\\) 种.\n\n（子项） 由表可知 \\(A\\) 享受子女教育、住房贷款利息、赡养老人，\\(B\\) 与 \\(A\\) 相同，\\(C\\) 享受继续教育、住房租金，\\(D\\) 享受子女教育、大病医疗，\\(E\\) 享受继续教育、住房贷款利息，\\(F\\) 享受子女教育、继续教育、住房贷款利息、赡养老人；逐对核对是否有相同项目：\\(\\{A,B\\}\\) 共享子女教育、住房贷款利息、赡养老人，符合 \\(M\\)；\\(\\{A,C\\}\\) 互不相交，不符合 \\(M\\)；\\(\\{A,D\\}\\) 共享子女教育，符合 \\(M\\)；\\(\\{A,E\\}\\) 共享住房贷款利息，符合 \\(M\\)；\\(\\{A,F\\}\\) 共享子女教育、住房贷款利息、赡养老人，符合 \\(M\\)；\\(\\{B,C\\}\\) 互不相交，不符合 \\(M\\)；\\(\\{B,D\\}\\) 共享子女教育，符合 \\(M\\)；\\(\\{B,E\\}\\) 共享住房贷款利息，符合 \\(M\\)；\\(\\{B,F\\}\\) 共享子女教育、住房贷款利息、赡养老人，符合 \\(M\\)；\\(\\{C,D\\}\\) 互不相交，不符合 \\(M\\)；\\(\\{C,E\\}\\) 共享继续教育，符合 \\(M\\)；\\(\\{C,F\\}\\) 共享继续教育，符合 \\(M\\)；\\(\\{D,E\\}\\) 互不相交，不符合 \\(M\\)；\\(\\{D,F\\}\\) 共享子女教育，符合 \\(M\\)；\\(\\{E,F\\}\\) 共享继续教育、住房贷款利息，符合 \\(M\\)；故符合 \\(M\\) 的有 \\(11\\) 种，所以 \\(P\\left(M\\right)=\\frac{11}{15}\\).",
+      "position": {
+        "start": 229,
+        "end": 253,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 255,
+            "end": 264
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "2019 年，我国施行个人所得税专项附加扣除办法，涉及子女教育，继续教育，大病医疗，住房贷款利息或者住房租金，赡养老人等六项专项附加扣除. 某单位老，中，青员工分别有 \\(72,108,120\\) 人，现采用分层抽样的方法，从该单位上述员工中抽取 \\(25\\) 人调查专项附加扣除的享受情况.\n\n\\begin{enumerate}\n\\item 应从老，中，青员工中分别抽取多少人？\n\\item 抽取的 \\(25\\) 人中，享受至少两项专项附加扣除的员工有 \\(6\\) 人，分别记为 \\(A\\)，\\(B\\)，\\(C\\)，\\(D\\)，\\(E\\)，\\(F\\). 享受情况如右表，其中“\\(\\circ\\)”表示享受，“\\(\\times\\)”表示不享受. 现从这 \\(6\\) 人中随机抽取 \\(2\\) 人接受采访.\n\\begin{center}\n\\begin{tabular}{c|cccccc}\n员工项目 & \\(A\\) & \\(B\\) & \\(C\\) & \\(D\\) & \\(E\\) & \\(F\\) \\\\\n\\hline\n子女教育 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) \\\\\n继续教育 & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\circ\\) \\\\\n大病医疗 & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) \\\\\n住房贷款利息 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\circ\\) \\\\\n住房租金 & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) \\\\\n赡养老人 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\)\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 试用列举法写出所有可能的抽取结果；\n\\item 设事件 \\(M\\) 为“从这 \\(6\\) 人中随机抽取 \\(2\\) 人享受的专项附加扣除至少有一项相同”，求事件 \\(M\\) 发生的概率.\n\\end{enumerate}\n\\end{enumerate}",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q015",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "759982d6bbfe40bd4cd86c20222a0a11a019a574fdabb4dd25f41412543a6516",
+      "version_sha256": "86c9c029daa34df3707f588f9c80bd2d1c66d279141b59848e54bd58d0205cb8"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "constructed_response",
+      "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(b+c=2a\\)，\\(3c\\sin B=4a\\sin C\\).\n\n\n\n（1） 求 \\(\\cos B\\) 的值；\n\n（2） 求 \\(\\sin\\left(2B+\\dfrac{\\pi}{6}\\right)\\) 的值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由正弦定理 \\(\\frac{b}{\\sin B}=\\frac{c}{\\sin C}\\) 得 \\(b\\sin C=c\\sin B\\)，代入 \\(3c\\sin B=4a\\sin C\\) 得 \\(3b\\sin C=4a\\sin C\\)；因为 \\(C\\) 为三角形内角，\\(\\sin C>0\\)，故 \\(3b=4a\\)，即 \\(b=\\frac{4a}{3}\\)；再由 \\(b+c=2a\\) 得 \\(c=\\frac{2a}{3}\\)；由余弦定理 \\(\\cos B=\\frac{a^{2}+c^{2}-b^{2}}{2ac}\\)，代入得 \\(\\cos B=-\\frac{1}{4}\\).\n\n（子项） 由（1）知 \\(\\cos B=-\\frac{1}{4}\\)，且 \\(B\\in\\left(0,\\pi\\right)\\)，故 \\(\\sin B=\\sqrt{1-\\cos^{2}B}=\\frac{\\sqrt{15}}{4}\\)，从而 \\(\\sin 2B=2\\sin B\\cos B=-\\frac{\\sqrt{15}}{8}\\)，\\(\\cos 2B=\\cos^{2}B-\\sin^{2}B=-\\frac{7}{8}\\)，于是 \\(\\sin\\left(2B+\\frac{\\pi}{6}\\right)=\\sin 2B\\cos\\frac{\\pi}{6}+\\cos 2B\\sin\\frac{\\pi}{6}=-\\frac{3\\sqrt{5}+7}{16}\\).",
+      "position": {
+        "start": 266,
+        "end": 273,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 275,
+            "end": 280
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "4d79efe3f0d420b207ab7af9829f1e8b492f3ba0965a72781a80fab68d1861fd",
+      "version_sha256": "f86e71979a0bbc73bc53a800bfdd74ab6de229c287268db6477dbcf6004de1ec"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "如图，在四棱锥 \\(P-ABCD\\) 中，底面 \\(ABCD\\) 为平行四边形，\\(\\triangle PCD\\) 为等边三角形，平面 \\(PAC\\perp\\) 平面 \\(PCD\\)，\\(PA\\perp CD\\)，\\(CD=2\\)，\\(AD=3\\).\n\n\n\n（1） 设 \\(G\\)，\\(H\\) 分别为 \\(PB\\)，\\(AC\\) 的中点，求证：\\(GH//\\) 平面 \\(PAD\\)；\n\n（2） 求证：\\(PA\\perp\\) 平面 \\(PCD\\)；\n\n（3） 求直线 \\(AD\\) 与平面 \\(PAC\\) 所成角的正弦值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 连接 \\(BD\\)；因为 \\(ABCD\\) 为平行四边形，对角线互相平分，故 \\(AC\\) 与 \\(BD\\) 的交点即为 \\(AC\\) 的中点 \\(H\\)，亦为 \\(BD\\) 的中点；又 \\(G\\) 为 \\(PB\\) 的中点，故在三角形 \\(PBD\\) 中 \\(GH\\) 为中位线，得 \\(GH\\parallel PD\\)；而 \\(PD\\subset\\) 平面 \\(PAD\\)，\\(GH\\) 不在平面 \\(PAD\\) 内，故 \\(GH\\parallel\\) 平面 \\(PAD\\).\n\n（子项） 取 \\(PC\\) 的中点 \\(N\\)，连接 \\(DN\\)；因为三角形 \\(PCD\\) 为等边三角形，故 \\(DN\\perp PC\\)；又平面 \\(PAC\\perp\\) 平面 \\(PCD\\)，交线为 \\(PC\\)，且 \\(DN\\subset\\) 平面 \\(PCD\\)，故 \\(DN\\perp\\) 平面 \\(PAC\\)，从而 \\(DN\\perp PA\\)；又已知 \\(PA\\perp CD\\)，而 \\(CD\\) 与 \\(DN\\) 相交于 \\(D\\) 且均在平面 \\(PCD\\) 内，故 \\(PA\\perp\\) 平面 \\(PCD\\).\n\n（子项） 连接 \\(AN\\)；由（2）知 \\(DN\\perp\\) 平面 \\(PAC\\)，故 \\(AN\\) 为 \\(AD\\) 在平面 \\(PAC\\) 内的射影，\\(\\angle DAN\\) 即直线 \\(AD\\) 与平面 \\(PAC\\) 所成的角；在直角三角形 \\(DAN\\) 中 \\(DN\\perp AN\\)，等边三角形 \\(PCD\\) 边长 \\(CD=2\\) 的中线 \\(DN=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}\\)，又 \\(AD=3\\)，故 \\(\\sin\\angle DAN=\\frac{DN}{AD}=\\frac{\\sqrt{3}}{3}\\).",
+      "position": {
+        "start": 282,
+        "end": 292,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 294,
+            "end": 300
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2019/tianjin_liberal/q17_fig1.png",
+          "git_blob_sha": "5b669090b6846ac3d9eaf500d6c55d409123ad4b",
+          "png_sha256": "bd01ccb39f7b834ea1792b9e9e661ebc19e36163a3e549d8c8a3e6dd12bc8d64"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/bd01ccb39f7b834ea1792b9e9e661ebc19e36163a3e549d8c8a3e6dd12bc8d64.png",
+          "sha256": "bd01ccb39f7b834ea1792b9e9e661ebc19e36163a3e549d8c8a3e6dd12bc8d64",
+          "caption": "图1"
+        }
+      ],
+      "id": "2019-archive-math-tianjin-liberal:q017",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "d0e1016fc7d744233f6b5bc2679ef8828d1a7df989c9087428e0c69cb38912bf",
+      "version_sha256": "283439cf04c7ed26f30de4de0fd817ec2b3cbf2238ab92bfbf18522d213775a7"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "设 \\(\\{a_n\\}\\) 是等差数列，\\(\\{b_n\\}\\) 是等比数列，公比大于 \\(0\\). 已知 \\(a_1=b_1=3\\)，\\(b_2=a_3\\)，\\(b_3=4a_2+3\\).\n\n\n\n（1） 求 \\(\\{a_n\\}\\) 和 \\(\\{b_n\\}\\) 的通项公式；\n\n（2） 设数列 \\(\\{c_n\\}\\) 满足：当 \\(n\\) 为奇数时，\\(c_n=1\\)；当 \\(n\\) 为偶数时，\\(c_n=b_{\\frac{n}{2}}\\). 求 \\(a_1c_1+a_2c_2+\\cdots+a_{2n}c_{2n}\\)（\\(n\\in\\mathbb{N}^*\\)）.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设等差数列 \\(\\left\\{a_{n}\\right\\}\\) 的公差为 \\(d\\)，等比数列 \\(\\left\\{b_{n}\\right\\}\\) 的公比为 \\(q\\)，\\(q>0\\)；由 \\(a_{1}=b_{1}=3\\)，\\(b_{2}=a_{3}\\)，\\(b_{3}=4a_{2}+3\\) 得 \\(3q=3+2d\\)，\\(3q^{2}=15+4d\\)；由前式得 \\(d=\\frac{3\\left(q-1\\right)}{2}\\)，代入后式得 \\(3q^{2}=9+6q\\)，即 \\(q^{2}-2q-3=0\\)，因式分解得 \\(\\left(q-3\\right)\\left(q+1\\right)=0\\)，故 \\(q=3\\) 或 \\(q=-1\\)；因 \\(q>0\\) 舍去 \\(q=-1\\)，得 \\(q=3\\)，\\(d=3\\)；于是 \\(a_{n}=3+3\\left(n-1\\right)=3n\\)，\\(b_{n}=3\\cdot 3^{n-1}=3^{n}\\).\n\n（子项） 由 \\(c_{n}\\) 的定义得 \\(a_{1}c_{1}+a_{2}c_{2}+\\cdots+a_{2n}c_{2n}=\\left(a_{1}+a_{3}+\\cdots+a_{2n-1}\\right)+\\left(a_{2}b_{1}+a_{4}b_{2}+\\cdots+a_{2n}b_{n}\\right)\\)；其中 \\(a_{1}+a_{3}+\\cdots+a_{2n-1}=3+9+\\cdots+\\left(6n-3\\right)=3n^{2}\\)，而 \\(a_{2}b_{1}+a_{4}b_{2}+\\cdots+a_{2n}b_{n}=6\\left(1\\cdot 3^{1}+2\\cdot 3^{2}+\\cdots+n\\cdot 3^{n}\\right)\\)；设 \\(T_{n}=1\\cdot 3^{1}+2\\cdot 3^{2}+\\cdots+n\\cdot 3^{n}\\)，则 \\(3T_{n}=1\\cdot 3^{2}+2\\cdot 3^{3}+\\cdots+n\\cdot 3^{n+1}\\)，两式相减得 \\(-2T_{n}=3+3^{2}+\\cdots+3^{n}-n\\cdot 3^{n+1}=\\frac{3\\left(1-3^{n}\\right)}{1-3}-n\\cdot 3^{n+1}\\)，整理得 \\(T_{n}=\\frac{\\left(2n-1\\right)3^{n+1}+3}{4}\\)；故所求和为 \\(3n^{2}+6T_{n}=\\frac{\\left(2n-1\\right)3^{n+2}+6n^{2}+9}{2}\\)；当 \\(n=1\\) 时左端为 \\(a_{1}+a_{2}b_{1}=3+18=21\\)，右端为 \\(\\frac{3^{3}+15}{2}=21\\)，验算一致.",
+      "position": {
+        "start": 302,
+        "end": 309,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 311,
+            "end": 316
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "eb7d36804e035a1a2d30de0ce370704d778ac71ec83616d2c20ddc5ee7a0e06a",
+      "version_sha256": "ffa74111753c126c72479a1bc80eeb401696cf36b013b0b25986a164e096e557"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "设椭圆 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)） 的左焦点为 \\(F\\)，左顶点为 \\(A\\)，上顶点为 \\(B\\). 已知 \\(\\sqrt3|OA|=2|OB|\\)（\\(O\\) 为原点）.\n\n\n\n（1） 求椭圆的离心率；\n\n（2） 设经过点 \\(F\\) 且斜率为 \\(\\dfrac34\\) 的直线 \\(l\\) 与椭圆在 \\(x\\) 轴上方的交点为 \\(P\\)，圆 \\(C\\) 同时与 \\(x\\) 轴和直线 \\(l\\) 相切，圆心 \\(C\\) 在直线 \\(x=4\\) 上，且 \\(OC//AP\\)，求椭圆的方程.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设椭圆半焦距为 \\(c\\)；由 \\(\\sqrt{3}\\left|OA\\right|=2\\left|OB\\right|\\) 得 \\(\\sqrt{3}a=2b\\)，结合 \\(c^{2}=a^{2}-b^{2}\\) 消去 \\(b\\) 得 \\(a=2c\\)，故离心率 \\(e=\\frac{c}{a}=\\frac{1}{2}\\).\n\n（子项） 由（1）知 \\(a=2c\\)，\\(b=\\sqrt{3}c\\)，故椭圆方程为 \\(\\frac{x^{2}}{4c^{2}}+\\frac{y^{2}}{3c^{2}}=1\\)；又 \\(F\\left(-c,0\\right)\\)，故直线 \\(l\\) 的方程为 \\(y=\\frac{3}{4}\\left(x+c\\right)\\)；联立得 \\(7x^{2}+6cx-13c^{2}=0\\)，因式分解为 \\(\\left(7x+13c\\right)\\left(x-c\\right)=0\\)，解得 \\(x=c\\) 或 \\(x=-\\frac{13c}{7}\\)，对应 \\(y=\\frac{3c}{2}\\) 或 \\(y=-\\frac{9c}{14}\\)；因 \\(P\\) 在 \\(x\\) 轴上方，取 \\(P\\left(c,\\frac{3c}{2}\\right)\\)；设圆心 \\(C\\left(4,t\\right)\\)，由 \\(OC\\parallel AP\\) 得 \\(\\frac{t}{4}=\\frac{\\frac{3c}{2}}{c+2c}=\\frac{1}{2}\\)，故 \\(t=2\\)，圆 \\(C\\) 与 \\(x\\) 轴相切得半径为 \\(2\\)；直线 \\(l\\) 即 \\(3x-4y+3c=0\\)，由相切得 \\(\\frac{\\left|3\\cdot 4-4\\cdot 2+3c\\right|}{\\sqrt{3^{2}+\\left(-4\\right)^{2}}}=\\frac{\\left|4+3c\\right|}{5}=2\\)，解得 \\(c=2\\) 或 \\(c=-\\frac{14}{3}\\)；因 \\(c>0\\) 舍去负值，得 \\(c=2\\)；于是椭圆方程为 \\(\\frac{x^{2}}{16}+\\frac{y^{2}}{12}=1\\).",
+      "position": {
+        "start": 318,
+        "end": 325,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 327,
+            "end": 332
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "2c45033e816d922d2794503bbed4573c86e7d41413969021b4e987ce23c43ea4",
+      "version_sha256": "2bf014582cb7998b08b9d679292ef9ae611b406ceeb99c1cc69b319a7f2273b1"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "设函数 \\(f(x)=\\ln x-a(x-1)e^x\\)，其中 \\(a\\in\\mathbb{R}\\).\n\n\n\n（1） 若 \\(a\\le0\\)，讨论 \\(f(x)\\) 的单调性；\n\n（2） 若 \\(0<a<\\dfrac1e\\)，\n\n\n（3） 证明 \\(f(x)\\) 恰有两个零点；\n\n（4） 设 \\(x_0\\) 为 \\(f(x)\\) 的极值点，\\(x_1\\) 为 \\(f(x)\\) 的零点，且 \\(x_1>x_0\\)，证明 \\(3x_0-x_1>2\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） \\(f\\left(x\\right)\\) 的定义域为 \\(\\left(0,+\\infty\\right)\\)，且 \\(f'\\left(x\\right)=\\frac{1}{x}-axe^{x}\\)；当 \\(a\\le 0\\) 时，\\(x>0\\) 蕴含 \\(-axe^{x}\\ge 0\\)，故 \\(f'\\left(x\\right)>0\\)，所以 \\(f\\left(x\\right)\\) 在 \\(\\left(0,+\\infty\\right)\\) 内单调递增.\n\n（子项）\n\n\n（子项） 令 \\(g\\left(x\\right)=1-ax^{2}e^{x}\\)，则 \\(f'\\left(x\\right)=\\frac{g\\left(x\\right)}{x}\\)；求导得 \\(g'\\left(x\\right)=-ax\\left(x+2\\right)e^{x}\\)，当 \\(a>0\\)，\\(x>0\\) 时 \\(g'\\left(x\\right)<0\\)，故 \\(g\\left(x\\right)\\) 在 \\(\\left(0,+\\infty\\right)\\) 内单调递减；又 \\(g\\left(1\\right)=1-ae>0\\)（因 \\(0<a<\\frac{1}{e}\\)），而 \\(\\frac{1}{a}>e\\) 故 \\(\\ln\\frac{1}{a}>1\\)，且 \\(g\\left(\\ln\\frac{1}{a}\\right)=1-\\left(\\ln\\frac{1}{a}\\right)^{2}<0\\)，故 \\(g\\left(x\\right)=0\\) 在 \\(\\left(0,+\\infty\\right)\\) 内有唯一解，记为 \\(x_{0}\\)，且 \\(1<x_{0}<\\ln\\frac{1}{a}\\)，于是 \\(f\\left(x\\right)\\) 在 \\(\\left(0,x_{0}\\right)\\) 内单调递增，在 \\(\\left(x_{0},+\\infty\\right)\\) 内单调递减，\\(x_{0}\\) 为唯一极值点；又 \\(f\\left(1\\right)=0\\)，且 \\(f\\left(x_{0}\\right)>f\\left(1\\right)>0\\)，故 \\(1\\) 为 \\(f\\left(x\\right)\\) 在 \\(\\left(0,x_{0}\\right)\\) 内的唯一零点；令 \\(h\\left(x\\right)=\\ln x-x+1\\left(x>1\\right)\\)，则 \\(h'\\left(x\\right)=\\frac{1}{x}-1<0\\)，故 \\(h\\left(x\\right)\\) 在 \\(\\left(1,+\\infty\\right)\\) 内单调递减，又 \\(h\\left(1\\right)=0\\)，从而 \\(x>1\\) 时 \\(\\ln x<x-1\\)，于是 \\(f\\left(\\ln\\frac{1}{a}\\right)=\\ln\\ln\\frac{1}{a}-\\ln\\frac{1}{a}+1=h\\left(\\ln\\frac{1}{a}\\right)<0\\)，结合单调性知 \\(f\\left(x\\right)\\) 在 \\(\\left(x_{0},+\\infty\\right)\\) 内有唯一零点；因此 \\(f\\left(x\\right)\\) 恰有两个零点.\n\n（子项） 由题意 \\(f'\\left(x_{0}\\right)=0\\)，\\(f\\left(x_{1}\\right)=0\\)，即 \\(\\frac{1}{x_{0}}=ax_{0}e^{x_{0}}\\)，\\(\\ln x_{1}=a\\left(x_{1}-1\\right)e^{x_{1}}\\)，消去 \\(a\\) 得 \\(\\ln x_{1}=\\frac{x_{1}-1}{x_{0}^{2}}e^{x_{1}-x_{0}}\\)；由上已证 \\(x_{0}>1\\)，又 \\(x_{1}>x_{0}\\)，故 \\(x_{1}>x_{0}>1\\)，从而 \\(\\ln x_{1}<x_{1}-1\\)，代入得 \\(e^{x_{1}-x_{0}}<x_{0}^{2}\\)，两边取对数得 \\(x_{1}-x_{0}<2\\ln x_{0}\\)；再对 \\(t=x_{0}>1\\) 用 \\(\\ln t<t-1\\) 得 \\(2\\ln x_{0}<2\\left(x_{0}-1\\right)\\)，故 \\(x_{1}-x_{0}<2\\left(x_{0}-1\\right)\\)，即 \\(3x_{0}-x_{1}>2\\).",
+      "position": {
+        "start": 334,
+        "end": 345,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 347,
+            "end": 356
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "设函数 \\(f(x)=\\ln x-a(x-1)\\e^x\\)，其中 \\(a\\in\\R\\).\n\n\\begin{enumerate}\n\\item 若 \\(a\\le0\\)，讨论 \\(f(x)\\) 的单调性；\n\\item 若 \\(0<a<\\dfrac1\\e\\)，\n\\begin{enumerate}\n\\item 证明 \\(f(x)\\) 恰有两个零点；\n\\item 设 \\(x_0\\) 为 \\(f(x)\\) 的极值点，\\(x_1\\) 为 \\(f(x)\\) 的零点，且 \\(x_1>x_0\\)，证明 \\(3x_0-x_1>2\\).\n\\end{enumerate}\n\\end{enumerate}",
+      "incomplete_text": true,
+      "asset_refs": [],
+      "id": "2019-archive-math-tianjin-liberal:q020",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "ecf5b97345089b7678049471d3ce523e45d87def9092a0aecfdddb029baea4ff",
+      "version_sha256": "220c56ded2b17058ae7fea8ac9b53188648f9e7ce501b3b43df5f1ff4c20f3bd"
+    }
+  ],
+  "question_count": 20,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "c845a5bcc223d00e15e8ceb1b5b1bf9ef46468a7dd48fee850251a61b77476a1"
+}

@@ -534,6 +534,9 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     avail_width = A4[0] - 2 * margin
 
     def compile_formula(raw_formula, *, display=False):
+        if paper.get("archive_practice"):
+            raw_formula = " ".join(raw_formula.split())
+            raw_formula = re.sub(r"\\(?:big|Big)(?:g)?[lrm]?\b", "", raw_formula)
         formula = normalise_tex(raw_formula.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac"), typeset=True)
         formula = re.sub(
             r"\\(mathbb|mathbf|mathcal|boldsymbol|mathrm|overline)\s+([A-Za-z])",
@@ -643,7 +646,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
 
             for line in lines:
                 solo = re.fullmatch(r"\s*\\\((.*?)\\\)\s*", line, re.S)
-                if solo and (len(lines) > 1 or re.search(r"\\(?:sum|[dt]?frac|sqrt|rightleftharpoons|Delta)\b", solo.group(1))):
+                if solo and r"\)" not in solo.group(1) and (len(lines) > 1 or re.search(r"\\(?:sum|[dt]?frac|sqrt|rightleftharpoons|Delta)\b", solo.group(1))):
                     flush()
                     out.extend(display_images(solo.group(1)))
                     continue
@@ -686,7 +689,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     if math_compact and solutions:
         subtitle = ParagraphStyle("math-solution-subtitle", parent=title, fontSize=13,
                                   leading=19, spaceAfter=12)
-        story = [para(paper["title"], title), para("参考答案与评分标准", subtitle)]
+        subtitle_text = "参考答案与解析" if paper.get("archive_practice") else "参考答案与评分标准"
+        story = [para(paper["title"], title), para(subtitle_text, subtitle)]
     else:
         story = [para(paper["title"] + ("　参考答案与解析" if solutions else ""), title)]
     if not solutions:
@@ -695,6 +699,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 f"满分{paper['total_points']}分　　考试时间{paper['minutes']}分钟", note
             )
         )
+        if paper.get("worksheet_scoring"):
+            story.append(para("本专题卷按练习分值计分，原卷分值见溯源清单。", note))
         instruction = "请按题目要求作答。"
         if not compact and any(q["kind"] == "constructed_response" for q in paper["questions"]):
             instruction += "解答题须写出必要的文字说明、证明过程或演算步骤。"
@@ -725,7 +731,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     section_number = 0
     md = ["# " + paper["title"], ""]
     if math_compact and solutions:
-        md += ["参考答案与评分标准", ""]
+        md += [subtitle_text, ""]
     if compact and not solutions:
         md += [f'满分{paper["total_points"]}分，考试时间{paper["minutes"]}分钟。', ""]
         if practice:
@@ -844,6 +850,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         number = f"{q['order']}."
         if not compact or (not choice and not (math_compact and q["kind"] == "fill_in")):
             number += f"（{q['points']}分）"
+        if badge := q.get("source_badge"):
+            number += " " + badge
         block = section
         if not compact:
             block.append(para(number, heading))
@@ -957,7 +965,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     continue
                 if caption:
                     block.append(para(caption,note))
-                block.append(Image(str(figure),width=355,height=155,kind="proportional"))
+                max_height = (105 if choice else 139) if math_compact else 155
+                block.append(Image(str(figure), width=355, height=max_height, kind="proportional"))
             if not separate_options:
                 cells=[]
                 for key,value in q["options"].items():
@@ -1127,6 +1136,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 *[p["label"] + " " + normalise_prose_triangles(detach_formula_blanks(p["text"])) for p in q["parts"]],
             ]
         )
+        if q.get("source_badge") and not (math_compact and q["kind"] == "fill_in"):
+            md.append(q["source_badge"])
         md.append("")
     document.build(story, canvasmaker=partial(
         ExamPages, footer_font=font, extend_blank=practice and paper.get("subject") in ("math", "physics"),

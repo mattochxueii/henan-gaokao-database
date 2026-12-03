@@ -199,30 +199,9 @@ def validate_authoring_context(root, subject, context_file, candidate, *, region
     return bound_reference(actual,candidate)
 
 
-def selection(root, subject, *, year=None, region=None, series=None, kind=None, topic=None,
-              question_ids=(), limit=6, adaptation=False, paper_id=None):
-    require(subject in PAPER_SUBJECTS and limit>0, "学科或选题数无效")
-    pool=research(root,subject,year=year,region=region,series=series,topic=topic,limit=None,paper_id=paper_id,
-                  exam_kind="adaptation_exam" if adaptation else "official_exam")
-    if question_ids:
-        by_id={q.get("occurrence_id",q["id"]):q for q in pool}
-        require(len(set(question_ids))==len(question_ids) and all(n in by_id for n in question_ids),
-                "指定题目重复、不在筛选范围内或已隔离")
-        chosen=[by_id[n] for n in question_ids]
-    else:
-        chosen=[q for q in pool if not kind or q["kind"]==kind][:limit]
-    require(chosen,"没有符合条件且可用于练习的真题")
-    # Linked gaps share a single option bank. Preserve all gaps and source numbering.
-    linked_topics={"七选五","语法填空","完形填空","听力"}
-    expanded={}
-    for q in chosen:
-        if q.get("topic") in linked_topics and (link:=q.get("passage") or q.get("listen_group")):
-            for peer in pool:
-                if peer["paper_id"]==q["paper_id"] and (peer.get("passage") or peer.get("listen_group"))==link:
-                    expanded[peer["number"],peer["paper_id"]] = peer
-        else:
-            expanded[q["number"],q["paper_id"]] = q
-    return list(expanded.values())
+def selection(root, subject, **filters):
+    from core.topic_assembly import select
+    return select(root, subject, **filters)[0]
 
 
 def clean_english_passage(text):
@@ -291,6 +270,22 @@ def archive_math_text(text, *, bare_formula=False):
     return "".join((*pieces,prose(text[start:])))
 
 
+def snapshot_solution(text):
+    """Typeset ASCII-style powers and subscripts used in the older reviewed math keys."""
+    def convert(match):
+        term = match[0]
+        if not any(c in term for c in "_^Σ"):
+            return term
+        term = term.replace("−", "-").replace("′", "'").replace("Σ", r"\sum ")
+        term = re.sub(r"([_^])\(([^()]*)\)", r"\1{\2}", term)
+        if term.startswith("{") and term.endswith("}"):
+            term = r"\{" + term[1:-1] + r"\}"
+        return r"\(" + term + r"\)"
+    if not re.search(r"\\|\$", text):
+        return re.sub(r"[A-Za-z0-9_=+*/^Σ′'−{}\[\]().-]+", convert, text)
+    return text
+
+
 def archive_math_answer(answer, reasoning):
     if not isinstance(answer,str) or answer.strip().casefold()!="corrected":
         return archive_math_text(answer) if isinstance(answer,str) else answer
@@ -300,7 +295,20 @@ def archive_math_answer(answer, reasoning):
     return None
 
 
-def render_archive(root, subject, rows, output, *, title, minutes, reference=None, changes=None):
+def render_archive(root, subject, rows, output, *, title, minutes, reference=None, changes=None, layout_mode="practice", selection_audit=None):
+    from tempfile import TemporaryDirectory
+    require(not output.exists(), "试卷输出必须使用新目录")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as tmp:
+        folder = Path(tmp) / "book"
+        result = _render_archive(root, subject, rows, folder, title, minutes, reference, changes, layout_mode, selection_audit)
+        folder.rename(output)
+    return result
+
+
+def _render_archive(root, subject, rows, output, title, minutes, reference, changes, layout_mode, selection_audit):
+    from core.topic_assembly import LABELS, badge, kind_of
+    require(layout_mode in ("exam", "practice"), "排版模式无效")
     require(not output.exists(),"试卷输出必须使用新目录")
     require(type(minutes) is int and minutes>0 and title.strip(),"缺试卷标题或用时")
     output.mkdir(parents=True)
@@ -313,9 +321,25 @@ def render_archive(root, subject, rows, output, *, title, minutes, reference=Non
         original=q.get("occurrence_id",q["id"])
         provenance={"number":n,"id":original,"version_sha256":q["version_sha256"],
                     "position":q.get("position") or q.get("source_locator"),"url":q["source"]["url"]}
+        provenance.update(year=q["year"], paper_id=q["paper_id"], original_number=q.get("original_number", q["number"]),
+                          badge=("【改编题】" if changes else badge(q)), source=q["source"], original_points=q["points"],
+                          **{k: q.get(k) for k in ("primary_topic", "knowledge_tags", "archive_tier", "syllabus_status",
+                                                    "content_fingerprint", "difficulty_band")})
         source_records.append(provenance)
         item={"number":n,"order":n,"id":q["id"],"stem":q["stem"],"points":q["points"],
-              "kind":q["kind"],"options":q.get("options") or {},"section":"practice"}
+              "kind":q["kind"],"options":q.get("options") or {},"section":kind_of(q), "archive_section":kind_of(q), "source_badge": provenance["badge"]}
+        if item["points"] is None:
+            item["points"] = {"constructed_response": 12, "multiple_choice": 6}.get(kind_of(q), 5)
+            provenance["worksheet_points"] = item["points"]
+        for field in ("table", "response_area"):
+            if field in q:
+                item[field] = q[field]
+        if subject == "physics" and kind_of(q) == "constructed_response" and q["number"] >= 13:
+            item.setdefault("response_area", "calculation")
+        if subject == "english" and q["kind"] == "writing":
+            item["section"] = "continuation" if q.get("topic") == "读后续写" else "application"
+        if subject == "chinese" and q["kind"] == "essay":
+            item["section"] = "essay"
         if q.get("listening_text"):
             grouped=f'{q["paper_id"]}:{q["listen_group"]}'
             materials.setdefault(grouped,{"title":f'{q["year"]} 年听力原题组',
@@ -369,7 +393,8 @@ def render_archive(root, subject, rows, output, *, title, minutes, reference=Non
             require(rel, "档案题图没有可排版衍生文件")
             image=relative_path(root / q["asset_root"],rel)
             require(image.suffix.lower() in (".png",".jpg",".jpeg"),"该档案题图目前需导出 PNG")
-            require(image.is_file(),"档案题图缺失")
+            expected = asset.get("plaintext_sha256") or asset.get("sha256")
+            require(image.is_file() and (not expected or digest(image) == expected), "档案题图缺失或哈希不符")
             image_output=output/"figures"/image.name
             image_output.parent.mkdir(exist_ok=True)
             if not image_output.exists():
@@ -390,41 +415,72 @@ def render_archive(root, subject, rows, output, *, title, minutes, reference=Non
                 stem = re.split(r"[（(]\s*子[项項]\s*[）)]",stem,maxsplit=1)[0].rstrip()
             if item["options"]:
                 stem = re.sub(r"[（(]\s*\\(?:q?quad)\s*[）)]","",stem)
+            if q.get("archive_tier") == "archive":
+                stem = "\n".join(line.strip() for line in stem.splitlines()
+                                 if line.strip() and line.strip() not in captions)
             item["stem"] = archive_math_text(stem)
             item["options"] = {key:archive_math_text(value,bare_formula=True)
                                for key,value in item["options"].items()}
             answer = archive_math_answer(answer,reasoning)
             reasoning = archive_math_text(reasoning or "")
+            reasoning = re.sub("（子项）", lambda _, nums=iter(range(1, reasoning.count("（子项）")+1)):
+                               f"（{next(nums)}）", reasoning)
+        if kind_of(q) == "fill_in" and not re.search(r"_{3,}", item["stem"]) and not q.get("passage"):
+            item["stem"] += " ____________"
         keys.append({"number":n,"answer":answer,"reasoning":reasoning or "",
-                     "points":q["points"],"reference":provenance})
+                     "points":item["points"],"reference":provenance})
         require(answer is not None or reasoning,"原题答解空缺")
         if subject=="math" or subject in SELECTIVES:
             item["parts"]=[{"label":v.get("label",f"（{i}）") if isinstance(v,dict) else f"（{i}）",
                             "text":v if isinstance(v,str) else v["text"]}
                            for i,v in enumerate(q.get("parts") or [],1)]
+            for part, raw in zip(item["parts"], q.get("parts") or []):
+                if isinstance(raw, dict):
+                    part.update({k: raw[k] for k in ("points", "response_area") if k in raw})
             if subject=="math" and not changes:
                 for part in item["parts"]:
                     part["text"] = archive_math_text(part["text"])
         questions.append(item)
-    paper={"title":title,"subject":subject,"sections":[{"id":"practice","title":"练习题"}],
+    section_kinds = dict.fromkeys(item["archive_section"] for item in questions)
+    sections = [{"id": key, "title": "一二三四五六七八九十"[i] + "、" + LABELS[key]}
+                for i, key in enumerate(section_kinds)]
+    paper={"title":title,"subject":subject,"sections":sections, "layout_mode":layout_mode,
+           "worksheet_scoring":any("worksheet_points" in r for r in source_records),
            "minutes":minutes,"points":sum(q["points"] for q in questions),"questions":questions,
-           "materials":materials,"archive_practice":True}
+           "materials":materials,"archive_practice":True,"check_source_fields":not changes}
     if subject=="math" or subject in SELECTIVES:
         from mathgen.student_pdf import render
         paper["total_points"]=paper["points"]
-        for item in questions:
-            item["kind"]={"response":"constructed_response","short_answer":"fill_in"}.get(item["kind"],item["kind"])
+        paper["layout"] = "math_compact" if subject == "math" else "humanities" if subject in HUMANITIES else "science"
+        for item, key in zip(questions, keys):
+            item["kind"] = kind_of(item)
+            value = key["answer"]
+            if isinstance(value, list):
+                value = "、".join(map(str, value))
+            item["solution_paragraphs"] = [s for s in (("参考答案：" + str(value)) if value else "",
+                                           key["reasoning"] or "来源仅提供参考答案。") if s]
+            if subject == "math" and rows[item["number"] - 1].get("legacy"):
+                item["solution_paragraphs"] = [snapshot_solution(s) for s in item["solution_paragraphs"]]
         render(paper,output/"paper.pdf")
+        render(paper,output/"solutions.pdf",solutions=True)
     else:
         from core.language_render import render
         render(paper,output/"paper")
+        render(paper,output/"solutions",answers={k["number"]:k for k in keys})
         if listening:
             render(paper,output/"listening-script",listening=listening)
+    findings = None
+    if layout_mode == "practice":
+        from core.practice_measurements import findings as measure
+        findings = list(measure(subject, paper, output / "paper.pdf"))
+        require(not findings, f"真题卷作答区校验失败 {findings}")
     atomic_json(output/"answer-packet.json",keys)
     manifest={"subject":subject,"title":title,"points":paper["points"],"minutes":minutes,
               "question_count":len(keys),"paper_sha256":digest(output/"paper.pdf"),
               "mode":"adaptation" if changes else "archive_selection","references":source_records,
               "source_context":reference,"changes":changes,"answers_sha256":fingerprint(keys)}
+    manifest.update(layout_mode=layout_mode, practice_findings=findings, solutions_sha256=digest(output/"solutions.pdf"),
+                    selection=selection_audit or {})
     atomic_json(output/"manifest.json",manifest)
     return manifest
 

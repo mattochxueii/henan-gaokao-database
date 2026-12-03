@@ -1,0 +1,958 @@
+{
+  "id": "2024-archive-math-shanghai",
+  "subject": "math",
+  "title": "2024年上海卷（秋）",
+  "year": 2024,
+  "exam_kind": "official_exam",
+  "series_id": "cn-shanghai",
+  "regions": [
+    "上海"
+  ],
+  "track": "unified",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2024/shanghai.tex",
+    "git_blob_sha": "214ce784614d008ee342a0c652cb14912667abba",
+    "sha256": "f50435a8e816f38e01bfbb06c40b0924c3c74c405830fee32ffca7e657c5077c",
+    "title": "2024年上海卷（秋）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2024/2024%E4%B8%8A%E6%B5%B7.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2024/2024上海.pdf",
+      "git_blob_sha": "68611a05874ef87ee1c13e58d926c0c15da06490",
+      "sha256": "af4583f8f86277b97e3c87c8dee0152e99961246c290684ec2759e7d1f981380",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "fill_in",
+      "stem": "设全集 \\(U=\\{1,2,3,4,5\\}\\)，集合 \\(A=\\{2,4\\}\\)，则 \\(\\bar{A}=\\)________.",
+      "options": {},
+      "answer": "\\(\\{1,3,5\\}\\)",
+      "explanation": "由题设，\\(A\\) 在全集 \\(U\\) 中的补集为\n\\(\\bar{A}=\\{1,3,5\\}\\).\n故答案为 \\(\\{1,3,5\\}\\).",
+      "position": {
+        "start": 5,
+        "end": 7,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 9,
+            "end": 11
+          },
+          {
+            "kind": "solution",
+            "start": 13,
+            "end": 17
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "b8f8a118f1b9cfba55aae06f6093c73f7b63589a3255b63472b38cf131a6aa1a",
+      "version_sha256": "677d15f038412587cd440677c28480c50b60810476833acb4a8cec5d42235965"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "fill_in",
+      "stem": "已知 \\(f(x)=\\begin{cases}\n\\sqrt{x}, & x>0,\\\\\n1, & x\\le 0,\n\\end{cases}\\) 则 \\(f(3)=\\)________.",
+      "options": {},
+      "answer": "\\(\\sqrt{3}\\)",
+      "explanation": "因为 \\(3>0\\)，所以\n\\(f(3)=\\sqrt{3}\\).\n故答案为 \\(\\sqrt{3}\\).",
+      "position": {
+        "start": 19,
+        "end": 24,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 26,
+            "end": 28
+          },
+          {
+            "kind": "solution",
+            "start": 30,
+            "end": 34
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q002",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "d1efcc5c7e23a1c03ac4fc387507bd241df4b449d7dbd405d8ef046a837ec0e0",
+      "version_sha256": "c41c5dc4ee2c9679fb3d7b79454fbb793df2183d49deb05c33bf757078721755"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "fill_in",
+      "stem": "已知 \\(x\\in \\mathbb{R}\\)，则不等式 \\(x^2-2x-3<0\\) 的解集为________.",
+      "options": {},
+      "answer": "\\(\\{x\\mid -1<x<3\\}\\)",
+      "explanation": "方程\n\\(x^2-2x-3=0\\)\n的两根为 \\(-1\\) 与 3，因此不等式 \\(x^2-2x-3<0\\) 的解集为\n\\(\\{x\\mid -1<x<3\\}\\).",
+      "position": {
+        "start": 36,
+        "end": 38,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 40,
+            "end": 42
+          },
+          {
+            "kind": "solution",
+            "start": 44,
+            "end": 49
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "ab801e1920f6a9b6e9976dd204e94bfd9904b2d68fd221f854435976beb4d01c",
+      "version_sha256": "0b218bd7c66db5ed7f6c36a601b3da2607a8554334777184eb0c4afe65fd7ea1"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "fill_in",
+      "stem": "已知 \\(f(x)=x^3+a\\)，\\(x\\in \\mathbb{R}\\)，且 \\(f(x)\\) 是奇函数，则 \\(a=\\)________.",
+      "options": {},
+      "answer": "0",
+      "explanation": "因为 \\(f(x)\\) 为奇函数，所以\n\\(f(-x)+f(x)=0\\).\n即\n\\((-x)^3+a+x^3+a=0\\)，\n解得 \\(a=0\\).",
+      "position": {
+        "start": 51,
+        "end": 53,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 55,
+            "end": 57
+          },
+          {
+            "kind": "solution",
+            "start": 59,
+            "end": 65
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "8cd6d4ff99806fe5e4d306cd0c2b9bc8758cfd27deb9aca1d9fa6c87889d9432",
+      "version_sha256": "c57fc78c207283862d68c0e9b93090e332fb2b107145f482e3a2ba3b3f1c1002"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "fill_in",
+      "stem": "已知 \\(k\\in \\mathbb{R}\\)，\\(\\boldsymbol{a}=(2,5)\\)，\\(\\boldsymbol{b}=(6,k)\\)，且 \\(\\boldsymbol{a}\\parallel\\boldsymbol{b}\\)，则 \\(k=\\)________.",
+      "options": {},
+      "answer": "15",
+      "explanation": "因为 \\(\\boldsymbol{a}\\parallel\\boldsymbol{b}\\)，所以对应坐标成比例，即\n\\(2k=5\\times 6\\).\n解得\n\\(k=15\\).",
+      "position": {
+        "start": 67,
+        "end": 69,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 71,
+            "end": 73
+          },
+          {
+            "kind": "solution",
+            "start": 75,
+            "end": 80
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "c263110a991ffd1c8ca5b92cbac8286b06341a77e3b14684a57fe1191b4ac31c",
+      "version_sha256": "4fab93f6435f623ff209164a016589053f0184026c1ad37edb5e88af72987970"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "fill_in",
+      "stem": "在 \\((x+1)^n\\) 的二项展开式中，若各项系数和为 32，则 \\(x^2\\) 项的系数为________.",
+      "options": {},
+      "answer": "10",
+      "explanation": "令 \\(x=1\\)，则\n\\((1+1)^n=32\\)，\n即\n\\(2^n=32\\)，\n解得 \\(n=5\\). \\((x+1)^5\\) 的展开式通项为\n\\(T_{r+1}=\\mathrm{C}_5^r x^{5-r}\\).\n令 \\(5-r=2\\)，得 \\(r=3\\)，故 \\(x^2\\) 项的系数为\n\\(\\mathrm{C}_5^3=10\\).",
+      "position": {
+        "start": 82,
+        "end": 84,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 86,
+            "end": 88
+          },
+          {
+            "kind": "solution",
+            "start": 90,
+            "end": 99
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "db275244c8a9bdef187551105edbce86bba3f032d0f435ee08c2e97894188868",
+      "version_sha256": "edb26975653e912c1af4153a22e7de362292d8914f3e656e68740bdd791e480c"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "fill_in",
+      "stem": "已知抛物线 \\(y^2=4x\\) 上有一点 \\(P\\) 到准线的距离为 9，那么点 \\(P\\) 到 \\(x\\) 轴的距离为________.",
+      "options": {},
+      "answer": "\\(4\\sqrt{2}\\)",
+      "explanation": "由抛物线 \\(y^2=4x\\) 的定义，准线方程为 \\(x=-1\\). 设点 \\(P(x_0,y_0)\\)，则\n\\(x_0+1=9\\)，\n解得 \\(x_0=8\\). 代入抛物线方程得\n\\(y_0^2=4x_0=32\\)，\n所以\n\\(y_0=\\pm 4\\sqrt{2}\\).\n因此点 \\(P\\) 到 \\(x\\) 轴的距离为 \\(4\\sqrt{2}\\).",
+      "position": {
+        "start": 101,
+        "end": 103,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 105,
+            "end": 107
+          },
+          {
+            "kind": "solution",
+            "start": 109,
+            "end": 117
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "eacae21969cbc9a00121cb0ce8aa96fa6d9fa13cfc232b3fd1a255b1fe78ec56",
+      "version_sha256": "33e044d13082562e43f8fe0d41c0aa04504112759274df2e302fdb89cae31715"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "fill_in",
+      "stem": "小王参加知识竞赛，题库中 A 组题有 \\(5000\\) 道，B 组题有 \\(4000\\) 道，C 组题有 \\(3000\\) 道，若小王做对这三组题的概率依次为 \\(0.92\\)，\\(0.86\\)，\\(0.72\\)，则随机从题库中抽取一道题，小王做对的概率是________.",
+      "options": {},
+      "answer": "0.85",
+      "explanation": "根据题意，三种题库数量比为\n\\(5000:4000:3000=5:4:3\\)，\n故所占比重分别为\n\\(\\frac{5}{12}\\)，\\(\\frac{4}{12}\\)，\\(\\frac{3}{12}\\).\n所以随机选一题答对的概率为\n\\(\\frac{5}{12}\\times 0.92+\\frac{4}{12}\\times 0.86+\\frac{3}{12}\\times 0.72=0.85\\).",
+      "position": {
+        "start": 119,
+        "end": 121,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 123,
+            "end": 125
+          },
+          {
+            "kind": "solution",
+            "start": 127,
+            "end": 134
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "e2779b45d16402119812e5053838aca53c361ea84097953ede00da037290a1a2",
+      "version_sha256": "72e62ef6f136f12b7bd7d851f9ba35df3c3106c1f03ae33a6e7de3abb6f6875a"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "fill_in",
+      "stem": "设 \\(m\\in \\mathbb{R}\\)，若虚数 \\(z\\) 的实部为 1，且 \\(z+\\frac{2}{z}=m\\)，则 \\(m=\\)________.",
+      "options": {},
+      "answer": "2",
+      "explanation": "设\n\\(z=1+bi\\)，\\(b\\in \\mathbb{R}\\)，\\(b\\ne 0\\).\n则\n\\(z+\\frac{2}{z}=1+bi+\\frac{2}{1+bi} =\\left( \\frac{b^2+3}{1+b^2} \\right)+\\left( \\frac{b^3-b}{1+b^2} \\right)i\\).\n因为 \\(m\\in \\mathbb{R}\\)，所以虚部为 0，即\n\\(\\frac{b^3-b}{1+b^2}=0\\).\n解得 \\(b=\\pm 1\\). 于是\n\\(m=\\frac{b^2+3}{1+b^2}=2\\).",
+      "position": {
+        "start": 136,
+        "end": 138,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 140,
+            "end": 142
+          },
+          {
+            "kind": "solution",
+            "start": 144,
+            "end": 153
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "39366bbdff9211744d6ef7c948693666540dcc17213a48029644e5884e9368df",
+      "version_sha256": "bd0fc728bd1773d0aa079f9f3e6133a3bcdc110cf95967effe9354a9504f860f"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "fill_in",
+      "stem": "已知某集合中的元素是不重复的数字组成的三位正整数，若该集合中任意两个数的积均为偶数，则该集合的元素个数的最大值为________.",
+      "options": {},
+      "answer": "329",
+      "explanation": "根据题意，集合中至多只有一个奇数，其余均是偶数. 首先讨论三位数中的偶数.\n\n\n\n（子项） 当个位为 \\(0\\) 时，则百位和十位在剩余的 \\(9\\) 个数字中选择两个进行排列，则这样的偶数有\n\\(\\mathrm A_9^2=72\\)\n个；\n\n\n（子项） 当个位不为 \\(0\\) 时，则个位有 \\(\\mathrm C_4^1\\) 个数字可选，百位有 \\(\\mathrm C_8^1\\) 个数字可选，十位有 \\(\\mathrm C_8^1\\) 个数字可选，由分步乘法这样的偶数共有\n\\(\\mathrm C_4^1\\mathrm C_8^1\\mathrm C_8^1=256\\)\n个.\n\n最后再加上单独的奇数，所以集合中元素个数的最大值为\n\\(72+256+1=329\\).",
+      "position": {
+        "start": 155,
+        "end": 157,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 159,
+            "end": 161
+          },
+          {
+            "kind": "solution",
+            "start": 163,
+            "end": 177
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a74a897b141beea6d866e13764c3180ec4dad5216ff98d0f23314f2bf5d1a1b6",
+      "version_sha256": "9f555a438bad960d62ef35d5d17bff7e79dfa95366ca97064e443e7206c3fa9e"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "fill_in",
+      "stem": "海上有灯塔 \\(O\\)，\\(A\\)，\\(B\\) 和船只 \\(T\\)，\\(A\\) 在 \\(O\\) 的正东方向，\\(B\\) 在 \\(O\\) 的正北方向，\\(OA=OB\\)，\\(O\\)，\\(A\\)，\\(T\\)，\\(B\\) 按逆时针排列. 若 \\(\\angle ATO=37^\\circ\\)，\\(\\angle BTO=16.5^\\circ\\)，则 \\(\\angle BOT=\\)________（精确到 \\(0.1^\\circ\\)）.\n\n图1",
+      "options": {},
+      "answer": "\\(7.8^\\circ\\)",
+      "explanation": "设 \\(\\angle AOT=\\alpha\\)，则 \\(\\angle BOT=90^\\circ-\\alpha\\). 在 \\(\\triangle AOT\\) 中，由正弦定理得\n\\(\\frac{OT}{OA}=\\frac{\\sin(143^\\circ-\\alpha)}{\\sin 37^\\circ}\\). 在 \\(\\triangle BOT\\) 中，由正弦定理得\n\\(\\frac{OT}{OB}=\\frac{\\sin(73.5^\\circ+\\alpha)}{\\sin 16.5^\\circ}\\). 因为 \\(OA=OB\\)，所以\n\\(\\frac{\\sin(143^\\circ-\\alpha)}{\\sin 37^\\circ}=\\frac{\\sin(73.5^\\circ+\\alpha)}{\\sin 16.5^\\circ}\\).\n利用计算器解得 \\(\\alpha\\approx82.2^\\circ\\)，故\n\\(\\angle BOT=90^\\circ-\\alpha\\approx7.8^\\circ\\).\n故答案为 \\(7.8^\\circ\\).",
+      "position": {
+        "start": 179,
+        "end": 183,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 185,
+            "end": 187
+          },
+          {
+            "kind": "solution",
+            "start": 189,
+            "end": 197
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2024/shanghai/q11_fig1.png",
+          "git_blob_sha": "19c1d3d75cb4aef69c4ead9ab9a15d74fb823289",
+          "png_sha256": "ce00f1fb457814e55b729ada2564e578aad7e4114b75d7f23d6aee2d4ee11730"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/ce00f1fb457814e55b729ada2564e578aad7e4114b75d7f23d6aee2d4ee11730.png",
+          "sha256": "ce00f1fb457814e55b729ada2564e578aad7e4114b75d7f23d6aee2d4ee11730",
+          "caption": "图1"
+        }
+      ],
+      "id": "2024-archive-math-shanghai:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "5a7af5980d539c30b38d3961f8b2033bdba9eebc8be6680480e1343e8e5bdf53",
+      "version_sha256": "6ddc5ed74c15de67063332e30ccc423950279a1288ab044c1c76551c00bd7dad"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "fill_in",
+      "stem": "等比数列 \\(\\{a_n\\}\\) 满足首项 \\(a_1>0\\)，公比 \\(q>1\\)，记 \\(I_n=\\{x-y\\mid x,y\\in [a_1,a_2]\\cup [a_n,a_{n+1}]\\}\\)，若对任意正整数 \\(n\\)，集合 \\(I_n\\) 都是闭区间，则 \\(q\\) 的取值范围是________.",
+      "options": {},
+      "answer": "\\(q\\ge 2\\)",
+      "explanation": "由题设，\n\\(a_n=a_1q^{n-1}\\).\n因为 \\(a_1>0\\)，\\(q>1\\)，所以 \\(a_{n+1}>a_n\\). 当 \\(n\\ge 2\\) 时，不妨设 \\(x\\ge y\\). 则\n\\(x-y\\in [0,a_2-a_1]\\cup [a_n-a_2,a_{n+1}-a_1]\\cup [0,a_{n+1}-a_n]\\).\n要使 \\(I_n\\) 为闭区间，就必须有\n\\(a_{n+1}-a_n\\ge a_n-a_2\\).\n即\n\\(a_1q^{n-1}(q-2)+a_2\\ge 0\\).\n等价于\n\\(q-2\\ge -\\frac{1}{q^{n-2}}\\).\n由于 \\(q>1\\)，当 \\(n\\to +\\infty\\) 时，\\(-\\frac{1}{q^{n-2}}\\to 0\\)，故必有\n\\(q-2\\ge 0\\).\n因此\n\\(q\\ge 2\\).\n反之，若 \\(q\\ge 2\\)，则对任意 \\(n\\ge 2\\)，有\n\\(a_{n+1}-a_n\\ge a_2-a_1\\)，且\n\n\\(a_{n+1}-a_n-(a_n-a_2)=a_1\\bigl(q^{n-1}(q-2)+q\\bigr)\\ge 0\\).\n\n所以差集中的三个区间首尾相接，\\(I_n\\) 为闭区间；\\(n=1\\) 时结论显然成立. 故 \\(q\\) 的取值范围为 \\([2,+\\infty)\\).",
+      "position": {
+        "start": 199,
+        "end": 201,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 203,
+            "end": 205
+          },
+          {
+            "kind": "solution",
+            "start": 207,
+            "end": 228
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "6b3f752ed8d0e4016e5afde9647f02de014e3a09c540874dd48a1dd7eb4ba269",
+      "version_sha256": "d3c50ff724beaae791330a5b85da566b3aac027bc118ccf5c260e527afa063f3"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "single_choice",
+      "stem": "已知气温（单位 \\(^{\\circ}\\mathrm C\\)）和海水表层温度（单位：摄氏度）相关，且相关系数为正数，对此描述正确的是（\\quad）",
+      "options": {
+        "A": "随着气温由低变高，海水表层温度由低变高",
+        "B": "随着气温由低变高，海水表层温度由高变低",
+        "C": "随着气温由低变高，海水表层温度有由低变高的趋势",
+        "D": "随着气温由低变高，海水表层温度有由高变低的趋势"
+      },
+      "answer": "C",
+      "explanation": "A，B. 当气温高时，海水表层温度变高变低不确定，故 A，B 错误.\n\nC，D. 因为相关系数为正，故随着气温由低变高时，海水表层温度呈上升趋势，故 C 正确，D 错误.\n\n故选 C.",
+      "position": {
+        "start": 231,
+        "end": 239,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 241,
+            "end": 243
+          },
+          {
+            "kind": "solution",
+            "start": 245,
+            "end": 251
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a602c1a0fb5e7f9565b1ccb1949118eb10648fa697295c4bbee19dea3435cf54",
+      "version_sha256": "ead5c02f81bb47ac9d2b4c1bf29386bf8b6cac7b0123b729fdaf7015e6ab4bf6"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "single_choice",
+      "stem": "下列函数 \\(f(x)\\) 的最小正周期是 \\(2\\pi\\) 的是（\\quad）",
+      "options": {
+        "A": "\\(y=\\sin x+\\cos x\\)",
+        "B": "\\(y=\\sin x\\cos x\\)",
+        "C": "\\(y=\\sin^2 x+\\cos^2 x\\)",
+        "D": "\\(y=\\sin^2 x-\\cos^2 x\\)"
+      },
+      "answer": "A",
+      "explanation": "因为\n\\(\\sin x+\\cos x=\\sqrt{2}\\sin\\left( x+\\frac{\\pi}{4} \\right)\\)，\n其最小正周期为 \\(2\\pi\\).\n\n又\n\\(\\sin x\\cos x=\\frac{1}{2}\\sin 2x\\)，\n最小正周期为 \\(\\pi\\)；\n\\(\\sin^2 x+\\cos^2 x=1\\)\n为常值函数；\n\\(\\sin^2 x-\\cos^2 x=-\\cos 2x\\)\n最小正周期为 \\(\\pi\\). 故选 A.",
+      "position": {
+        "start": 253,
+        "end": 261,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 263,
+            "end": 265
+          },
+          {
+            "kind": "solution",
+            "start": 267,
+            "end": 279
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "307fcf85f3c7780968129b287d2b4916841916a9441eb02f119cc5813390b3ea",
+      "version_sha256": "0dbc7f7a2bbec9729a89a9b3ca93a8806153ae71bd6030cd6ad8abffc01f7556"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "single_choice",
+      "stem": "已知空间直角坐标系 \\(Oxyz\\) 中的点集 \\(\\Omega\\)，对任意的 \\(P_1\\)，\\(P_2\\)，\\(P_3\\in \\Omega\\)，均存在不全为 \\(0\\) 的实数 \\(\\lambda_1\\)，\\(\\lambda_2\\)，\\(\\lambda_3\\)，使得 \\(\\lambda_1\\overrightarrow{OP_1}+\\lambda_2\\overrightarrow{OP_2}+\\lambda_3\\overrightarrow{OP_3}=\\boldsymbol{0}\\). 若 \\((1,0,0)\\in \\Omega\\)，则 \\((0,0,1)\\notin \\Omega\\) 的一个充分条件是（\\quad）",
+      "options": {
+        "A": "\\((0,0,0)\\in \\Omega\\)",
+        "B": "\\((-1,0,0)\\in \\Omega\\)",
+        "C": "\\((0,-1,0)\\in \\Omega\\)",
+        "D": "\\((0,0,-1)\\in \\Omega\\)"
+      },
+      "answer": "C",
+      "explanation": "根据题意，这三个向量 \\(\\overrightarrow{OP_1}\\)，\\(\\overrightarrow{OP_2}\\)，\\(\\overrightarrow{OP_3}\\) 共面，即这三个向量不能构成空间的一个基底.\n\nA. 在空间直角坐标系中，\\((0,0,0)\\)，\\((1,0,0)\\)，\\((0,0,1)\\) 三个向量共面，则当 \\((0,0,0)\\)，\\((1,0,0)\\in \\Omega\\) 时无法推出 \\((0,0,1)\\notin \\Omega\\)，A 错误；\n\nB. 在空间直角坐标系中，\\((-1,0,0)\\)，\\((1,0,0)\\)，\\((0,0,1)\\) 三个向量共面，则当 \\((-1,0,0)\\)，\\((1,0,0)\\in \\Omega\\) 时无法推出 \\((0,0,1)\\notin \\Omega\\)，B 错误；\n\nC. 在空间直角坐标系中，\\((1,0,0)\\)，\\((0,0,1)\\)，\\((0,-1,0)\\) 三个向量不共面，可构成空间的一个基底，则由 \\((1,0,0)\\)，\\((0,-1,0)\\in \\Omega\\) 能推出 \\((0,0,1)\\notin \\Omega\\)，C 正确；\n\nD. 在空间直角坐标系中，\\((1,0,0)\\)，\\((0,0,1)\\)，\\((0,0,-1)\\) 三个向量共面，则当 \\((0,0,-1)\\)，\\((1,0,0)\\in \\Omega\\) 时无法推出 \\((0,0,1)\\notin \\Omega\\)，D 错误.\n\n故选 C.",
+      "position": {
+        "start": 281,
+        "end": 289,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 291,
+            "end": 293
+          },
+          {
+            "kind": "solution",
+            "start": 295,
+            "end": 307
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量",
+        "立体几何",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "934c7e1fbd3e8b6cdc4d47e0113a7c3341f03bc1fe012244ad892c6a741f1368",
+      "version_sha256": "9c1d6efb19726e8f9b8f664538f72da9076ca979f2a46a570e7c0447b29219f4"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "single_choice",
+      "stem": "已知函数 \\(f(x)\\) 的定义域为 \\(\\mathbb{R}\\)，定义集合 \\(M=\\{x_0\\mid x_0\\in \\mathbb{R},\\ \\forall x\\in(-\\infty,x_0),\\ f(x)<f(x_0)\\}\\). 在使得 \\(M=[-1,1]\\) 的所有 \\(f(x)\\) 中，下列成立的是（\\quad）",
+      "options": {
+        "A": "存在 \\(y=f(x)\\) 是偶函数",
+        "B": "存在 \\(y=f(x)\\) 在 \\(x=2\\) 处取最大值",
+        "C": "存在 \\(y=f(x)\\) 是严格增函数",
+        "D": "存在 \\(y=f(x)\\) 在 \\(x=-1\\) 处取到极小值"
+      },
+      "answer": "B",
+      "explanation": "A：若 \\(f(x)\\) 是偶函数，取 \\(x_0=1\\in[-1,1]\\)，则对任意 \\(x<1\\) 有 \\(f(x)<f(1)\\)，但 \\(f(-1)=f(1)\\)，矛盾.\n\nB：可构造\n\\[\nf(x)=\n\\begin{cases}\n-2, & x<-1,\\\\\nx, & -1\\le x\\le 1,\\\\\n1, & x>1,\n\\end{cases}\n\\]\n此时 \\(M=[-1,1]\\)，且 \\(f(2)=1\\) 为最大值.\n\nC：若 \\(f(x)\\) 严格递增，则对任意 \\(x_0\\in \\mathbb{R}\\) 均满足定义，因此 \\(M=\\mathbb{R}\\)，矛盾.\n\nD：若 \\(f(x)\\) 在 \\(x=-1\\) 处取极小值，则不可能对所有 \\(x<-1\\) 都有 \\(f(x)<f(-1)\\)，与 \\(M\\) 的定义矛盾.\n\n故选 B.",
+      "position": {
+        "start": 309,
+        "end": 317,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 319,
+            "end": 321
+          },
+          {
+            "kind": "solution",
+            "start": 323,
+            "end": 342
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q016",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "181ad8e7ae1e5c4ed97d03628b08ec85c0257f83d26d22cc53a0efecb46efeff",
+      "version_sha256": "b63b70314aaa24a8e0e2596a7fec049e5470349caab1dbbd2a93adf58a9f14fe"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "如图，在正四棱锥 \\(P-ABCD\\) 中，\\(O\\) 为底面 \\(ABCD\\) 的中心.\n\n\n\n（1） 若 \\(AP=5\\)，\\(AD=3\\sqrt{2}\\)，将 \\(\\triangle POA\\) 绕直线 \\(PO\\) 旋转一周，求所得旋转体的体积；\n\n（2） 若 \\(AP=AD\\)，\\(E\\) 为 \\(PB\\) 的中点，求直线 \\(BD\\) 与平面 \\(AEC\\) 所成角的大小.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 因为正四棱锥满足 \\(PO\\perp \\text{平面 }ABCD\\)，而 \\(AO\\subset \\text{平面 }ABCD\\)，故\n\\(PO\\perp AO\\).\n又底面 \\(ABCD\\) 是正方形，且 \\(AD=3\\sqrt{2}\\)，所以\n\\(AO=3\\).\n由勾股定理，\n\\(PO=\\sqrt{PA^2-AO^2}=\\sqrt{25-9}=4\\).\n\\(\\triangle POA\\) 绕 \\(PO\\) 旋转一周形成的是圆锥，其高为 4，底面半径为 3，因此体积为\n\\(V=\\frac{1}{3}\\pi\\times 3^2\\times 4=12\\pi\\).\n\n\n（子项） 连接 \\(EA\\)，\\(EO\\)，\\(EC\\). 根据题意结合正四棱锥的性质，每个侧面都是等边三角形.\n\n\\solutionfigure{[图：img_repaint/2024/shanghai/q17_solution_fig1.tex]}\n\n由 \\(E\\) 是 \\(PB\\) 的中点，得\n\\(AE\\perp PB\\)，\\(CE\\perp PB\\).\n又 \\(AE\\cap CE=E\\)，且 \\(AE\\)，\\(CE\\subset \\text{平面 }ACE\\)，故\n\\(PB\\perp \\text{平面 }ACE\\).\n于是 \\(BE\\perp \\text{平面 }ACE\\). 又\n\\(BD\\cap \\text{平面 }ACE=O\\)，\n所以直线 \\(BD\\) 与平面 \\(AEC\\) 所成角为 \\(\\angle BOE\\).\n不妨设\n\\(AP=AD=6\\)，\n则\n\\(BO=3\\sqrt{2}\\)，\\(BE=3\\).\n因此\n\\(\\sin \\angle BOE=\\frac{BE}{BO}=\\frac{3}{3\\sqrt{2}}=\\frac{\\sqrt{2}}{2}\\).\n又线面角属于 \\(\\left[ 0,\\frac{\\pi}{2} \\right]\\)，故\n\\(\\angle BOE=\\frac{\\pi}{4}\\).",
+      "position": {
+        "start": 345,
+        "end": 354,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 356,
+            "end": 387
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2024/shanghai/q17_fig1.png",
+          "git_blob_sha": "14769c1e21b4796f5754d1960235727ec60cb23c",
+          "png_sha256": "488945cbd37b217ead963cbb9df5630eb1b6ae945454fedd808db0b1069d7cbf"
+        }
+      ],
+      "requires_figure": true,
+      "solution_figure_unavailable": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [
+        {
+          "path": "assets/488945cbd37b217ead963cbb9df5630eb1b6ae945454fedd808db0b1069d7cbf.png",
+          "sha256": "488945cbd37b217ead963cbb9df5630eb1b6ae945454fedd808db0b1069d7cbf",
+          "caption": "图1"
+        }
+      ],
+      "id": "2024-archive-math-shanghai:q017",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "f0b06e47d7fec269c7a4774077551a1d0b08121f952dd9809611fe316efc7f38",
+      "version_sha256": "ddde8c6ac46f0f01653e6e1a445eb081e395ceb3ac2cd8c9e337785bf0b0a2a5"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "若 \\(f(x)=\\log_a x\\)（\\(a>0\\)，\\(a\\ne 1\\)）.\n\n\n\n（1） \\(y=f(x)\\) 过 \\((4,2)\\)，求 \\(f(2x-2)<f(x)\\) 的解集；\n\n（2） 存在 \\(x\\) 使得 \\(f(x+1)\\)，\\(f(ax)\\)，\\(f(x+2)\\) 成等差数列，求 \\(a\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 因为 \\(y=f(x)\\) 过 \\((4,2)\\)，所以\n\\(\\log_a 4=2\\)，\n即\n\\(a^2=4\\).\n又 \\(a>0\\)，\\(a\\ne 1\\)，故 \\(a=2\\).\n于是 \\(f(x)=\\log_2 x\\) 在 \\((0,+\\infty)\\) 上单调递增，所以\n\\(f(2x-2)<f(x) \\iff 0<2x-2<x\\).\n解得\n\\(1<x<2\\).\n\n\n（子项） 由 \\(f(x+1)\\)，\\(f(ax)\\)，\\(f(x+2)\\) 成等差数列，得\n\\(2f(ax)=f(x+1)+f(x+2)\\).\n即\n\\(2\\log_a(ax)=\\log_a(x+1)+\\log_a(x+2)\\).\n因此\n\\(a^2x^2=(x+1)(x+2)\\).\n又 \\(x>0\\)，所以\n\\[\na^2=\\frac{x^2+3x+2}{x^2}=1+\\frac{3}{x}+\\frac{2}{x^2}=2\\left( \\frac{1}{x}+\\frac{3}{4} \\right)^2-\\frac{1}{8}\n\\]\n令\n\\(t=\\frac{1}{x}\\in(0,+\\infty)\\)，\n则\n\\(a^2=2\\left( t+\\frac{3}{4} \\right)^2-\\frac{1}{8}\\).\n其在 \\((0,+\\infty)\\) 上的值域为 \\((1,+\\infty)\\)，故\n\\(a^2>1\\).\n由于 \\(a>0\\)，得\n\\(a>1\\).",
+      "position": {
+        "start": 389,
+        "end": 396,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 398,
+            "end": 429
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "50f4f1b7a990f3837feb2ce46c385850792b631ea924affc9d7e36adbd0535bc",
+      "version_sha256": "fbe9cb1606974a109ebffa88bcfca86ca2777c3b49bb472bd85cf098cf6e17bd"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "某地区为调查初中学生体育锻炼时长与学业成绩的关系，从该地区 29000 名初中生中抽取 580 人，得到日均体育锻炼时长（表中简称时长）与学业成绩的数据如下表所示：\n\n\n\\begin{tabular}{|c|c|c|c|c|c|c|}\n\\hline\n时长 & \\([0,0.5)\\) & \\([0.5,1)\\) & \\([1,1.5)\\) & \\([1.5,2)\\) & \\([2,2.5)\\) & 合计 \\\\\n\\hline\n优秀 & 5 & 44 & 42 & 3 & 1 & 95 \\\\\n\\hline\n不优秀 & 134 & 147 & 137 & 40 & 27 & 485 \\\\\n\\hline\n合计 & 139 & 191 & 179 & 43 & 28 & 580 \\\\\n\\hline\n\\end{tabular}\n\n\n\n\n（1） 估计该地区 29000 名初中生中体育锻炼时长大于 1 小时人数；\n\n（2） 估计该地区初中生平均日均体育锻炼时长（结果精确到 0.1 小时）；\n\n（3） 判断是否有 95\\% 的把握认为该地区初中生学业成绩优秀与日均体育锻炼时长不小于 1 小时且小于 2 小时有关？\n（附：\\(\\chi^2=\\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\\)，其中 \\(n=a+b+c+d\\)，\\(P(\\chi^2\\ge 3.841)\\approx 0.05\\).）",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 锻炼时长大于 1 小时的人数占比为\n\\(\\frac{179+43+28}{580}=\\frac{25}{58}\\).\n故估计该地区 29000 名初中生中体育锻炼时长大于 1 小时的人数约为\n\\(29000\\times \\frac{25}{58}=12500\\).\n\n\n（子项） 各组中值加权平均为\n\\(\\frac{540}{580}\\approx 0.9\\)，\n所以估计该地区初中生平均日均体育锻炼时长为 0.9 小时.\n\n\n（子项） 由题列联表如下：\n\n\\begin{tabular}{|c|c|c|c|}\n\\hline\n时长 & \\([1,2)\\) & 其他 & 合计 \\\\\n\\hline\n优秀 & \\(a\\) & \\(b\\) & \\(a+b\\) \\\\\n\\hline\n不优秀 & \\(c\\) & \\(d\\) & \\(c+d\\) \\\\\n\\hline\n合计 & \\(a+c\\) & \\(b+d\\) & \\(a+b+c+d\\) \\\\\n\\hline\n\\end{tabular}\n\n提出零假设 \\(H_0\\)：该地区初中生学业成绩优秀与日均体育锻炼时长不少于 1 小时但少于 2 小时无关，其中 \\(\\alpha=0.05\\).\n\n\\[\n\\chi^2=\\frac{580\\times (45\\times 308-177\\times 50)^2}{95\\times 485\\times 222\\times 358}\\approx 3.976>3.841\n\\]\n故零假设不成立，即有 95\\% 的把握认为该地区初中生学业成绩优秀与日均体育锻炼时长不小于 1 小时且小于 2 小时有关.",
+      "position": {
+        "start": 431,
+        "end": 454,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 456,
+            "end": 488
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "某地区为调查初中学生体育锻炼时长与学业成绩的关系，从该地区 29000 名初中生中抽取 580 人，得到日均体育锻炼时长（表中简称时长）与学业成绩的数据如下表所示：\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|c|c|c|}\n\\hline\n时长 & \\([0,0.5)\\) & \\([0.5,1)\\) & \\([1,1.5)\\) & \\([1.5,2)\\) & \\([2,2.5)\\) & 合计 \\\\\n\\hline\n优秀 & 5 & 44 & 42 & 3 & 1 & 95 \\\\\n\\hline\n不优秀 & 134 & 147 & 137 & 40 & 27 & 485 \\\\\n\\hline\n合计 & 139 & 191 & 179 & 43 & 28 & 580 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 估计该地区 29000 名初中生中体育锻炼时长大于 1 小时人数；\n\\item 估计该地区初中生平均日均体育锻炼时长（结果精确到 0.1 小时）；\n\\item 判断是否有 95\\% 的把握认为该地区初中生学业成绩优秀与日均体育锻炼时长不小于 1 小时且小于 2 小时有关？\n（附：\\(\\chi^2=\\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\\)，其中 \\(n=a+b+c+d\\)，\\(P(\\chi^2\\ge 3.841)\\approx 0.05\\).）\n\\end{enumerate}",
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q019",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "660865de353fb9a2efccf25cd4f8e00d8b26fc4518b17e6c7230d7ebcbbd1bdb",
+      "version_sha256": "c1d770a4c661dda190d4ef1b927c766e07df570c7fc54f0dd55257b33db0aef8"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "已知双曲线 \\(\\Gamma:x^2-\\frac{y^2}{b^2}=1\\)（\\(b>0\\)），左右顶点分别为 \\(A_1\\)，\\(A_2\\)，过点 \\(M(-2,0)\\) 的直线 \\(l\\) 交双曲线 \\(\\Gamma\\) 于 \\(P\\)，\\(Q\\) 两点.\n\n\n\n（1） 若离心率 \\(e=2\\)，求 \\(b\\) 的值；\n\n（2） 若 \\(b=\\frac{2\\sqrt{6}}{3}\\)，点 \\(P\\) 在第一象限，\\(\\triangle MA_2P\\) 为等腰三角形，求点 \\(P\\) 的坐标；\n\n（3） 连接 \\(QO\\)（\\(O\\) 为坐标原点）并延长交双曲线 \\(\\Gamma\\) 于点 \\(R\\)，若 \\(\\overrightarrow{A_1R}\\cdot\\overrightarrow{A_2P}=1\\)，求 \\(b\\) 的取值范围.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 对于双曲线\n\\(x^2-\\frac{y^2}{b^2}=1\\)，\n有 \\(a=1\\). 因为 \\(e=\\frac{c}{a}=2\\)，所以 \\(c=2\\). 又 \\(c^2=a^2+b^2\\)，故\n\\(b=\\sqrt{c^2-a^2}=\\sqrt{4-1}=\\sqrt{3}\\).\n\n\n（子项） 当 \\(b=\\frac{2\\sqrt{6}}{3}\\) 时，双曲线方程为\n\\(x^2-\\frac{3y^2}{8}=1\\).\n其中 \\(M(-2,0)\\)，\\(A_2(1,0)\\).\n\n若以 \\(MA_2\\) 为底，则点 \\(P\\) 落在直线 \\(x=-\\frac{1}{2}\\) 上，与点 \\(P\\) 在第一象限矛盾，舍去.\n\n若以 \\(A_2P\\) 为底，则 \\(MP=MA_2=3\\). 联立\n\\[\n\\begin{cases}\nx^2-\\frac{3y^2}{8}=1,\\\\\n(x+2)^2+y^2=9,\n\\end{cases}\n\\]\n解得\n\\(\\left( -\\frac{23}{11},\\frac{8\\sqrt{17}}{11} \\right)\\)，\\(\\left(-\\frac{23}{11},-\\frac{8\\sqrt{17}}{11}\\right)\\)，\\((1,0)\\).\n这些点都不在第一象限，故舍去.\n\n若以 \\(MP\\) 为底，则 \\(A_2P=MA_2=3\\). 设 \\(P(x_0,y_0)\\)，其中 \\(x_0>0\\)，\\(y_0>0\\)，则\n\\[\n\\begin{cases}\n(x_0-1)^2+y_0^2=9,\\\\\nx_0^2-\\frac{3y_0^2}{8}=1.\n\\end{cases}\n\\]\n解得\n\\(x_0=2\\)，\\(y_0=2\\sqrt{2}\\).\n故\n\\(P(2,2\\sqrt{2})\\).\n\n\n（子项） 根据题意，\\(A_1(-1,0)\\)，\\(A_2(1,0)\\). 水平直线 \\(y=0\\) 与双曲线的交点为 \\(A_1\\)，\\(A_2\\)，不满足 \\(\\overrightarrow{A_1R}\\cdot\\overrightarrow{A_2P}=1\\)，故设\n\\(l:x=my-2\\)，其中 \\(m\\) 可为 \\(0\\)（此时为直线 \\(x=-2\\)）.\n设\n\\(P(x_1,y_1)\\)，\\(Q(x_2,y_2)\\).\n由双曲线的对称性知\n\\(R(-x_2,-y_2)\\).\n联立\n\\[\n\\begin{cases}\nx=my-2,\\\\\nx^2-\\frac{y^2}{b^2}=1\n\\end{cases}\n\\]\n可得关于 \\(y\\) 的方程\n\\((b^2m^2-1)y^2-4b^2my+3b^2=0\\).\n因此\n\\(y_1+y_2=\\frac{4b^2m}{b^2m^2-1}\\)，\\(y_1y_2=\\frac{3b^2}{b^2m^2-1}\\).\n\n\\solutionfigure{[图：img_repaint/2024/shanghai/q20_solution_fig1.tex]}\n\n又\n\\(\\overrightarrow{A_1R}=(-x_2+1,-y_2)\\)，\\(\\overrightarrow{A_2P}=(x_1-1,y_1)\\)，\n由 \\(\\overrightarrow{A_1R}\\cdot\\overrightarrow{A_2P}=1\\)，并结合 \\(x_1=my_1-2\\)，\\(x_2=my_2-2\\)，得\n\\[\n(-x_2+1)(x_1-1)-y_1y_2=1\n\\iff -(my_2-3)(my_1-3)-y_1y_2=1\n\\]\n从而\n\\[\ny_1y_2(m^2+1)-3m(y_1+y_2)+10=0\n\\]\n将 \\(y_1+y_2=\\frac{4b^2m}{b^2m^2-1}\\)，\\(y_1y_2=\\frac{3b^2}{b^2m^2-1}\\) 代入上式，得\n\\[\n(m^2+1)\\cdot \\frac{3b^2}{b^2m^2-1}-3m\\cdot \\frac{4b^2m}{b^2m^2-1}+10=0\n\\iff b^2m^2+3b^2-10=0\n\\]\n所以\n\\(m^2=\\frac{10}{b^2}-3\\).\n由 \\(m^2\\ge 0\\) 得\n\\(0<b^2\\le\\frac{10}{3}\\).\n又由 \\(b^2m^2-1\\ne 0\\) 得\n\\(10-3b^2\\ne 1\\)，\n即\n\\(b^2\\ne 3\\).\n故\n\\(b^2\\in \\left( 0,3 \\right)\\cup \\left( 3,\\frac{10}{3} \\right]\\).\n因为 \\(b>0\\)，所以\n\\(b\\in (0,\\sqrt{3})\\cup \\left( \\sqrt{3},\\frac{\\sqrt{30}}{3} \\right]\\).",
+      "position": {
+        "start": 490,
+        "end": 498,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 500,
+            "end": 585
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "solution_figure_unavailable": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q020",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线",
+        "平面向量",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "bfad74784c1a894352c7a98fb0e8b503e2805b10f37dfc856870aa6b50edc036",
+      "version_sha256": "09943537fd97c1071953de438e2628eb5e4ed6aa9e903265b1be1478ffaf866e"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "设 \\(D\\) 是 \\(\\mathbb{R}\\) 的一个非空子集，\\(y=f(x)\\) 是定义在 \\(D\\) 上的函数. 对于点 \\(M(a,b)\\)，记 \\(s(x)=(x-a)^2+\\left( f(x)-b \\right)^2\\). 若对于点 \\(P(x_0,f(x_0))\\)，函数 \\(y=s(x)\\) 在 \\(x=x_0\\) 处取得最小值，则称 \\(P\\) 是 \\(M\\) 的 \\(f\\) 最近点.\n\n\n\n（1） 对于 \\(f(x)=\\frac{1}{x}\\)，\\(M(0,0)\\)，\\(D=(0,+\\infty)\\)，求证：存在 \\(M\\) 的 \\(f\\) 最近点；\n\n（2） 对于 \\(f(x)=e^x\\)，\\(M(1,0)\\)，\\(D=\\mathbb{R}\\)，若曲线 \\(y=f(x)\\) 上一点 \\(P\\) 满足 \\(MP\\) 垂直于 \\(y=f(x)\\) 在点 \\(P(x_0,f(x_0))\\) 处的切线，则 \\(P\\) 是否为 \\(M\\) 的 \\(f\\) 最近点？\n\n（3） 已知 \\(D=\\mathbb{R}\\)，\\(y=f(x)\\) 的导函数为 \\(y=f'(x)\\)，且 \\(y=g(x)\\) 在 \\(\\mathbb{R}\\) 上的函数值恒正. 对任意 \\(t\\in \\mathbb{R}\\)，点 \\(M_1\\) 的坐标为 \\((t-1,f(t)-g(t))\\)，点 \\(M_2\\) 的坐标为 \\((t+1,f(t)+g(t))\\). 若对任意的 \\(t\\in \\mathbb{R}\\)，总存在 \\(y=f(x)\\) 上一点 \\(P\\)，使得 \\(P\\) 既是 \\(M_1\\) 的 \\(f\\) 最近点，又是 \\(M_2\\) 的 \\(f\\) 最近点，试求 \\(y=f(x)\\) 的单调性.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 当 \\(M(0,0)\\) 时，\n\\[\ns(x)=x^2+\\left( \\frac{1}{x} \\right)^2=x^2+\\frac{1}{x^2}\\ge 2\\sqrt{x^2\\cdot \\frac{1}{x^2}}=2\n\\]\n当且仅当\n\\(x^2=\\frac{1}{x^2}\\)，\n即 \\(x=1\\) 时取等号. 因此存在点\n\\(P(1,1)\\)，\n使它是 \\(M(0,0)\\) 在 \\(f(x)\\) 上的“最近点”.\n\n\n（子项） 由题设，\n\\(s(x)=(x-1)^2+\\left( e^x-0 \\right)^2=(x-1)^2+e^{2x}\\).\n则\n\\(s'(x)=2(x-1)+2e^{2x}\\).\n因为 \\(2(x-1)\\) 与 \\(2e^{2x}\\) 都是严格增函数，所以 \\(s'(x)\\) 也是严格增函数. 又\n\\(s'(0)=0\\)，\n因此 \\(x=0\\) 为 \\(s(x)\\) 的最小值点，此时\n\\(P(0,1)\\).\n又\n\\(f'(x)=e^x\\)，\n故 \\(f(x)\\) 在点 \\(P\\) 处的切线斜率为\n\\(f'(0)=1\\).\n而\n\\(k_{MP}=\\frac{0-1}{1-0}=-1\\)，\n所以\n\\(k_{MP}\\cdot 1=-1\\).\n因此直线 \\(MP\\) 与切线垂直. 故这样的点存在，且\n\\(P(0,1)\\).\n\n\n（子项） 设\n\\(s_1(x)=(x-t+1)^2+\\left( f(x)-f(t)+g(t) \\right)^2\\)，\n\\(s_2(x)=(x-t-1)^2+\\left( f(x)-f(t)-g(t) \\right)^2\\).\n若点 \\(P(x_0,f(x_0))\\) 同时是 \\(M_1\\)，\\(M_2\\) 的最近点，则 \\(x_0\\) 同时是 \\(s_1\\)，\\(s_2\\) 的最小值点，所以\n\\(s_1'(x_0)=0\\)，\\(s_2'(x_0)=0\\).\n即\n\\[\n\\begin{cases}\n2(x_0-t+1)+2f'(x_0)\\left( f(x_0)-f(t)+g(t) \\right)=0,\\\\\n2(x_0-t-1)+2f'(x_0)\\left( f(x_0)-f(t)-g(t) \\right)=0.\n\\end{cases}\n\\]\n两式相减得\n\\(1+f'(x_0)g(t)=0\\)，\n故\n\\(f'(x_0)=-\\frac{1}{g(t)}<0\\).\n再由“最近点”定义，有\n\\(s_1(x_0)\\le s_1(t)\\)，\\(s_2(x_0)\\le s_2(t)\\).\n两式相加可得\n\\((x_0-t)^2+\\left( f(x_0)-f(t) \\right)^2\\le 0\\).\n因此\n\\(x_0=t\\)，\\(f(x_0)=f(t)\\).\n于是\n\\(f'(t)=f'(x_0)=-\\frac{1}{g(t)}<0\\).\n由于 \\(t\\in \\mathbb{R}\\) 任意，故\n\\(f'(t)<0\\)，\\(\\text{对任意 }t\\in \\mathbb{R}\\text{ 都成立}\\).\n所以 \\(f(x)\\) 在 \\(\\mathbb{R}\\) 上严格单调递减.",
+      "position": {
+        "start": 587,
+        "end": 595,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 597,
+            "end": 656
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2024-archive-math-shanghai:q021",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "05b4e76774986f7f8219110709b642dc9c561d451b9f44515bc24240840e41e9",
+      "version_sha256": "bcc33f2f49ffc958d84c3dcb4280d769ca166a2da82c303908bc13969f86e8b2"
+    }
+  ],
+  "question_count": 21,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "afa0761809fecb2ba21ec00118306d3e81f0339a49c92b205b56cd9390b03886"
+}

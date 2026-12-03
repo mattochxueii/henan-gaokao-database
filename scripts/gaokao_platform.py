@@ -34,15 +34,24 @@ def main(argv=None):
     context.add_argument("--source-id")
     context.add_argument("--limit",type=int,default=12)
     context.add_argument("--output",type=Path,required=True)
-    for action in ("assemble","train"):
+    for action in ("assemble","train","topic-paper"):
         worksheet=sub.add_parser(action)
         worksheet.add_argument("subject",choices=paper_intake.PAPER_SUBJECTS)
         worksheet.add_argument("output",type=Path)
         worksheet.add_argument("--year",type=int)
+        worksheet.add_argument("--year-from", type=int)
+        worksheet.add_argument("--year-to", type=int)
+        worksheet.add_argument("--include-out-of-syllabus", action="store_true")
+        worksheet.add_argument("--deduplicate", action=argparse.BooleanOptionalAction, default=True)
+        worksheet.add_argument("--index", type=Path, help="从已重建的 SQLite 快照选题")
+        worksheet.add_argument("--mix")
+        worksheet.add_argument("--preset", choices=("standard-topic",))
+        worksheet.add_argument("--sort", choices=("difficulty","year_desc","year_asc"), default="difficulty")
+        worksheet.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
         worksheet.add_argument("--region")
         worksheet.add_argument("--series")
         worksheet.add_argument("--kind")
-        worksheet.add_argument("--topic",required=action=="train")
+        worksheet.add_argument("--topic",required=action!="assemble")
         worksheet.add_argument("--question-id",action="append",default=[])
         worksheet.add_argument("--paper-id",help="只从这份真题抽题")
         worksheet.add_argument("--limit",type=int,default=6)
@@ -103,24 +112,30 @@ def main(argv=None):
     english_score.add_argument("--year",type=int,default=2026)
     english_score.add_argument("--listening",type=float)
     sub.add_parser("math").add_argument("args",nargs=argparse.REMAINDER)
-    sub.add_parser("index").add_argument("output",type=Path)
+    index = sub.add_parser("index")
+    index.add_argument("--include-archive", action=argparse.BooleanOptionalAction, default=True)
+    index.add_argument("output",type=Path)
     sub.add_parser("import").add_argument("bundle",type=Path)
     electronic = sub.add_parser("import-electronic", help="从 JSON 或 Markdown 批量导入电子版试卷")
     electronic.add_argument("input", type=Path, help="含卷型和题目元数据的 JSON")
     electronic.add_argument("--markdown", type=Path, help="可选，含逐题题干与答案的 Markdown")
     electronic.add_argument("--images", type=Path, help="实质题图和可选官方原页的本地目录")
+    electronic.add_argument("--archive", action="store_true")
+    electronic.add_argument("--allow-pre-cutoff", action="store_true")
     electronic.add_argument("--track", action="store_true", help="写入 Git 跟踪的私有教研目录")
     batch_imp = sub.add_parser("import-batch", help="按清单批量校验并导入多份电子版真题")
     batch_imp.add_argument("manifest", type=Path, help="含待导入试卷清单的 JSON")
     batch_imp.add_argument("--track", action="store_true", help="写入 Git 跟踪的私有教研目录")
     batch_imp.add_argument("--dry-run", action="store_true", help="隔离干跑，仅输出逐卷校验报表，不写入目标库")
     cov = sub.add_parser("coverage", help="输出全国 31 省 × 9 科入库覆盖率与登记缺口审计报表")
+    cov.add_argument("--include-archive", action="store_true")
     cov.add_argument("--subject", choices=SUBJECTS)
     cov.add_argument("--region")
     cov.add_argument("--year", type=int)
     cov.add_argument("--series")
     research = sub.add_parser("research")
     research.add_argument("subject",choices=SUBJECTS)
+    research.add_argument("--include-archive", action="store_true")
     research.add_argument("--year",type=int)
     research.add_argument("--adaptation",action="store_true",help="仅查适应性演练")
     research.add_argument("--region")
@@ -186,12 +201,12 @@ def main(argv=None):
             ]
         elif command=="coverage":
             result = national_ops.coverage(root, subject=args.subject, region=args.region,
-                                           year=args.year, series=args.series)
+                                           year=args.year, series=args.series, include_archive=args.include_archive)
         elif command=="import-batch":
             result = national_ops.import_batch(root, args.manifest, track=args.track, dry_run=args.dry_run)
             print(dumps(result))
             return int(result["failed"] > 0)
-        elif command in ("authoring-context","assemble","train","adapt","workbook-review"):
+        elif command in ("authoring-context","assemble","train","topic-paper","adapt","workbook-review"):
             from core import practice_workbook
             from storage import atomic_json
             if command=="authoring-context":
@@ -206,13 +221,16 @@ def main(argv=None):
             elif command=="workbook-review":
                 result=practice_workbook.review_workbook(args.output,read_json(args.review))
             else:
-                chosen=practice_workbook.selection(root,args.subject,year=args.year,region=args.region,series=args.series,
+                from core.topic_assembly import select
+                chosen, audit=select(root,args.subject,year=args.year,region=args.region,series=args.series,
                                                   kind=args.kind,topic=args.topic,
                                                   question_ids=args.question_id,limit=args.limit,adaptation=args.adaptation,
-                                                  paper_id=args.paper_id)
+                                                  paper_id=args.paper_id, index=args.index, mix=args.mix, preset=args.preset,
+                                                  year_from=args.year_from, year_to=args.year_to, sort=args.sort,
+                                                  deduplicate=args.deduplicate, include_out_of_syllabus=args.include_out_of_syllabus)
                 result=practice_workbook.render_archive(root,args.subject,chosen,args.output,
                     title=args.title or SUBJECTS[args.subject]+(f" · {args.topic}专项" if args.topic else " · 历年真题练习"),
-                    minutes=args.minutes)
+                    minutes=args.minutes,layout_mode=args.layout_mode,selection_audit=audit)
         elif command=="attach-listening":
             from core.paper_listening import attach
             result=attach(root,args.paper_id,read_json(args.packet))
@@ -304,13 +322,13 @@ def main(argv=None):
                     "henan_score":language_workflow.henan_english_score(args.written,year=args.year,
                                                                      listening=args.listening,root=root)}
         elif command=="research" and (args.subject in language_workflow.LANGUAGES or args.subject in HUMANITIES
-                                      or args.series or args.adaptation or args.include_incomplete):
+                                      or args.include_archive or args.series or args.adaptation or args.include_incomplete):
             if args.official_only or args.strict:
                 raise ValueError("此查询通道不支持官方原页或历史理科摘要过滤")
             result=paper_intake.research(root,args.subject,year=args.year,region=args.region,series=args.series,
                                          topic=args.topic,limit=args.limit,verified_only=args.verified_only,
                                          exam_kind="adaptation_exam" if args.adaptation else "official_exam",
-                                         include_incomplete=args.include_incomplete)
+                                         include_incomplete=args.include_incomplete, include_archive=args.include_archive)
         elif command=="research":
             result = query(root,args.subject,year=args.year,region=args.region,topic=args.topic,
                            limit=args.limit,verified_only=args.verified_only,strict=args.strict,official_only=args.official_only)
@@ -329,14 +347,15 @@ def main(argv=None):
                 if args.series:
                     result = [row for row in result if row["series_id"] == args.series]
         elif command=="index":
-            result = rebuild(root,args.output)
+            result = rebuild(root,args.output,include_archive=args.include_archive)
         elif command=="import":
             result = import_selective(root,args.bundle)
         elif command=="import-electronic":
             from core.science_intake import import_electronic, import_plain
             doc=read_json(args.input)
-            if doc["subject"] in paper_intake.CORE:
-                result = paper_intake.ingest(root,doc,args.markdown,args.images,track=args.track)
+            if args.archive or doc["subject"] in paper_intake.CORE:
+                result = paper_intake.ingest(root,doc,args.markdown,args.images,track=args.track,
+                                             archive=args.archive,allow_pre_cutoff=args.allow_pre_cutoff)
             elif args.track or doc.get("id"):
                 result = import_plain(root,doc,args.markdown,args.images,track=args.track)
             else:

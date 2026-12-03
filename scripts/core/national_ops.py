@@ -4,7 +4,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from core.catalog import CATALOG_DIR, DATA, EXAM_USES_DIR, LOCAL as BUNDLE_LOCAL, catalog, regions_catalog
-from core.paper_intake import CORE, LOCAL as PAPER_LOCAL, PAPER_SUBJECTS, PUBLIC, documents, ingest
+from core.paper_intake import ARCHIVE, CORE, LOCAL as PAPER_LOCAL, PAPER_SUBJECTS, PUBLIC, documents, ingest
 from core.science_intake import import_electronic, import_plain
 from gaokao import read_json, read_lines, require
 from local_archive import read_bundle
@@ -28,7 +28,7 @@ def _subject_group(subject):
     return "other"
 
 
-def coverage(root, *, subject=None, region=None, year=None, series=None):
+def coverage(root, *, subject=None, region=None, year=None, series=None, include_archive=False):
     """Report national 31-province x 9-subject corpus coverage, completion rates, and gaps."""
     require(subject is None or subject in SUBJECTS, f"未知学科：{subject}")
     all_regions = regions_catalog(root)
@@ -83,7 +83,7 @@ def coverage(root, *, subject=None, region=None, year=None, series=None):
     ingested_papers = []
     seen_paper_ids = set()
     for subj in selected_subjects:
-        for path, doc in documents(root, subj):
+        for path, doc in documents(root, subj, include_archive=include_archive):
             if year is not None and doc["year"] != year:
                 continue
             if series is not None and doc["series_id"] != series:
@@ -98,6 +98,7 @@ def coverage(root, *, subject=None, region=None, year=None, series=None):
             usable = sum(1 for q in questions if q.get("usable_for_practice"))
             ingested_papers.append({
                 "id": doc["id"], "subject": subj, "year": doc["year"], "series_id": doc["series_id"],
+                **({"archive_tier": "archive" if path.is_relative_to(root / ARCHIVE) else "core"} if include_archive else {}),
                 "regions": list(doc["regions"]), "exam_kind": doc["exam_kind"],
                 "question_count": len(questions), "expected_question_count": doc["question_count"],
                 "usable_questions": usable, "answers": answers,

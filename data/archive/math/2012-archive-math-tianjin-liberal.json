@@ -1,0 +1,946 @@
+{
+  "id": "2012-archive-math-tianjin-liberal",
+  "subject": "math",
+  "title": "2012年天津卷（文）",
+  "year": 2012,
+  "exam_kind": "official_exam",
+  "series_id": "cn-tianjin",
+  "regions": [
+    "天津"
+  ],
+  "track": "liberal",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2012/tianjin_liberal.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2012/tianjin_liberal.tex",
+    "git_blob_sha": "71eb3037e7c58cbe95e03e3edcfe8c5b8cf76ce8",
+    "sha256": "167d6700eeaa681612e8d7a2a5172e7d75a7e3ed37d22e32737a978dde41fe18",
+    "title": "2012年天津卷（文）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2012/2012%E5%A4%A9%E6%B4%A5%E6%96%87.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2012/2012天津文.pdf",
+      "git_blob_sha": "3262d17777f5ad13e8510e3b752d3991288f8a76",
+      "sha256": "a6d073cf61d38f7ae7e612ba8e101389488159fc5d447a58a52903eb2901bcd4",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "\\(i\\) 为虚数单位，复数 \\(\\frac{5 + 3i}{4 - i} =\\)（\\quad）",
+      "options": {
+        "A": "\\(1 - i\\)",
+        "B": "\\(-1 + i\\)",
+        "C": "\\(1 + i\\)",
+        "D": "\\(-1 - i\\)"
+      },
+      "answer": "C",
+      "explanation": "分子分母同乘以分母的共轭复数，得 \\(\\frac{5+3i}{4-i}=\\frac{(5+3i)(4+i)}{(4-i)(4+i)}=\\frac{20+5i+12i+3i^2}{17}=\\frac{17+17i}{17}=1+i\\). 因此复数对应选项 C.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 21
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "584c5f6ec828c57e7e216fdf3c731b6379e54a43a117a9f98618cc8cc6c83e8d",
+      "version_sha256": "b1f1396bdece34ed05bb4c47e403c3c4ed9557bf76da4d0069b289c15fbdea8b"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "设变量 \\(x\\)，\\(y\\) 满足约束条件 \\(\\begin{cases}\n2x + y - 2 \\geqslant 0,\\\\\nx - 2y + 4 \\geqslant 0,\\\\\nx - 1 \\leqslant 0,\n\\end{cases}\\) 则目标函数 \\(z = 3x - 2y\\) 的最小值为（\\quad）",
+      "options": {
+        "A": "\\(-5\\)",
+        "B": "\\(-4\\)",
+        "C": "\\(-2\\)",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "约束条件等价于 \\(y\\geqslant2-2x\\)，\\(y\\leqslant\\frac{x}{2}+2\\)，\\(x\\leqslant1\\). 由上下界能够同时满足，得 \\(2-2x\\leqslant\\frac{x}{2}+2\\)，所以 \\(x\\geqslant0\\). 又有 \\(x\\leqslant1\\)，故 \\(0\\leqslant x\\leqslant1\\). 对固定的 \\(x\\)，由于 \\(z=3x-2y\\) 随 \\(y\\) 增大而减小，取 \\(y=\\frac{x}{2}+2\\) 时取得最小值下界，于是 \\(z\\geqslant3x-2\\left(\\frac{x}{2}+2\\right)=2x-4\\geqslant-4\\). 当 \\((x,y)=(0,2)\\) 时满足全部约束且 \\(z=-4\\)，所以最小值为 \\(-4\\)，故选 B.",
+      "position": {
+        "start": 23,
+        "end": 35,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 37,
+            "end": 39
+          },
+          {
+            "kind": "solution",
+            "start": 41,
+            "end": 43
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q002",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "线性规划",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "4fc325c3e847be0f4f2658181f165cbfd822b10c37ce230cee969390fbce3fb7",
+      "version_sha256": "08bd8e2b37c007bbb63d045c81a5b3214e0ff28ca9a468e2d8b69507770fc403"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "阅读如图程序框图，运行相应的程序，则输出 \\(S\\) 的值为（\\quad）\n\n图1",
+      "options": {
+        "A": "8",
+        "B": "18",
+        "C": "26",
+        "D": "80"
+      },
+      "answer": "C",
+      "explanation": "程序开始时 \\(n=1\\)，\\(S=0\\). 第一次循环后 \\(S=0+3^1-3^0=2\\)，\\(n=2\\)；第二次循环后 \\(S=2+3^2-3^1=8\\)，\\(n=3\\)；第三次循环后 \\(S=8+3^3-3^2=26\\)，\\(n=4\\). 此时满足 \\(n\\geqslant4\\)，输出 \\(S=26\\)，故选 C.",
+      "position": {
+        "start": 45,
+        "end": 55,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 57,
+            "end": 59
+          },
+          {
+            "kind": "solution",
+            "start": 61,
+            "end": 63
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/tianjin_liberal/q3_fig1.png",
+          "git_blob_sha": "034673dfe18939bb5ed356896c34d3fe7edd62ce",
+          "png_sha256": "9254c3282fac390d2d80eabcfc68fbc32edf272d5f20c6b45f25ad6033cdfbfc"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/9254c3282fac390d2d80eabcfc68fbc32edf272d5f20c6b45f25ad6033cdfbfc.png",
+          "sha256": "9254c3282fac390d2d80eabcfc68fbc32edf272d5f20c6b45f25ad6033cdfbfc",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-tianjin-liberal:q003",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "程序框图",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "2a31fc80e61db5814607d5d0745efad19721b890042519c6a3b93c55866424fb",
+      "version_sha256": "c97ddebf15488da5ecde3f88727d8ac7177fdc9c52a429da04edfbb72a8075a2"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "已知 \\(a = 2^{1.2}\\)，\\(b = \\left(\\frac{1}{2}\\right)^{-0.8}\\)，\\(c = 2\\log_5 2\\)，则 \\(a\\)，\\(b\\)，\\(c\\) 的大小关系为（\\quad）",
+      "options": {
+        "A": "\\(c < b < a\\)",
+        "B": "\\(c < a < b\\)",
+        "C": "\\(b < a < c\\)",
+        "D": "\\(b < c < a\\)"
+      },
+      "answer": "A",
+      "explanation": "因为 \\(b=\\left(\\frac12\\right)^{-0.8}=2^{0.8}=2^{\\frac45}\\)，而 \\(a=2^{1.2}=2^{\\frac65}\\)，底数 \\(2>1\\)，所以 \\(b<a\\). 又因 \\(2<\\sqrt5\\)，有 \\(\\log_5 2<\\frac12\\)，从而 \\(c=2\\log_5 2<1\\). 同时 \\(b=2^{\\frac45}>1\\)，故 \\(c<b<a\\)，选项为 A.",
+      "position": {
+        "start": 65,
+        "end": 73,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 75,
+            "end": 77
+          },
+          {
+            "kind": "solution",
+            "start": 79,
+            "end": 81
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "9948640f960249a331d74d4030dc4b5ea67fd0bd4e1d2ba6badeb177adf95b61",
+      "version_sha256": "c6f5d1d49b11ecaa042a1ad5b62ff192497a24fab90dea91d5c6421c7c28dbd6"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "设 \\(x \\in \\mathbb{R}\\)，则“\\(x > \\frac{1}{2}\\)”是“\\(2x^2 + x - 1 > 0\\)”的（\\quad）",
+      "options": {
+        "A": "充分而不必要条件",
+        "B": "必要而不充分条件",
+        "C": "充分必要条件",
+        "D": "既不充分也不必要条件"
+      },
+      "answer": "A",
+      "explanation": "将二次式因式分解，得 \\(2x^2+x-1=(2x-1)(x+1)\\). 因此 \\(2x^2+x-1>0\\) 的解集为 \\(x<-1\\) 或 \\(x>\\frac12\\). 条件 \\(x>\\frac12\\) 能推出不等式成立，但不等式成立还允许 \\(x<-1\\)，所以前者是后者的充分而不必要条件，故选 A.",
+      "position": {
+        "start": 83,
+        "end": 91,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 93,
+            "end": 95
+          },
+          {
+            "kind": "solution",
+            "start": 97,
+            "end": 99
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "c6a9c56a255edd07d3aaf33abb0f9766cb9a46d6d6a93301a9651995a05e0ef4",
+      "version_sha256": "8719425edb94e22706e9f2a9e7a4381290340be61a8efe3a3258981b03a22481"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "下列函数中，既是偶函数，又在区间 \\((1,2)\\) 内是增函数的函数为（\\quad）",
+      "options": {
+        "A": "\\(y = \\cos 2x, x \\in \\mathbb{R}\\)",
+        "B": "\\(y = \\log_2 |x|\\)，\\(x \\in \\mathbb{R}\\) 且 \\( x \\neq 0 \\)",
+        "C": "\\(y = \\frac{e^x - e^{-x}}{2}\\)，\\(x \\in \\mathbb{R}\\)",
+        "D": "\\(y = x^{3} + 1\\)，\\(x \\in \\mathbb{R}\\)"
+      },
+      "answer": "B",
+      "explanation": "选项 A 中，\\(\\cos2x\\) 是偶函数，但其导数 \\(-2\\sin2x\\) 在 \\((1,2)\\) 内变号，故不是增函数. 选项 B 中，定义域为 \\(\\mathbb{R}\\mathbin{\\backslash}\\{0\\}\\)，且 \\(\\log_2|-x|=\\log_2|x|\\)，所以是偶函数；当 \\(x\\in(1,2)\\) 时，导数 \\(\\frac{1}{x\\ln2}>0\\)，所以在该区间内是增函数. 选项 C 满足 \\(f(-x)=-f(x)\\)，是奇函数；选项 D 有 \\(f(-x)=-x^3+1\\ne x^3+1\\)，不是偶函数. 因此选 B.",
+      "position": {
+        "start": 101,
+        "end": 109,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 111,
+            "end": 113
+          },
+          {
+            "kind": "solution",
+            "start": 115,
+            "end": 117
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "4a1853947be412c1f2141df6d1f361a16508382bf235dbd4efccb3e4bc449226",
+      "version_sha256": "82a35c202c3fdf9b21eb5c9b75e367438a5e93a69efa0e6f57cb0e9d914af57d"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "将函数 \\( f(x) = \\sin \\omega x \\) （其中 \\( \\omega > 0 \\)） 的图象向右平移 \\( \\frac{\\pi}{4} \\) 个单位长度，所得图象经过点 \\( \\left(\\frac{3\\pi}{4}, 0\\right) \\)，则 \\( \\omega \\) 的最小值是（\\quad）",
+      "options": {
+        "A": "\\( \\frac{1}{3} \\)",
+        "B": "1",
+        "C": "\\( \\frac{5}{3} \\)",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "向右平移 \\(\\frac{\\pi}{4}\\) 后的函数为 \\(y=\\sin\\left[\\omega\\left(x-\\frac{\\pi}{4}\\right)\\right]\\). 图象经过 \\(\\left(\\frac{3\\pi}{4},0\\right)\\)，所以 \\(\\sin\\frac{\\omega\\pi}{2}=0\\). 因而 \\(\\frac{\\omega\\pi}{2}=k\\pi\\)，其中 \\(k\\in\\mathbb{Z}\\). 由 \\(\\omega>0\\) 得 \\(k\\) 为正整数，故 \\(\\omega=2k\\) 的最小值为 \\(2\\)，选 D.",
+      "position": {
+        "start": 119,
+        "end": 127,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 129,
+            "end": 131
+          },
+          {
+            "kind": "solution",
+            "start": 133,
+            "end": 135
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "6c09140761639b6e6ff2296906da1347f57d0969a3bfbca4ebea03cd391ebf85",
+      "version_sha256": "2e5a2aadac2a3d6cd8c71c087520f26ec4efce36c5a620df831b6cc6bb62b3f6"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(\\angle A = 90^{\\circ}\\)，\\(AB = 1\\)，\\(AC = 2\\). 设点 \\(P\\)，\\(Q\\) 满足 \\(\\overrightarrow{AP} = \\lambda \\overrightarrow{AB}\\)，\\(\\overrightarrow{AQ} = (1 - \\lambda)\\overrightarrow{AC}\\)，\\(\\lambda \\in \\mathbb{R}\\). 若 \\(\\overrightarrow{BQ} \\cdot \\overrightarrow{CP} = -2\\)，则 \\(\\lambda =\\)（\\quad）",
+      "options": {
+        "A": "\\( \\frac{1}{3} \\)",
+        "B": "\\( \\frac{2}{3} \\)",
+        "C": "\\( \\frac{4}{3} \\)",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "建立直角坐标系，令 \\(A(0,0)\\)，\\(B(1,0)\\)，\\(C(0,2)\\). 由向量条件得 \\(P(\\lambda,0)\\)，\\(Q(0,2-2\\lambda)\\)，所以 \\(\\overrightarrow{BQ}=(-1,2-2\\lambda)\\)，\\(\\overrightarrow{CP}=(\\lambda,-2)\\). 于是 \\(\\overrightarrow{BQ}\\cdot\\overrightarrow{CP}=-\\lambda-2(2-2\\lambda)=3\\lambda-4\\). 由题设 \\(3\\lambda-4=-2\\)，解得 \\(\\lambda=\\frac23\\)，故选 B.",
+      "position": {
+        "start": 137,
+        "end": 145,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 147,
+            "end": 149
+          },
+          {
+            "kind": "solution",
+            "start": 151,
+            "end": 153
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "874e9ee16de7ee91a5e66f36477af1b112e04294746f2c4cb31fda8307a674fd",
+      "version_sha256": "d50025ba492e733fc862c3084561e6480ee4f8bcc6b49a32363d6215914fa503"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "fill_in",
+      "stem": "集合 \\(A = \\{x \\in \\mathbb{R} \\mid |x - 2| \\leqslant 5\\}\\) 中的最小整数为________.",
+      "options": {},
+      "answer": "\\(-3\\)",
+      "explanation": "由 \\(\\lvert x-2\\rvert\\leqslant5\\)，得 \\(-5\\leqslant x-2\\leqslant5\\)，即 \\(-3\\leqslant x\\leqslant7\\). 因此集合中的最小整数为 \\(-3\\).",
+      "position": {
+        "start": 157,
+        "end": 159,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 161,
+            "end": 163
+          },
+          {
+            "kind": "solution",
+            "start": 165,
+            "end": 167
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "de44afc2e6e9676ae4b3527a3f3f7ed03204078025936772b5ace3f61dbe6962",
+      "version_sha256": "3bcc2c1a828f28513bcbdcd97129e1d41e260e7cfd876abde9bfef2d3c29d0e1"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "fill_in",
+      "stem": "一个几何体的三视图如图所示（单位：\\(\\mathrm{m}\\)），则该几何体的体积为________\\(\\mathrm{m}^3\\).\n\n图1",
+      "options": {},
+      "answer": "30",
+      "explanation": "由正视图和侧视图可知，几何体的底部是长、宽、高分别为 \\(3\\)，\\(4\\)，\\(2\\) 的长方体，体积为 \\(3\\times4\\times2\\). 由正视图可知，底部上方的截面由一个边长为 \\(1\\)、高为 \\(1\\) 的直角三角形和一个长、宽分别为 \\(1\\)、\\(1\\) 的矩形组成；由俯视图可知该截面沿长度为 \\(4\\) 的方向延伸，因此上方部分的体积为 \\(\\left(\\frac12\\times1\\times1+1\\times1\\right)\\times4\\). 所以几何体的体积为 \\(3\\times4\\times2+\\left(\\frac12\\times1\\times1+1\\times1\\right)\\times4=24+6=30\\ \\mathrm{m}^3\\).",
+      "position": {
+        "start": 169,
+        "end": 173,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 175,
+            "end": 177
+          },
+          {
+            "kind": "solution",
+            "start": 179,
+            "end": 181
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/tianjin_liberal/q10_fig1.png",
+          "git_blob_sha": "9460811ef10da547cd3a77465f60e982320849fc",
+          "png_sha256": "097d20c74a33bd736641224332b2bbc93103d4f512141426a4eca04b8734b24d"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/097d20c74a33bd736641224332b2bbc93103d4f512141426a4eca04b8734b24d.png",
+          "sha256": "097d20c74a33bd736641224332b2bbc93103d4f512141426a4eca04b8734b24d",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-tianjin-liberal:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "out_of_current_syllabus",
+      "syllabus_reason": "三视图",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "9fd43d2c612811934e226fd1e6cf020176c453ff31df91aaad8f69fb0c500901",
+      "version_sha256": "d06d7232bcd9f6cd63e74946f3274817672fcad44d87b9c7021de9e60d6f2978"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "fill_in",
+      "stem": "已知双曲线 \\(C_{1}:\\frac{x^{2}}{a^{2}} -\\frac{y^{2}}{b^{2}} = 1\\) （\\(a > 0\\)，\\(b > 0\\)）与双曲线 \\(C_2:\\frac{x^2}{4} -\\frac{y^2}{16} = 1\\) 有相同的渐近线，且 \\(C_1\\) 的右焦点为 \\(F(\\sqrt{5},0)\\)，则 \\(a =________\\)，\\(\\ b =________\\).",
+      "options": {},
+      "answer": "\\(1,2\\)",
+      "explanation": "双曲线 \\(C_2\\) 的渐近线为 \\(y=\\pm2x\\)，而 \\(C_1\\) 的渐近线为 \\(y=\\pm\\frac{b}{a}x\\)，所以 \\(\\frac{b}{a}=2\\)，即 \\(b=2a\\). 设 \\(C_1\\) 的焦半距为 \\(c_1\\)，则 \\(c_1^2=a^2+b^2=5a^2\\). 由右焦点为 \\(F(\\sqrt5,0)\\)，得 \\(c_1=\\sqrt5\\)，所以 \\(a=1\\)，进而 \\(b=2\\).",
+      "position": {
+        "start": 183,
+        "end": 185,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 187,
+            "end": 189
+          },
+          {
+            "kind": "solution",
+            "start": 191,
+            "end": 193
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q011",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "b05bf39e94b4c018a31fabb21731d4de46406bbe46bad5629270814f9e8b9bd4",
+      "version_sha256": "793db929bfc70ba445b766341ebf155defa3715e985a12644d38a75b573ead20"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "fill_in",
+      "stem": "设 \\(m\\)，\\(n \\in \\mathbb{R}\\)，若直线 \\(l: mx + ny - 1 = 0\\) 与 \\(x\\) 轴相交于点 \\(A\\)，与 \\(y\\) 轴相交于点 \\(B\\)，且 \\(l\\) 与圆 \\(x^2 + y^2 = 4\\) 相交所得弦的长为 \\(2\\)，\\(O\\) 为坐标原点，则 \\(\\triangle AOB\\) 面积的最小值为________.",
+      "options": {},
+      "answer": "3",
+      "explanation": "因为直线与两坐标轴相交，故 \\(m\\ne0\\)，\\(n\\ne0\\)，且其到原点的距离为 \\(d=\\frac{1}{\\sqrt{m^2+n^2}}\\). 圆的半径为 \\(2\\)，弦长为 \\(2\\)，所以半弦长为 \\(1\\)，由直角三角形得 \\(d^2+1^2=2^2\\)，即 \\(d=\\sqrt3\\). 从而 \\(m^2+n^2=\\frac13\\).\n\n直线在坐标轴上的截距分别为 \\(\\frac1m\\) 和 \\(\\frac1n\\)，故 \\(\\triangle AOB\\) 的面积为 \\(S=\\frac{1}{2\\lvert mn\\rvert}\\). 由 \\(m^2+n^2\\geqslant2\\lvert mn\\rvert\\)，得 \\(\\lvert mn\\rvert\\leqslant\\frac16\\)，所以 \\(S\\geqslant3\\). 当 \\(\\lvert m\\rvert=\\lvert n\\rvert=\\frac{1}{\\sqrt6}\\) 时等号成立，故面积的最小值为 \\(3\\).",
+      "position": {
+        "start": 195,
+        "end": 197,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 199,
+            "end": 201
+          },
+          {
+            "kind": "solution",
+            "start": 203,
+            "end": 207
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "a2cb64e4c9502835a34d35600e812e514f279eff1a27b5b87501faa05461501b",
+      "version_sha256": "07f4b9cbb19578d94da2a000545de9afa2d52e752d01607fd7ea5f210c3db42f"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "如图，已知 \\(AB\\) 和 \\(AC\\) 是圆的两条弦，过点 \\(B\\) 作圆的切线与 \\(AC\\) 的延长线相交于点 \\(D\\). 过点 \\(C\\) 作 \\(BD\\) 的平行线与圆相交于点 \\(E\\)，与 \\(AB\\) 相交于点 \\(F\\)，\\(AF = 3\\)，\\(FB = 1\\)，\\(EF = \\frac{3}{2}\\)，则线段 \\(CD\\) 的长为________.\n图1",
+      "options": {},
+      "answer": "\\(\\frac{4}{3}\\)",
+      "explanation": "由相交弦定理，得 \\(AF\\cdot FB=FC\\cdot FE\\)，所以 \\(3\\times1=FC\\times\\frac32\\)，从而 \\(FC=2\\).\n\n因为 \\(CE\\parallel BD\\)，所以 \\(\\triangle AFC\\sim\\triangle ABD\\)，于是 \\(\\frac{AF}{AB}=\\frac{AC}{AD}=\\frac{FC}{BD}=\\frac34\\). 设 \\(CD=x\\)，则 \\(AD=4x\\)，\\(AC=3x\\). 由点 \\(D\\) 的切割线定理，\\(DB^2=DC\\cdot DA=4x^2\\)，故 \\(DB=2x\\). 又由相似比 \\(\\frac{FC}{BD}=\\frac34\\)，得 \\(\\frac{2}{2x}=\\frac34\\)，所以 \\(x=\\frac43\\). 因此 \\(CD=\\frac43\\).",
+      "position": {
+        "start": 209,
+        "end": 212,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 214,
+            "end": 216
+          },
+          {
+            "kind": "solution",
+            "start": 218,
+            "end": 222
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/tianjin_liberal/q13_fig1.png",
+          "git_blob_sha": "e71bf1b17d4c8543f27f40dd67eb1c8cd0dc29a2",
+          "png_sha256": "4dcb82b6254fe83c38b7bd8fc202648d010cf4a44d993a74dab07cb3d4db5a66"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/4dcb82b6254fe83c38b7bd8fc202648d010cf4a44d993a74dab07cb3d4db5a66.png",
+          "sha256": "4dcb82b6254fe83c38b7bd8fc202648d010cf4a44d993a74dab07cb3d4db5a66",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-tianjin-liberal:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "c5b837f68bcbd3ce463ea61b3fb4aebd30195d38e6c2c633ff50efeecdc249ae",
+      "version_sha256": "2120a5dad5b3c44852679cdfb5ff8117c6f1001f336b1377a35b064604f9f3ad"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "已知函数 \\( y = \\frac{|x^2 - 1|}{x - 1} \\) 的图象与函数 \\( y = kx \\) 的图象恰有两个交点，则实数 \\( k \\) 的取值范围是________.",
+      "options": {},
+      "answer": "\\((0,1) \\cup (1,2)\\)",
+      "explanation": "因 \\(x\\ne1\\)，将函数分段化简为 \\(y=x+1\\)（\\(x<-1\\) 或 \\(x>1\\)），以及 \\(y=-x-1\\)（\\(-1\\leqslant x<1\\)）. 与直线 \\(y=kx\\) 联立时，第一、三段都给出 \\(x=\\frac{1}{k-1}\\)，第二段给出 \\(x=-\\frac{1}{k+1}\\)，并分别检验定义域和分段范围.\n\n当 \\(x=\\frac{1}{k-1}<-1\\) 时，必须有 \\(0<k<1\\)；当 \\(x=\\frac{1}{k-1}>1\\) 时，必须有 \\(1<k<2\\). 因而外侧两段合计在 \\(0<k<1\\) 或 \\(1<k<2\\) 时各产生一个交点，其余 \\(k\\) 值不产生外侧交点（\\(k=1\\) 时方程无解）.\n\n对中间一段，\\(-1\\leqslant-\\frac{1}{k+1}<1\\) 的解为 \\(k\\in(-\\infty,-2)\\cup[0,+\\infty)\\)，其中 \\(k=-2\\) 对应 \\(x=1\\)，因而不在该段定义域内；\\(k=0\\) 对应中间段唯一交点 \\((-1,0)\\). 所以 \\(k<-2\\) 或 \\(k\\geqslant0\\) 时中间段各有一个交点，其他情形没有中间段交点.\n\n因此，恰有两个交点的情形正好是外侧一交点且中间一交点，即 \\(k\\in(0,1)\\cup(1,2)\\).",
+      "position": {
+        "start": 224,
+        "end": 226,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 228,
+            "end": 230
+          },
+          {
+            "kind": "solution",
+            "start": 232,
+            "end": 240
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "7c2c022b6c38d3718e3f7632deb832a03e7a4718899eb49c375384dec055547f",
+      "version_sha256": "7b0ffcebcde611fbd5ffd50a2eb26c7ba6dc0f71bfd01243f176163d332f0e6f"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "constructed_response",
+      "stem": "某地区有小学 \\(21\\text{ 所}\\)，中学 \\(14\\text{ 所}\\)，大学 \\(7\\text{ 所}\\)，现采用分层抽样的方法从这些学校中抽取 \\(6\\text{ 所}\\) 学校对学生进行视力调查.\n\n\n（1） 求应从小学，中学，大学中分别抽取的学校数目；\n\n（2） 若从抽取的 \\(6\\text{ 所}\\) 学校中随机抽取 \\(2\\text{ 所}\\) 学校做进一步数据分析，\n\n\n（3） 列出所有可能的抽取结果；\n\n（4） 求抽取的 \\(2\\text{ 所}\\) 学校均为小学的概率.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 全部学校数为 \\(21+14+7=42\\)，抽样比例为 \\(\\frac{6}{42}=\\frac17\\). 因此应从小学、中学、大学中分别抽取 \\(21\\times\\frac17=3\\)，\\(14\\times\\frac17=2\\)，\\(7\\times\\frac17=1\\) 所.\n\n（子项）\n\n\n（子项） 设抽取的小学为 \\(A_1\\)，\\(A_2\\)，\\(A_3\\)，中学为 \\(B_1\\)，\\(B_2\\)，大学为 \\(C_1\\). 从这 \\(6\\) 所学校中抽取 \\(2\\) 所的所有可能结果为 \\(\\{A_1,A_2\\}\\)，\\(\\{A_1,A_3\\}\\)，\\(\\{A_1,B_1\\}\\)，\\(\\{A_1,B_2\\}\\)，\\(\\{A_1,C_1\\}\\)，\\(\\{A_2,A_3\\}\\)，\\(\\{A_2,B_1\\}\\)，\\(\\{A_2,B_2\\}\\)，\\(\\{A_2,C_1\\}\\)，\\(\\{A_3,B_1\\}\\)，\\(\\{A_3,B_2\\}\\)，\\(\\{A_3,C_1\\}\\)，\\(\\{B_1,B_2\\}\\)，\\(\\{B_1,C_1\\}\\)，\\(\\{B_2,C_1\\}\\)，共 \\(15\\) 种.\n\n（子项） 其中两所均为小学的结果有 \\(\\{A_1,A_2\\}\\)，\\(\\{A_1,A_3\\}\\)，\\(\\{A_2,A_3\\}\\)，共 \\(3\\) 种. 所以所求概率为 \\(\\frac{3}{15}=\\frac15\\).",
+      "position": {
+        "start": 244,
+        "end": 254,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 256,
+            "end": 265
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "某地区有小学 \\(21\\text{ 所}\\)，中学 \\(14\\text{ 所}\\)，大学 \\(7\\text{ 所}\\)，现采用分层抽样的方法从这些学校中抽取 \\(6\\text{ 所}\\) 学校对学生进行视力调查.\n\\begin{enumerate}\n\\item 求应从小学，中学，大学中分别抽取的学校数目；\n\\item 若从抽取的 \\(6\\text{ 所}\\) 学校中随机抽取 \\(2\\text{ 所}\\) 学校做进一步数据分析，\n\\begin{enumerate}\n\\item 列出所有可能的抽取结果；\n\\item 求抽取的 \\(2\\text{ 所}\\) 学校均为小学的概率.\n\\end{enumerate}\n\\end{enumerate}",
+      "incomplete_text": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q015",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "2da24c7d125f21b608e377c9bcd9f117b428ad62712237a04a16137e30cf7a9b",
+      "version_sha256": "d941a6bdb3a29dbb1feb98c898696f70ed7dee29a57bd39675cdd798dc072576"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "constructed_response",
+      "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别是 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(a = 2\\)，\\(c = \\sqrt{2}\\)，\\(\\cos A = -\\frac{\\sqrt{2}}{4}\\).\n\n\n（1） 求 \\(\\sin C\\) 和 \\(b\\) 的值；\n\n（2） 求 \\( \\cos\\left(2A+\\frac{\\pi}{3}\\right) \\) 的值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 因为 \\(A\\) 是三角形内角，所以 \\(\\sin A=\\sqrt{1-\\cos^2A}=\\sqrt{1-\\frac18}=\\frac{\\sqrt{14}}4\\). 由正弦定理，\\(\\frac{a}{\\sin A}=\\frac{c}{\\sin C}\\)，所以 \\(\\sin C=\\frac{c\\sin A}{a}=\\frac{\\sqrt2\\cdot\\frac{\\sqrt{14}}4}{2}=\\frac{\\sqrt7}{4}\\).\n\n由余弦定理，\\(a^2=b^2+c^2-2bc\\cos A\\)，代入已知量得 \\(4=b^2+2-2b\\sqrt2\\left(-\\frac{\\sqrt2}{4}\\right)=b^2+b+2\\). 因而 \\(b^2+b-2=0\\)，即 \\((b-1)(b+2)=0\\). 由于 \\(b>0\\)，所以 \\(b=1\\).\n\n（子项） 由二倍角公式，\\(\\cos2A=2\\cos^2A-1=-\\frac34\\)，\\(\\sin2A=2\\sin A\\cos A=2\\cdot\\frac{\\sqrt{14}}4\\cdot\\left(-\\frac{\\sqrt2}{4}\\right)=-\\frac{\\sqrt7}{4}\\). 因此 \\(\\cos\\left(2A+\\frac{\\pi}{3}\\right)=\\cos2A\\cos\\frac{\\pi}{3}-\\sin2A\\sin\\frac{\\pi}{3}=-\\frac34\\cdot\\frac12+\\frac{\\sqrt7}{4}\\cdot\\frac{\\sqrt3}{2}=\\frac{-3+\\sqrt{21}}8\\).",
+      "position": {
+        "start": 267,
+        "end": 273,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 275,
+            "end": 282
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q016",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "36f8ff9412d2e0248472403972f91fb6ff40f37b825f27bd027b7f77a136a53a",
+      "version_sha256": "b93ce637fdbedfb9caba752ea6a9c0b878345be51249fac2e0e4d8a87bb7488b"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "如图，在四棱锥 \\(P - ABCD\\) 中，底面 \\(ABCD\\) 是矩形，\\(AD \\perp PD\\)，\\(BC = 1\\)，\\(PC = 2\\sqrt{3}\\)，\\(PD = CD = 2\\).\n\n\n（1） 求异面直线 \\(PA\\) 与 \\(BC\\) 所成角的正切值；\n\n（2） 证明：平面 \\(PDC \\perp\\) 平面 \\(ABCD\\)；\n\n（3） 求直线 \\(PB\\) 与平面 \\(ABCD\\) 所成角的正弦值.\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 建立空间直角坐标系，使底面 \\(ABCD\\) 在 \\(z=0\\) 平面内，取 \\(A(0,0,0)\\)，\\(B(2,0,0)\\)，\\(C(2,1,0)\\)，\\(D(0,1,0)\\). 设 \\(P(x,y,z)\\). 由 \\(AD\\perp PD\\) 得 \\(y=1\\)，由 \\(PD=2\\) 得 \\(x^2+z^2=4\\). 又由 \\(PC=2\\sqrt3\\) 得 \\((x-2)^2+z^2=12\\). 两式相减得 \\(x=-1\\)，从而 \\(z^2=3\\). 取坐标系的正侧使 \\(z>0\\)，则 \\(z=\\sqrt3\\)，即 \\(P(-1,1,\\sqrt3)\\)；若取另一侧，只是关于底面的对称，以下长度和角度不变.\n\n直线 \\(PA\\) 和 \\(BC\\) 的方向向量可分别取 \\(\\overrightarrow{AP}=(-1,1,\\sqrt3)\\) 和 \\(\\overrightarrow{BC}=(0,1,0)\\). 设它们所成的锐角为 \\(\\theta\\)，则 \\(\\cos\\theta=\\frac{1}{\\sqrt5}\\)，所以 \\(\\sin\\theta=\\frac{2}{\\sqrt5}\\)，从而 \\(\\tan\\theta=2\\).\n\n\n（子项） 在矩形 \\(ABCD\\) 中，\\(AD\\perp DC\\). 题设又有 \\(AD\\perp PD\\)，而 \\(DC\\) 与 \\(PD\\) 是平面 \\(PDC\\) 内相交的两条直线，所以由直线与平面垂直的判定定理，得 \\(AD\\perp\\text{平面 }PDC\\). 因为 \\(AD\\) 在平面 \\(ABCD\\) 内，所以平面 \\(PDC\\perp\\) 平面 \\(ABCD\\).\n\n\n（子项） 点 \\(P\\) 在底面的射影为 \\(H(-1,1,0)\\)，而 \\(B(2,0,0)\\)，故 \\(BH=\\sqrt{(-3)^2+1^2}=\\sqrt{10}\\)，\\(PH=\\sqrt3\\)，\\(PB=\\sqrt{BH^2+PH^2}=\\sqrt{13}\\). 设直线 \\(PB\\) 与平面 \\(ABCD\\) 所成的角为 \\(\\alpha\\)，则 \\(\\sin\\alpha=\\frac{PH}{PB}=\\frac{\\sqrt3}{\\sqrt{13}}=\\frac{\\sqrt{39}}{13}\\).",
+      "position": {
+        "start": 284,
+        "end": 292,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 294,
+            "end": 304
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/tianjin_liberal/q17_fig1.png",
+          "git_blob_sha": "b07d68430654e42c8cff4d8268de6ed03e2522a4",
+          "png_sha256": "4e269faae0f9176b69bef79fcc4f54ab82624cb233a7290e1949561523dc3302"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/4e269faae0f9176b69bef79fcc4f54ab82624cb233a7290e1949561523dc3302.png",
+          "sha256": "4e269faae0f9176b69bef79fcc4f54ab82624cb233a7290e1949561523dc3302",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-tianjin-liberal:q017",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "10f467364c3f5099ce1bd3707814a3b826fc2418a08472abe6d552d81f1cba14",
+      "version_sha256": "005877cdf2d797d689feaf0271670ca9893796a5f78971558f60a7fc10e76c84"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "已知 \\(\\{a_{n}\\}\\) 是等差数列，其前 \\(n\\) 项和为 \\(S_{n}\\)，\\(\\{b_{n}\\}\\) 是等比数列，且 \\(a_{1} = b_{1} = 2\\)，\\(a_{4} + b_{4} = 27\\)，\\(S_{4} - b_{4} = 10\\).\n\n\n（1） 求数列 \\( \\{a_{n}\\} \\) 与 \\( \\{b_{n}\\} \\) 的通项公式；\n\n（2） 记 \\(T_{n} = a_{1}b_{1} + a_{2}b_{2} + \\dots + a_{n}b_{n}\\)，\\(n \\in \\mathbf{N}^{*}\\)，证明： \\(T_{n} - 8 = a_{n-1}b_{n+1}\\)（\\(n \\in \\mathbf{N}^{*}\\)，\\(n > 2\\)）.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设等差数列的公差为 \\(d\\)，等比数列的公比为 \\(q\\). 则 \\(a_4=2+3d\\)，\\(S_4=2(a_1+a_4)=4+2a_4\\)，\\(b_4=2q^3\\). 由已知条件得 \\(a_4+b_4=27\\)，以及 \\(4+2a_4-b_4=10\\). 联立两式，得 \\(a_4=11\\)，\\(b_4=16\\). 所以 \\(d=\\frac{11-2}{3}=3\\)，且 \\(2q^3=16\\)，即 \\(q=2\\). 因此 \\(a_n=2+3(n-1)=3n-1\\)，\\(b_n=2\\cdot2^{n-1}=2^n\\).\n\n（子项） 由通项公式，对 \\(k\\geqslant3\\) 有\n\\(a_kb_k=(3k-1)2^k=(3k-4)2^{k+1}-(3k-7)2^k=a_{k-1}b_{k+1}-a_{k-2}b_k\\).\n对 \\(n>2\\) 求和，得\n\\(\\displaystyle\\sum_{k=3}^{n}a_kb_k=a_{n-1}b_{n+1}-a_1b_3\\).\n又 \\(a_1b_1=4\\)，\\(a_2b_2=5\\times4=20\\)，\\(a_1b_3=2\\times8=16\\)，所以\n\\(T_n=4+20+a_{n-1}b_{n+1}-16=a_{n-1}b_{n+1}+8\\).\n因此 \\(T_n-8=a_{n-1}b_{n+1}\\).",
+      "position": {
+        "start": 306,
+        "end": 312,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 314,
+            "end": 325
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "6f78145141a5e67c2d0c619a84956436a2d696abca4660c349901320e7db10c9",
+      "version_sha256": "736e118420a3ffac9aae689167cceb8e656bda479d04ecea548c9f14d9485996"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "已知椭圆 \\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\)（\\(a > b > 0\\)），点 \\(P\\left(\\frac{\\sqrt{5}}{5}a, \\frac{\\sqrt{2}}{2}a\\right)\\) 在椭圆上.\n\n\n（1） 求椭圆的离心率；\n\n（2） 设 \\(A\\) 为椭圆的左顶点，\\(O\\) 为坐标原点. 若点 \\(Q\\) 在椭圆上且满足 \\(|AQ| = |AO|\\)，求直线 \\(OQ\\) 的斜率的值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 因为点 \\(P\\) 在椭圆上，所以 \\(\\frac{1}{5}+\\frac{\\frac{a^2}{2}}{b^2}=1\\)，从而 \\(\\frac{b^2}{a^2}=\\frac58\\). 设椭圆焦半距为 \\(c\\)，则 \\(c^2=a^2-b^2=\\frac38a^2\\)，所以离心率 \\(e=\\frac{c}{a}=\\sqrt{\\frac38}=\\frac{\\sqrt6}{4}\\).\n\n（子项） 由 \\(A(-a,0)\\)、\\(O(0,0)\\) 及 \\(\\lvert AQ\\rvert=\\lvert AO\\rvert=a\\)，设 \\(Q(x,y)\\)，则 \\((x+a)^2+y^2=a^2\\)，即 \\(x^2+y^2+2ax=0\\). 点 \\(Q\\) 不可能为 \\(O\\)，因为 \\(O\\) 不在椭圆上；若 \\(x=0\\)，则由上式还得 \\(y=0\\)，同样矛盾，所以 \\(x\\ne0\\). 设直线 \\(OQ\\) 的斜率为 \\(k\\)，则 \\(y=kx\\)，代入上式得 \\(x=-\\frac{2a}{1+k^2}\\). 又 \\(Q\\) 在椭圆上，且 \\(b^2=\\frac58a^2\\)，所以 \\(\\frac{x^2}{a^2}+\\frac{k^2x^2}{b^2}=1\\)，即 \\(\\frac{4}{(1+k^2)^2}\\left(1+\\frac85k^2\\right)=1\\). 令 \\(u=k^2\\)，整理得 \\(5u^2-22u-15=0\\)，故 \\(u=5\\) 或 \\(u=-\\frac35\\). 因 \\(u\\geqslant0\\)，所以 \\(k=\\pm\\sqrt5\\).",
+      "position": {
+        "start": 327,
+        "end": 333,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 335,
+            "end": 340
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "1452660e31b143bdd76fa5f2e21d7e584baae85694767a5891e400a5003f87e8",
+      "version_sha256": "8ecfb7ac705b864dfa7e97e097e7deeb4bd84fa45e85e2e6510a4b58db53e68d"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "已知函数 \\(f(x) = \\frac{1}{3} x^3 + \\frac{1 - a}{2} x^2 - ax - a\\)，\\(x \\in \\mathbb{R}\\)，其中 \\( a > 0 \\).\n\n\n（1） 求函数 \\( f(x) \\) 的单调区间；\n\n（2） 若函数 \\( f(x) \\) 在区间 \\((-2,0)\\) 内恰有两个零点，求 \\( a \\) 的取值范围；\n\n（3） 当 \\(a = 1\\) 时，设函数 \\(f(x)\\) 在区间 \\([t, t + 3]\\) 上的最大值为 \\(M(t)\\)，最小值为 \\(m(t)\\)，记 \\(g(t) = M(t) - m(t)\\)，求函数 \\(g(t)\\) 在区间 \\([-3, -1]\\) 上的最小值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） \\(f'(x)=x^2+(1-a)x-a=(x+1)(x-a)\\). 因为 \\(a>0\\)，所以 \\(-1<a\\). 当 \\(x<-1\\) 或 \\(x>a\\) 时，\\(f'(x)>0\\)；当 \\(-1<x<a\\) 时，\\(f'(x)<0\\). 因此 \\(f(x)\\) 的增区间为 \\((-\\infty,-1)\\) 和 \\((a,+\\infty)\\)，减区间为 \\((-1,a)\\).\n\n（子项） \\(f(-2)=-\\frac23-a<0\\)，\\(f(-1)=\\frac{1-3a}{6}\\)，\\(f(0)=-a<0\\). 在 \\((-2,-1)\\) 上函数递增，在 \\((-1,0)\\) 上函数递减，因此 \\(-1\\) 是区间 \\((-2,0)\\) 内的唯一可能的极大点. 当 \\(f(-1)>0\\)，即 \\(0<a<\\frac13\\) 时，由连续性和严格单调性，\\((-2,-1)\\) 与 \\((-1,0)\\) 内各有且仅有一个零点. 当 \\(a=\\frac13\\) 时，\\(f(-1)=0\\)，但两侧函数值均小于 \\(0\\)，所以区间内只有零点 \\(x=-1\\) 一个；当 \\(a>\\frac13\\) 时，\\(f(-1)<0\\)，函数在整个 \\((-2,0)\\) 内均小于 \\(0\\)，没有零点. 所以 \\(a\\in\\left(0,\\frac13\\right)\\).\n\n（子项） 当 \\(a=1\\) 时，\\(f(x)=\\frac13x^3-x-1\\)，且 \\(f'(x)=x^2-1\\). 在区间 \\([t,t+3]\\)，其中 \\(t\\in[-3,-1]\\)，函数在 \\(x=-1\\) 处取得最大值，且 \\(f(-1)=-\\frac13\\)，因此 \\(M(t)=-\\frac13\\).\n\n当 \\(-3\\leqslant t\\leqslant-2\\) 时，\\(t+3\\in[0,1]\\)，最小值在两个端点中取得. 又 \\(f(t+3)-f(t)=3(t+1)(t+2)\\geqslant0\\)，所以 \\(m(t)=f(t)\\)，从而 \\(g(t)=-\\frac13-f(t)\\). 因为 \\(f\\) 在 \\([-3,-2]\\) 上递增，故此时 \\(g(t)\\geqslant g(-2)\\).\n\n当 \\(-2\\leqslant t\\leqslant-1\\) 时，区间 \\([t,t+3]\\) 包含 \\(x=1\\)，且 \\(f(1)=-\\frac53\\). 两端点分别属于 \\([-2,-1]\\) 和 \\([1,2]\\)，函数值均不小于 \\(-\\frac53\\)，故 \\(m(t)=f(1)=-\\frac53\\)，从而 \\(g(t)=\\frac43\\). 另外 \\(f(-2)=-\\frac53\\)，所以 \\(g(-2)=-\\frac13+\\frac53=\\frac43\\). 因此 \\(g(t)\\) 在 \\([-3,-1]\\) 上的最小值为 \\(\\frac43\\).",
+      "position": {
+        "start": 342,
+        "end": 349,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 351,
+            "end": 361
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-tianjin-liberal:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "fc5209fb2b79621f19fbf41f1ef0bcc172af958adaf022cc89ee792ebcb00ff7",
+      "version_sha256": "ccb535a8163467dcfd902f704c7a9d717e36f43241825cdbc4bbbad3478d7282"
+    }
+  ],
+  "question_count": 20,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "bf4a00800be656e02f4ffc71d7edba070b2966254beb40c29e38d8e9efc71861"
+}

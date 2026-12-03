@@ -1,0 +1,1130 @@
+{
+  "id": "2012-archive-math-sichuan-science",
+  "subject": "math",
+  "title": "2012年四川卷（理）",
+  "year": 2012,
+  "exam_kind": "official_exam",
+  "series_id": "cn-sichuan",
+  "regions": [
+    "四川"
+  ],
+  "track": "science",
+  "source": {
+    "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2012/sichuan_science.tex",
+    "commit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "path": "content/2012/sichuan_science.tex",
+    "git_blob_sha": "ccb8cca2db0ec01b4a74a233bff232e6fc6569f3",
+    "sha256": "a7076e7f04cf051d5dbbd6869761e72f51fee35624f606eb0bc865aa6d90f4fd",
+    "title": "2012年四川卷（理）",
+    "attribution": "DxAThing and contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "comparison_pdf": {
+      "url": "https://github.com/deekur/gaokaomath/blob/341e6daed9739013a0abe144ceaa0ffcd5f0ead3/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2012/2012%E5%9B%9B%E5%B7%9D%E7%90%86.pdf",
+      "commit": "341e6daed9739013a0abe144ceaa0ffcd5f0ead3",
+      "path": "普通高考/2012/2012四川理.pdf",
+      "git_blob_sha": "bca08bad726ba1d57944549b0360078b8321c849",
+      "sha256": "ca8cb32e862a72b8e08eaf206215fc0e702420e012c19d63001aea560fd7ddb1",
+      "attribution": "deekur/gaokaomath",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights_basis": "仅用于个人学习与教研归档"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "original_number": "1",
+      "kind": "single_choice",
+      "stem": "\\((1 + x)^{7}\\) 的展开式中 \\(x^{2}\\) 的系数是（\\quad）",
+      "options": {
+        "A": "42",
+        "B": "35",
+        "C": "28",
+        "D": "21"
+      },
+      "answer": "D",
+      "explanation": "由二项式定理，\\((1+x)^7=\\sum_{k=0}^{7}\\mathrm C_7^k x^k\\)，所以 \\(x^2\\) 的系数为\n\\(\\mathrm C_7^2=\\dfrac{7\\cdot6}{2}=21\\)，故选 D.",
+      "position": {
+        "start": 5,
+        "end": 13,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "kind": "solution",
+            "start": 19,
+            "end": 22
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q001",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "不等式与计数原理",
+      "knowledge_tags": [
+        "不等式与计数原理"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "448406c2faed568f2f7e0b59ea909ba372e8666b08b2d08ece831ea7a28093ab",
+      "version_sha256": "d6a0daff40a7c3d3d17dee206d0283d9270cf4ab91427a50374a8531c0c68932"
+    },
+    {
+      "number": 2,
+      "original_number": "2",
+      "kind": "single_choice",
+      "stem": "复数 \\(\\frac{(1 - i)^2}{2i} =\\)（\\quad）",
+      "options": {
+        "A": "1",
+        "B": "\\(-1\\)",
+        "C": "\\(i\\)",
+        "D": "\\(-i\\)"
+      },
+      "answer": "B",
+      "explanation": "\\((1-i)^2=1-2i+i^2=-2i\\)，因此\n\\(\\dfrac{(1-i)^2}{2i}=\\dfrac{-2i}{2i}=-1\\)，故选 B.",
+      "position": {
+        "start": 24,
+        "end": 32,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 34,
+            "end": 36
+          },
+          {
+            "kind": "solution",
+            "start": 38,
+            "end": 41
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q002",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "复数",
+      "knowledge_tags": [
+        "复数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "03dc6e325131a278016a901e3757e8d4b25945127e1f948080506c76bf7629ed",
+      "version_sha256": "99659e5c77a6e6503d0b14508faf1f14ca327ccded8422efcd7841291224300d"
+    },
+    {
+      "number": 3,
+      "original_number": "3",
+      "kind": "single_choice",
+      "stem": "函数 \\( f(x) = \\begin{cases}\n\\frac{x^2 - 9}{x - 3}, & x < 3,\\\\\n\\ln (x - 2), & x \\geqslant 3,\n\\end{cases} \\) 在 \\( x = 3 \\) 处的极限是（\\quad）",
+      "options": {
+        "A": "不存在",
+        "B": "等于 6",
+        "C": "等于 3",
+        "D": "等于 0"
+      },
+      "answer": "A",
+      "explanation": "当 \\(x<3\\) 时，\\(\\dfrac{x^2-9}{x-3}=x+3\\)，故\n\\(\\displaystyle\\lim_{x\\to3^-}f(x)=6\\). 当 \\(x\\geqslant3\\) 时，\n\\(\\displaystyle\\lim_{x\\to3^+}f(x)=\\ln(3-2)=0\\). 左右极限不相等，故极限不存在，选 A.",
+      "position": {
+        "start": 43,
+        "end": 54,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 56,
+            "end": 58
+          },
+          {
+            "kind": "solution",
+            "start": 60,
+            "end": 64
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q003",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "6f2da9f00e51f29fe233f295e40399c07f171b8a43c4bfdde716833e146e95a5",
+      "version_sha256": "5fca3463cd6785ba789da2e0a43843c318f7f40cf35cc62333c49665b7dfcd53"
+    },
+    {
+      "number": 4,
+      "original_number": "4",
+      "kind": "single_choice",
+      "stem": "如图，正方形 \\(ABCD\\) 的边长为 \\(1\\)，延长 \\(BA\\) 至 \\(E\\)，使 \\(AE=1\\)，连接 \\(EC\\)，\\(ED\\)，则 \\(\\sin \\angle CED =\\)（\\quad）\n\n图1",
+      "options": {
+        "A": "\\(\\frac{3\\sqrt{10}}{10}\\)",
+        "B": "\\(\\frac{\\sqrt{10}}{10}\\)",
+        "C": "\\(\\frac{\\sqrt{5}}{10}\\)",
+        "D": "\\(\\frac{\\sqrt{5}}{15}\\)"
+      },
+      "answer": "B",
+      "explanation": "取 \\(A(0,0)\\)、\\(B(1,0)\\)、\\(C(1,1)\\)、\\(D(0,1)\\)，则 \\(E(-1,0)\\). 于是\n\\(\\overrightarrow{EC}=(2,1)\\)、\\(\\overrightarrow{ED}=(1,1)\\). 因此\n\\[\n\\sin\\angle CED\n =\\frac{|2\\cdot1-1\\cdot1|}{\\sqrt{2^2+1^2}\\sqrt{1^2+1^2}}\n =\\frac{1}{\\sqrt{10}}=\\frac{\\sqrt{10}}{10}\n\\]\n故选 B.",
+      "position": {
+        "start": 66,
+        "end": 76,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 78,
+            "end": 80
+          },
+          {
+            "kind": "solution",
+            "start": 82,
+            "end": 91
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/sichuan_science/q4_fig1.png",
+          "git_blob_sha": "4445d6ee5f6ac020ab9a2effe0c2b5765ce1b66c",
+          "png_sha256": "23f43cffa36b5e02539042ad82570d4e4b9fa7d2bd67e48bb5e2328e955e2944"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/23f43cffa36b5e02539042ad82570d4e4b9fa7d2bd67e48bb5e2328e955e2944.png",
+          "sha256": "23f43cffa36b5e02539042ad82570d4e4b9fa7d2bd67e48bb5e2328e955e2944",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-sichuan-science:q004",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "70601ab845e5cb4db8e1daeeb1bb9f55d7680c6a61fa60f2d32a8c25b2698560",
+      "version_sha256": "6ab2b805f009852124bdc66c99ef847c327f1c0aebe539cfed1fd4c4b994d7ea"
+    },
+    {
+      "number": 5,
+      "original_number": "5",
+      "kind": "single_choice",
+      "stem": "函数 \\( y = a^x - \\frac{1}{a} \\)（\\(a > 0\\)，\\(a \\neq 1\\)）的图象可能是（\\quad）",
+      "options": {
+        "A": "图1",
+        "B": "图2",
+        "C": "图3",
+        "D": "图4"
+      },
+      "answer": "D",
+      "explanation": "令 \\(y=0\\)，得 \\(a^x=\\dfrac1a\\)，所以图象恒过 \\((-1,0)\\). 当 \\(a>1\\) 时，函数递增且\n\\(f(0)=1-\\dfrac1a>0\\)；当 \\(0<a<1\\) 时，函数递减且\n\\(f(0)=1-\\dfrac1a<0\\). 只有选项 D 同时符合递减和在 \\(y\\) 轴下方的特征，故选 D.",
+      "position": {
+        "start": 93,
+        "end": 101,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 103,
+            "end": 105
+          },
+          {
+            "kind": "solution",
+            "start": 107,
+            "end": 111
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/sichuan_science/q5_choice_a.png",
+          "git_blob_sha": "ff396ad989be8b33bdba2c4cff94ccf78555b56d",
+          "png_sha256": "937f1629cb7ec75893259dc09d259d7feb3cc2bdf0f3320f62c15d84456ecfd4"
+        },
+        {
+          "path": "img/2012/sichuan_science/q5_choice_b.png",
+          "git_blob_sha": "c08d2d2f68aa020c1416304720f2bde305bb6f74",
+          "png_sha256": "2a30d07f914b23c8fb926020d5ee5066acc9b27a3e07a7853b281ae4bec5d5b0"
+        },
+        {
+          "path": "img/2012/sichuan_science/q5_choice_c.png",
+          "git_blob_sha": "cd3d08f7682a29819c1619ccdbbc93d678d03ae3",
+          "png_sha256": "c8aed9fbe40dcd75f085f85259496fab2ac1cec1b2c92687172da45b35d35cef"
+        },
+        {
+          "path": "img/2012/sichuan_science/q5_choice_d.png",
+          "git_blob_sha": "8571a24b8c828863fa1f0a4311034c68687a6e4c",
+          "png_sha256": "02e22d2b1fb1317874391555c071c8fac4edcf52cb372a4eb80d1a4b20d698c3"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/937f1629cb7ec75893259dc09d259d7feb3cc2bdf0f3320f62c15d84456ecfd4.png",
+          "sha256": "937f1629cb7ec75893259dc09d259d7feb3cc2bdf0f3320f62c15d84456ecfd4",
+          "caption": "图1"
+        },
+        {
+          "path": "assets/2a30d07f914b23c8fb926020d5ee5066acc9b27a3e07a7853b281ae4bec5d5b0.png",
+          "sha256": "2a30d07f914b23c8fb926020d5ee5066acc9b27a3e07a7853b281ae4bec5d5b0",
+          "caption": "图2"
+        },
+        {
+          "path": "assets/c8aed9fbe40dcd75f085f85259496fab2ac1cec1b2c92687172da45b35d35cef.png",
+          "sha256": "c8aed9fbe40dcd75f085f85259496fab2ac1cec1b2c92687172da45b35d35cef",
+          "caption": "图3"
+        },
+        {
+          "path": "assets/02e22d2b1fb1317874391555c071c8fac4edcf52cb372a4eb80d1a4b20d698c3.png",
+          "sha256": "02e22d2b1fb1317874391555c071c8fac4edcf52cb372a4eb80d1a4b20d698c3",
+          "caption": "图4"
+        }
+      ],
+      "id": "2012-archive-math-sichuan-science:q005",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "函数与导数",
+      "knowledge_tags": [
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "1b405abccaf0f40206e15d3999254bf26c8826d2774f752030a225c3a96cd32b",
+      "version_sha256": "2e17227b0b60642762bb262c1cd4635d7045b931479140d7ddcdd94dc6e9052e"
+    },
+    {
+      "number": 6,
+      "original_number": "6",
+      "kind": "single_choice",
+      "stem": "下列命题正确的是（\\quad）",
+      "options": {
+        "A": "若两条直线和同一个平面所成的角相等，则这两条直线平行",
+        "B": "若一个平面内有三个点到另一个平面的距离相等，则这两个平面平行",
+        "C": "若一条直线平行于两个相交平面，则这条直线与这两个平面的交线平行",
+        "D": "若两个平面都垂直于第三个平面，则这两个平面平行"
+      },
+      "answer": "C",
+      "explanation": "选项 A 中，两条相交于同一点且都在该平面内的直线与平面所成的角都为 \\(0\\)，但它们不平行，故 A 错.\n选项 B 中，若三个点在两平面的交线上，则它们到另一个平面的距离都为 \\(0\\)，两平面不必平行，故 B 错.\n若直线 \\(l\\) 平行于相交平面 \\(\\alpha\\)、\\(\\beta\\)，则 \\(l\\) 的方向同时属于两平面的方向平面，因而属于它们的交线 \\(\\alpha\\cap\\beta\\) 的方向，所以 \\(l\\parallel\\alpha\\cap\\beta\\)，C 正确.\n选项 D 中，两个都垂直于第三个平面的平面可以相交，例如两个不同的竖直平面都垂直于水平面，故 D 错. 故选 C.",
+      "position": {
+        "start": 113,
+        "end": 121,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 123,
+            "end": 125
+          },
+          {
+            "kind": "solution",
+            "start": 127,
+            "end": 132
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q006",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "9741301d928f1fc65d63e0dd1ea473260d3035ff3d0055d7823550a8044bc2cf",
+      "version_sha256": "a72e8b730dc6c24b80e9fff49c87a3de14698e0a5a577a2c79dce75c8b79d74e"
+    },
+    {
+      "number": 7,
+      "original_number": "7",
+      "kind": "single_choice",
+      "stem": "设 \\(\\boldsymbol{a}\\)，\\(\\boldsymbol{b}\\) 都是非零向量. 下列四个条件中，使 \\(\\frac{\\boldsymbol{a}}{|\\boldsymbol{a}|} = \\frac{\\boldsymbol{b}}{|\\boldsymbol{b}|}\\) 成立的充分条件是（\\quad）",
+      "options": {
+        "A": "\\(\\boldsymbol{a} = -\\boldsymbol{b}\\)",
+        "B": "\\(\\boldsymbol{a} \\parallel \\boldsymbol{b}\\)",
+        "C": "\\(\\boldsymbol{a} = 2\\boldsymbol{b}\\)",
+        "D": "\\(|\\boldsymbol{a}| = |\\boldsymbol{b}|\\) 且 \\(\\boldsymbol{a} \\parallel \\boldsymbol{b}\\)"
+      },
+      "answer": "C",
+      "explanation": "若 \\(\\boldsymbol{a}=2\\boldsymbol{b}\\)，由于 \\(\\boldsymbol{b}\\neq\\boldsymbol{0}\\)，有 \\(|\\boldsymbol{a}|=2|\\boldsymbol{b}|\\)，从而\n\\[\n\\frac{\\boldsymbol{a}}{|\\boldsymbol{a}|}=\\frac{2\\boldsymbol{b}}{2|\\boldsymbol{b}|}=\\frac{\\boldsymbol{b}}{|\\boldsymbol{b}|}\n\\]\n选项 A 得到方向相反；选项 B 只保证同向或反向；选项 D 也可能是反向，均不是充分条件，故选 C.",
+      "position": {
+        "start": 134,
+        "end": 142,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 144,
+            "end": 146
+          },
+          {
+            "kind": "solution",
+            "start": 148,
+            "end": 154
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q007",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "平面向量",
+      "knowledge_tags": [
+        "平面向量",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "c8cb72b8a3f885e4075e2a0abbe7d9b87dd549ac61d4ce3dee79f2f8f05a435f",
+      "version_sha256": "fa5db7e2e676968dcc5991c46960af608a0edae3f0208df4355dc60024d092ae"
+    },
+    {
+      "number": 8,
+      "original_number": "8",
+      "kind": "single_choice",
+      "stem": "已知抛物线关于 \\(x\\) 轴对称，它的顶点在坐标原点 \\(O\\)，并且经过点 \\(M(2, y_0)\\). 若点 \\(M\\) 到该抛物线焦点的距离为 3，则 \\(|OM|=\\)（\\quad）",
+      "options": {
+        "A": "\\(2\\sqrt{2}\\)",
+        "B": "\\(2\\sqrt{3}\\)",
+        "C": "4",
+        "D": "\\(2\\sqrt{5}\\)"
+      },
+      "answer": "B",
+      "explanation": "设抛物线方程为 \\(y^2=2px\\)，其焦点为 \\(F\\left(\\dfrac p2,0\\right)\\). 由 \\(M(2,y_0)\\) 在抛物线上，\n\\(y_0^2=4p\\). 又由 \\(MF=3\\)，\n\\[\n\\left(2-\\frac p2\\right)^2+y_0^2=9\n\\]\n代入 \\(y_0^2=4p\\)，得 \\(\\dfrac{p^2}{4}+2p-5=0\\)，即\n\\(p^2+8p-20=0\\)，所以 \\(p=2\\) 或 \\(p=-10\\). 因 \\(y_0^2=4p\\geqslant0\\)，只能取 \\(p=2\\). 于是 \\(y_0^2=8\\)，从而\n\\[\n|OM|=\\sqrt{2^2+y_0^2}=\\sqrt{12}=2\\sqrt{3}\n\\]\n故选 B.",
+      "position": {
+        "start": 156,
+        "end": 164,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 166,
+            "end": 168
+          },
+          {
+            "kind": "solution",
+            "start": 170,
+            "end": 182
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q008",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "foundation",
+      "content_fingerprint": "c011af41dc5c9f9331f4fb499d287e235a05b6e2a38bc83f1aaed5f03f00d0cf",
+      "version_sha256": "ff4165cdbf780b0d2edc02ed0fac9af3f490a519156ba3e6a48863b46e8f4e87"
+    },
+    {
+      "number": 9,
+      "original_number": "9",
+      "kind": "single_choice",
+      "stem": "某公司生产甲，乙两种桶装产品. 已知生产甲产品 \\(1\\) 桶需耗 A 原料 \\(1\\text{ 千克}\\)，B 原料 \\(2\\text{ 千克}\\)；生产乙产品 \\(1\\) 桶需耗 A 原料 \\(2\\text{ 千克}\\)，B 原料 \\(1\\text{ 千克}\\). 每桶甲产品的利润是 \\(300\\text{ 元}\\). 每桶乙产品的利润是 \\(400\\text{ 元}\\). 公司在生产这两种产品的计划中，要求每天消耗 A，B 原料都不超过 \\(12\\text{ 千克}\\). 通过合理安排生产计划，从每天生产的甲，乙两种产品中，公司共可获得的最大利润是（\\quad）",
+      "options": {
+        "A": "\\(1800\\text{ 元}\\)",
+        "B": "\\(2400\\text{ 元}\\)",
+        "C": "\\(2800\\text{ 元}\\)",
+        "D": "\\(3100\\text{ 元}\\)"
+      },
+      "answer": "C",
+      "explanation": "设每天生产甲、乙产品分别为 \\(x\\)、\\(y\\) 桶，则 \\(x\\)，\\(y\\geqslant0\\)，且\n\\(x+2y\\leqslant12\\)，\\(2x+y\\leqslant12\\).\n利润为 \\(P=300x+400y\\). 可行域的顶点为\n\\((0,0)\\)、\\((6,0)\\)、\\((4,4)\\)、\\((0,6)\\)，相应利润分别为\n\\(0\\)、\\(1800\\)、\\(2800\\)、\\(2400\\) 元. 最大值为 \\(2800\\) 元，故选 C.",
+      "position": {
+        "start": 184,
+        "end": 192,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 194,
+            "end": 196
+          },
+          {
+            "kind": "solution",
+            "start": 198,
+            "end": 204
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q009",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "5827dcf215f14ee607a1b00cf9ed37180b2208977d096f2f14959c840294a11e",
+      "version_sha256": "4d8f5d86a80eff0b01e6bb829633a95b09deca624bc6607e52de0c7f849c67c2"
+    },
+    {
+      "number": 10,
+      "original_number": "10",
+      "kind": "single_choice",
+      "stem": "如图，半径为 \\(R\\) 的半球 \\(O\\) 的底面圆 \\(O\\) 在平面 \\(\\alpha\\) 内，过点 \\(O\\) 作平面 \\(\\alpha\\) 的垂线交半球面于点 \\(A\\)，过圆 \\(O\\) 的直径 \\(CD\\) 作与平面 \\(\\alpha\\) 成 \\(45^{\\circ}\\) 角的平面与半球面相交，所得交线上到平面 \\(\\alpha\\) 的距离最大的点为 \\(B\\)，该交线上的一点 \\(P\\) 满足 \\(\\angle BOP = 60^{\\circ}\\)，则 \\(A\\)，\\(P\\) 两点间的球面距离为（\\quad）\n\n\n图1",
+      "options": {
+        "A": "\\(R\\arccos\\frac{\\sqrt{2}}{4}\\)",
+        "B": "\\(\\frac{\\pi R}{4}\\)",
+        "C": "\\(R\\arccos \\frac{\\sqrt{3}}{3}\\)",
+        "D": "\\(\\frac{\\pi R}{3}\\)"
+      },
+      "answer": "A",
+      "explanation": "取 \\(O\\) 为原点，令底面为 \\(z=0\\)，并取直径 \\(CD\\) 为 \\(x\\) 轴. 由于截平面与底面成 \\(45^{\\circ}\\)，可设其方程为 \\(z=y\\).\n球面上交线满足 \\(x^2+y^2+z^2=R^2\\)，故可用单位向量\n\\(\\boldsymbol{e}_1=(1,0,0)\\)、\\(\\boldsymbol{e}_2=(0,\\frac{\\sqrt2}{2},\\frac{\\sqrt2}{2})\\) 参数表示为\n\\[\n\\overrightarrow{OP}=R(\\cos t\\,\\boldsymbol{e}_1+\\sin t\\,\\boldsymbol{e}_2)\n\\]\n点 \\(B\\) 是高度最大的点，所以 \\(\\overrightarrow{OB}=R\\boldsymbol{e}_2\\). 由 \\(\\angle BOP=60^{\\circ}\\)，得\n\\(\\sin t=\\cos60^{\\circ}=\\dfrac12\\). 点 \\(A=(0,0,R)\\)，因此\n\\[\n\\cos\\angle AOP=\\frac{\\overrightarrow{OA}\\cdot\\overrightarrow{OP}}{R^2}\n =\\frac{\\sin t}{\\sqrt2}=\\frac{\\sqrt2}{4}\n\\]\n球面距离等于半径乘以圆心角，故为 \\(R\\arccos\\frac{\\sqrt2}{4}\\)，选 A.",
+      "position": {
+        "start": 206,
+        "end": 217,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 219,
+            "end": 221
+          },
+          {
+            "kind": "solution",
+            "start": 223,
+            "end": 237
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/sichuan_science/q10_fig1.png",
+          "git_blob_sha": "6a6b0494722af68286588b65dd84a8abf67e9aa2",
+          "png_sha256": "2693deffdccc261446beed48e6763004435db41783c3a7afb71f93f8561626dc"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/2693deffdccc261446beed48e6763004435db41783c3a7afb71f93f8561626dc.png",
+          "sha256": "2693deffdccc261446beed48e6763004435db41783c3a7afb71f93f8561626dc",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-sichuan-science:q010",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "16d37141622dffb3d0d63abf00350e00f12519b63d15b76bb64a540773f7637c",
+      "version_sha256": "13a27c0c5d94c8a8012a7c6882a4c411133312f2e690b2507443202af5c009b2"
+    },
+    {
+      "number": 11,
+      "original_number": "11",
+      "kind": "single_choice",
+      "stem": "方程 \\(ay = b^2 x^2 + c\\) 中的 \\(a\\)，\\(b\\)，\\(c \\in \\{-3, -2, 0, 1, 2, 3\\}\\)，且 \\(a\\)，\\(b\\)，\\(c\\) 互不相同，在所有这些方程所表示的曲线中，不同的抛物线共有（\\quad）",
+      "options": {
+        "A": "60 条",
+        "B": "62 条",
+        "C": "71 条",
+        "D": "80 条"
+      },
+      "answer": "B",
+      "explanation": "要表示抛物线，必须有 \\(a\\neq0\\)、\\(b\\neq0\\). 方程可写成\n\\[\ny=\\frac{b^2}{a}x^2+\\frac ca\n\\]\n因此一条抛物线由 \\(k=\\dfrac{b^2}{a}\\) 和 \\(h=\\dfrac ca\\) 唯一确定. 其中 \\(b\\) 的非零取值为 \\(1\\)，\\(2\\)，\\(3\\)，\\(-2\\)，\\(-3\\). 对相同的 \\(k=\\frac{b^2}{a}\\)，还要合并 \\(b\\) 的正负号，并按 \\(a\\)，\\(b\\)，\\(c\\) 两两不同的条件统计 \\(c\\).\n\n\\begin{tabular}{c|c|c|c}\n\\(|b|\\) & \\(a\\) & \\(k=\\frac{b^2}{a}\\) & 对应不同抛物线数\\\\ \\hline\n1 & \\(-3\\)，\\(-2\\)，\\(2\\)，\\(3\\) & \\(-\\frac13\\)，\\(-\\frac12\\)，\\(\\frac12\\)，\\(\\frac13\\) & 各 \\(4\\)\\\\\n2 & \\(-3\\)，\\(-2\\)，\\(1\\)，\\(2\\)，\\(3\\) & \\(-\\frac43\\)，\\(-2\\)，\\(4\\)，\\(2\\)，\\(\\frac43\\) & \\(5\\)，\\(4\\)，\\(5\\)，\\(4\\)，\\(5\\)\\\\\n3 & \\(-3\\)，\\(-2\\)，\\(1\\)，\\(2\\)，\\(3\\) & \\(-3\\)，\\(-\\frac92\\)，\\(9\\)，\\(\\frac92\\)，\\(3\\) & \\(4\\)，\\(5\\)，\\(5\\)，\\(5\\)，\\(4\\)\n\\end{tabular}\n\n例如 \\(|b|=2\\)、\\(a=-3\\) 时 \\(b=2\\)，\\(-2\\) 均可取，合并后 \\(c\\) 可取除 \\(-3\\) 外的 \\(5\\) 个值；而 \\(a=-2\\) 时只能取 \\(b=2\\)，故 \\(c\\) 有 \\(4\\) 个值. 具体地，\\(|b|=1\\) 时只有 \\(b=1\\)，四个 \\(a\\) 值各对应 \\(4\\) 个 \\(c\\) 值；\\(|b|=2\\) 时 \\(a=-3\\)，\\(1\\)，\\(3\\) 各有 \\(5\\) 个 \\(c\\) 值，\\(a=-2\\)，\\(2\\) 各有 \\(4\\) 个 \\(c\\) 值；\\(|b|=3\\) 时 \\(a=-2\\)，\\(1\\)，\\(2\\) 各有 \\(5\\) 个 \\(c\\) 值，\\(a=-3\\)，\\(3\\) 各有 \\(4\\) 个 \\(c\\) 值. 因而 \\(N_k=5\\) 的 \\(k\\) 有\n\\(-\\dfrac92\\)，\\(-\\dfrac43\\)，\\(\\dfrac43\\)，\\(4\\)，\\(\\dfrac92\\)，\\(9\\) 共 \\(6\\) 个；\\(N_k=4\\) 的 \\(k\\) 有\n\\(-3\\)，\\(-2\\)，\\(-\\dfrac12\\)，\\(-\\dfrac13\\)，\\(\\dfrac13\\)，\\(\\dfrac12\\)，\\(2\\)，\\(3\\) 共 \\(8\\) 个. 故不同抛物线总数为\n\\[\n6\\cdot5+8\\cdot4=62\n\\]\n故选 B.",
+      "position": {
+        "start": 239,
+        "end": 247,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 249,
+            "end": 251
+          },
+          {
+            "kind": "solution",
+            "start": 253,
+            "end": 274
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q011",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "4a031b98aacd74c0c812b9daad5e5d6e3b11a40bfbe4d428ab7350a9c8a5b22c",
+      "version_sha256": "28780afd42600c80880c0701e0467f51ee37ed73363e90552672a0cffac65b35"
+    },
+    {
+      "number": 12,
+      "original_number": "12",
+      "kind": "single_choice",
+      "stem": "设函数 \\( f(x) = 2x - \\cos x \\)，\\( \\{a_n\\} \\) 是公差为 \\( \\frac{\\pi}{8} \\) 的等差数列，\\( f(a_1) + f(a_2) + \\cdots + f(a_5) = 5\\pi \\)，则 \\( \\left[f(a_3)\\right]^2 - a_1a_5 = \\)（\\quad）",
+      "options": {
+        "A": "0",
+        "B": "\\(\\frac{1}{16}\\pi^2\\)",
+        "C": "\\(\\frac{1}{8}\\pi^2\\)",
+        "D": "\\(\\frac{13}{16}\\pi^2\\)"
+      },
+      "answer": "D",
+      "explanation": "设 \\(a_3=t\\). 由于公差为 \\(\\dfrac\\pi8\\)，有\n\\(a_1=t-\\dfrac\\pi4\\)、\\(a_2=t-\\dfrac\\pi8\\)、\\(a_4=t+\\dfrac\\pi8\\)、\\(a_5=t+\\dfrac\\pi4\\). 于是\n\\[\n\\sum_{k=1}^{5}f(a_k)=10t-\\left(1+2\\cos\\frac\\pi8+2\\cos\\frac\\pi4\\right)\\cos t=5\\pi\n\\]\n令 \\(K=1+2\\cos\\dfrac\\pi8+2\\cos\\dfrac\\pi4\\)，则 \\(K<10\\)，且函数 \\(10t-K\\cos t\\) 的导数\n\\(10+K\\sin t\\geqslant10-K>0\\)，所以该方程至多有一个根. 代入 \\(t=\\dfrac\\pi2\\) 正好成立，故 \\(a_3=\\dfrac\\pi2\\). 从而\n\\(f(a_3)=\\pi\\)，\\(a_1a_5=\\left(\\frac\\pi2-\\frac\\pi4\\right)\\left(\\frac\\pi2+\\frac\\pi4\\right)=\\frac{3\\pi^2}{16}\\).\n所求为 \\(\\pi^2-\\dfrac{3\\pi^2}{16}=\\dfrac{13\\pi^2}{16}\\)，故选 D.",
+      "position": {
+        "start": 276,
+        "end": 284,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 286,
+            "end": 288
+          },
+          {
+            "kind": "solution",
+            "start": 290,
+            "end": 300
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q012",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列",
+        "函数与导数",
+        "三角函数与解三角形"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "8f173b936ff747636eead45e3bc3ec937fc7099e1709fce6d0572b103ff2aa56",
+      "version_sha256": "de6ca6b70ba8d7038a148c3bdff2dcb0ebc7d491277475e02168544e0b90f06d"
+    },
+    {
+      "number": 13,
+      "original_number": "13",
+      "kind": "fill_in",
+      "stem": "设全集 \\(U = \\{a, b, c, d\\}\\)，集合 \\(A = \\{a, b\\}\\)，\\(B = \\{b, c, d\\}\\)，则 \\(\\left(\\complement_U A\\right) \\cup \\left(\\complement_U B\\right) = \\)________.",
+      "options": {},
+      "answer": "\\(\\{a,c,d\\}\\)",
+      "explanation": "相对于全集 \\(U\\)，\\(\\complement_U A=\\{c,d\\}\\)，\\(\\complement_U B=\\{a\\}\\)，所以\n\\(\\left(\\complement_U A\\right)\\cup\\left(\\complement_U B\\right)=\\{a,c,d\\}\\).",
+      "position": {
+        "start": 304,
+        "end": 306,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 308,
+            "end": 310
+          },
+          {
+            "kind": "solution",
+            "start": 312,
+            "end": 315
+          }
+        ]
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q013",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "集合与逻辑",
+      "knowledge_tags": [
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "4d25b9fac1a1b58d7bbedbae69dc50faafed6ce9567e2d0f32bb05acbac71477",
+      "version_sha256": "2e5c4cb0dfcbfd74b370c1dfea3a1d75ec1ce90e20c4a9cc8ae7bde8d46a16a5"
+    },
+    {
+      "number": 14,
+      "original_number": "14",
+      "kind": "fill_in",
+      "stem": "如图，在正方体 \\(ABCD - A_{1}B_{1}C_{1}D_{1}\\) 中，\\(M\\)，\\(N\\) 分别是 \\(CD\\)，\\(CC_{1}\\) 的中点，则异面直线 \\(A_{1}M\\) 与 \\(DN\\) 所成角的大小是________.\n\n图1",
+      "options": {},
+      "answer": "\\(90^{\\circ}\\)",
+      "explanation": "设正方体棱长为 \\(1\\)，取\n\\(A(0,0,0)\\)、\\(B(1,0,0)\\)、\\(C(1,1,0)\\)、\\(D(0,1,0)\\)、\\(A_1(0,0,1)\\). 则\n\\(M(\\frac12,1,0)\\)、\\(N(1,1,\\frac12)\\). 取方向向量\n\\(\\overrightarrow{A_1M}=\\left(\\frac12,1,-1\\right)\\)，\\(\\overrightarrow{DN}=\\left(1,0,\\frac12\\right)\\).\n两向量的内积为 \\(\\dfrac12-\\dfrac12=0\\)，所以两异面直线所成角为 \\(90^{\\circ}\\).",
+      "position": {
+        "start": 317,
+        "end": 321,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 323,
+            "end": 325
+          },
+          {
+            "kind": "solution",
+            "start": 327,
+            "end": 333
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/sichuan_science/q14_fig1.png",
+          "git_blob_sha": "b070125215c38aaa34dfc63439f10b179089f085",
+          "png_sha256": "87e4c84aff1c09ab9ef65b492883675bf9fbe3f62b9539f3061be368a5b3387d"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/87e4c84aff1c09ab9ef65b492883675bf9fbe3f62b9539f3061be368a5b3387d.png",
+          "sha256": "87e4c84aff1c09ab9ef65b492883675bf9fbe3f62b9539f3061be368a5b3387d",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-sichuan-science:q014",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "76561bb47f9b335d2c3f41ad226d7f36e1583d8fa551ce20b04d294655bd3da1",
+      "version_sha256": "b6edfa97ee91f62d74bdf18edfd715d2e080e683129c510de9fe3e541a810a4d"
+    },
+    {
+      "number": 15,
+      "original_number": "15",
+      "kind": "fill_in",
+      "stem": "椭圆 \\(\\frac{x^2}{4} + \\frac{y^2}{3} = 1\\) 的左焦点为 \\(F\\)，直线 \\(x = m\\) 与椭圆相交于点 \\(A\\)，\\(B\\). 当 \\(\\triangle FAB\\) 的周长最大时，\\(\\triangle FAB\\) 的面积是________.",
+      "options": {},
+      "answer": "\\(3\\)",
+      "explanation": "椭圆的长半轴为 \\(2\\)，焦距为 \\(1\\)，故左焦点为 \\(F(-1,0)\\). 交点的纵坐标满足\n\\(y^2=3(1-\\frac{m^2}{4})\\)，且\n\\(FA=FB=\\sqrt{(m+1)^2+y^2}=2+\\frac m2\\)，\\(AB=2|y|=\\sqrt3\\sqrt{4-m^2}\\).\n因此周长为\n\\(L=4+m+\\sqrt3\\sqrt{4-m^2}\\)，\\(-2\\leqslant m\\leqslant2\\).\n在内点处求导，\\(L'=1-\\dfrac{\\sqrt3m}{\\sqrt{4-m^2}}\\). 令 \\(L'=0\\)，得 \\(m=1\\)；端点处周长分别为 \\(2\\) 和 \\(6\\)，而 \\(L(1)=5+3=8\\)，故最大值在 \\(m=1\\) 取得. 此时 \\(A\\)、\\(B\\) 的纵坐标为 \\(\\pm\\dfrac32\\)，所以\n\\[\nS_{\\triangle FAB}=\\frac12\\cdot3\\cdot2=3\n\\]",
+      "position": {
+        "start": 335,
+        "end": 337,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 339,
+            "end": 341
+          },
+          {
+            "kind": "solution",
+            "start": 343,
+            "end": 353
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q015",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "52b6c52ed61f7dc0fc6b114869095f42248cba41413c0fd9c44548b98b24e523",
+      "version_sha256": "1b5888d5ea9b6d26fc189f02a9d9d8b40ae8e93a898cfaff87b10e1462eb23f9"
+    },
+    {
+      "number": 16,
+      "original_number": "16",
+      "kind": "fill_in",
+      "stem": "记 \\([x]\\) 为不超过实数 \\(x\\) 的最大整数，例如，\\([2]\\) = \\(2\\)，\\([1.5]\\) = \\(1\\)，\\([{-0.3}]\\) = \\(-1\\). 设 \\(a\\) 为正整数，数列 \\(\\{x_n\\}\\) 满足 \\(x_1 = a\\)，\\(x_{n+1} = \\left[\\dfrac{x_n + \\left[\\dfrac{a}{x_n}\\right]}{2}\\right]\\)（\\(n \\in \\mathbb{N}^*\\)），现有下列命题：\n\n\n\n（子项） 当 \\(a=5\\) 时，数列 \\(\\{x_n\\}\\) 的前3项依次为 \\(5\\)，\\(3\\)，\\(2\\)；\n\n（子项） 对数列 \\(\\{x_n\\}\\) 都存在正整数 \\(k\\)，当 \\(n\\geqslant k\\) 时总有 \\(x_n=x_k\\)；\n\n（子项） 当 \\(n\\geqslant1\\) 时，\\(x_n>\\sqrt a-1\\)；\n\n（子项） 对某个正整数 \\(k\\)，若 \\(x_{k+1}\\geqslant x_k\\)，则 \\(x_k=[\\sqrt a]\\).\n\n\n其中的真命题有________（写出所有真命题的编号）",
+      "options": {},
+      "answer": "\\(\\circled{1}\\circled{3}\\circled{4}\\)",
+      "explanation": "记 \\(r=[\\sqrt a]\\). 当 \\(x_n\\geqslant r\\) 时，若 \\(x_n\\geqslant2r\\)，则\n\\(x_n+[\\frac{a}{x_n}]\\geqslant2r\\)；若 \\(r\\leqslant x_n<2r\\)，由\n\\(x_n(2r-x_n)\\leqslant r^2\\leqslant a\\)，得 \\([\\frac{a}{x_n}]\\geqslant2r-x_n\\)，仍有\n\\(x_n+[\\frac{a}{x_n}]\\geqslant2r\\). 因 \\(x_1=a\\geqslant r\\)，归纳可得 \\(x_n\\geqslant r\\) 对所有 \\(n\\) 成立，于是\n\\(x_n\\geqslant r>\\sqrt a-1\\)，命题 \\circled{3} 正确.\n\n当 \\(a=5\\) 时，\\(x_2=[\\frac{(5+[\\frac{5}{5}])}{2}]=3\\)，\\(x_3=[\\frac{(3+[\\frac{5}{3}])}{2}]=2\\)，命题 \\circled{1} 正确.\n\n当 \\(a=8\\) 时，数列开始为\n\\(8\\)，\\(4\\)，\\(3\\)，\\(2\\)，\\(3\\)，\\(2\\)，\\(\\ldots\\). 当 \\(x_n=2\\) 时，\n\\(x_{n+1}=\\left[\\frac{2+[\\frac{8}{2}]}2\\right]=3\\)；当 \\(x_n=3\\) 时，\n\\(x_{n+1}=\\left[\\frac{3+[\\frac{8}{3}]}2\\right]=2\\). 因此从第3项起在 \\(3,2\\) 间交替，不能从某一项起恒定，命题 \\circled{2} 错误.\n\n若 \\(x_{k+1}\\geqslant x_k\\)，而假设 \\(x_k>r\\)，则 \\(x_k>\\sqrt a\\)，从而\n\\([\\frac{a}{x_k}]\\leqslant x_k-1\\)，故\n\\(x_{k+1}\\leqslant[\\frac{(2x_k-1)}{2}]=x_k-1<x_k\\)，矛盾. 因此 \\(x_k\\leqslant r\\). 结合前面得到的 \\(x_k\\geqslant r\\)，有 \\(x_k=r=[\\sqrt a]\\)，命题 \\circled{4} 正确.\n故真命题为 \\circled{1}、\\circled{3}、\\circled{4}.",
+      "position": {
+        "start": 355,
+        "end": 366,
+        "answer_lines": [
+          {
+            "kind": "answer",
+            "start": 368,
+            "end": 370
+          },
+          {
+            "kind": "solution",
+            "start": 372,
+            "end": 390
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "raw_problem_latex": "记 \\([x]\\) 为不超过实数 \\(x\\) 的最大整数，例如，\\([2]\\) = \\(2\\)，\\([1.5]\\) = \\(1\\)，\\([{-0.3}]\\) = \\(-1\\). 设 \\(a\\) 为正整数，数列 \\(\\{x_n\\}\\) 满足 \\(x_1 = a\\)，\\(x_{n+1} = \\left[\\dfrac{x_n + \\left[\\dfrac{a}{x_n}\\right]}{2}\\right]\\)（\\(n \\in \\N^*\\)），现有下列命题：\n\n\\begin{circlelist}\n\\item 当 \\(a=5\\) 时，数列 \\(\\{x_n\\}\\) 的前3项依次为 \\(5\\)，\\(3\\)，\\(2\\)；\n\\item 对数列 \\(\\{x_n\\}\\) 都存在正整数 \\(k\\)，当 \\(n\\geqslant k\\) 时总有 \\(x_n=x_k\\)；\n\\item 当 \\(n\\geqslant1\\) 时，\\(x_n>\\sqrt a-1\\)；\n\\item 对某个正整数 \\(k\\)，若 \\(x_{k+1}\\geqslant x_k\\)，则 \\(x_k=[\\sqrt a]\\).\n\\end{circlelist}\n\n其中的真命题有\\fillinblank{}（写出所有真命题的编号）",
+      "incomplete_text": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q016",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列",
+        "集合与逻辑"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "877d5801e882f6f0c8243db82ea1599e567c4ca5b27a0ef8f5ba4a6d9ee73215",
+      "version_sha256": "f5c10bf35cc83ae60e6e188ad601a3fb0b6293fcf1bc87607bb13fd69e94eab9"
+    },
+    {
+      "number": 17,
+      "original_number": "17",
+      "kind": "constructed_response",
+      "stem": "某居民小区有两个相互独立的安全防范系统（简称系统）\\(A\\) 和 \\(B\\)，系统 \\(A\\) 和 \\(B\\) 在任意时刻发生故障的概率分别为 \\(\\frac{1}{10}\\) 和 \\(p\\).\n\n\n（1） 若在任意时刻至少有一个系统不发生故障的概率为 \\(\\frac{49}{50}\\)，求 \\(p\\) 的值；\n\n（2） 设系统 A 在 3 次相互独立的检测中不发生故障的次数为随机变量 \\(\\xi\\)，求 \\(\\xi\\) 的概率分布列及数学期望 \\(E(\\xi)\\).",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设系统 A、B 同时发生故障为事件 \\(F\\). 由独立性，\\(P(F)=\\dfrac1{10}p\\). 因此\n\\[\n1-\\frac{p}{10}=\\frac{49}{50}\n\\]\n解得 \\(p=\\dfrac15\\).\n\n（子项） 每次检测中系统 A 不发生故障的概率为 \\(\\dfrac9{10}\\)，发生故障的概率为 \\(\\dfrac1{10}\\)，所以 \\(\\xi\\sim B(3,\\frac9{10})\\). 对 \\(k=0\\)，\\(1\\)，\\(2\\)，\\(3\\)，\n\\[\nP(\\xi=k)=\\mathrm C_3^k\\left(\\frac9{10}\\right)^k\\left(\\frac1{10}\\right)^{3-k}\n\\]\n因此分布列为\n\n\\begin{tabular}{c|cccc}\n\\(\\xi\\)&\\(0\\)&\\(1\\)&\\(2\\)&\\(3\\)\\\\ \\hline\n\\(P\\)&\\(\\frac1{1000}\\)&\\(\\frac{27}{1000}\\)&\\(\\frac{243}{1000}\\)&\\(\\frac{729}{1000}\\)\n\\end{tabular}\n\n数学期望为 \\(E(\\xi)=3\\cdot\\dfrac9{10}=\\dfrac{27}{10}\\).",
+      "position": {
+        "start": 394,
+        "end": 400,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 402,
+            "end": 422
+          }
+        ],
+        "comparison_pdf_page": 1
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "incomplete_text": true,
+      "layout_review_required": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q017",
+      "usable_for_practice": false,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "概率与统计",
+      "knowledge_tags": [
+        "概率与统计"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "2e0db1029590eeac933bc83ef97efc8de8045a91aaabca9277037a819bac4c98",
+      "version_sha256": "2aee2a20d94b13fe814d6c7a5fbbb1a0b9accc6541e8374d97cf548b16e70a04"
+    },
+    {
+      "number": 18,
+      "original_number": "18",
+      "kind": "constructed_response",
+      "stem": "函数 \\(f(x)=6\\cos^2\\left(\\frac{\\omega x}{2}\\right)+\\sqrt{3}\\sin\\omega x-3\\)（\\(\\omega>0\\)）在一个周期内的图象如图所示，\\(A\\) 为图象的最高点，\\(B\\)，\\(C\\) 为图象与 \\(x\\) 轴的交点，且 \\(\\triangle ABC\\) 为正三角形.\n\n\n（1） 求 \\( \\omega \\) 的值及函数 \\( f(x) \\) 的值域；\n\n（2） 若 \\( f(x_0) = \\frac{8\\sqrt{3}}{5} \\)，且 \\( x_0 \\in \\left(-\\frac{10}{3}, \\frac{2}{3}\\right) \\)，求 \\( f(x_0 + 1) \\) 的值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 利用降幂公式，\n\\[\nf(x)=3(1+\\cos\\omega x)+\\sqrt3\\sin\\omega x-3\n =3\\cos\\omega x+\\sqrt3\\sin\\omega x\n =2\\sqrt3\\sin\\left(\\omega x+\\frac\\pi3\\right)\n\\]\n函数的最大值为 \\(2\\sqrt3\\)，而 \\(B\\)、\\(C\\) 在 \\(x\\) 轴上，故正三角形 \\(ABC\\) 的高为 \\(2\\sqrt3\\). 正三角形的高等于边长的 \\(\\dfrac{\\sqrt3}{2}\\)，所以 \\(BC=4\\). 相邻两个零点的距离为半个周期 \\(\\dfrac\\pi\\omega\\)，于是 \\(\\dfrac\\pi\\omega=4\\)，得 \\(\\omega=\\dfrac\\pi4\\). 值域为 \\([-2\\sqrt3,2\\sqrt3]\\).\n\n（子项） 令 \\(\\theta=\\dfrac\\pi4x_0+\\dfrac\\pi3\\). 由 \\(x_0\\) 的范围，\n\\(\\theta\\in(-\\frac\\pi2,\\frac\\pi2)\\). 又由已知\n\\[\n2\\sqrt3\\sin\\theta=\\frac{8\\sqrt3}{5}\n\\]\n所以 \\(\\sin\\theta=\\dfrac45\\). 由于 \\(\\theta\\in(-\\frac\\pi2,\\frac\\pi2)\\)，有 \\(\\cos\\theta=\\dfrac35\\). 因此\n\\[\nf(x_0+1)=2\\sqrt3\\sin\\left(\\theta+\\frac\\pi4\\right)\n =2\\sqrt3\\left(\\frac45\\cdot\\frac{\\sqrt2}{2}+\\frac35\\cdot\\frac{\\sqrt2}{2}\\right)\n =\\frac{7\\sqrt6}{5}\n\\]",
+      "position": {
+        "start": 424,
+        "end": 432,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 434,
+            "end": 455
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/sichuan_science/q18_fig1.png",
+          "git_blob_sha": "1974483cb4c8a9798a4dceea5a681b4982a68065",
+          "png_sha256": "47ab6f17da07023168b0a24e85a0b5b0850346f2c48d2ae6e14cb47666fe80a3"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/47ab6f17da07023168b0a24e85a0b5b0850346f2c48d2ae6e14cb47666fe80a3.png",
+          "sha256": "47ab6f17da07023168b0a24e85a0b5b0850346f2c48d2ae6e14cb47666fe80a3",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-sichuan-science:q018",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "三角函数与解三角形",
+      "knowledge_tags": [
+        "三角函数与解三角形",
+        "函数与导数"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "intermediate",
+      "content_fingerprint": "882a6de3291bae86e3873af5df577097302b38c7321fb7e0620111ae2273b593",
+      "version_sha256": "c80f7195b86f784dff1c7ab1b366671c223872a2041daf94b974a0106ed024f0"
+    },
+    {
+      "number": 19,
+      "original_number": "19",
+      "kind": "constructed_response",
+      "stem": "如图，在三棱锥 \\(P - ABC\\) 中，\\(\\angle APB = 90^{\\circ}\\)，\\(\\angle PAB = 60^{\\circ}\\)，\\(AB = BC = CA\\)，平面 \\(PAB \\perp\\) 平面 \\(ABC\\).\n\n\n（1） 求直线 \\(PC\\) 与平面 \\(ABC\\) 所成角的正弦值；\n\n（2） 求二面角 \\(B - AP - C\\) 的余弦值.\n\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "设正三角形 \\(ABC\\) 的边长为 \\(l\\)，建立直角坐标系，使\n\\(A=(0,0,0)\\)，\\(B=(l,0,0)\\)，\\(C=\\left(\\frac l2,\\frac{\\sqrt3l}{2},0\\right)\\).\n平面 \\(PAB\\) 与平面 \\(ABC\\) 垂直，且三角形 \\(PAB\\) 在平面 \\(PAB\\) 内满足 \\(\\angle APB=90^{\\circ}\\)、\\(\\angle PAB=60^{\\circ}\\)，故\n\\(AP=\\dfrac l2\\)，从而可取 \\(P=(\\frac l4,0,\\frac{\\sqrt3l}{4})\\).\n\n\n\n（子项） \\(\\overrightarrow{PC}=\\left(\\frac l4,\\frac{\\sqrt3l}{2},-\\frac{\\sqrt3l}{4}\\right)\\)，其长度为 \\(l\\). 直线与水平面的夹角的正弦等于方向向量竖直分量的绝对值除以向量长度，因此\n\\[\n\\sin\\angle(PC,ABC)=\\frac{\\frac{\\sqrt3l}{4}}{l}=\\frac{\\sqrt3}{4}\n\\]\n\n（子项） 令 \\(\\boldsymbol{u}=(1,0,\\sqrt3)\\) 为 \\(AP\\) 的方向向量. 在平面 \\(PAB\\) 内取垂直于 \\(AP\\) 的向量 \\(\\boldsymbol{v}_B=(\\sqrt3,0,-1)\\)；在平面 \\(PAC\\) 内，将 \\(AC=(\\frac12,\\frac{\\sqrt3}{2},0)\\) 投影到 \\(\\boldsymbol{u}\\) 的垂线方向，取\n\\(\\boldsymbol{v}_C=(3,4\\sqrt3,-\\sqrt3)\\). 两向量都垂直于棱 \\(AP\\)，分别位于二面角的两个面内，故其夹角就是二面角的平面角. 于是\n\\[\n\\cos\\theta=\\frac{\\boldsymbol{v}_B\\cdot\\boldsymbol{v}_C}{|\\boldsymbol{v}_B||\\boldsymbol{v}_C|}\n =\\frac{4\\sqrt3}{2\\cdot2\\sqrt{15}}=\\frac{\\sqrt5}{5}\n\\]",
+      "position": {
+        "start": 457,
+        "end": 465,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 467,
+            "end": 485
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/sichuan_science/q19_fig1.png",
+          "git_blob_sha": "0678c988a23523335d680392f87f0aa295e8f9d2",
+          "png_sha256": "26fcb0b1324b80268183be563691a4db7c7dc8bbf415cad4b8df2f0dc9ee0311"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/26fcb0b1324b80268183be563691a4db7c7dc8bbf415cad4b8df2f0dc9ee0311.png",
+          "sha256": "26fcb0b1324b80268183be563691a4db7c7dc8bbf415cad4b8df2f0dc9ee0311",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-sichuan-science:q019",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "立体几何",
+      "knowledge_tags": [
+        "立体几何"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "01a5c41f3bcf13ff104eb8434a3fd6552528eb16fe5a547023a2396205fcceb5",
+      "version_sha256": "b94c31884a873ce15191afb1a7924c71370bbf1c5f9632e3003224ad7cbd07c3"
+    },
+    {
+      "number": 20,
+      "original_number": "20",
+      "kind": "constructed_response",
+      "stem": "已知数列 \\(\\{a_{n}\\}\\) 的前 \\(n\\) 项和为 \\(S_{n}\\)，且 \\(a_{2}a_{n} = S_{2} + S_{n}\\) 对一切正整数 \\(n\\) 都成立.\n\n\n（1） 求 \\(a_{1}\\)，\\(a_{2}\\) 的值；\n\n（2） 设 \\(a_{1} > 0\\)，数列 \\(\\left\\{\\lg \\frac{10a_{1}}{a_{n}}\\right\\}\\) 的前 \\(n\\) 项和为 \\(T_{n}\\)，当 \\(n\\) 为何值时，\\(T_{n}\\) 最大，并求出 \\(T_{n}\\) 的最大值.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 取 \\(n=1\\)，\\(2\\)，分别得到\n\\(a_1a_2=2a_1+a_2\\)，\\(a_2^2=2a_1+2a_2\\).\n若 \\(a_2=0\\)，则 \\(a_1=0\\). 若 \\(a_2\\neq0\\)，由第一式可知 \\(a_2\\neq2\\)，再由两式分别表示 \\(a_1\\) 并消去 \\(a_1\\)，得\n\\(\\frac{a_2}{a_2-2}=\\frac{a_2(a_2-2)}2\\)，\\((a_2-2)^2=2\\).\n所以\n\\((a_1,a_2)=(0,0)\\)，\\((\\sqrt2+1,\\sqrt2+2)\\)，\\((1-\\sqrt2,2-\\sqrt2)\\).\n对原关系分别取 \\(n\\) 和 \\(n-1\\) 相减，得\n\\((a_2-1)a_n=a_2a_{n-1}\\)，故非零两种情形分别为公比 \\(\\sqrt2\\) 和 \\(-\\sqrt2\\)，与上述结果一致.\n反之，对上述两个非零初值，令\n\\[\nD_n=a_2a_n-S_2-S_n\n\\]\n由初值方程 \\(D_1=0\\)，且对 \\(n\\geqslant2\\)，\n\\[\nD_n-D_{n-1}=a_2(a_n-a_{n-1})-a_n\n=(a_2-1)a_n-a_2a_{n-1}=0\n\\]\n所以 \\(D_n=0\\) 对所有正整数 \\(n\\) 成立；当 \\(a_n=0\\) 对所有 \\(n\\) 时，\\(a_2a_n=0=S_2+S_n\\)，故零数列也满足原关系.\n\n（子项） 因为 \\(a_1>0\\)，只能取 \\(a_1=1+\\sqrt2\\)，且\n\\(a_n=a_1(\\sqrt2)^{n-1}\\). 设\n\\(b_n=\\lg\\dfrac{10a_1}{a_n}\\)，则\n\\(b_n=1-\\frac{n-1}{2}\\lg2\\)，\\(T_n=n-\\frac{n(n-1)}4\\lg2\\).\n于是\n\\[\nT_{n+1}-T_n=1-\\frac n2\\lg2\n\\]\n由于 \\(2^6<10^2<2^7\\)，有 \\(6\\lg2<2<7\\lg2\\)，所以差值在 \\(n\\leqslant6\\) 时为正，在 \\(n\\geqslant7\\) 时为负. 故 \\(T_n\\) 在 \\(n=7\\) 时取得最大值，且\n\\[\nT_7=7-\\frac{21}{2}\\lg2\n\\]",
+      "position": {
+        "start": 487,
+        "end": 493,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 495,
+            "end": 528
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q020",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "数列",
+      "knowledge_tags": [
+        "数列"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "196ab74237a1952efd167b39ed9a6a39d4e7ac9a70d31de17edc8c1f43b9d2b6",
+      "version_sha256": "724dca50001f0e055a36c8b99eef097d5d7a671c8f0d6330472eb98120338b13"
+    },
+    {
+      "number": 21,
+      "original_number": "21",
+      "kind": "constructed_response",
+      "stem": "如图，动点 \\(M\\) 与两定点 \\(A(-1,0)\\)，\\(B(2,0)\\) 构成 \\(\\triangle MAB\\)，且 \\(\\angle MBA = 2\\angle MAB\\)，设动点 \\(M\\) 的轨迹为 \\(C\\).\n\n\n（1） 求轨迹 \\(C\\) 的方程；\n\n（2） 设直线 \\(y = -2x + m\\) 与 \\(y\\) 轴相交于点 \\(P\\)，与轨迹 \\(C\\) 相交于点 \\(Q\\)，\\(R\\)，且 \\(|PQ| < |PR|\\)，求 \\(\\frac{|PR|}{|PQ|}\\) 的取值范围.\n\n图1",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 设 \\(\\alpha=\\angle MAB\\)，则 \\(0<\\alpha<\\dfrac\\pi3\\). 由正弦定理，\n\\[\n\\frac{AM}{BM}=\\frac{\\sin2\\alpha}{\\sin\\alpha}=2\\cos\\alpha\n\\]\n设 \\(s=BM\\). 由正弦定理和 \\(\\sin3\\alpha=\\sin\\alpha(4\\cos^2\\alpha-1)\\)，\n\\(s=\\dfrac{3\\sin\\alpha}{\\sin3\\alpha}=\\dfrac{3}{4\\cos^2\\alpha-1}\\)，以及\n\\(x+1=AM\\cos\\alpha=\\dfrac{6\\cos^2\\alpha}{4\\cos^2\\alpha-1}\\)，可得\n\\[\ns=2x-1\n\\]\n又 \\(s^2=BM^2=(x-2)^2+y^2\\)，所以\n\\[\n(2x-1)^2=(x-2)^2+y^2\n\\]\n即 \\(3x^2-y^2-3=0\\). 此外 \\(x-1=\\dfrac{2\\sin^2\\alpha}{4\\cos^2\\alpha-1}>0\\)，故轨迹为\n\\(C:\\)，\\(3x^2-y^2-3=0\\)，\\(x>1\\).\n\n（子项） 将直线方程代入轨迹方程，得\n\\[\nx^2-4mx+m^2+3=0\n\\]\n两交点的横坐标为\n\\(x_Q=2m-\\sqrt{3(m^2-1)}\\)，\\(x_R=2m+\\sqrt{3(m^2-1)}\\).\n要使两点都在轨迹的 \\(x>1\\) 部分，先由判别式得 \\(m^2>1\\). 当 \\(m<-1\\) 时两根均小于 \\(1\\)，故必须 \\(m>1\\). 对 \\(m>1\\)，较小根满足\n\n\\(\\displaystyle x_Q>1\\Longleftrightarrow\\sqrt{3(m^2-1)}<2m-1\\Longleftrightarrow (m-2)^2>0\\)，其中平方等价合法；当 \\(m=2\\) 时 \\(x_Q=1\\). 因而两点均在轨迹的 \\(x>1\\) 部分当且仅当 \\(m>1\\) 且 \\(m\\neq2\\). 直线上的点 \\((x,-2x+m)\\) 到 \\(P(0,m)\\) 的距离为 \\(\\sqrt5|x|\\)，故\n\\[\nt=\\frac{|PR|}{|PQ|}=\\frac{x_R}{x_Q}\n =\\frac{2m+\\sqrt{3(m^2-1)}}{2m-\\sqrt{3(m^2-1)}}\n\\]\n令 \\(u=\\dfrac{\\sqrt{3(m^2-1)}}{2m}\\)，则\n\n\\(\\displaystyle u^2=\\frac34\\left(1-\\frac1{m^2}\\right)\\)，所以 \\(u\\) 随 \\(m>1\\) 增大而增大，且\n\\(0<u<\\dfrac{\\sqrt3}{2}\\). 因此 \\(t=\\dfrac{1+u}{1-u}\\) 的范围为\n\\(\\left(1,7+4\\sqrt3\\right)\\). 当 \\(m=2\\) 时 \\(u=\\dfrac34\\)，对应 \\(t=7\\)，但此时交点在 \\(x=1\\) 上，不属于轨迹，故应去掉 \\(7\\). 所以\n\\[\n\\frac{|PR|}{|PQ|}\\in(1,7)\\cup(7,7+4\\sqrt3)\n\\]",
+      "position": {
+        "start": 530,
+        "end": 537,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 539,
+            "end": 579
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "image_sources": [
+        {
+          "path": "img/2012/sichuan_science/q21_fig1.png",
+          "git_blob_sha": "5b0b3979ad0914a9e0880b59190372d1b2c8ec62",
+          "png_sha256": "0f9bb7b6665f7d75f3db110685eecef9282c419b50842838742070af3180f425"
+        }
+      ],
+      "requires_figure": true,
+      "asset_refs": [
+        {
+          "path": "assets/0f9bb7b6665f7d75f3db110685eecef9282c419b50842838742070af3180f425.png",
+          "sha256": "0f9bb7b6665f7d75f3db110685eecef9282c419b50842838742070af3180f425",
+          "caption": "图1"
+        }
+      ],
+      "id": "2012-archive-math-sichuan-science:q021",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "综合",
+      "knowledge_tags": [
+        "综合"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "43198a0b46b1e32b8b52ea57f76596339a75399d2d582e05b8dd568e02c3dd55",
+      "version_sha256": "dfef1131902e13ce2ec989e6a84026228166ce2ec9059f36d0ab56070475e3c1"
+    },
+    {
+      "number": 22,
+      "original_number": "22",
+      "kind": "constructed_response",
+      "stem": "已知 \\(a\\) 为正实数，\\(n\\) 为自然数，抛物线 \\(y = -x^{2} + \\frac{a^{n}}{2}\\) 与 \\(x\\) 轴正半轴相交于点 \\(A\\)，设 \\(f(n)\\) 为该抛物线在点 \\(A\\) 处切的切线在 \\(y\\) 轴上的截距.\n\n\n（1） 用 \\(a\\) 和 \\(n\\) 表示 \\(f(n)\\)；\n\n（2） 求对所有 \\(n\\) 都有 \\(\\frac{f(n) - 1}{f(n) + 1} \\geqslant \\frac{n^3}{n^3 + 1}\\) 成立的 \\(a\\) 的最小值；\n\n（3） 当 \\(0 < a < 1\\) 时，比较 \\(\\sum_{k=1}^{n} \\frac{1}{f(k) - f(2k)}\\) 与 \\(\\frac{27}{4} \\cdot \\frac{f(1) - f(n)}{f(0) - f(1)}\\) 的大小，并说明理由.",
+      "options": {},
+      "answer": "见解析",
+      "explanation": "（子项） 由 \\(x^2=\\dfrac{a^n}{2}\\)，点 \\(A\\) 的横坐标为 \\(x_A=\\dfrac{a^{\\frac{n}{2}}}{\\sqrt2}\\). 抛物线的导数为 \\(y'=-2x\\)，故点 \\(A\\) 处切线为\n\\[\ny=-2x_A(x-x_A)=-2x_Ax+2x_A^2=-2x_Ax+a^n\n\\]\n其在 \\(y\\) 轴上的截距为 \\(f(n)=a^n\\).\n\n（子项） 由 \\(f(n)=a^n>0\\)，原不等式等价于\n\\[\n(a^n-1)(n^3+1)\\geqslant n^3(a^n+1)\n\\]\n即 \\(a^n\\geqslant2n^3+1\\). 取 \\(n=2\\)，得 \\(a^2\\geqslant17\\)，所以 \\(a\\geqslant\\sqrt{17}\\).\n取 \\(a=\\sqrt{17}\\). 当 \\(n=0\\) 时，左右两边均为 \\(0\\)；当 \\(n=1\\) 时 \\(\\sqrt{17}>3\\). 当 \\(n\\geqslant2\\) 时，若 \\(17^{\\frac{n}{2}}\\geqslant2n^3+1\\)，则\n\\[\n17^{\\frac{(n+1)}{2}}>4(2n^3+1)\\geqslant2(n+1)^3+1\n\\]\n其中最后一个不等式的差为\n\\[\n4(2n^3+1)-\\bigl(2(n+1)^3+1\\bigr)\n=6n^3-6n^2-6n+1\n=6n(n^2-n-1)+1\n\\geqslant6\\cdot2\\cdot1+1=13>0\n\\]\n因为 \\(n\\geqslant2\\) 时 \\(n^2-n-1\\geqslant1\\). 因此由归纳法，\\(17^{\\frac{n}{2}}\\geqslant2n^3+1\\) 对所有自然数 \\(n\\) 成立. 故最小值为 \\(\\sqrt{17}\\).\n\n（子项） 令 \\(0<x<1\\). 函数 \\(x^2(1-x)\\) 的导数为 \\(x(2-3x)\\)，所以其最大值为 \\(\\dfrac4{27}\\)，从而\n\\[\n\\frac1{x-x^2}=\\frac{x}{x^2(1-x)}\\geqslant\\frac{27}{4}x\n\\]\n取 \\(x=a^k\\)，得\n\\[\n\\sum_{k=1}^{n}\\frac1{f(k)-f(2k)}\n =\\sum_{k=1}^{n}\\frac1{a^k-a^{2k}}\n \\geqslant\\frac{27}{4}\\sum_{k=1}^{n}a^k\n =\\frac{27}{4}\\cdot\\frac{a-a^{n+1}}{1-a}\n\\]\n另一方面，\n\\[\n\\frac{27}{4}\\cdot\\frac{f(1)-f(n)}{f(0)-f(1)}\n =\\frac{27}{4}\\cdot\\frac{a-a^n}{1-a}\n\\]\n由于 \\(0<a<1\\)，有 \\(a-a^{n+1}>a-a^n\\)，故前一个量大于后一个量.",
+      "position": {
+        "start": 581,
+        "end": 588,
+        "answer_lines": [
+          {
+            "kind": "solution",
+            "start": 590,
+            "end": 632
+          }
+        ],
+        "comparison_pdf_page": 2
+      },
+      "points": null,
+      "missing_points": true,
+      "source_points_unreported": true,
+      "asset_refs": [],
+      "id": "2012-archive-math-sichuan-science:q022",
+      "usable_for_practice": true,
+      "source_and_solution_reviewed": false,
+      "primary_topic": "圆锥曲线",
+      "knowledge_tags": [
+        "圆锥曲线"
+      ],
+      "syllabus_status": "active",
+      "syllabus_reason": "",
+      "difficulty_band": "advanced",
+      "content_fingerprint": "0add0ab20b0e0128b7ce0d805697c3c56ffdb7c0125ee82c4aa3ae914da30c8f",
+      "version_sha256": "820ed874abcdcba253fee047621c79f9eb7c46609a4ccf10b1e977e43578b3f5"
+    }
+  ],
+  "question_count": 22,
+  "points": null,
+  "distribution": "private-research",
+  "content_sha256": "30ad4fe4114b00f3d4653433c349da9dc97ff06b5c1c7bfca6fa9dd3a94e1cf8"
+}
