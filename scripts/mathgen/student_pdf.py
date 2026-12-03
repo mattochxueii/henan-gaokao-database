@@ -818,7 +818,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                         mat_flowables.append(para(mat["table"]["caption"], note))
                     mat_flowables.append(pdf_table(mat["table"], para, A4[0] - 2 * margin - 12))
                     md.extend([*markdown_table(mat["table"]), ""])
-                if (mdata := mat.get("figure")):
+                mat_figures = ([mat["figure"]] if mat.get("figure") else []) + list(mat.get("extra_figures") or [])
+                for mdata in mat_figures:
                     if isinstance(mdata, dict):
                         directory = path.parent / "figures" if compact else assets
                         directory.mkdir(exist_ok=True)

@@ -1,11 +1,13 @@
 """Phase 1 tests for v2.0.0: 31 provinces x 9 subjects national engine and data foundation."""
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from PIL import Image as PILImage
 from pypdf import PdfReader
@@ -18,6 +20,7 @@ from audit_core_papers import audit as audit_papers  # noqa: E402
 from core import (  # noqa: E402
     batch_planner,
     catalog,
+    editorial_rules,
     exam_policy,
     exam_qa,
     expert_audit,
@@ -695,7 +698,9 @@ class NationalNineSubjectsTests(unittest.TestCase):
             self.assertEqual(list(practice_measurements.findings("physics", paper_doc, out_dir / "paper.pdf")), [])
 
     def test_humanities_politics_history_geography_e2e_and_expert_audit(self):
-        with TemporaryDirectory() as tmp:
+        with TemporaryDirectory() as tmp, patch.dict(
+            os.environ, {"GAOKAO_AUDIT_KEY": str(Path(tmp) / "expert-audit.key")}
+        ):
             tmp_root = Path(tmp)
             _init_temp_workspace(tmp_root)
             struct = _selective_structure(4, 3, (8, 10))
@@ -970,6 +975,7 @@ class NationalNineSubjectsTests(unittest.TestCase):
                     "--root", str(tmp_root), "expert-audit-export", str(out_dir), str(exp_dir), "--round", "1",
                 ])
                 self.assertEqual(code, 0, f"{subj} expert-audit-export failed: {err}")
+                self.assertTrue((tmp_root / "expert-audit.key").is_file())
                 prompt_text = (exp_dir / "prompt-round1.md").read_text(encoding="utf-8")
                 self.assertIn("题卡合一版", prompt_text.splitlines()[0])
                 self.assertIn("【目标考区口径校准】", prompt_text)
@@ -1049,15 +1055,144 @@ class NationalNineSubjectsTests(unittest.TestCase):
             self.assertEqual(sched["subject"], subj)
             self.assertEqual(len(sched["blueprints"]), 3)
 
-        # Verify exam_policy conflict wording dynamically uses target region (not hardcoded Henan)
+        # Verify region_calibration_block prints real exam_policy.resolve() dict rules AND list fallback
         sd_policy = exam_policy.resolve(ROOT, "physics", 2027, "山东", "cn-sd-physics-selective")
         self.assertEqual(sd_policy["region"], "山东")
-        hn_block = expert_audit.region_calibration_block({
-            "subject": "physics", "total_points": 100, "minutes": 75, "questions": [{}] * 15,
-            "exam_policy": {"region": "河南", "series": "cn-ha-physics-selective", "year": 2027, "rules": []},
+        sd_block = expert_audit.region_calibration_block({
+            "subject": "physics", "total_points": 100, "minutes": 90, "questions": [{}] * 18,
+            "exam_policy": sd_policy,
         })
-        self.assertIn("保持一致", hn_block)
-        self.assertNotIn("并非河南卷", hn_block)
+        self.assertIn("无附加特殊考制规则", sd_block)
+        self.assertIn("并非河南卷", sd_block)
+
+        hn_phys_policy = exam_policy.resolve(ROOT, "physics", 2027, "河南", "cn-ha-physics-selective")
+        self.assertIsInstance(hn_phys_policy["rules"], dict)
+        hn_phys_block = expert_audit.region_calibration_block({
+            "subject": "physics", "total_points": 100, "minutes": 75, "questions": [{}] * 15,
+            "exam_policy": hn_phys_policy,
+        })
+        self.assertIn("multiple_choice:henan-selective-physics-multiple-choice", hn_phys_block)
+        self.assertIn("保持一致", hn_phys_block)
+        self.assertNotIn("并非河南卷", hn_phys_block)
+
+        hn_eng_policy = exam_policy.resolve(ROOT, "english", 2027, "河南", "cn-new-gaokao-1")
+        hn_eng_block = expert_audit.region_calibration_block({
+            "subject": "english", "total_points": 150, "minutes": 120, "questions": [{}] * 67,
+            "exam_policy": hn_eng_policy,
+        })
+        self.assertIn("english_score:henan-english-combined", hn_eng_block)
+        self.assertIn("listening:national-english-listening-from-2026", hn_eng_block)
+
+        ln_math_policy = exam_policy.resolve(ROOT, "math", 2027, "辽宁", "cn-new-gaokao-2")
+        ln_math_block = expert_audit.region_calibration_block({
+            "subject": "math", "total_points": 150, "minutes": 120, "questions": [{}] * 19,
+            "exam_policy": ln_math_policy,
+        })
+        self.assertIn("multiple_choice:national-19-item-math-multiple-choice", ln_math_block)
+        self.assertIn("并非河南卷", ln_math_block)
+
+        list_block = expert_audit.region_calibration_block({
+            "subject": "politics", "total_points": 100, "minutes": 90, "questions": [{}] * 20,
+            "exam_policy": {
+                "region": "山东", "series": "cn-sd-politics-selective", "year": 2027,
+                "rules": [{"kind": "custom_rule", "id": "sd-politics-demo"}],
+            },
+        })
+        self.assertIn("custom_rule:sd-politics-demo", list_block)
+
+    def test_choice_prompt_multiline_combo_brackets(self):
+        cp = editorial_rules.choice_prompt
+        # Multiline combo stem without pre-existing brackets -> insert before \n①
+        self.assertEqual(
+            cp("上述举措有利于\n①完善制度 ②强化监督\n③忽视底线 ④提升效能"),
+            "上述举措有利于（　　）\n①完善制度 ②强化监督\n③忽视底线 ④提升效能",
+        )
+        # Multiline combo stem with empty brackets on stem head -> normalize in-place, never duplicate after ④
+        with_existing = cp("上述举措有利于（ ）\n①完善制度 ②强化监督\n③忽视底线 ④提升效能")
+        self.assertEqual(with_existing, "上述举措有利于（　　）\n①完善制度 ②强化监督\n③忽视底线 ④提升效能")
+        self.assertEqual(with_existing.count("（　　）"), 1)
+        # Idempotency on already normalized multiline combo stem
+        self.assertEqual(cp(with_existing), with_existing)
+        # ASCII brackets + punctuation before \n①
+        self.assertEqual(
+            cp("上述举措有利于( )。\n①完善制度\n②强化监督"),
+            "上述举措有利于（　　）。\n①完善制度\n②强化监督",
+        )
+        self.assertEqual(
+            cp("上述举措有利于（ ）：\n①完善制度\n②强化监督"),
+            "上述举措有利于（　　）：\n①完善制度\n②强化监督",
+        )
+        # Inline combo without newline before ① still places brackets at the end of the stem
+        self.assertEqual(
+            cp("结合材料判断：①甲 ②乙 ③丙 ④丁，其中正确的是"),
+            "结合材料判断：①甲 ②乙 ③丙 ④丁，其中正确的是（　　）",
+        )
+        # Standard Chinese and English regression checks
+        self.assertEqual(cp("下列正确的是( )"), "下列正确的是（　　）")
+        self.assertEqual(cp("选择正确的一项（　　）。"), "选择正确的一项（　　）。")
+        self.assertEqual(cp("Which is right?", english=True), "Which is right? (    )")
+        self.assertEqual(cp("Which one? ( )", english=True), "Which one? (    )")
+
+    def test_render_archive_forwards_shared_material_figure(self):
+        with TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            _init_temp_workspace(tmp_root)
+            struct = _selective_structure(4, 3, (8, 10))
+            atomic_json(tmp_root / "data/national/exam-uses/sd-geo-archive.json", {
+                "version": 1,
+                "entities": {
+                    "ExamSystem": [{"id": "new-3+3", "name": "新高考 3+3", "category": "ExamSystem"}],
+                    "ExamSeries": [
+                        {"id": "cn-sd-geography-selective", "name": "山东地理等级考", "subject": "geography", "category": "ExamSeries"},
+                    ],
+                },
+                "exam_uses": [
+                    {
+                        "subject": "geography", "year": 2025, "region": "山东",
+                        "exam_system_id": "new-3+3", "series_id": "cn-sd-geography-selective",
+                        "paper_id": "2025-sd-geography", "status": "historical_selective",
+                        "minutes": 90, "structure": struct,
+                    },
+                ],
+            })
+            img_dir = tmp_root / "imgs"
+            map_sha = _make_png(img_dir / "geo-basin-map.png", color=(20, 90, 60))
+            prof_sha = _make_png(img_dir / "geo-profile.png", color=(120, 50, 20))
+
+            doc = _plain_selective_doc(
+                "geography", 2025, ["山东"], "cn-sd-geography-selective", "2025-sd-geography",
+                with_passage=True,
+            )
+            # Attach shared material figures ONLY to passages["mat1"] (shared by Q1 and Q2; no per-question images)
+            doc["passages"]["mat1"]["images"] = ["geo-basin-map.png", "geo-profile.png"]
+            paper_intake.ingest(tmp_root, doc, images=img_dir, track=True)
+
+            rows = practice_workbook.selection(
+                tmp_root, "geography", paper_id="2025-sd-geography",
+                question_ids=["2025-sd-geography:q001", "2025-sd-geography:q002"],
+            )
+            self.assertEqual(len(rows), 2)
+            self.assertTrue(rows[0]["passage_meta"]["asset_refs"])
+
+            out_dir = tmp_root / "geo-archive-out"
+            manifest = practice_workbook.render_archive(
+                tmp_root, "geography", rows, out_dir,
+                title="2025年山东地理共享材料图真题组练", minutes=20,
+            )
+            self.assertEqual(manifest["question_count"], 2)
+            copied_map = out_dir / "figures" / f"{map_sha}.png"
+            copied_prof = out_dir / "figures" / f"{prof_sha}.png"
+            self.assertTrue(copied_map.is_file())
+            self.assertTrue(copied_prof.is_file())
+            self.assertEqual(digest(copied_map), map_sha)
+            self.assertEqual(digest(copied_prof), prof_sha)
+
+            paper_md = (out_dir / "paper.md").read_text(encoding="utf-8")
+            self.assertEqual(paper_md.count(f"![材料图](figures/{map_sha}.png)"), 1)
+            self.assertEqual(paper_md.count(f"![材料图](figures/{prof_sha}.png)"), 1)
+            reader = PdfReader(out_dir / "paper.pdf")
+            embedded_images = sum(len(page.images) for page in reader.pages)
+            self.assertGreaterEqual(embedded_images, 2)
 
 
 if __name__ == "__main__":

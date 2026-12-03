@@ -323,13 +323,45 @@ def render_archive(root, subject, rows, output, *, title, minutes, reference=Non
             item["material"]=grouped
             listening[grouped]=q["listening_text"]
         passage = q.get("passage_text")
-        if passage:
-            key=q["paper_id"]+":"+q["passage"]
-            caption=f'{q["year"]} 年原卷材料 · 原题 {q["number"]}'
-            if subject=="english":
-                passage=clean_english_passage(passage)
-            materials.setdefault(key,{"title":caption,"text":passage})
-            item["material"]=key
+        passage_meta = q.get("passage_meta") if isinstance(q.get("passage_meta"), dict) else None
+        if passage or passage_meta:
+            key = q["paper_id"] + ":" + (q.get("passage") or f"q{q['number']}")
+            if key not in materials:
+                caption = (
+                    passage_meta["title"]
+                    if passage_meta and isinstance(passage_meta.get("title"), str) and passage_meta["title"].strip()
+                    else f'{q["year"]} 年原卷材料 · 原题 {q["number"]}'
+                )
+                entry = {"title": caption}
+                if passage:
+                    entry["text"] = clean_english_passage(passage) if subject == "english" else passage
+                elif subject not in ("math", *SELECTIVES):
+                    entry["text"] = ""
+                if passage_meta and passage_meta.get("table"):
+                    entry["table"] = passage_meta["table"]
+                if passage_meta and passage_meta.get("asset_refs"):
+                    mat_figs = []
+                    for asset in passage_meta["asset_refs"]:
+                        rel = asset.get("path")
+                        require(rel, "档案共享材料图没有可排版衍生文件")
+                        image = relative_path(root / q["asset_root"], rel)
+                        require(image.suffix.lower() in (".png", ".jpg", ".jpeg"), "该档案共享材料图目前需导出 PNG")
+                        require(image.is_file(), "档案共享材料图缺失")
+                        if asset.get("sha256"):
+                            require(digest(image) == asset["sha256"], "档案共享材料图哈希不符")
+                        image_output = output / "figures" / image.name
+                        image_output.parent.mkdir(exist_ok=True)
+                        if image_output.exists() and digest(image_output) != digest(image):
+                            image_output = output / "figures" / f"{digest(image)[:12]}-{image.name}"
+                        if not image_output.exists():
+                            copyfile(image, image_output)
+                        mat_figs.append("figures/" + image_output.name)
+                    if mat_figs:
+                        entry["figure"] = mat_figs[0]
+                        if len(mat_figs) > 1:
+                            entry["extra_figures"] = mat_figs[1:]
+                materials[key] = entry
+            item["material"] = key
         figures=[]
         captions=[]
         for asset in q.get("asset_refs",[]):

@@ -303,9 +303,18 @@ def region_calibration_block(paper):
     points = paper.get("total_points", paper.get("points"))
     minutes = paper.get("minutes")
     count = len(paper.get("questions", []))
-    rules = policy.get("rules") or []
+    raw_rules = policy.get("rules")
+    if isinstance(raw_rules, dict):
+        rule_items = [
+            (k, r if isinstance(r, dict) else {"kind": k, "id": str(r)})
+            for k, r in raw_rules.items()
+        ]
+    elif isinstance(raw_rules, (list, tuple)):
+        rule_items = [(r.get("kind", "rule"), r) for r in raw_rules if isinstance(r, dict)]
+    else:
+        rule_items = []
     rule_summary = "；".join(
-        f"{r.get('kind', 'rule')}:{r.get('id', '')}" for r in rules if isinstance(r, dict)
+        f"{r.get('kind', kind)}:{r.get('id', '')}" for kind, r in rule_items
     ) or "无附加特殊考制规则"
     year_text = f"{year} 年" if year else "未绑定年份"
     lines = [
