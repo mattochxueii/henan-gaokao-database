@@ -1,6 +1,8 @@
-# 河南新高考真题库与 AI 命题 Skill
+# 河南新高考真题库与 AI 命题 Skill · 轻量维护版
 
 这里收录六门学科共 48 卷、1,297 道结构化试题。AI 可以查真题、拼练习、改编题目或命制原创模拟卷。程序检查考制、评分和排版，分别输出学生卷和答案。
+
+本分支 `release/v1.0-lite` 从 `v1.0.5` 起维护 `v1.0.x`，适合低额度日常出卷。轻量版使用本地盲审，可按需离线导出盲审包。模式 A 的两轮隔离专家终审由 `main` 的 `v1.5.x` 提供。
 
 ## 仓库和 Skill 怎么配合
 
@@ -39,7 +41,7 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 1. 克隆仓库并进入项目目录。
 
    ```bash
-   git clone https://github.com/mattochxueii/henan-gaokao-database.git
+   git clone --branch release/v1.0-lite https://github.com/mattochxueii/henan-gaokao-database.git
    cd henan-gaokao-database
    ```
 
@@ -60,9 +62,11 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 
 3. 在 Codex、Claude Code、Gemini CLI 或 Antigravity 中打开项目，说：“请用 gaokao-platform 为我命制一套 2027 年河南新高考物理模拟卷。”
 
-每轮命制一个学科的一套卷。原创整卷建议用能跑完长流程和工具调用的强推理编码 Agent。交卷前可用 `export-external-review` 换另一家模型盲审。轻量或免费快速模型更适合用 `research` 查题、用 `assemble` 或 `train` 拼练习。六科 17 次实测见[模型选择与 10 秒验货](docs/TUTORIAL.md#模型选择与-10-秒验货)。
+每轮命制一个学科的一套卷。原创整卷建议用能跑完长流程和工具调用的强推理编码 Agent。交卷前可用 `export-external-review` 换另一家模型盲审。轻量或免费快速模型更适合用 `research` 查题、用 `assemble` 或 `train` 拼练习。六科 19 次实测见[模型选择与 10 秒验货](docs/TUTORIAL.md#模型选择与-10-秒验货)。
 
-默认 **exam** 为考场版。选 **practice** 可直接打印刷题，语英文字题有书写横线，语文作文有千格稿纸，数理化演算区留白。
+六科默认 **practice（题卡合一版）**，打印后直接作答。数学和物理大题能放下一页时整题同页，页末演算区向下延展。化学、生物按问法留横线或空白绘图区。另配答题卡时传 `--layout-mode exam`。
+
+日常先用 `simulate` 出卷，再用 `exam-qa` 和 `board-cycle` 完成本地盲审，最后逐题核对、逐页终验并发布。需要换模型读卷时使用 `export-external-review` 离线导出。
 
 ## 命令速查
 
@@ -82,7 +86,7 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 | [data/papers/](data/papers/) | 六科真题主库，含 JSON 与题图 |
 | [scripts/gaokao_platform.py](scripts/gaokao_platform.py) | 主命令入口 |
 | [skills/gaokao-platform/](skills/gaokao-platform/) | AI 助手的 Skill |
-| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 17 次实测记录 |
+| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 19 次实测记录 |
 
 其余目录和脚本用于内部数据、安检或排版，日常使用不用碰。
 

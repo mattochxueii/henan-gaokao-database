@@ -64,7 +64,7 @@ def main(argv=None, *, quality_reference=None):
     action.add_argument("--seed", type=int, default=20261107)
     action.add_argument("--output", type=Path, required=True)
     action.add_argument("--no-export", action="store_true")
-    action.add_argument("--layout-mode", choices=("practice","exam"), default="exam")
+    action.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
     action.add_argument("--exam-year", type=int, default=2027, help="带审稿上下文的标准卷目标年份")
     action.add_argument("--engine", choices=("template", "ai"))
     action.add_argument("--allow-legacy-template", action="store_true", help="显式允许旧模板兼容测试")

@@ -1,6 +1,6 @@
 ---
 name: gaokao-platform
-description: 本仓库唯一官方六科命题入口。使用高考真题研究、拼卷、改编或专项训练，按目标年份模拟整卷，分块创作语英，批量避免模型重复，组织本地和外部盲审。
+description: 河南新高考 v1.0.x 轻量维护版六科命题入口。使用高考真题研究、拼卷、改编或专项训练，按目标年份模拟整卷，分块创作语英，批量避免模型重复，组织本地和外部盲审。
 ---
 
 # 高考真题研究与模拟命题
@@ -11,15 +11,15 @@ description: 本仓库唯一官方六科命题入口。使用高考真题研究�
 
 在仓库根目录使用 `python scripts/gaokao_platform.py`。用 `python scripts/install_skill.py` 安装到项目的 `.agents/skills/gaokao-platform`，或用 `--destination <宿主技能目录>` 指定其他宿主。安装后用 `scripts/run.py` 转发同一套命令，也可用 `--database <项目根目录>` 定位真题库。
 
-## 单卷
+## 单卷（三步本地流程）
+
+`release/v1.0-lite` 自 `v1.0.5` 起维护低额度日常出卷流程。此分支不含模式 A。需要两轮隔离专家终审时，切到 `main` 的 `v1.5.x` 并安装对应 Skill。
 
 原创模拟必须走 simulate 与后续安检、盲审和发布。禁止以 assemble、train 导出的真题或 template 备用模板冒充原创卷。
 
-1. 用 `authoring-context <学科> --limit 100 --output context.json` 读取真实题面、命题画像及两年同题位依据。用 `exam-policy <学科> <年份>` 取卷头、计分与听力规则，语英、理科用 `plan <学科> <年份> --mode standard` 取标准蓝图。
-2. 创作独立于参考原题的新推理任务，写明同题位深度、错项误区和图件提供的条件。数学分离内部规格与中文题面，理科使用 `program` 或 `independent_review` 通道。物理逐题声明主考模块，语文默写逐小题登记作者和作品，英语语填逐空标考点。阅读 [标准卷约束与分块格式](references/standard.md)。
-3. 运行 `simulate <学科> <年份> <候选.json> <新目录> --context context.json`。默认 `exam` 按紧凑考场版排印。用 `--layout-mode practice` 给语英文字长答印书写横线，给语文作文印千格稿纸，数学、物理演算及化学结构式或路线使用纯空白。化学需要附加演算区时在该非选择题登记 `response_area: calculation`。命题会话沿用同一任务凭据，普通终端可用 `--session <凭据.json>` 显式绑定。政策说明由程序排印。纯嵌入式填空使用题内横线。
-4. 用 `exam-qa <卷目录>` 查硬门禁，再执行 `board-cycle <卷目录> <分离审稿邮箱>`。三角色各自只看白名单材料并提交八维回执。教研角色另提交中等生和尖子生分块分钟数及把关题证据。语数英尖子生估时最低95分钟，理化生最低55分钟。估时属于编辑判断。普通对外状态为 `LOCAL_QA_PASSED`，逐笔扣分保留在本地评分卡。题位失败则锁定其余题目，另存新目录修订。
-5. 用最终学生 PDF 做独立重解，完成 [逐题质量审稿](references/quality-audit.md) 和视觉签核。语英、理科使用 `review <卷目录> <核对.json>` 和 `publish <卷目录> <逐页复核.json>`。数学用 `math publish <卷目录> --student-review <核对.json> --math-comparison <数学核对.json>`。学生卷、答案、英语朗读稿分开；`docx <Markdown> <Word>` 导出文字版。
+1. **出卷。** 用 `authoring-context`、`exam-policy` 和标准蓝图确定年份、题位与计分，按[标准卷约束](references/standard.md)创作。运行 `simulate <学科> <年份> <候选.json> <新目录> --context context.json`。六科默认 `practice` 题卡合一版，另配答题卡时传 `--layout-mode exam`。同一卷 ID 沿用同一会话凭据。
+2. **本地盲审。** 先跑 `exam-qa <卷目录>`，再跑 `board-cycle <卷目录> <分离审稿邮箱>`。三位读审分别核对独立解题、教学难度和卷面，达到 `LOCAL_QA_PASSED`。按题号返工时锁定其余题位，另存新目录。需要异构审稿时按下方“外部盲审”离线导出。
+3. **核对与交付。** 按最终学生 PDF 独立重解，完成[逐题质量审稿](references/quality-audit.md)。语英、理化生用 `review` 生成答案，逐页检查学生卷、答案和英语朗读稿后 `publish`。数学用 `math publish <卷目录> --student-review <核对.json> --math-comparison <数学核对.json>` 生成已核对的答案及发布记录，交付前逐页查看最终 PDF。
 
 评分模板由程序生成。语文第9、10、17、22题、英语第66、67题的审查回执保留解析与范文。数学逐题填 `math_technique`，物理实验逐题填 `experiment_archetype`。中文题面用 `<dot>`、`<wave>` 标记文言文字。科学数据表用 `table: {headers, rows, caption}`。化学注明 `relative_atomic_masses`。在 `ledger_topics` 中登记主题、实验、压轴、诗文篇目或英语材料词。发布更新 `data/ledger/`，新卷上下文读取台账。语文默写核对 `data/corpus/chinese/` 中的整理本。英语输出 `listening-tts.txt`。新版英语 PDF 需要本机 Times New Roman，可用 `GAOKAO_TIMES_NEW_ROMAN` 配置字体。
 

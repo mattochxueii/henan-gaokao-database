@@ -9,7 +9,7 @@ from .export import formatted_plain
 
 
 OPEN = "（(［[【〔《〈“‘"
-CLOSE = "，。；：、？！）》〉】〕”’］％%）)]"
+CLOSE = "，。．；：、？！）》〉】〕”’］％%）)]"
 LATIN_RUN = re.compile(r"[A-Za-z0-9./+\-_=·]+\Z")
 
 
@@ -27,11 +27,17 @@ def measured_markup(text):
     return "".join(pieces)+formatted_plain(text[last:])
 
 
-def plain_markup(text):
+def plain_markup(text, *, blank_cm=0):
     """Draw one continuous rule with base-font spaces, independent of underscore glyphs."""
+    # Courier space is exactly 0.6 em. Use an indivisible physical width in practice PDFs.
+    from reportlab.lib.units import cm
+    from math import ceil
+
+    spaces = (ceil(blank_cm * cm / 6) if blank_cm else 8)
+    font = 'name="Courier" size="10"' if blank_cm else 'size="14"'
     chunks = re.split(r"(_{3,})", text)
     return "".join(
-        '<nobr><font size="14"><u width="0.65" offset="-1.8">' + "&nbsp;" * 8
+        f'<nobr><font {font}><u width="0.65" offset="-1.8">' + "&nbsp;" * (max(spaces, len(chunk)) if blank_cm else spaces)
         + '</u></font><font size="1">&nbsp;</font></nobr>'
         if i % 2 else measured_markup(chunk.lstrip(" ") if i and re.match(r" +(?:Ω|μ|cm|mm|m/s|kPa|[AVNJW])",chunk) else chunk)
         for i, chunk in enumerate(chunks)
@@ -48,9 +54,10 @@ def is_blank(unit):
 
 def inline_groups(frags):
     groups = []
-    for frag in frags:
-        for glyph in frag.text or ("",):
+    for index, frag in enumerate(frags):
+        for offset, glyph in enumerate(frag.text or ("",)):
             unit = cjkU(glyph, frag, "utf8")
+            unit.source = index, offset
             previous = groups[-1][-1] if groups else None
             if not glyph and hasattr(frag, "cbDefn") and unit.width == 0 and previous is not None \
                     and not hasattr(previous.frag, "lineBreak"):
@@ -82,6 +89,24 @@ def inline_groups(frags):
 class ExamParagraph(Paragraph):
     """Use ReportLab's drawing and splitting with line breaks chosen at fragment boundaries."""
 
+    def _get_split_blParaFunc(self):
+        if self.style.wordWrap != "CJK":
+            return super()._get_split_blParaFunc()
+        return self._source_slice
+
+    def _source_slice(self, layout, start, stop):
+        # ReportLab's hard split appends a space to line-final fragments, including
+        # image callbacks. Rewrap the original markup (including <br/> and spaces)
+        # instead: an image has empty text and consumes one fragment, not one glyph.
+        first, left = layout.lines[start].source if start else (0, 0)
+        last, right = layout.lines[stop].source if stop < len(layout.lines) else (len(self.frags), 0)
+        result = self.frags[first:last]
+        if right:
+            result.append(self.frags[last].clone(text=self.frags[last].text[:right]))
+        if left:
+            result[0] = result[0].clone(text=result[0].text[left:])
+        return result
+
     def breakLinesCJK(self, maxWidths):
         if getattr(self, "_splitpara", 0) and hasattr(self, "blPara"):
             return self.blPara
@@ -100,6 +125,7 @@ class ExamParagraph(Paragraph):
                 lines.append(makeCJKParaLine(
                     row, limit, width, limit-width, hard_break, auto_leading not in ("", "off")
                 ))
+                lines[-1].source = row[0].source
             row, width = [], 0
             limit = maxWidths[min(len(lines), len(maxWidths)-1)]
 

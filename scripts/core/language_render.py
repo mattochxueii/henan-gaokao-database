@@ -9,7 +9,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.platypus import Flowable, Image, KeepTogether, Paragraph, Spacer, SimpleDocTemplate, Table
 from reportlab.platypus import paragraph
 from gaokao import atomic_write, require
-from core.editorial_rules import LAYOUT_MODES, inline_response_only
+from core.editorial_rules import LAYOUT_MODES, inline_response_only, choice_prompt, practice_header, writable_brackets
 from core.exam_policy import listening_notes, parameters
 
 NUMBERED_BLANK = re.compile(r"(\[\d+\])[ \t]+(_{2,})")
@@ -127,10 +127,34 @@ def format_listening_display(text):
     return text
 
 
+def chinese_space(q):
+    stem = q["stem"]
+    if q.get("options") or q["kind"] in ("single_choice","multiple_choice","recitation") or q["section"] in ("essay","recitation"):
+        return None
+    if "翻译" in stem and q["section"] == "classical":
+        return "translation", 2.9
+    if "断句" in stem:
+        return "lined", 1.6
+    if q["section"] == "language" and re.search(r"(?:不超过|限|最多)\s*(?:20|40|二十|四十)\s*个?字", stem):
+        return "small_grid", 2
+    return "lined", 4.2
+
+
+def continuation_parts(lines):
+    label = re.compile(r"^\s*(?:Paragraph|Para\.?)\s*[12]\s*[:：]", re.I)
+    markers = [i for i,line in enumerate(lines) if label.match(line)]
+    if len(markers) == 2:
+        a,b = markers
+        return lines[:a], ["\n".join(lines[a:b]), "\n".join(lines[b:])]
+    if len(lines) >= 2 and all(re.match(r"""^\s*["“'‘(]*[A-Za-z]""", t) for t in lines[-2:]):
+        return lines[:-2], lines[-2:]
+    return lines, ["Paragraph 1:", "Paragraph 2:"]
+
+
 def render(paper, output, answers=None, *, listening=None):
     from mathgen.export import chinese_font
     from mathgen.cjk_layout import ExamParagraph
-    from mathgen.student_pdf import LinedWritingSpace, answer_height
+    from mathgen.student_pdf import LinedWritingSpace
     from core.marking_standards import generated_only, language_template
     from core.release_checks import CARD
     mode = paper.get("layout_mode", "exam")
@@ -162,7 +186,13 @@ def render(paper, output, answers=None, *, listening=None):
         for token in ("u","strong","em","sub","sup"):
             replacement={"strong":"b","em":"i"}.get(token,token)
             styled=styled.replace(f"&lt;{token}&gt;",f"<{replacement}>").replace(f"&lt;/{token}&gt;",f"</{replacement}>")
+        if practice and not english:
+            styled=writable_brackets(styled)
+            styled=re.sub(r"_{3,}", lambda m: '<nobr><font name="Courier" size="14">' +
+                          m[0].ljust(24,"_") + '</font></nobr>', styled)
         if english:
+            if practice:
+                styled=re.sub(r"\( {2,}\)",lambda m: "("+"\xa0"*(len(m[0])-2)+")",styled)
             styled=re.sub(r"(?<=[A-Za-z])\s*（([^（）]+)）",r" (\1)",styled)
             styled=NUMBERED_BLANK.sub(r"<nobr>\1&nbsp;\2</nobr>",styled)
             styled="".join(fragment if fragment.startswith("<") else re.sub(
@@ -179,7 +209,7 @@ def render(paper, output, answers=None, *, listening=None):
                 continue
             if practice and CARD.search(line):
                 line=CARD.sub("",line).lstrip("。，；、 ")
-                if not line.strip():
+                if not line.strip() or re.fullmatch(r"[（(]\d+[）)][。；，,; ]*",line):
                     continue
             target.append(make_paragraph(line,kind))
             marker={"h1":"# ","h2":"## ","h3":"### ","text":""}[kind]
@@ -205,7 +235,8 @@ def render(paper, output, answers=None, *, listening=None):
             put(f'满分{paper["points"]}分　考试时间{paper["minutes"]}分钟')
             if note := parameters(policy, "english_score").get("header"):
                 put(note)
-            put(f"本试卷共{len(paper['questions'])}题。"+("请在答题卡相应位置作答，在试题卷上作答无效。" if mode=="exam" else ""))
+            put(practice_header(len(paper["questions"])) if practice else
+                f"本试卷共{len(paper['questions'])}题。请在答题卡相应位置作答，在试题卷上作答无效。")
         listening_instructions = listening_notes(policy)
         seen_sections, seen_materials=set(),set()
         sections={key["id"]:key for key in paper["sections"]}
@@ -233,7 +264,7 @@ def render(paper, output, answers=None, *, listening=None):
             if not cloze_rows:
                 return
             ncols = len(cloze_rows[0])
-            num_w = 28
+            num_w = 48 if practice else 28
             opt_w = (avail_w - num_w) / max(ncols - 1, 1)
             flow.append(Table(cloze_rows, colWidths=[num_w] + [opt_w] * (ncols - 1), hAlign="LEFT", style=[
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -321,30 +352,30 @@ def render(paper, output, answers=None, *, listening=None):
             if english and q["section"]=="cloze" and options and not q.get("archive_figures"):
                 if block:
                     flow.extend(block)
+                label = f"{n}. (  )" if practice else f"{n}."
                 cloze_rows.append([
-                    make_paragraph(f"{n}.", cloze=True),
+                    make_paragraph(label, cloze=True),
                     *(make_paragraph(f"{k}. {v}", cloze=True) for k, v in options),
                 ])
-                md.append(f"{n}. " + "　　".join(f"{k}. {v}" for k, v in options))
+                md.append(label + " " + "　　".join(f"{k}. {v}" for k, v in options))
                 continue
-            prompt = q["stem"].splitlines()
-            english_writing = practice and paper["subject"]=="english" and q["kind"]=="writing"
-            letter = english_writing and q["section"]=="application" and any(t.startswith("Dear ") for t in prompt)
-            continuation = english_writing and q["section"]=="continuation" and len(prompt)>=3 and all(
-                t and t[0].isascii() and t[0].isalpha() for t in prompt[-2:])
-            if letter:
-                cut = next(i for i,t in enumerate(prompt) if t.startswith("Dear "))
+            prompt = [line.strip() for line in q["stem"].splitlines() if line.strip()]
+            english_writing = practice and english and q["kind"]=="writing"
+            application = english_writing and q["section"]=="application"
+            continuation = english_writing and q["section"]=="continuation"
+            cut = next((i for i,t in enumerate(prompt) if re.match(r"Dear\b",t,re.I)),len(prompt)-1)
+            if application:
                 main = prompt[:cut+1]
             elif continuation:
-                main = prompt[:-2]
+                main, openings = continuation_parts(prompt)
             else:
                 main = prompt
             main=[re.sub(r"^第\s*\d+\s*(?:空|题)[，：:。 ]*", "", t) for t in main] if english else main
             if english and q["kind"] in ("gap_match","single_choice") and (
                     q["section"]=="cloze" or (q["kind"]=="gap_match" and re.match(r"选择能填入短文第",main[0]))):
                 main=[""]
-            if not english and q.get("options") and not re.search(r"（[\s　]*）[。]?$",main[-1]):
-                main[-1]+="（　　）"
+            if q.get("options") and (not english or practice and 1 <= n <= 35):
+                main[-1] = choice_prompt(main[-1], english)
             score="" if english and q["kind"]!="writing" else f'（{q["points"]:g}分）'
             body_text="\n".join(main)
             prefix=f'{n}.{score}'+(" " if english and not score and body_text else "")
@@ -361,25 +392,33 @@ def render(paper, output, answers=None, *, listening=None):
                 for key,line in options:
                     put(f"{key}. {line}",target=block)
             essay_grid = practice and paper["subject"] == "chinese" and q["section"] == "essay"
-            if practice and not english and n==20 and "字" in q["stem"]:
-                block.extend(ManuscriptLines(row,scale=False) for row in (1,2))
-            elif practice and not english and n==13:
-                for part in (1,2):
-                    put(f"（{part}）",target=block)
-                    block.append(LinedWritingSpace(n,2.4,spaces))
-            elif practice and not english and n==10:
-                block.append(LinedWritingSpace(n,.9,spaces))
-            elif practice and not essay_grid and not continuation and ((height := answer_height(q)) or (
-                    not english and n in (4,5,8,9,14,16,18,21))):
-                block.append(LinedWritingSpace(n, 6.3 if letter else height or 3.0, spaces))
-            if letter:
+            space = chinese_space(q) if practice and not english else None
+            if space:
+                kind, size = space
+                if kind == "small_grid":
+                    block.extend(ManuscriptLines(row,scale=False) for row in (1,2))
+                elif kind == "translation":
+                    for part in (1,2):
+                        segment = []
+                        put(f"（{part}）",target=segment)
+                        segment.append(LinedWritingSpace(n,size,spaces))
+                        block.append(KeepTogether(segment))
+                else:
+                    block.append(LinedWritingSpace(n,size,spaces))
+            if application:
+                flow.extend(block[:-1])
+                block = block[-1:]
+                block.append(LinedWritingSpace(n,7.9,spaces))
                 put("\n".join(prompt[cut+1:]),target=block)
-            flow.append(KeepTogether(block))
+            if space and space[0] == "translation":
+                flow.extend(block)
+            else:
+                flow.append(KeepTogether(block))
             if continuation:
-                for opening in prompt[-2:]:
+                for opening in openings:
                     paragraph=[]
                     put(opening,target=paragraph)
-                    paragraph.append(LinedWritingSpace(n,8.5,spaces))
+                    paragraph.append(LinedWritingSpace(n,8.3,spaces))
                     flow.append(KeepTogether(paragraph))
             if essay_grid:
                 flow.extend(ManuscriptLines(row) for row in range(1,51))
@@ -395,6 +434,11 @@ def render(paper, output, answers=None, *, listening=None):
     SimpleDocTemplate(str(output.with_suffix(".pdf")),pagesize=A4,topMargin=39,bottomMargin=44,
                       leftMargin=49,rightMargin=49,title=title).build(
                           flow,onFirstPage=footer,onLaterPages=footer,canvasmaker=partial(ExamPages,footer_font=font))
+    if practice:
+        from gaokao import digest
+        from storage import atomic_json
+        atomic_json(output.with_suffix(".layout.json"), {"mode":mode,
+                    "paper_sha256":digest(output.with_suffix(".pdf")), "answer_areas":spaces})
     atomic_write(output.with_suffix(".md"),"\n\n".join(md)+"\n")
 
 

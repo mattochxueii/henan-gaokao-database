@@ -53,7 +53,7 @@ def main(argv=None):
     simulate.add_argument("candidate",type=Path)
     simulate.add_argument("output",type=Path)
     simulate.add_argument("--context",required=True,type=Path)
-    simulate.add_argument("--layout-mode", choices=("practice","exam"), default="exam")
+    simulate.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
     simulate.add_argument("--session",type=Path,help="持久化本轮唯一学科与试卷 ID；修订沿用同一文件")
     simulate.add_argument("--batch-plan",type=Path)
     simulate.add_argument("--batch-candidates",type=Path,nargs="+")
@@ -136,7 +136,7 @@ def main(argv=None):
                 p.add_argument("candidates",type=Path)
                 p.add_argument("output",type=Path)
                 p.add_argument("--context",type=Path)
-                p.add_argument("--layout-mode", choices=("practice","exam"), default="exam")
+                p.add_argument("--layout-mode", choices=("practice","exam"), default="practice")
     for command in ("review","publish","score"):
         p = sub.add_parser(command)
         p.add_argument("input",type=Path)

@@ -22,18 +22,29 @@ def calculation_corners(canvas, left, bottom, width, top):
 
 
 class ExamPages(Canvas):
-    def __init__(self,*args,footer_font,**kwargs):
+    def __init__(self,*args,footer_font,extend_blank=False,legacy_single_blank=False,**kwargs):
         super().__init__(*args,**kwargs)
+        self.extend_blank = extend_blank
+        self.legacy_single_blank = legacy_single_blank
         self._footer_font=footer_font
         self._page_states=[]
         self.question_starts = []
         self.calculation_areas = []
 
     def showPage(self):
-        for x,bottom,width,top,placement in self.calculation_areas:
-            if self.question_starts == [placement["number"]] and bottom > 1.5*cm:
-                placement["height_cm"] = round(placement["height_cm"]+(bottom-1.5*cm)/cm,2)
-                bottom = 1.5*cm
+        for i, (x,bottom,width,top,placement) in enumerate(self.calculation_areas):
+            number = placement["number"]
+            if self.legacy_single_blank:
+                extend = len(self.calculation_areas) == 1 and self.question_starts == [number]
+                margin = 1.5 * cm
+            else:
+                # An oversized question can finish on a page with no new question start.
+                extend = (self.extend_blank and i == len(self.calculation_areas)-1
+                          and (not self.question_starts or self.question_starts[-1] == number))
+                margin = 1.8 * cm
+            if extend and bottom > margin:
+                bottom = margin
+                placement.update(y=bottom, height_cm=(top-bottom)/cm)
             calculation_corners(self,x,bottom,width,top)
         self.question_starts.clear()
         self.calculation_areas.clear()
