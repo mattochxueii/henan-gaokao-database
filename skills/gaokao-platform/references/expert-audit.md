@@ -5,7 +5,7 @@
 ## 两轮交接
 
 1. 本地三读取得 `LOCAL_QA_PASSED`，完成学生视角重解和初版答案。数学使用 `math draft-solutions 卷目录 --student-review 核对.json --math-comparison 数学核对.json`。
-2. `expert-audit-export 卷目录 新目录1 --round 1`。新建零历史子代理，只交付该目录。核对模板内 `page_sha256`、`prompt_sha256` 与收到的图页和提示词，按页看 300 DPI 图，保留其独立作答。英语听力先记录题面可见事实。
+2. `expert-audit-export 卷目录 新目录1 --round 1`。新建零历史子代理，只交付该目录。核对模板内 `page_sha256`、`prompt_sha256` 与收到的图页和提示词，按页看默认 200 DPI 图（可在该轮首次导出时用 `--dpi` 指定 150–300），保留其独立作答。英语听力先记录题面可见事实。
 3. `expert-audit-record 卷目录 --round 1 回执1.json --report 完整报告1.md`。报告可省略。回执的 `paper_version`、`paper_pdf_sha256` 来自模板。填独立身份 `reviewer_identity` 与 `isolated_session: true`。按题号填 `blind_answers`，客观题、压轴及有疑点的题均须覆盖。前五维 `scores` 逐项填 0–10 分和事实依据。每条 `issues` 和三条 `top3_round1` 填题号、严重度、证据、最小改法。
 4. `expert-audit-export 卷目录 新目录2 --round 2`。同一专家接收解析图页、第一轮锁定盲解，英语另附朗读稿及图页。保持模板中的第一轮回执和 PDF 哈希。填 `discrepancies`，逐项给出题号、封存的 `blind`、`official`、证据和裁定 `official_wrong`、`question_ambiguous` 或 `blind_oversight`。填 `solution_issues`、第六维 `dimension6_score`，并提出三条不同的 `top3_upgrades`。
 5. `expert-audit-record 卷目录 --round 2 回执2.json`。各项使用唯一 ID、1 起算题号、P0–P3、可定位证据和最小改法。每条终版建议注明范围，题面、题图和答案键归 `paper`，解析、答案插图、评分或范文归 `solution_only`。主会话读取精简改稿单。第二轮命令返回的 `p0_items` 汇总两轮 P0，含自动编号的差异项；与 `top3_upgrades` 合起来就是必须逐项裁定的清单。

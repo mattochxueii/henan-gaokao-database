@@ -4,6 +4,7 @@ import errno
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 from tempfile import TemporaryDirectory
@@ -27,7 +28,7 @@ SUBJECTS = ("math","physics","chemistry","biology","chinese","english")
 FIXTURES = ROOT/"tests/fixtures"
 
 
-def render_sample(subject, target):
+def render_sample(subject, target, *, contingency_table=False):
     """Read the frozen input, render a new paper, and exercise the regressions in memory."""
     source = FIXTURES/"redteam-legacy"/subject
     paper = (read_json(source/"student-text.json") if subject=="math" else read_json(source/"blind-packet.json")["paper"])
@@ -44,6 +45,13 @@ def render_sample(subject, target):
         if subject=="math":
             qs[11]["stem"] = "所得的值为___。"
             qs[12]["stem"] = "写出最后的结果。"
+            if contingency_table:
+                qs[16].update(stem="两组农田的灌溉方式和产量见列联表。",
+                              table={"headers":["灌溉方式","高产","非高产"],
+                                     "rows":[["智能滴灌","80","20"],["传统漫灌","60","40"]]},
+                              parts=[{"label":"（1）","text":"估计智能滴灌组的高产概率。"},
+                                     {"label":"（2）","text":"计算独立性检验统计量。"},
+                                     {"label":"（3）","text":"从非高产组随机抽取两块田，求两块灌溉方式不同的概率。"}])
         else:
             shutil.copytree(source/"figures",target/"figures")
             for q in qs:
@@ -74,9 +82,10 @@ class PracticeTests(TestCase):
 
     def test_six_complete_pdfs_and_physical_spaces(self):
         with TemporaryDirectory() as tmp:
-            for subject in SUBJECTS:
-                with self.subTest(subject=subject):
-                    paper,pdf = render_sample(subject,Path(tmp)/subject)
+            for case in (*SUBJECTS, "math-table"):
+                subject = "math" if case == "math-table" else case
+                with self.subTest(sample=case):
+                    paper,pdf = render_sample(subject,Path(tmp)/case,contingency_table=case=="math-table")
                     pages = PdfReader(pdf).pages
                     text = "".join("".join((p.extract_text() or "").split()) for p in pages)
                     self.assertIn(practice_header(len(paper["questions"])),text)
@@ -85,6 +94,24 @@ class PracticeTests(TestCase):
                     md = pdf.with_suffix(".md").read_text(encoding="utf-8")
                     self.assertIn("()" if subject=="english" else "（）",text)
                     areas = read_json(pdf.with_suffix(".layout.json"))["answer_areas"]
+                    if subject in ("math", "physics"):
+                        page_text = ["".join(page.extract_text().split()) for page in pages]
+                        start = 15 if subject == "math" else 13
+                        for q in paper["questions"][start-1:]:
+                            n = q["order"]
+                            prefix = f"{n}.（{q['points']}分）"
+                            area, = [a for a in areas if a["number"] == n]
+                            self.assertEqual(area["kind"], "blank")
+                            sheet = page_text[area["page"]-1]
+                            self.assertIn(prefix, sheet, (subject,n))
+                            body = re.split(r"\d+\.（\d+分）", sheet.split(prefix)[1], maxsplit=1)[0]
+                            for part in q["parts"]:
+                                self.assertIn(part["label"], body, (subject,n))
+                            if q.get("table"):
+                                for cell in q["table"]["headers"]:
+                                    self.assertIn(cell, body)
+                        self.assertEqual(area["page"], len(pages))
+                        self.assertAlmostEqual(area["y"], 1.8*cm, places=2)
                     if subject=="chinese":
                         self.assertEqual(layout_evidence(pdf),{"essay_grid_cells":1000,
                                          "essay_columns_and_rows":{20:50},"essay_800_mark":True})
@@ -245,7 +272,7 @@ def replies(folder, paper_scope=False, p0=False):
         from PIL import Image
         for image in target.glob("*/*.png"):
             with Image.open(image) as im:
-                assert im.width >= 2450 and im.height >= 3450
+                assert 1600 <= im.width <= 1700 and 2250 <= im.height <= 2400
         expected = ({"student.pdf","pages","prompt-round1.md","round1-receipt-template.json"} if which==1
                     else {"solutions.pdf","solution-pages","prompt-round2.md","round2-receipt-template.json"})
         if which==2 and paper["subject"]=="english":
@@ -312,6 +339,25 @@ class ExpertTests(TestCase):
                 audit.seal(self.base, name, {"reviewer": "replacement"})
             self.assertEqual(digest(self.base/"expert-audit"/name), checksum)
             self.assertEqual(audit.verified(self.base, name), doc)
+
+    def test_export_cli_accepts_300_dpi_and_rejects_out_of_range(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        from io import StringIO
+        from gaokao_platform import main
+        from PIL import Image
+
+        folder, target = self.base/"paper", self.base/"packet"
+        make_language(folder)
+        local_cycle(folder)
+        args = ["expert-audit-export", str(folder), str(target), "--round", "1", "--dpi"]
+        for bad in ("149", "301"):
+            with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+                main([*args, bad])
+            self.assertFalse(target.exists())
+        with redirect_stdout(StringIO()):
+            self.assertEqual(main([*args, "300"]), 0)
+        with Image.open(next((target/"pages").glob("*.png"))) as image:
+            self.assertEqual(image.size, (2481, 3508))
 
     def test_failed_exclusive_copy_can_be_retried(self):
         src, dest = self.base/"staged", self.base/"sealed"

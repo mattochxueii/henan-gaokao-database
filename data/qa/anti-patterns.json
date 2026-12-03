@@ -26,7 +26,7 @@
       "id": "math.notation",
       "subject": "math",
       "severity": "major",
-      "check": "核查补集、对立事件课标符号",
+      "check": "核查补集、对立事件课标符号。数学题面与解析句末统一用中文句号“。”，避免宋体全角圆点“．”被误读为英文点号",
       "counterexample": "U\\setminus A 或 Y^c"
     },
     {
@@ -756,6 +756,20 @@
       "severity": "fatal",
       "check": "含参条件概率或递推概率题的终答必回代原变量 n",
       "counterexample": "终答停留在辅助变量表达而未回代题目所求的原变量 n"
+    },
+    {
+      "id": "math.short-finale-shortcut",
+      "subject": "math",
+      "severity": "major",
+      "check": "第 8、14 题须有实质推理。逐项试代特值并尝试直接建系，核对压轴难度",
+      "counterexample": "代入一两个选项特值即可在 20 秒内排除其余选项，或建系后只剩一轮复习的常规计算"
+    },
+    {
+      "id": "math.derivative-equivalent-proof",
+      "subject": "math",
+      "severity": "major",
+      "check": "导数解答题的等价评分细则须写清高中辅助函数的构造、求导、符号与推回目标不等式的步骤",
+      "counterexample": "仅说“利用凸性”或“等价于 6f'>f''”就给满分，跳过辅助函数论证，实际放行大学泰勒余项"
     }
   ]
 }

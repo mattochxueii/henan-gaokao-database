@@ -23,6 +23,7 @@ ROUND1 = "round1-receipt.json"
 ROUND2 = "round2-receipt.json"
 FINAL = "adjudication.json"
 SEVERITIES = ("P0","P1","P2","P3")
+DEFAULT_DPI = 200
 
 
 def nonempty(value):
@@ -291,14 +292,15 @@ def prompt(asset,mode,which):
             "不得迎合命题人，须以卷面事实和独立推导为据。\n")
 
 
-def rasterize(pdf,target):
+def rasterize(pdf,target,dpi=DEFAULT_DPI):
+    require(type(dpi) is int and 150 <= dpi <= 300, "图页分辨率须为 150–300 DPI 的整数")
     target.mkdir()
-    subprocess.run(["pdftoppm","-r","300","-png",str(pdf),str(target/"page")],check=True)
+    subprocess.run(["pdftoppm","-r",str(dpi),"-png",str(pdf),str(target/"page")],check=True)
     from pypdf import PdfReader
     require(len(list(target.glob("page-*.png")))==len(PdfReader(pdf).pages),"高清图页缺失")
 
 
-def export(root,folder,target,which):
+def export(root,folder,target,which,*,dpi=DEFAULT_DPI):
     require(which in (1,2) and not target.exists(),"须选择轮次并指定新的导出目录")
     local = local_pass(root,folder)
     completed = ROUND1 if which==1 else ROUND2
@@ -322,7 +324,7 @@ def export(root,folder,target,which):
         out.mkdir()
         for source,name,pages in files:
             shutil.copyfile(source,out/name)
-            rasterize(out/name,out/pages)
+            rasterize(out/name,out/pages,dpi)
         body = prompt(asset,paper.get("layout_mode","exam"),which)
         if which==2:
             from gaokao import dumps

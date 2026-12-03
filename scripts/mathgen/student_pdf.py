@@ -18,6 +18,8 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus.flowables import _listWrapOn
 from matplotlib.mathtext import MathTextParser
 from matplotlib.font_manager import FontProperties
 from matplotlib import rc_context
@@ -202,13 +204,16 @@ def answer_height(q):
     return 9.6 if points <= 15 else 10.4
 
 
-def formula_image(formula, filename):
-    """Use the raster backend's ink bounds so italic glyphs are not clipped."""
+def formula_raster(formula):
     with rc_context({"mathtext.fontset": "stix"}):
-        parsed = MATH_RASTER.parse(
+        return MATH_RASTER.parse(
             "$" + formula + "$", dpi=FORMULA_DPI, prop=FontProperties(size=formula_font_size(formula))
         )
-    ink = PILImage.fromarray(np.asarray(parsed.image))
+
+
+def formula_image(formula, filename):
+    """Use the raster backend's ink bounds so italic glyphs are not clipped."""
+    ink = PILImage.fromarray(np.asarray(formula_raster(formula).image))
     ImageOps.invert(ink).save(filename, format="PNG")
 
 
@@ -284,7 +289,7 @@ def _is_multi_char_vector(inner):
     return len(re.findall(r"[A-Za-z0-9]", cleaned)) >= 2
 
 
-def normalise_tex(text):
+def normalise_tex(text, *, typeset=False):
     """Expand TeX's single-token macro arguments, preserving their mathematical meaning."""
     require(
         not re.search(r"[\u3400-\u9fff]", text),
@@ -344,7 +349,23 @@ def normalise_tex(text):
             out.append(r"\overset{\longrightarrow}{" + arguments[0] + "}")
         else:
             out.append(prefix + "".join("{" + arg + "}" for arg in arguments))
-    return "".join(out)
+    normalized = "".join(out)
+    if typeset and r"\triangle" in normalized:
+        # STIX's upright increment has cap height. Keep the canonical triangle
+        # in scripts and grouped expressions, which mathtext already scales.
+        depth = 0
+        def cap_triangle(match):
+            nonlocal depth
+            token = match[0]
+            if token == "{":
+                depth += 1
+            elif token == "}":
+                depth -= 1
+            elif token == r"\triangle" and depth == 0 and not normalized[:match.start()].rstrip().endswith(("_", "^")):
+                return r"\increment"
+            return token
+        normalized = re.sub(r"\\[a-zA-Z]+|\\.|[{}]", cap_triangle, normalized)
+    return normalized
 
 
 def draw_figure(data, image=None):
@@ -458,6 +479,14 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     dense_chemistry = science_layout and paper.get("subject") == "chemistry"
     margin = 38 if dense_chemistry else 44
     compact = science_layout or math_compact or not solutions
+    document = SimpleDocTemplate(
+        str(path), pagesize=A4, leftMargin=margin, rightMargin=margin,
+        topMargin=33 if compact else 38, bottomMargin=52 if solutions else (34 if compact else 42),
+        title=paper["title"], author="理科模拟试卷" if science_layout else "数学模拟试卷",
+    )
+    # SimpleDocTemplate's frame has 6 pt padding on all four sides.
+    frame_width, frame_height = document.width - 12, document.height - 12
+    measurement_canvas = Canvas(None) if practice else None
     science_key = compact and solutions
     body = ParagraphStyle(
         "student-body",
@@ -500,7 +529,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
     avail_width = A4[0] - 2 * margin
 
     def compile_formula(raw_formula, *, display=False):
-        formula = normalise_tex(raw_formula.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac"))
+        formula = normalise_tex(raw_formula.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac"), typeset=True)
         formula = re.sub(
             r"\\(mathbb|mathbf|mathcal|boldsymbol|mathrm|overline)\s+([A-Za-z])",
             r"\\\1{\2}",
@@ -572,8 +601,12 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             chunks.append(plain(text[at : m.start()]))
             filename, w_pt, h_pt = compile_formula(m.group(1), display=False)
             tallest = max(tallest, h_pt)
+            variable = m.group(1).strip()
+            valign = "middle"
+            if re.fullmatch("[gjpqy]", variable):
+                valign = f"{-formula_raster(variable).depth * 72 / FORMULA_DPI:.2f}"
             chunks.append(
-                f'<img src="{escape(filename.as_posix())}" width="{w_pt:.2f}" height="{h_pt:.2f}" valign="middle"/>'
+                f'<img src="{escape(filename.as_posix())}" width="{w_pt:.2f}" height="{h_pt:.2f}" valign="{valign}"/>'
             )
             at = m.end()
         chunks.append(plain(text[at:]))
@@ -939,7 +972,13 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 keep_response = height > 0 or (
                     (physics_layout or math_compact) and not choice and bool(part_blocks) and not long_question
                 )
-                if part_blocks and (long_question or not keep_response):
+                blank = BlankCalculationSpace(q["order"], height, placements) if height else None
+                split_parts = long_question or not keep_response
+                if blank and part_blocks and subject in ("math", "physics") and q["kind"] == "constructed_response":
+                    whole = block + [item for part in part_blocks for item in part] + [blank]
+                    _, total_height = _listWrapOn(whole, frame_width, measurement_canvas)
+                    split_parts = total_height > frame_height - 2
+                if part_blocks and split_parts:
                     if len(part_blocks) > 1:
                         story.append(KeepTogether(block + part_blocks[0]))
                         for group in part_blocks[1:-1]:
@@ -954,8 +993,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 if q["kind"] == "fill_in" and "___" not in item_text(q):
                     block.append(para("答：____________________。", note))
                     q = {**q, "stem":q["stem"] + "\n答：____________________。"}
-                if height:
-                    block.append(BlankCalculationSpace(q["order"], height, placements))
+                if blank:
+                    block.append(blank)
                 if keep_response or science_text:
                     # Leave the extended calculation and its blank together when they fit a sheet.
                     story.append(KeepTogether(block))
@@ -994,16 +1033,10 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             ]
         )
         md.append("")
-    SimpleDocTemplate(
-        str(path),
-        pagesize=A4,
-        leftMargin=margin,
-        rightMargin=margin,
-        topMargin=33 if compact else 38,
-        bottomMargin=52 if solutions else (34 if compact else 42),
-        title=paper["title"],
-        author="理科模拟试卷" if science_layout else "数学模拟试卷",
-    ).build(story, canvasmaker=partial(ExamPages,footer_font=font, extend_blank=not paper.get("layout_mode")))
+    document.build(story, canvasmaker=partial(
+        ExamPages, footer_font=font, extend_blank=practice and paper.get("subject") in ("math", "physics"),
+        legacy_single_blank=practice and not (paper.get("layout_mode") or paper.get("release_rules")),
+    ))
     atomic_write(path.with_suffix(".md"), "\n".join(md).rstrip() + "\n")
     if not solutions:
         layout_meta = {"mode": mode, "paper_sha256": digest(path), "answer_areas": placements}

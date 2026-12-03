@@ -7,12 +7,17 @@ from core import batch_planner, review_board
 
 
 def arguments(sub):
+    from core.expert_audit import DEFAULT_DPI
+
     for command in ("export","record","adjudicate"):
         p=sub.add_parser("expert-audit-"+command)
         p.add_argument("folder",type=Path)
         p.add_argument("target",type=Path)
         if command!="adjudicate":
             p.add_argument("--round",type=int,choices=(1,2),required=True)
+        if command=="export":
+            p.add_argument("--dpi", type=int, choices=range(150,301), default=DEFAULT_DPI,
+                           metavar="150–300", help=f"各页图像的 DPI（默认 {DEFAULT_DPI}）")
         if command=="record":
             p.add_argument("--report",type=Path)
     p=sub.add_parser("batch-plan")
@@ -49,7 +54,7 @@ def run(root,a):
     if a.command.startswith("expert-audit-"):
         from core import expert_audit
         if a.command=="expert-audit-export":
-            return expert_audit.export(root,a.folder,a.target,a.round)
+            return expert_audit.export(root,a.folder,a.target,a.round,dpi=a.dpi)
         if a.command=="expert-audit-record":
             return expert_audit.record(root,a.folder,a.round,read_json(a.target),a.report)
         return expert_audit.adjudicate(root,a.folder,read_json(a.target))

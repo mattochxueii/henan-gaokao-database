@@ -96,6 +96,8 @@ def findings(subject, paper, pdf):
         full = sorted({round(at,1) for left,right,at in lines if
                        abs(left-x)<1 and abs(right-x-w)<1 and y-.3 <= at <= y+h+.3})
         if area["kind"] == "blank":
+            # Corner coordinates in the PDF and the receipt describe the final
+            # stretched box; calculation_height is only its minimum height.
             valid = not full and all(any(abs(left-edge)<.3 and abs(right-left-9)<.3 and abs(at-level)<.4
                            for left,right,at in lines) for edge in (x,x+w-9) for level in (y,y+h))
         else:

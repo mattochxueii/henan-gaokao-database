@@ -396,6 +396,45 @@ _MATH_REVOLUTION_SOLID = re.compile(
 )
 
 
+def covers_triangle_or_identity(text):
+    text = re.sub(r"\\[()]|\$", "", text)
+    if re.search(r"正弦定理|余弦定理|解三角形|边角关系|三角恒等变换|两角[和差]|二倍角|倍角公式|辅助角", text):
+        return True
+    triangle = re.search(r"三角形|△|\\triangle\b", text)
+    if triangle and re.search(r"对边|所对的角|内角|外接圆半径|\\(?:sin|cos|tan)\s*[ABC]\b|"
+                              r"(?:求|已知).{0,16}(?:边长|角\s*[ABC]|\\angle)", text):
+        return True
+    if triangle and re.search(r"(?<![A-Za-z])(?:[abc]|[ABC]{2})\s*=", text) and re.search(r"\\angle|[ABC]\s*=", text):
+        return True
+    compact = re.sub(r"\\(?:left|right)\b|\s+", "", text)
+    angle = r"(?:\\(?:alpha|beta|theta|varphi|pi)|[αβθφπABCxy])"
+    trig = r"\\?(?:sin|cos|tan)"
+    coefficient = r"(?:\d+|\\sqrt\{[^}]+\})?"
+    if any(re.search(first + "(" + angle + ")[+-]" + coefficient + second + r"\1(?![A-Za-z])", compact)
+           for first, second in ((r"\\?sin", r"\\?cos"), (r"\\?cos", r"\\?sin"))):
+        return True
+    # A given sinusoid's period or phase shift alone needs no identity.
+    if re.search(r"图[象像]|平移|最小正周期", text) and not re.search(r"化简|恒等|展开", text):
+        return False
+    return bool(re.search(trig + r"[({]*(?:2" + angle + "|" + angle + "[+-]" + angle + ")", compact))
+
+
+def abstract_vector_metric(q, text):
+    if q.get("figure") or re.search(
+        r"坐标系|坐标平面|坐标原点|横坐标|纵坐标|的坐标|三角形(?!不等式)|△|\\triangle\b|四边形|"
+        r"正方形|矩形|菱形|梯形|平行四边形|多边形|棱[柱锥台]|立方体|正方体|长方体|"
+        r"空间向量|线段|三点共线|中点|直径|半径|弦长|圆心|圆周|单位圆|[内外]接圆|"
+        r"圆(?:上|内|外)|圆\s*(?:\\\(|\$)?[A-Z]|\\odot\b|椭圆|双曲线|抛物线", text
+    ):
+        return False
+    # A given coordinate pair also establishes a coordinate model without a figure.
+    if re.search(r"(?:=|(?<![A-Za-z])[A-Z])\s*(?:\\left)?\(\s*[-+]?(?:\d+(?:\.\d+)?|[a-z])\s*[,，]", text):
+        return False
+    vector = "向量" in (q.get("module") or "") or re.search(r"向量|\\(?:vec|boldsymbol|overrightarrow)\b", text)
+    metric = re.search(r"数量积|点积|内积|模长|的模|长度|单位向量|\\(?:cdot|lvert|lVert|Vert)\b|[·⋅|‖]", text)
+    return bool(vector and metric)
+
+
 def math_checks(paper, rows, texts):
     def has_progression(question):
         # Compiled subquestions keep labels and content in separate fields.
@@ -437,8 +476,17 @@ def math_checks(paper, rows, texts):
             if _MATH_INTERVAL_SPOILER.search(plain_stem):
                 yield n,"math_interval_spoiler","单选题禁止将区间设问强改为“取值范围为 (m, +∞)，其中 m 等于”的剧透句式"
     if paper.get("release_rules")==VERSION:
+        if not any(covers_triangle_or_identity(t) for t in texts):
+            n = next((i for i,t in enumerate(texts,1) if re.search(r"三角函数|\\(?:sin|cos|tan)\b", t)), 1)
+            yield n,"math_trig_coverage","全卷缺解三角形或三角恒等变换"
+        first_vector = None
         seen={}
-        for n,q in enumerate(rows,1):
+        for n,(q,t) in enumerate(zip(rows,texts,strict=True),1):
+            if abstract_vector_metric(q,t):
+                if first_vector is None:
+                    first_vector = n
+                else:
+                    yield n,"math_abstract_vector_overlap",f"与第{first_vector}题重复考查无几何背景的抽象平面向量数量积或模长"
             key=q.get("math_technique","")
             if not isinstance(key,str) or not MATH_TECHNIQUE.fullmatch(key):
                 yield n,"math_technique_missing","缺可比较的核心解题方法代码"

@@ -15,11 +15,20 @@ description: 本仓库唯一官方六科命题入口。使用高考真题研究�
 
 原创模拟必须走 simulate 与后续安检、盲审和发布。禁止以 assemble、train 导出的真题或 template 备用模板冒充原创卷。
 
+### 标准省额度流程（日常默认）
+
 1. **出卷。** 用 `authoring-context` 读取真题与两年同题位依据，核对 `exam-policy` 及标准蓝图，按[标准卷约束](references/standard.md)创作。用 `simulate <学科> <年份> <候选.json> <新目录> --context context.json` 生成。六科默认 `practice` 题卡合一版；明确要求独立答题卡时传 `--layout-mode exam`。同一卷 ID 沿用同一会话凭据。
-2. **本地盲审与初版答案。** 执行 `exam-qa`、`board-cycle`，三位读审独立核对题面、教学难度与视觉证据，取得 `LOCAL_QA_PASSED`。核对最终学生 PDF，完成[逐题质量审稿](references/quality-audit.md)。语英和理化生用 `review` 生成初版答案，数学用 `math draft-solutions <卷目录> --student-review <核对.json> --math-comparison <数学核对.json>`。
-3. **模式 A，两轮隔离专家终审。** 必须派发全新的零历史审稿子代理，仅挂载导出包或直接传包内附件，限制其文件工具只能读取白名单材料，与命题及本地读审身份分开。先让它阅读 `expert-audit-export --round 1` 的学生卷、300 DPI 图页与提示词，登记盲解回执后，同一子代理才接收 `--round 2` 的答案卷、图页和英语听力稿。主对话只接收精简回执与 Top 3 改稿单；学科长提示词和完整报告由子代理直接读写。宿主缺少隔离能力时保留当前进度。
-4. **一轮仲裁与定向修改。** 按[回执与仲裁示例](references/expert-audit.md)逐项处理全部 P0 和 Top 3。驳回 P0 必须有可复算或局部视觉证据。只改解析用 `--revise`，改题用新目录和 `board-cycle --previous`。登记仲裁，修订限一次。
-5. **视觉终验与输出。** 逐页核对最终学生卷、答案及英语朗读稿。语英、理化生执行 `publish <卷目录> <逐页复核.json>`，数学执行 `math publish` 并传入同一份学生审查与数学对照。需要 Word 时用 `docx` 导出。
+2. **本地盲审与初版答案。** 执行 `exam-qa`、`board-cycle`，三位读审独立核对题面、教学难度与视觉证据，取得 `LOCAL_QA_PASSED`。语英和理化生用 `review` 生成初版答案，数学用 `math draft-solutions <卷目录> --student-review <核对.json> --math-comparison <数学核对.json>`。按终版学生 PDF 和答案完成 [quality-audit 逐题质量审稿](references/quality-audit.md)。
+3. **视觉终验与输出。** 逐页核对最终学生卷、答案及英语朗读稿。语英、理化生执行 `publish <卷目录> <逐页复核.json>`，数学执行 `math publish` 并传入同一份学生审查与数学对照。需要 Word 时用 `docx` 导出。常规发布复用已核对的答案。数学答案目视发现断行异常时，才补跑 `math solution-edition` 并复查。
+
+需要另一模型盲审时，随时用 `export-external-review` 离线导出。
+
+### 深度终审模式（按需开启）
+
+用户明确要求“开启模式 A”“深度终审”或“精品卷”时，在初版答案生成后、视觉终验前加入以下两步。
+
+1. **两轮隔离专家终审。** 必须派发全新的零历史审稿子代理，仅挂载导出包或直接传包内附件，限制其文件工具只能读取白名单材料，与命题及本地读审身份分开。先让它阅读 `expert-audit-export --round 1` 的学生卷、默认 200 DPI 图页（`--dpi` 可选 150–300）与提示词，登记盲解回执后，同一子代理才接收 `--round 2` 的答案卷、图页和英语听力稿。主对话只接收精简回执与 Top 3 改稿单；学科长提示词和完整报告由子代理直接读写。宿主缺少隔离能力时保留当前进度。
+2. **一轮仲裁与定向修改。** 按[回执与仲裁示例](references/expert-audit.md)逐项处理全部 P0 和 Top 3。驳回 P0 必须有可复算或局部视觉证据。只改解析用 `--revise`，改题用新目录和 `board-cycle --previous`。登记仲裁，修订限一次。
 
 评分模板由程序生成。语文第9、10、17、22题、英语第66、67题的审查回执保留解析与范文。数学逐题填 `math_technique`，物理实验逐题填 `experiment_archetype`。中文题面用 `<dot>`、`<wave>` 标记文言文字。科学数据表用 `table: {headers, rows, caption}`。化学注明 `relative_atomic_masses`。在 `ledger_topics` 中登记主题、实验、压轴、诗文篇目或英语材料词。发布更新 `data/ledger/`，新卷上下文读取台账。语文默写核对 `data/corpus/chinese/` 中的整理本。英语输出 `listening-tts.txt`。新版英语 PDF 需要本机 Times New Roman，可用 `GAOKAO_TIMES_NEW_ROMAN` 配置字体。
 
