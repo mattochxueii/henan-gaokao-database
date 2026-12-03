@@ -42,7 +42,7 @@ python scripts/math_trends.py
 
 日常默认走**标准省额度流程**。用 `practice` 出卷，经 `exam-qa` 和 `board-cycle` 本地盲审后生成答案、完成 `quality-audit`，逐页视觉终验后 `publish`。需要异构盲审时可用 `export-external-review` 离线导出。
 
-仓库计划在本版复核发布时建立 `release/v1.0-lite`，从 `v1.0.5` 起维护面向低额度用户的 `v1.0.x` 轻量分支。
+仓库同步维护 `release/v1.0-lite` 轻量省额度分支（自 `v1.0.5` 起），日常出卷使用本地盲审和离线外审。需要模式 A 深度终审时请选择主线 `v1.5.x`。
 
 ## 模式 A 专家终审
 
