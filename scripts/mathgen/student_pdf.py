@@ -49,6 +49,7 @@ _DELIM_TRIANGLE = re.compile(
 _DISPLAY_SPLIT = re.compile(r"\\\[(.*?)\\\]|\$\$(.*?)\$\$", re.S)
 _MATH_SPAN = re.compile(r"\\\[.*?\\\]|\$\$.*?\$\$|\\\(.*?\\\)|(?<!\\)\$[^$\n]+\$", re.S)
 _INLINE_MATH = re.compile(r"\\\((.*?)\\\)|(?<!\\)\$([^$\n]+)\$", re.S)
+_BARE_SCRIPT = re.compile(r"^\s*([_^])(?:\{([^{}\\$]+)\}|([A-Za-z0-9+\-]))\s*$")
 
 
 def formula_font_size(formula):
@@ -298,7 +299,7 @@ def normalise_tex(text, *, typeset=False):
         not re.search(r"[\u3400-\u9fff]", text),
         "数学字体不支持公式内中文，须将中文说明移到正文，不能用缺字占位符发布",
     )
-    text = text.replace("⇌", r"\rightleftharpoons")
+    text = text.replace("⇌", r"\rightleftharpoons ")
     text = re.sub(r"\\complement(?![A-Za-z])",lambda _:r"\mathrm{C}",text)
     text = re.sub(
         r"\\(le|ge)(?![A-Za-z])", lambda m: r"\leq" if m[1] == "le" else r"\geq", text
@@ -544,6 +545,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
         if paper.get("archive_practice"):
             raw_formula = " ".join(raw_formula.split())
             raw_formula = re.sub(r"\\(?:big|Big)(?:g)?[lrm]?\b", "", raw_formula)
+            raw_formula = re.sub(r"(?<!\\)%", r"\\%", raw_formula)
         formula = normalise_tex(raw_formula.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac"), typeset=True)
         formula = re.sub(
             r"\\(mathbb|mathbf|mathcal|boldsymbol|mathrm|overline)\s+([A-Za-z])",
@@ -614,6 +616,13 @@ def render(paper, path, solutions=False, *, layout_mode=None):
             return plain_markup(value, blank_cm=blank_cm if practice else 0)
         for m in re.finditer(r"\\\((.*?)\\\)", text, re.S):
             chunks.append(plain(text[at : m.start()]))
+            if script := _BARE_SCRIPT.match(m.group(1)):
+                tag = "sub" if script.group(1) == "_" else "super"
+                script_text = script.group(2) if script.group(2) is not None else script.group(3)
+                script_text = script_text.replace("−", "-").replace("﹣", "-").replace("－", "-")
+                chunks.append(f"<{tag}>{escape(script_text)}</{tag}>")
+                at = m.end()
+                continue
             filename, w_pt, h_pt = compile_formula(m.group(1), display=False)
             tallest = max(tallest, h_pt)
             variable = m.group(1).strip()
@@ -653,7 +662,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
 
             for line in lines:
                 solo = re.fullmatch(r"\s*\\\((.*?)\\\)\s*", line, re.S)
-                if solo and r"\)" not in solo.group(1) and (len(lines) > 1 or re.search(r"\\(?:sum|[dt]?frac|sqrt|rightleftharpoons|Delta)\b", solo.group(1))):
+                if solo and r"\)" not in solo.group(1) and not _BARE_SCRIPT.match(solo.group(1)) and (len(lines) > 1 or re.search(r"\\(?:sum|[dt]?frac|sqrt|rightleftharpoons|Delta)\b", solo.group(1))):
                     flush()
                     out.extend(display_images(solo.group(1)))
                     continue
@@ -662,6 +671,8 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 pending = ""
                 for m in re.finditer(r"\\\((.*?)\\\)", line, re.S):
                     inner = m.group(1)
+                    if _BARE_SCRIPT.match(inner):
+                        continue
                     _, _, h_pt = compile_formula(inner, display=True)
                     if _is_large_reference_formula(inner, h_pt):
                         promoted = True
@@ -832,23 +843,38 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     mat_flowables.append(pdf_table(mat["table"], para, A4[0] - 2 * margin - 12))
                     md.extend([*markdown_table(mat["table"]), ""])
                 mat_figures = ([mat["figure"]] if mat.get("figure") else []) + list(mat.get("extra_figures") or [])
-                for mdata in mat_figures:
-                    if isinstance(mdata, dict):
+                mat_captions = list(mat.get("figure_captions") or [])
+                if not mat_captions and mat.get("figure_caption"):
+                    mat_captions = [mat["figure_caption"]]
+                for mindex, mdata in enumerate(mat_figures):
+                    mcaption = mat_captions[mindex] if mindex < len(mat_captions) else None
+                    if isinstance(mdata, dict) and mdata.get("type") in ("wireframe", "coordinate"):
+                        mcaption = mdata.get("caption") or mcaption
                         directory = path.parent / "figures" if compact else assets
                         directory.mkdir(exist_ok=True)
                         mfig = directory / (fingerprint(mdata)[:20] + "-material-figure.png")
                         draw_figure(mdata, mfig)
+                    elif isinstance(mdata, dict):
+                        mcaption = mdata.get("caption") or mcaption
+                        mfig = Path(mdata["path"])
+                        if not mfig.is_absolute():
+                            mfig = path.parent / mfig
                     else:
                         mfig = Path(mdata)
                         if not mfig.is_absolute():
                             mfig = path.parent / mfig
                     require(mfig.is_file(), "共享材料图形资源缺失")
-                    mat_flowables.append(Image(str(mfig), width=430 if compact else 290,
-                                               height=120, kind="proportional"))
+                    mimg = bounded_archive_image(mfig, 430 if compact else 290, 120)
+                    if mcaption:
+                        mat_flowables.append(KeepTogether([para(mcaption, note), mimg]))
+                    else:
+                        mat_flowables.append(mimg)
                     try:
                         mrel = mfig.resolve().relative_to(path.parent.resolve()).as_posix()
                     except ValueError:
                         mrel = mfig.as_posix()
+                    if mcaption:
+                        md.append(mcaption)
                     md.extend([f"![材料图]({mrel})", ""])
             if mat_flowables:
                 story.extend(mat_flowables)
@@ -928,9 +954,11 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     if not fig_path.is_absolute():
                         fig_path = path.parent / fig_path
                     require(fig_path.is_file(), "答案图形资源缺失")
+                img = bounded_archive_image(fig_path, 420 if compact else 340, 160)
                 if caption:
-                    block.append(para(caption, note))
-                block.append(bounded_archive_image(fig_path, 420 if compact else 340, 160))
+                    block.append(KeepTogether([para(caption, note), img]))
+                else:
+                    block.append(img)
                 try:
                     rel = fig_path.resolve().relative_to(path.parent.resolve()).as_posix()
                 except ValueError:
@@ -969,10 +997,12 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 caption = captions[figure_index] if figure_index < len(captions) else None
                 if not separate_options and caption in labeled:
                     continue
-                if caption:
-                    block.append(para(caption,note))
                 max_height = (105 if choice else 139) if math_compact else 155
-                block.append(bounded_archive_image(figure, 355, max_height))
+                img = bounded_archive_image(figure, 355, max_height)
+                if caption:
+                    block.append(KeepTogether([para(caption, note), img]))
+                else:
+                    block.append(img)
             if not separate_options:
                 cells=[]
                 for key,value in q["options"].items():

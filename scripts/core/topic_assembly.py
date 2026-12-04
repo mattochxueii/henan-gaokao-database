@@ -27,10 +27,17 @@ def identity(q):
 
 
 def badge(q):
+    year = str(q["year"])
     title = re.sub(r"^\s*\d{4}\s*年?\s*", "", q["paper_title"]).replace("新高考", "新课标")
     if re.fullmatch(r"-cn-math-national-1", title):
         title = "全国Ⅰ卷"
-    title = title.replace("III卷", "Ⅲ卷").replace("II卷", "Ⅱ卷").replace("I卷", "Ⅰ卷")
+    title = re.sub(rf"(?:省|市|自治区)?\s*{re.escape(year)}\s*年\s*", "", title)
+    title = re.sub(r"普通高中学业水平(?:选择性|等级性?)考试\s*", "", title)
+    title = re.sub(r"普通高校招生选考科目考试\s*", "", title)
+    title = re.sub(r"高考综合改革适应性演练\s*", "适应性演练", title)
+    title = re.sub(r"^([\u4e00-\u9fff]{2,3})(?:省|市|自治区)高考(.+?)试卷$", r"\1\2", title)
+    title = re.sub(r"\s+", "", title)
+    title = title.replace("III卷", "Ⅲ卷").replace("II卷", "Ⅱ卷").replace("I卷", "Ⅰ卷").replace("Ｉ卷", "Ⅰ卷")
     title = title.replace("（", "(").replace("）", ")")
     title = title.replace("(秋文)", "(文)").replace("(秋理)", "(理)").removesuffix("(秋)")
     return f'【{q["year"]}·{title}·第{q.get("original_number", q["number"])}题】'

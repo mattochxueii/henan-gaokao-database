@@ -38,6 +38,7 @@ def item_text(question, *, options=False):
 
 
 EMPTY_CHOICE = re.compile(r"[（(][\s　]*[）)](?=[。.、：:]?\s*$)")
+EMPTY_CHOICE_LINE = re.compile(r"(?m)[（(][^\S\r\n]*[）)]([。.、：:]?)[^\S\r\n]*(?=\r?$)")
 COMBO_LINE_BREAK = re.compile(r"\r?\n[ \t]*(?=①)")
 
 
@@ -45,11 +46,12 @@ def choice_prompt(text, english=False):
     answer = "(    )" if english else "（　　）"
     if EMPTY_CHOICE.search(text):
         return EMPTY_CHOICE.sub(answer, text)
-    if not english and (combo := COMBO_LINE_BREAK.search(text)):
-        head, tail = text[:combo.start()], text[combo.start():]
-        if EMPTY_CHOICE.search(head):
-            return EMPTY_CHOICE.sub(answer, head.rstrip()) + tail
-        return head.rstrip() + answer + tail
+    if not english:
+        if EMPTY_CHOICE_LINE.search(text):
+            return EMPTY_CHOICE_LINE.sub(lambda m: answer + m.group(1), text)
+        if combo := COMBO_LINE_BREAK.search(text):
+            head, tail = text[:combo.start()], text[combo.start():]
+            return head.rstrip() + answer + tail
     return text.rstrip() + (" " if english else "") + answer
 
 

@@ -228,13 +228,169 @@ def clean_english_passage(text):
 
 
 
-ARCHIVE_MATH = re.compile(r"\\\((.*?)\\\)|(?<!\\)\$([^$\n]+)\$", re.S)
-ARCHIVE_TEXT = re.compile(r"\\text\{([^{}]*[\u3400-\u9fff][^{}]*)\}|([\u3400-\u9fff]+)")
+ARCHIVE_MATH = re.compile(r"\\\((.*?)\\\)|(?<!\\)\$([^$]+)\$", re.S)
+_ADJACENT_SCRIPT = re.compile(r"(?<!\\)\$([_^])\{([^{}$]+)\}\$\$\1\{([^{}$]+)\}\$")
+_BARE_PROSE_TEX = re.compile(
+    r"\\(pi|alpha|beta|gamma|delta|theta|lambda|mu|omega|phi|psi|rho|sigma|tau|eta|"
+    r"Delta|Omega|Phi|Sigma|times|cdot|pm|mp|leq|geq|neq|approx|rightarrow|leftarrow|"
+    r"rightleftharpoons)(?![A-Za-z])(?:[ \t](?=[A-Za-z0-9]))?"
+)
+ARCHIVE_TEXT = re.compile(
+    r"([_^])\{([^{}]*[\u3400-\u9fff][^{}]*)\}"
+    r"|\\text\{([^{}]*[\u3400-\u9fff][^{}]*)\}"
+    r"|([\u3400-\u9fff]+)"
+    r"|([，。、：；！？])"
+)
+_FIG_PLACEHOLDER_UNIT = re.compile(
+    r"图\s*(\d+)(?:\s*[.。．:：])?(?:\s*[（(]\s*[A-Za-z0-9甲乙丙丁①-⑩]\s*[）)])?"
+)
+_FIG_PLACEHOLDER_LINE = re.compile(
+    rf"^(?:{_FIG_PLACEHOLDER_UNIT.pattern})(?:\s*(?:{_FIG_PLACEHOLDER_UNIT.pattern}))*$"
+)
+_ROMAN_PLAIN = str.maketrans({"Ⅰ": "I", "Ⅱ": "II", "Ⅲ": "III", "Ⅳ": "IV"})
+
+
+def _read_brace_group(text, start):
+    while start < len(text) and text[start].isspace():
+        start += 1
+    if start >= len(text) or text[start] != "{":
+        return None, start
+    depth = 1
+    end = start + 1
+    while end < len(text) and depth:
+        if text[end] == "{":
+            depth += 1
+        elif text[end] == "}":
+            depth -= 1
+        end += 1
+    if depth != 0:
+        return None, start
+    return text[start + 1 : end - 1], end
+
+
+def _read_bracket_group(text, start):
+    while start < len(text) and text[start].isspace():
+        start += 1
+    if start >= len(text) or text[start] != "[":
+        return None, start
+    depth = 1
+    end = start + 1
+    while end < len(text) and depth:
+        if text[end] == "[":
+            depth += 1
+        elif text[end] == "]":
+            depth -= 1
+        end += 1
+    if depth != 0:
+        return None, start
+    return text[start + 1 : end - 1], end
+
+
+def _adapt_archive_commands(value):
+    """Rewrite unsupported or legacy TeX reaction/array macros into matplotlib-safe forms."""
+    # Convert pandoc/Word reaction-condition array blocks like \begin{array}{r}\underset{\_}{\underset{\_}{COND}} \\ \end{array}.
+    def replace_array(match):
+        body = match.group(1)
+        idx = body.find(r"\underset")
+        if idx >= 0:
+            u1, pos = _read_brace_group(body, idx + len(r"\underset"))
+            inner, _ = _read_brace_group(body, pos)
+            if u1 is not None and inner is not None and u1.strip() in (r"\_", "_"):
+                if inner.lstrip().startswith(r"\underset"):
+                    u2, pos2 = _read_brace_group(inner, inner.find(r"\underset") + len(r"\underset"))
+                    cond, _ = _read_brace_group(inner, pos2)
+                    if u2 is not None and cond is not None and u2.strip() in (r"\_", "_"):
+                        return r"\overset{" + cond.strip() + r"}{\longrightarrow}"
+                return r"\overset{" + inner.strip() + r"}{\longrightarrow}"
+        cleaned = re.sub(r"\\\\|&", " ", body)
+        return " ".join(cleaned.split())
+
+    value = re.sub(r"\\begin\{array\}(?:\{[^{}]*\})?(.*?)\\end\{array\}", replace_array, value, flags=re.S)
+
+    out = []
+    at = 0
+    while at < len(value):
+        m = re.match(r"\\(xrightarrow|xleftarrow|overset|underset)(?![A-Za-z])", value[at:])
+        if not m:
+            out.append(value[at])
+            at += 1
+            continue
+        cmd = m.group(1)
+        pos = at + len(m.group(0))
+        if cmd in ("xrightarrow", "xleftarrow"):
+            below, pos = _read_bracket_group(value, pos)
+            above, end = _read_brace_group(value, pos)
+            if above is None:
+                out.append(value[at])
+                at += 1
+                continue
+            arrow = r"\longrightarrow" if cmd == "xrightarrow" else r"\longleftarrow"
+            above = _adapt_archive_commands(above)
+            if below is not None:
+                below = _adapt_archive_commands(below)
+            if re.search(r"[\u3400-\u9fff]", above) or (below and re.search(r"[\u3400-\u9fff]", below)):
+                note = re.sub(r"\\text\{([^{}]*)\}", r"\1", above).strip()
+                if below:
+                    note += "、" + re.sub(r"\\text\{([^{}]*)\}", r"\1", below).strip()
+                out.append(f"{arrow}（{note}）")
+            elif below:
+                out.append(rf"\overset{{{above}}}{{\underset{{{below}}}{{{arrow}}}}}")
+            else:
+                out.append(rf"\overset{{{above}}}{{{arrow}}}")
+            at = end
+            continue
+        first, pos1 = _read_brace_group(value, pos)
+        second, pos2 = _read_brace_group(value, pos1)
+        if first is None or second is None:
+            out.append(value[at])
+            at += 1
+            continue
+        first = _adapt_archive_commands(first)
+        second = _adapt_archive_commands(second)
+        if cmd == "overset" and second.strip() in (r"\rightarrow", r"\to"):
+            second = r"\longrightarrow"
+        elif cmd == "overset" and second.strip() == r"\leftarrow":
+            second = r"\longleftarrow"
+        if re.search(r"[\u3400-\u9fff]", first) or re.search(r"[\u3400-\u9fff]", second):
+            clean_first = re.sub(r"\\text\{([^{}]*)\}", r"\1", first).strip()
+            clean_second = re.sub(r"\\text\{([^{}]*)\}", r"\1", second).strip()
+            if cmd == "overset":
+                out.append(f"{clean_second}（{clean_first}）")
+            else:
+                out.append(f"{clean_second}（{clean_first}）")
+        else:
+            out.append(rf"\{cmd}{{{first}}}{{{second}}}")
+        at = pos2
+    return "".join(out)
+
+
+def _strip_figure_placeholders(stem, captions):
+    cap_norm = {re.sub(r"\s+", "", c) for c in captions if isinstance(c, str) and c.strip()}
+    if not cap_norm:
+        return stem
+    kept = []
+    for line in stem.splitlines():
+        stripped = line.strip()
+        if stripped:
+            if re.sub(r"\s+", "", stripped) in cap_norm:
+                continue
+            if _FIG_PLACEHOLDER_LINE.fullmatch(stripped):
+                refs = [f"图{m.group(1)}" for m in _FIG_PLACEHOLDER_UNIT.finditer(stripped)]
+                if refs and all(ref in cap_norm for ref in refs):
+                    continue
+        kept.append(line)
+    return "\n".join(kept).rstrip("\n")
 
 
 def archive_math_text(text, *, bare_formula=False):
     """Adapt legacy TeX and unsupported glyphs at export time only."""
     from mathgen.export import SUBSCRIPTS
+
+    while True:
+        merged = _ADJACENT_SCRIPT.sub(r"$\1{\2\3}$", text)
+        if merged == text:
+            break
+        text = merged
 
     def prose(value):
         value = re.sub(
@@ -242,6 +398,7 @@ def archive_math_text(text, *, bare_formula=False):
             lambda match: r"\(" + (match[1] or "{}") + "_{" + match[2].translate(SUBSCRIPTS) + r"}\)",
             value,
         )
+        value = _BARE_PROSE_TEX.sub(lambda match: r"\(" + "\\" + match[1] + r"\)", value)
         return re.sub(r"∛(\d+|[A-Za-z])",r"\\(\\sqrt[3]{\1}\\)",value.replace("−","-"))
 
     def formula(value):
@@ -254,18 +411,45 @@ def archive_math_text(text, *, bare_formula=False):
         for match in ARCHIVE_TEXT.finditer(value):
             if fragment := value[start:match.start()].strip():
                 pieces.append(r"\("+fragment+r"\)")
-            pieces.append(prose(match[1] or match[2]))
+            if match[1] is not None:
+                pieces.append(r"\(" + match[1] + "{" + match[2] + r"}\)")
+            else:
+                pieces.append(prose(match[3] or match[4] or match[5]))
             start = match.end()
         if fragment := value[start:].strip():
             pieces.append(r"\("+fragment+r"\)")
         return "".join(pieces)
 
     def math_fragment(value):
-        return formula(value.replace("−","-").replace("∛",r"\sqrt[3]"))
+        value = _adapt_archive_commands(value)
+        value = re.sub(r"\s*\n\s*", " ", value)
+        value = (
+            value.replace("−", "-")
+            .replace("﹣", "-")
+            .replace("－", "-")
+            .replace("＝", "=")
+            .replace("＋", "+")
+            .replace("＜", "<")
+            .replace("＞", ">")
+            .replace("℃", r"^{\circ}\mathrm{C}")
+            .replace("∛", r"\sqrt[3]")
+            .replace("⇌", r"\rightleftharpoons ")
+            .replace(r"\lbrack", "[")
+            .replace(r"\rbrack", "]")
+        )
+        value = re.sub(r"(?<!\\)%", r"\\%", value)
+        value = re.sub(r"[_^]\{\s*\}", "", value)
+        if re.fullmatch(r"\s*[_^]\{[^{}\\]+\}\s*", value):
+            value = value.translate(_ROMAN_PLAIN)
+        else:
+            for roman, ascii_roman in (("Ⅰ", r"\mathrm{I}"), ("Ⅱ", r"\mathrm{II}"), ("Ⅲ", r"\mathrm{III}"), ("Ⅳ", r"\mathrm{IV}")):
+                value = value.replace(roman, ascii_roman)
+            value = value.replace("•", r"\cdot ").replace("·", r"\cdot ").replace("×", r"\times ")
+        return formula(value)
 
     if bare_formula and not ARCHIVE_MATH.search(text) and (
         re.search(r"\\[A-Za-z]+",text)
-        or (not re.search(r"[\u3400-\u9fff]",text) and re.search(r"[_^]",text))
+        or (not re.search(r"[\u3400-\u9fff]",text) and re.search(r"(?<!_)_(?!_)|\^",text))
     ):
         return math_fragment(text)
     pieces = []
@@ -323,6 +507,7 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
     questions=[]
     keys=[]
     listening={}
+    math_or_selective = subject == "math" or subject in SELECTIVES
     for n,q in enumerate(rows,1):
         original=q.get("occurrence_id",q["id"])
         provenance={"number":n,"id":original,"version_sha256":q["version_sha256"],
@@ -364,13 +549,19 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
                 )
                 entry = {"title": caption}
                 if passage:
-                    entry["text"] = clean_english_passage(passage) if subject == "english" else passage
-                elif subject not in ("math", *SELECTIVES):
+                    if subject == "english":
+                        entry["text"] = clean_english_passage(passage)
+                    elif math_or_selective and not changes:
+                        entry["text"] = archive_math_text(passage)
+                    else:
+                        entry["text"] = passage
+                elif not math_or_selective:
                     entry["text"] = ""
                 if passage_meta and passage_meta.get("table"):
                     entry["table"] = passage_meta["table"]
                 if passage_meta and passage_meta.get("asset_refs"):
                     mat_figs = []
+                    mat_caps = []
                     for asset in passage_meta["asset_refs"]:
                         rel = asset.get("path")
                         require(rel, "档案共享材料图没有可排版衍生文件")
@@ -386,10 +577,13 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
                         if not image_output.exists():
                             copyfile(image, image_output)
                         mat_figs.append("figures/" + image_output.name)
+                        mat_caps.append(asset.get("caption"))
                     if mat_figs:
                         entry["figure"] = mat_figs[0]
                         if len(mat_figs) > 1:
                             entry["extra_figures"] = mat_figs[1:]
+                        if any(mat_caps):
+                            entry["figure_captions"] = mat_caps
                 materials[key] = entry
             item["material"] = key
         figures=[]
@@ -422,35 +616,42 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
         if isinstance(answer,dict):
             reasoning=answer.get("explanation") or reasoning
             answer=answer.get("reference_answer") or answer.get("option") or answer.get("value_latex")
-        if subject=="math" and not changes:
-            stem = re.sub(r"\s*\[图[：:][^\]\r\n]+\]", "", item["stem"])
-            if q.get("parts"):
-                stem = re.split(r"[（(]\s*子[项項]\s*[）)]",stem,maxsplit=1)[0].rstrip()
-            if item["options"]:
-                stem = re.sub(r"[（(]\s*\\(?:q?quad)\s*[）)]","",stem)
-            if q.get("archive_tier") == "archive":
-                stem = "\n".join(line.strip() for line in stem.splitlines()
-                                 if line.strip() and line.strip() not in captions)
+        if figures and not changes:
+            item["stem"] = _strip_figure_placeholders(item["stem"], captions)
+        if math_or_selective and not changes:
+            stem = item["stem"]
+            if subject == "math":
+                stem = re.sub(r"\s*\[图[：:][^\]\r\n]+\]", "", stem)
+                if q.get("parts"):
+                    stem = re.split(r"[（(]\s*子[项項]\s*[）)]",stem,maxsplit=1)[0].rstrip()
+                if item["options"]:
+                    stem = re.sub(r"[（(]\s*\\(?:q?quad)\s*[）)]","",stem)
             item["stem"] = archive_math_text(stem)
             item["options"] = {key:archive_math_text(value,bare_formula=True)
                                for key,value in item["options"].items()}
-            answer = archive_math_answer(answer,reasoning)
+            if subject == "math":
+                answer = archive_math_answer(answer,reasoning)
+            elif isinstance(answer, str):
+                answer = archive_math_text(answer)
+            elif isinstance(answer, list):
+                answer = [archive_math_text(v) if isinstance(v, str) else v for v in answer]
             reasoning = archive_math_text(reasoning or "")
-            reasoning = re.sub("（子项）", lambda _, nums=iter(range(1, reasoning.count("（子项）")+1)):
-                               f"（{next(nums)}）", reasoning)
+            if subject == "math":
+                reasoning = re.sub("（子项）", lambda _, nums=iter(range(1, reasoning.count("（子项）")+1)):
+                                   f"（{next(nums)}）", reasoning)
         if kind_of(q) == "fill_in" and not re.search(r"_{3,}", item["stem"]) and not q.get("passage"):
             item["stem"] += " ____________"
         keys.append({"number":n,"answer":answer,"reasoning":reasoning or "",
                      "points":item["points"],"reference":provenance})
         require(answer is not None or reasoning,"原题答解空缺")
-        if subject=="math" or subject in SELECTIVES:
+        if math_or_selective:
             item["parts"]=[{"label":v.get("label",f"（{i}）") if isinstance(v,dict) else f"（{i}）",
                             "text":v if isinstance(v,str) else v["text"]}
                            for i,v in enumerate(q.get("parts") or [],1)]
             for part, raw in zip(item["parts"], q.get("parts") or []):
                 if isinstance(raw, dict):
                     part.update({k: raw[k] for k in ("points", "response_area") if k in raw})
-            if subject=="math" and not changes:
+            if not changes:
                 for part in item["parts"]:
                     part["text"] = archive_math_text(part["text"])
         questions.append(item)
@@ -464,7 +665,7 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
            "worksheet_scoring":any("worksheet_points" in r for r in source_records),
            "minutes":minutes,"points":total_points,"questions":questions,
            "materials":materials,"archive_practice":True,"check_source_fields":not changes}
-    if subject=="math" or subject in SELECTIVES:
+    if math_or_selective:
         from mathgen.student_pdf import render
         paper["total_points"]=paper["points"]
         paper["layout"] = "math_compact" if subject == "math" else "humanities" if subject in HUMANITIES else "science"
@@ -473,10 +674,13 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
             value = key["answer"]
             if isinstance(value, list):
                 value = "、".join(map(str, value))
-            item["solution_paragraphs"] = [s for s in (("参考答案：" + str(value)) if value else "",
-                                           key["reasoning"] or "来源仅提供参考答案。") if s]
+            paragraphs = [s for s in (("参考答案：" + str(value)) if value else "",
+                                      key["reasoning"] or "来源仅提供参考答案。") if s]
+            if not changes:
+                paragraphs = [archive_math_text(s) for s in paragraphs]
             if subject == "math" and rows[item["number"] - 1].get("legacy"):
-                item["solution_paragraphs"] = [snapshot_solution(s) for s in item["solution_paragraphs"]]
+                paragraphs = [snapshot_solution(s) for s in paragraphs]
+            item["solution_paragraphs"] = paragraphs
         render(paper,output/"paper.pdf")
         render(paper,output/"solutions.pdf",solutions=True)
     else:
@@ -572,7 +776,7 @@ def review_workbook(output,review):
                     "solution_paragraphs":[r["answer"],r["reasoning"],
                         *[f'{step["points"]:g}分　{step["step"]}' for step in r.get("rubric",[])]]}
                    for r in solutions.values()]
-        if manifest["subject"]=="math" and manifest["mode"]=="archive_selection":
+        if (manifest["subject"]=="math" or manifest["subject"] in SELECTIVES) and manifest["mode"]=="archive_selection":
             for question in questions:
                 question["solution_paragraphs"] = [archive_math_text(text) for text in question["solution_paragraphs"]]
         render({"title":manifest["title"],"questions":questions},output/"solutions.pdf",solutions=True)
