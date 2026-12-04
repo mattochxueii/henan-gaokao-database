@@ -424,6 +424,7 @@ class NationalNineSubjectsTests(unittest.TestCase):
 
             # Part A: National II Chinese (cn-new-gaokao-2) for 辽宁
             bp = read_json(tmp_root / "data/language-blueprints.json")
+            bp["chinese"]["series"]["cn-new-gaokao-2"]["years"] = {}
             bp["chinese"]["series"]["cn-new-gaokao-2"]["years"]["2025"] = {
                 "points": 22,
                 "minutes": 150,
@@ -1041,7 +1042,7 @@ class NationalNineSubjectsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "禁止回退套用河南卷"):
                 practice_workbook.authoring_context(ROOT, "politics", region="河南")
             with self.assertRaisesRegex(ValueError, "禁止回退套用河南卷"):
-                practice_workbook.authoring_context(ROOT, "chinese", region="北京")
+                practice_workbook.authoring_context(ROOT, "chinese", region="天津")
             code, _, err = _run_cli(["authoring-context", "geography", "--region", "青海", "--output", str(out_ctx)])
             self.assertEqual(code, 1)
             self.assertIn("禁止回退套用河南卷", err)

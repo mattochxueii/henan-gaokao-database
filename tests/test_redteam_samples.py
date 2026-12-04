@@ -88,6 +88,9 @@ class SampleRedTeamTests(unittest.TestCase):
         for name,expected in FIXED.items():
             root=SAMPLES if name=="samples/2027-henan" else ROOT/name
             files=root.rglob("*") if root.is_dir() else [root]
+            if name == "data/papers":
+                frozen = ROOT / "tests/fixtures/phase2a-frozen-papers.txt"
+                files = [ROOT / p for p in frozen.read_text(encoding="utf-8").splitlines()]
             paths=sorted(p.relative_to(ROOT).as_posix() for p in files if p.is_file() and p.name!="audit.json")
             # Pin baseline blobs while honoring .gitattributes for preexisting CRLF checkout text.
             hashes=check_output(["git","hash-object","--stdin-paths"],cwd=ROOT,

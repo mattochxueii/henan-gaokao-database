@@ -101,6 +101,8 @@ def _generic_paper_summary(subject, paper):
     }
     passages = paper.get("passages") or {}
     if subject == "math":
+        if row["points"] is None and questions and all(isinstance(q.get("points"), (int, float)) for q in questions):
+            row["points"] = sum(q["points"] for q in questions)
         if questions:
             row["tail"] = reference(questions[-1])
         row["position_by_topic"] = {
@@ -158,8 +160,8 @@ def profiles_by_series(subject, papers):
                 })
                 slot["kinds"][q["kind"]] += 1
                 slot["points"][str(q["points"])] += 1
-                if q.get("topic"):
-                    slot["topics"][q["topic"]] += 1
+                if topic := q.get("topic") or q.get("primary_topic"):
+                    slot["topics"][topic] += 1
                 slot["topics"].update(q.get("topic_flags", []))
                 slot["features"].update(q.get("features", []))
                 if ptext := _passage_text(passages.get(q.get("passage"))):

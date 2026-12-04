@@ -22,14 +22,14 @@ def audit(root, write_profiles=False):
             if not path.is_relative_to(root / PUBLIC):
                 continue
             questions = paper["questions"]
-            start = 21 if paper.get("written_only") else 1
+            start = 21 if paper.get("written_only") and paper.get("listening_exam") != "separate" else 1
             missing=paper.get("missing_numbers",[])
             expected=[n for n in range(start,start+paper["question_count"]) if n not in missing]
             require([q["number"] for q in questions] == expected,
                     "明文卷题号不连续："+paper["id"])
             require(all(q["stem"] and q["stem"].strip() for q in questions), "明文卷缺题干："+paper["id"])
             for q in questions:
-                for asset in q.get("asset_refs", []):
+                for asset in q.get("asset_refs", []) + q.get("solution_asset_refs", []):
                     relative = asset.get("plaintext_path") if subject=="math" else asset["path"]
                     if relative:
                         local = path.parent / relative

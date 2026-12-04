@@ -136,7 +136,8 @@ def validate_plain_question(q, answer_missing):
         if not answer_missing:
             key = q["answer"]
             require(isinstance(key, str) and set(key) <= set("ABCD") and len(key) == len(set(key))
-                    and (len(key) == 1 if kind == "single_choice" else len(key) > 1), "选考客观题题键无效")
+                    and (len(key) == 1 if kind == "single_choice"
+                         else len(key) >= (1 if q.get("choice_mode") == "one_or_more" else 2)), "选考客观题题键无效")
     else:
         require(not options, "选考非选择题不能含选择项字段")
     if "figure_source" in q:

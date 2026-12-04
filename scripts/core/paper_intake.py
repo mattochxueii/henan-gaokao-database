@@ -185,6 +185,10 @@ def _ingest(root, doc, markdown, images, track, archive, allow_pre_cutoff):
             require(isinstance(options, dict) and len(options) >= 3 and (answer_missing and archive or answer in options)
                     and all(isinstance(o, str) and o.strip() for o in options.values()), "客观题缺选项或答案无效")
         refs = _stage_images(q.pop("images", []), q.pop("image_captions", None), images, assets)
+        solution_refs = _stage_images(q.pop("solution_images", []), q.pop("solution_image_captions", None),
+                                      images, assets)
+        if solution_refs:
+            q["solution_asset_refs"] = solution_refs
         if (selective or archive) and q.get("requires_figure") and not refs:
             # Shared passage figure may satisfy requires_figure if present on the passage.
             passage_obj = passages.get(q.get("passage"))
@@ -197,12 +201,24 @@ def _ingest(root, doc, markdown, images, track, archive, allow_pre_cutoff):
                  and not ((archive or selective) and (q.get("missing_figure") or q.get("missing_answer") or
                                          (q.get("missing_points") and not (archive and subject == "math" and q.get("source_points_unreported"))) or q.get("incomplete_text"))),
                  source_and_solution_reviewed=False)
-        if archive:
+        if archive or subject in ("physics", "chemistry", "biology"):
             from core.syllabus_tagging import metadata
             q.update(metadata(subject, {**q, "passage_text": passages.get(q.get("passage"), "")}, len(numbers)))
         q["version_sha256"] = fingerprint(q)
         normalized.append(q)
     actual = sum(q["points"] or 0 for q in normalized)
+    if "optional_groups" in doc:
+        require(archive and isinstance(doc["optional_groups"], list), "选考分组仅适用于历史归档")
+        scores = {q["number"]: q["points"] for q in normalized}
+        grouped = set()
+        for group in doc["optional_groups"]:
+            nums, choose = group["numbers"], group["choose"]
+            require(isinstance(nums, list) and all(type(n) is int and n in scores for n in nums)
+                    and len(set(nums)) == len(nums) and not grouped.intersection(nums)
+                    and type(choose) is int and 0 < choose < len(nums)
+                    and scores[nums[0]] and len({scores[n] for n in nums}) == 1, "选考题须互斥且同分")
+            actual -= (len(nums) - choose) * scores[nums[0]]
+            grouped.update(nums)
     unknown_points = missing or any(q.get("missing_points") for q in normalized)
     require((archive and unknown_points and doc["points"] is None) or (actual < doc["points"] if unknown_points else actual == doc["points"]), "分值总和不符")
     doc["questions"] = normalized

@@ -448,6 +448,13 @@ def draw_figure(data, image=None):
 
 
 
+def bounded_archive_image(path, width, height):
+    """Keep small inline source drawings at a readable size without page-scale enlargement."""
+    with PILImage.open(path) as image:
+        pixels_w, pixels_h = image.size
+    return Image(str(path), width=min(width, pixels_w), height=min(height, pixels_h), kind="proportional")
+
+
 def render(paper, path, solutions=False, *, layout_mode=None):
     from functools import partial
     from core.exam_pages import ExamPages
@@ -923,8 +930,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     require(fig_path.is_file(), "答案图形资源缺失")
                 if caption:
                     block.append(para(caption, note))
-                block.append(Image(str(fig_path), width=420 if compact else 340,
-                                   height=160, kind="proportional"))
+                block.append(bounded_archive_image(fig_path, 420 if compact else 340, 160))
                 try:
                     rel = fig_path.resolve().relative_to(path.parent.resolve()).as_posix()
                 except ValueError:
@@ -966,12 +972,12 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 if caption:
                     block.append(para(caption,note))
                 max_height = (105 if choice else 139) if math_compact else 155
-                block.append(Image(str(figure), width=355, height=max_height, kind="proportional"))
+                block.append(bounded_archive_image(figure, 355, max_height))
             if not separate_options:
                 cells=[]
                 for key,value in q["options"].items():
                     label=key+". "+("" if value=="对应选项图" else value)
-                    cells.append([para(label,note),Image(str(labeled[key]),width=218,height=94,kind="proportional")])
+                    cells.append([para(label,note), bounded_archive_image(labeled[key], 218, 94)])
                 block.append(Table([cells[i:i+2] for i in range(0,len(cells),2)],
                                    colWidths=[(A4[0]-100)/2]*2,hAlign="LEFT",
                                    style=[("VALIGN",(0,0),(-1,-1),"TOP")]))

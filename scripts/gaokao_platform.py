@@ -57,7 +57,7 @@ def main(argv=None):
         worksheet.add_argument("--limit",type=int,default=6)
         worksheet.add_argument("--adaptation",action="store_true")
         worksheet.add_argument("--title")
-        worksheet.add_argument("--minutes",type=int,default=30)
+        worksheet.add_argument("--minutes",type=int,default=None if action == "topic-paper" else 30)
     adapt=sub.add_parser("adapt")
     adapt.add_argument("subject",choices=paper_intake.PAPER_SUBJECTS)
     adapt.add_argument("candidate",type=Path)
@@ -158,7 +158,8 @@ def main(argv=None):
     mapping.add_argument("--series")
     for command in ("plan","generate","forecast"):
         p = sub.add_parser(command)
-        p.add_argument("subject",choices=SELECTIVES if command=="forecast" else (*SELECTIVES,*language_workflow.LANGUAGES))
+        choices = (*SELECTIVES, *language_workflow.LANGUAGES) if command != "forecast" else SELECTIVES
+        p.add_argument("subject", choices=(*choices, "math") if command == "plan" else choices)
         p.add_argument("year",type=int)
         p.add_argument("--region",default="河南")
         if command=="forecast":
@@ -374,7 +375,10 @@ def main(argv=None):
 
                     invocation.extend(["--session",str(root/"work/authoring-sessions"/(fingerprint(host_session)+".json"))])
                 return main(invocation)
-            if args.subject in language_workflow.LANGUAGES:
+            if args.subject == "math":
+                from core.national_ops import math_plan
+                result = math_plan(root, args.region, args.year, args.series, args.mode, args.topic)
+            elif args.subject in language_workflow.LANGUAGES:
                 result=language_workflow.plan(root,args.subject,args.region,args.year,series=args.series)
             else:
                 result = plan(root,args.subject,args.region,args.year,args.mode,args.topic,series=args.series)

@@ -18,6 +18,40 @@ MATH_TOPICS = {
     "复数": r"复数|虚部|共轭|复平面|虚数",
     "不等式与计数原理": r"不等式|排列|组合数|计数原理|二项式|展开式",
 }
+SCIENCE_TOPICS = {
+    "physics": {
+        "电磁感应": r"电磁感应|楞次|法拉第|磁通量|感应电动势|感应电流|切割磁感线|自感电动势",
+        "动量与碰撞": r"动量|冲量|碰撞|反冲",
+        "万有引力与天体": r"万有引力|天体|卫星|开普勒|近地点|远地点|引力常量",
+        "静电场": r"静电|电势|电场强度|电场线|库仑|电容器|点电荷",
+        "恒定与交变电路": r"电路|电阻|欧姆|变压器|交变电流|交流电|电源内阻",
+        "磁场与洛伦兹力": r"洛伦兹|安培力|匀强磁场|磁感应强度|回旋加速器",
+        "热学": r"热力学|理想气体|内能|热平衡|分子动理论|气缸|活塞",
+        "光学与机械波": r"折射|光速|干涉|衍射|光波|简谐|机械波|波长|波速|全反射",
+        "原子物理": r"原子核|能级|跃迁|光电效应|核反应|衰变|半衰期",
+        "物理实验": r"实验装置|实验器材|实验步骤|测量.{0,8}(?:电阻|加速度)|测定|游标卡尺|螺旋测微器",
+        "牛顿与功能": r"牛顿|合力|摩擦力|动能|机械能|做功|功率|功能关系",
+        "力学与运动": r"加速度|位移|速度|平抛|直线运动|圆周运动|自由落体",
+    },
+    "chemistry": {
+        "电化学": r"电化学|原电池|电解|电池|阳极|阴极|电极反应",
+        "化学反应速率与平衡": r"反应速率|化学平衡|平衡常数|转化率|活化能|反应历程",
+        "水溶液离子平衡": r"电离平衡|水解|溶度积|滴定|缓冲溶液|沉淀溶解|[pP]H",
+        "工艺流程": r"工艺流程|工艺路线|浸出|焙烧|滤渣|浸取|母液",
+        "有机化学": r"有机|同分异构|官能团|手性碳|合成路线|聚合反应|苯环",
+        "实验综合": r"实验装置|实验操作|实验方案|实验现象|仪器|蒸馏|分液",
+        "物质结构与周期律": r"周期表|周期律|电子排布|原子结构|价层电子|晶胞|杂化|共价键|电负性",
+        "阿伏伽德罗与离子反应": r"阿伏[伽加]德罗|离子方程|离子反应|物质的量|粒子数|离子共存",
+    },
+    "biology": {
+        "生态与环境": r"生态|种群|群落|食物网|食物链|环境容纳量|能量流动|生物多样性",
+        "生命活动调节": r"激素|神经|免疫|内环境|稳态|反射弧|反馈调节",
+        "细胞增殖与遗传": r"细胞分裂|有丝分裂|减数分裂|染色体|孟德尔|杂交|显性|隐性",
+        "分子遗传与变异": r"遗传信息|基因突变|转录|翻译|DNA复制|碱基互补|遗传密码",
+        "生物技术与工程": r"生物技术|组织培养|发酵工程|基因工程|细胞工程|胚胎工程",
+        "细胞结构与代谢": r"细胞器|叶绿体|线粒体|光合作用|细胞呼吸|细胞膜|酶活性|ATP|代谢",
+    },
+}
 REMOVED = {
     "三视图": r"三视图|[正侧俯主左右]视图|[正侧]（[主左右]）视图",
     "程序框图": r"程序框图|算法框图|程序流程图",
@@ -103,8 +137,16 @@ def metadata(subject, q, count=None):
 
     elif subject == "english" and re.search("短文改错|short_passage_correction", topic + stem + q["kind"]):
         status, reason = "deprecated_kind", "旧英语短文改错"
-    elif subject in ("physics", "chemistry", "biology") and re.search(r"选修\s*[1-5]|选考模块", topic + stem):
-        status, reason = "legacy_elective", "旧理综选修模块"
+    elif subject in SCIENCE_TOPICS:
+        scores = {name: len(re.findall(pattern, stem)) + 3 * len(re.findall(pattern, topic))
+                  for name, pattern in SCIENCE_TOPICS[subject].items()}
+        for name in sorted(scores, key=scores.get, reverse=True):
+            if scores[name] and name not in tags:
+                tags.append(name)
+        heading = unicodedata.normalize("NFKC", " ".join((q.get("source_section") or "", topic, stem)))
+        marker = re.search(r"(?<!选择性)选修\s*(?:模块\s*)?[1-6一二三四五六](?:\s*[-－—]\s*\d)?|旧理综选考|选考模块", heading)
+        if marker:
+            status, reason = "legacy_elective", "原卷旧选考模块：" + marker.group()
     if topic and topic not in tags:
         tags.append(topic)
     primary = primary or next(iter(tags), "综合")

@@ -36,8 +36,7 @@ def _resolve_language_series(root, subject, region, year, series=None):
     uses = [row for row in catalog(root)["exam_uses"]
             if row["subject"] == subject and row["region"] == region
             and row.get("series_id") and row["status"] != "historical_component"]
-    exact = [row for row in uses if row["year"] == year]
-    picked = exact[-1] if exact else (max(uses, key=lambda r: r["year"]) if uses else None)
+    picked = max((row for row in uses if row["year"] <= year), key=lambda r: r["year"], default=None)
     require(picked and picked.get("series_id"),
             f"未登记 {region} {year} 年 {subject} 的用卷卷系（exam_uses），请先登记或显式指定 --series，禁止回退套用河南全国一卷")
     return picked["series_id"]

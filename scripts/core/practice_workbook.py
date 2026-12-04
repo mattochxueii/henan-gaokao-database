@@ -60,7 +60,7 @@ def authoring_context(root, subject, *, topic=None, source_id=None, limit=12, re
         and target_series == (f"cn-ha-{subject}-selective" if subject in SCIENCES else "cn-new-gaokao-1")
     )
     if is_henan_legacy_6:
-        pool = research(root,subject,topic=topic,limit=None)
+        pool = research(root,subject,topic=topic,limit=None,series=target_series)
         if source_id and subject in SCIENCES:
             pool += research(root,subject,topic=topic,limit=None,exam_kind="adaptation_exam")
         evidence = current["henan_selective_profile"] if subject in SCIENCES else current["national_first_profile"]
@@ -79,7 +79,13 @@ def authoring_context(root, subject, *, topic=None, source_id=None, limit=12, re
         evidence = (current.get("profiles_by_series") or {}).get(target_series)
         require(evidence and evidence.get("by_year"),
                 f"{target_region}（卷系 {target_series}）尚缺已入库正式真题，无法生成 {SUBJECTS[subject]} authoring-context，禁止回退套用河南卷")
-        pool = research(root, subject, topic=topic, region=None if series else target_region, series=target_series, limit=None)
+        pool = research(root, subject, topic=topic, region=None if series or subject == "math" else target_region,
+                        series=target_series, limit=None)
+        if subject == "math" and not series:
+            from core.catalog import catalog
+            mapped = {r["paper_id"] for r in catalog(root)["exam_uses"] if r["subject"] == "math"
+                      and r["region"] == target_region and r["series_id"] == target_series}
+            pool = [q for q in pool if q["paper_id"] in mapped]
         if source_id and subject in SELECTIVES:
             pool += research(root, subject, topic=topic, region=None if series else target_region,
                              series=target_series, limit=None, exam_kind="adaptation_exam")
@@ -106,7 +112,7 @@ def authoring_context(root, subject, *, topic=None, source_id=None, limit=12, re
         references = [group[i] for i in range(max(map(len,strata),default=0))
                       for group in strata if i<len(group)][:limit]
     require(references,"找不到该考点的可用正文")
-    answer_fields = {"answer", "reviewed_answer", "curation", "explanation", "analysis",
+    answer_fields = {"answer", "reviewed_answer", "curation", "explanation", "analysis", "solution_asset_refs",
                      "candidate", "rubric", "answer_variants", "scoring", "legacy"}
     query_meta = {"topic": topic, "source_id": source_id, "limit": limit}
     if not is_henan_legacy_6:
@@ -310,7 +316,7 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
     from core.topic_assembly import LABELS, badge, kind_of
     require(layout_mode in ("exam", "practice"), "排版模式无效")
     require(not output.exists(),"试卷输出必须使用新目录")
-    require(type(minutes) is int and minutes>0 and title.strip(),"缺试卷标题或用时")
+    require((minutes is None or type(minutes) is int and minutes > 0) and title.strip(),"缺试卷标题或用时")
     output.mkdir(parents=True)
     source_records=[]
     materials={}
@@ -388,7 +394,9 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
             item["material"] = key
         figures=[]
         captions=[]
-        for asset in q.get("asset_refs",[]):
+        solution_figures = []
+        for asset, solution_only in ([(a, False) for a in q.get("asset_refs", [])] +
+                                     [(a, True) for a in q.get("solution_asset_refs", [])]):
             rel=asset.get("plaintext_path") if subject=="math" and q.get("legacy") is not None else asset.get("path")
             require(rel, "档案题图没有可排版衍生文件")
             image=relative_path(root / q["asset_root"],rel)
@@ -399,8 +407,13 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
             image_output.parent.mkdir(exist_ok=True)
             if not image_output.exists():
                 copyfile(image,image_output)
+            if solution_only:
+                solution_figures.append({"path": str(image_output), "caption": asset.get("caption")})
+                continue
             figures.append(image_output)
             captions.append(asset.get("caption"))
+        if solution_figures:
+            item["solution_figures"] = solution_figures
         if figures:
             item["archive_figures"]=figures
             item["archive_figure_captions"]=captions
@@ -444,9 +457,12 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
     section_kinds = dict.fromkeys(item["archive_section"] for item in questions)
     sections = [{"id": key, "title": "一二三四五六七八九十"[i] + "、" + LABELS[key]}
                 for i, key in enumerate(section_kinds)]
+    total_points = sum(q["points"] for q in questions)
+    if minutes is None:
+        minutes = max(20, min(120, round(total_points * 0.8 / 5) * 5))
     paper={"title":title,"subject":subject,"sections":sections, "layout_mode":layout_mode,
            "worksheet_scoring":any("worksheet_points" in r for r in source_records),
-           "minutes":minutes,"points":sum(q["points"] for q in questions),"questions":questions,
+           "minutes":minutes,"points":total_points,"questions":questions,
            "materials":materials,"archive_practice":True,"check_source_fields":not changes}
     if subject=="math" or subject in SELECTIVES:
         from mathgen.student_pdf import render

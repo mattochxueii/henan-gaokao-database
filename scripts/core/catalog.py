@@ -98,6 +98,16 @@ def catalog(root):
                     entity_index[ekey] = row
                     target.append(row)
         ingest_uses(ext.get("exam_uses", []), path.name)
+        for row in ext.get("series_confirmations", []):
+            key = (row["subject"], row["year"], row["region"], row["paper_id"])
+            match = next((item for item in exam_uses if
+                          (item["subject"], item["year"], item["region"], item["paper_id"]) == key), None)
+            require(match and match["status"] == "national_subject" and not match.get("series_id")
+                    and row.get("series_id") and row.get("evidence")
+                    and all(("Source", ref) in entity_index for ref in row["evidence"]),
+                    f"补证必须指向已登记但尚未确认卷系的用卷记录：{key}")
+            match.update(series_id=row["series_id"], evidence=list(dict.fromkeys(match["evidence"] + row["evidence"])),
+                         scope_note="已根据该年度分科用卷资料补证。")
     return {"version": 1, "entities": entities, "exam_uses": exam_uses}
 
 

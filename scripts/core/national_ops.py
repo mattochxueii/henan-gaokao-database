@@ -11,6 +11,27 @@ from local_archive import read_bundle
 from subjects import HUMANITIES, SCIENCES, SELECTIVES, SUBJECT_GROUPS, SUBJECTS
 
 
+def math_plan(root, region, year, series, mode, topics):
+    uses = [row for row in catalog(root)["exam_uses"] if row["subject"] == "math"
+            and row["region"] == region and (not series or row["series_id"] == series)]
+    require(uses, f"缺少{region}数学实际用卷记录")
+    basis = min(year, max(row["year"] for row in uses))
+    mapped = {row["paper_id"]: row for row in uses if row["year"] == basis}
+    require(len(mapped) == 1, f"{region} {basis} 年缺少唯一的数学卷型")
+    paper_id, evidence = next(iter(mapped.items()))
+    papers = dict((p["id"], p) for _, p in documents(root, "math"))
+    require(paper_id in papers, f"核心层缺少已登记的数学原卷 {paper_id}")
+    paper = papers[paper_id]
+    sections = {}
+    for q in paper["questions"]:
+        sections.setdefault(q["kind"], []).append(q["points"])
+    return {"subject": "math", "year": year, "basis_year": basis, "region": region, "mode": mode,
+            "series": evidence["series_id"], "mapping": evidence, "paper_id": paper_id,
+            "points": sum(sum(scores) for scores in sections.values()), "requested_topics": list(topics),
+            "sections": [{"kind": k, "scores": v} for k, v in sections.items()],
+            "source": paper["source"], "content_sha256": paper["content_sha256"]}
+
+
 def _answer_present(value):
     if isinstance(value, dict):
         if "reference_answer" in value:
