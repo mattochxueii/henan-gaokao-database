@@ -9,7 +9,7 @@ description: 本仓库唯一官方六科命题入口。使用高考真题研究�
 
 单次会话或单轮任务只命制一个学科的一套试卷。返工保持同一个卷 ID。批量任务只能指定一个学科，每套独立安检、盲审和发布。
 
-在仓库根目录使用 `python scripts/gaokao_platform.py`。用 `python scripts/install_skill.py` 安装到项目的 `.agents/skills/gaokao-platform`，或用 `--destination <宿主技能目录>` 指定其他宿主。安装后用 `scripts/run.py` 转发同一套命令，也可用 `--database <项目根目录>` 定位真题库。
+在仓库根目录使用 `python scripts/gaokao_platform.py`。用 `python scripts/install_skill.py` 安装到项目的 `.agents/skills/gaokao-platform`，用 `--host grok|claude|gemini` 安装到对应宿主预设目录（如 Grok Build 的 `.grok/skills/gaokao-platform`），或用 `--destination <宿主技能目录>` 指定其他宿主。安装后用 `scripts/run.py` 转发同一套命令，也可用 `--database <项目根目录>` 定位真题库。
 
 ## 单卷
 
@@ -42,7 +42,7 @@ description: 本仓库唯一官方六科命题入口。使用高考真题研究�
 
 ## 外部盲审
 
-用 `export-external-review <卷目录> <新目录>` 生成学生 PDF、Markdown、政策表、两年题位摘要、提示词和回执模板。英语另有只供播放的朗读文本。外部模型使用导出目录材料独立挑错。收到 JSON 后运行 `import-external-review <卷目录> <回执.json>`，查看承接题号并从新的试卷目录用 `board-cycle <修订卷目录> <新邮箱> --previous <原卷目录>` 复核。模型身份、PDF、缺陷证据与修订均需绑定版本。
+用 `export-external-review <卷目录> <新目录>` 生成学生 PDF、Markdown、政策表、两年题位摘要、提示词和回执模板。英语另有只供播放的朗读文本。外部模型使用导出目录材料独立挑错；配置了 `XAI_API_KEY` 或 `OPENAI_API_KEY` 时，也可用 `run-external-review <导出目录> <回执.json> --provider xai --model grok-4.7`（先加 `--dry-run` 可零开销校验载荷）自动执行版本绑定的盲审。收到 JSON 后运行 `import-external-review <卷目录> <回执.json>`，查看承接题号并从新的试卷目录用 `board-cycle <修订卷目录> <新邮箱> --previous <原卷目录>` 复核。模型身份、PDF、缺陷证据与修订均需绑定版本。
 
 ## 真题与专项
 

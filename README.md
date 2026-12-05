@@ -1,39 +1,42 @@
 中文 | [English](README.en.md)
 
-# 河南新高考真题库与 AI 命题 Skill
+# 中国高考真题库与 AI 命题 Skill
 
-这里收录六门学科共 48 卷、1,297 道结构化试题。AI 可以查真题、拼练习、改编题目或命制原创模拟卷。程序检查考制、评分和排版，分别输出学生卷和答案。
+> **English readers & xAI / Grok Build users:** Read [README.en.md](README.en.md) and [docs/TUTORIAL.en.md](docs/TUTORIAL.en.md). On `main`, this repository provides a **31-province × 9-subject** corpus (**371 papers / 8,571 questions**), deterministic Python QA gates, vector-verified PDF typesetting, an Agent Skill ([`gaokao-platform`](skills/gaokao-platform/SKILL.md)), repo-root [`AGENTS.md`](AGENTS.md) + `--host grok` install for **Grok Build**, and a stdlib-only **xAI Responses API** blind-review runner (`run-external-review --provider xai --model grok-4.7`).
+
+仓库在 `main` 分支（`v2.0.0` 开发线）已扩展为覆盖全国 31 省 × 9 学科的引擎与双池真题库，合计 **371 卷、8,571 道结构化试题**（核心命题库 60 卷 / 1,737 题 + 历史专题归档库 311 卷 / 6,834 题；最新已打标签基线 `v1.5.2` 为河南六科 48 卷 / 1,297 题）。AI 可以查真题、按考纲跨年拼专题卷、改编题目或命制原创模拟卷；程序通过确定性 Python 门禁检查考制、评分与矢量排版，分别输出学生卷和答案。
 
 ## 仓库和 Skill 怎么配合
 
-仓库放真题和出卷工具。[gaokao-platform](skills/gaokao-platform/SKILL.md) 教 AI 助手怎么查题、出题和检查试卷。装好后，在助手里用中文说你想练什么。
+仓库放真题、确定性安检门禁和排印工具。[gaokao-platform](skills/gaokao-platform/SKILL.md) 教 AI 编程 Agent 怎么查题、出题、本地盲审和外审；根目录 [AGENTS.md](AGENTS.md) 供 Grok Build、Codex 等宿主自动读取项目规范。装好后，直接用中文或英文说明你想练什么即可。
 
-## 真题库
+## 真题库（`main` 双池概览）
 
-| 学科 | 卷数 | 题数 | 年份范围 |
-| --- | ---: | ---: | --- |
-| 语文 | 8 | 183 | 2020–2026 |
-| 数学 | 23 | 496 | 2020–2026 |
-| 英语 | 8 | 456 | 2020–2026 |
-| 物理 | 3 | 45 | 2025–2026 |
-| 化学 | 3 | 54 | 2025–2026 |
-| 生物学 | 3 | 63 | 2025–2026 |
-| 合计 | **48** | **1,297** | |
+| 学科 | 核心库（`data/papers/`） | 历史归档（`data/archive/`） | 合计 | 年份范围 |
+| --- | ---: | ---: | ---: | --- |
+| 语文 | 12 卷 / 274 题 | — | 12 / 274 | 2020–2026 |
+| 数学 | 23 卷 / 496 题 | 307 卷 / 6,753 题 | 330 / 7,249 | 2010–2026 |
+| 英语 | 13 卷 / 745 题 | — | 13 / 745 | 2020–2026 |
+| 物理 | 4 卷 / 65 题 | 2 卷 / 34 题 | 6 / 99 | 2022–2026 |
+| 化学 | 4 卷 / 73 题 | 1 卷 / 24 题 | 5 / 97 | 2022–2026 |
+| 生物学 | 4 卷 / 84 题 | 1 卷 / 23 题 | 5 / 107 | 2023–2026 |
+| 政史地（引擎已并入） | 0 / 0 | 0 / 0 | 0 / 0 | 待入库真题 |
+| **合计** | **60 卷 / 1,737 题** | **311 卷 / 6,834 题** | **371 / 8,571** | **2010–2026** |
 
 <details>
-<summary>查看各科具体收录卷目</summary>
+<summary>查看收录说明与双池隔离机制</summary>
 
-- 语文、英语各含 2020–2026 年新高考Ⅰ卷和 2025 年河南适应性演练。
-- 数学包括 2020–2026 年新高考Ⅰ、Ⅱ卷，2020 年旧全国Ⅰ卷和 2021–2023 年全国乙卷的文、理科卷，以及 2022 年浙江卷。
-- 物理、化学、生物学各含 2025 年河南适应性演练和 2025–2026 年河南正式选择性考试卷。
+- 核心命题库（`data/papers/`，含 310 个题图）仅收录近年的全国卷与代表性省卷，是 `authoring-context` 和 `dna` 唯一读取的数据池，避免旧年考制污染新高考模拟卷。
+- 历史归档库（`data/archive/`，含 1,781 个题图）涵盖 2010–2026 年全国 31 省数学及首批省域理化生真题，专供 `research --include-archive`、`topic-paper`、`assemble` 与 `train` 跨年抽题，默认自动过滤已删考纲内容并去除文理重题。
+- 最新已打标签发布版 `v1.5.2` 为此前河南六科基线（48 卷 / 1,297 题）；详细盘点见 [README.en.md](README.en.md) 或运行 `python scripts/gaokao_platform.py coverage --include-archive`。
 
 </details>
 
-真题以 JSON 保存，另有 240 个题图。缺图或版本争议会逐题标明。导出 2024 年新高考Ⅰ卷数学的可用题（Bash 示例）：
+真题以 JSON 保存，缺图或版本争议会逐题标明。零 AI 额度即可按考纲跨年拼出可打印专题卷（学生卷 + 答案）：
 
 ```bash
-python scripts/gaokao_platform.py assemble math output/math-2024 \
-  --paper-id 2024-cn-math-new-gaokao-1 --limit 100
+python scripts/gaokao_platform.py topic-paper math output/math-sequences \
+  --topic 数列 --year-from 2010 --year-to 2026 --preset standard-topic
 ```
 
 ## 三步上手
@@ -57,10 +60,13 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 
    ```bash
    python3 -m pip install -r requirements.txt
-   python3 scripts/install_skill.py
+   python3 scripts/install_skill.py           # 默认安装到 .agents/skills（Codex / Grok Build 可直接发现）
+   python3 scripts/install_skill.py --host grok  # 或显式安装到 .grok/skills（也支持 claude / gemini）
    ```
 
-3. 在 Codex、Claude Code、Gemini CLI 或 Antigravity 中打开项目，说：“请用 gaokao-platform 为我命制一套 2027 年河南新高考物理模拟卷。”
+3. 在 **Grok Build**、**Codex**、**Claude Code**、**Gemini CLI** 或 **Antigravity** 中打开项目，说：“请用 gaokao-platform 为我命制一套 2027 年河南新高考物理模拟卷。”
+
+> **关于 Grok Build / xAI API 接入状态（如实说明）：** 仓库已内置根目录 [`AGENTS.md`](AGENTS.md)、`--host grok` 技能安装预设、标准库实现的 `XAIProvider`（`scripts/mathgen/ai_provider.py`）以及 `run-external-review --provider xai --model grok-4.7` 盲审执行器，并全部通过离线 Mock HTTP 单元测试（`tests/test_grok_integration.py`）与 `--dry-run` 预检。因作者当前尚无付费 xAI API / Ultra 额度，现有 19 次整卷实测均来自其他模型家族，尚未运行 Grok 4.7 / Grok Build 的在线实测（计划作为第 20 轮实测补充）。
 
 每轮命制一个学科的一套卷。原创整卷建议用能跑完长流程和工具调用的强推理编码 Agent。交卷前可用 `export-external-review` 换另一家模型盲审。轻量或免费快速模型更适合用 `research` 查题、用 `assemble` 或 `train` 拼练习。六科 19 次实测见[模型选择与 10 秒验货](docs/TUTORIAL.md#模型选择与-10-秒验货)。
 
@@ -86,19 +92,24 @@ python scripts/gaokao_platform.py assemble math output/math-2024 \
 | `expert-audit-export 卷目录 新目录 --round 1`（第二轮传 `2`） | 导出本轮 PDF、默认 200 DPI 图页（可用 `--dpi 300` 提高清晰度）和回执模板 |
 | `expert-audit-record 卷目录 --round 1 回执.json`（第二轮传 `2`） | 验证、封存回执，第二轮给出修改范围 |
 | `expert-audit-adjudicate 卷目录 仲裁.json` | 登记一次修订，绑定最终学生卷和答案卷 |
-| `research math --year 2026` | 按学科、年份或考点查真题 |
+| `topic-paper math output/seq --topic 数列 --year-from 2010 --year-to 2026 --preset standard-topic` | 跨年按考纲拼标准专题卷（自动去重、过滤删纲题并印真题出处） |
+| `coverage --include-archive` | 输出全国 31 省 × 9 科入库覆盖率与登记缺口审计报表 |
+| `research math --include-archive --year 2026` | 按学科、年份或考点查真题 |
 | `assemble math output/math-practice --year 2024` | 按卷或按条件拼题，输出学生卷 PDF |
 | `train math output/sequence --topic 数列 --limit 5` | 按薄弱知识点抽专项练习 |
 | `export-external-review output/mock output/blind` | 导出已生成模拟卷的盲审包，交给另一模型挑错 |
+| `run-external-review output/blind output/grok.json --provider xai --model grok-4.7 --dry-run` | 离线校验盲审包隔离性与 xAI `/v1/responses` 请求载荷（配置 `XAI_API_KEY` 后去掉 `--dry-run` 即可执行） |
 
 ## 目录看哪里
 
 | 位置 | 用途 |
 | --- | --- |
-| [data/papers/](data/papers/) | 六科真题主库，含 JSON 与题图 |
+| [AGENTS.md](AGENTS.md) | 供 Grok Build / Codex 等编码 Agent 自动加载的项目规范 |
+| [data/papers/](data/papers/) | 核心命题真题库（60 卷 / 1,737 题 JSON 与题图） |
+| [data/archive/](data/archive/) | 历史专题归档库（311 卷 / 6,834 题 JSON 与题图，与原创 DNA 隔离） |
 | [scripts/gaokao_platform.py](scripts/gaokao_platform.py) | 主命令入口 |
 | [skills/gaokao-platform/](skills/gaokao-platform/) | AI 助手的 Skill |
-| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 19 次实测记录 |
+| [docs/TUTORIAL.md](docs/TUTORIAL.md) | 详细用法、模型选择与 19 次实测记录（英文版见 [docs/TUTORIAL.en.md](docs/TUTORIAL.en.md)） |
 
 其余目录和脚本用于内部数据、安检或排版，日常使用不用碰。
 

@@ -16,7 +16,7 @@ from subjects import HUMANITIES, SCIENCES, SELECTIVES, SUBJECT_GROUPS, SUBJECTS
 
 
 def main(argv=None):
-    host_session=(os.environ.get("GAOKAO_SESSION_ID") or os.environ.get("CODEX_THREAD_ID")) if argv is None else None
+    host_session=(os.environ.get("GAOKAO_SESSION_ID") or os.environ.get("CODEX_THREAD_ID") or os.environ.get("GROK_SESSION_ID") or os.environ.get("GROK_THREAD_ID")) if argv is None else None
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,default=ROOT)
     sub = parser.add_subparsers(dest="command",required=True)
@@ -187,7 +187,7 @@ def main(argv=None):
     command = args.command
     try:
         if command.startswith("expert-audit-") or command in ("batch-plan","batch-run","batch-check","exam-qa","board-packet","board-score","board-cycle",
-                       "export-external-review","import-external-review"):
+                       "export-external-review","import-external-review","run-external-review"):
             result=board_cli.run(root,args)
             print(dumps(result))
             return int(result.get("passed") is False or result.get("status",result.get("state")) in ("returned","rejected"))

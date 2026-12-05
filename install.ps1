@@ -1,7 +1,9 @@
 ﻿[CmdletBinding()]
 param(
     [switch]$OfficialPyPI,
-    [string]$Destination
+    [string]$Destination,
+    [ValidateSet('', 'agents', 'codex', 'grok', 'claude', 'gemini')]
+    [string]$HostAgent = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -34,8 +36,13 @@ $env:PYTHONUTF8 = '1'
 Push-Location -LiteralPath $PSScriptRoot
 try {
     Invoke-Python -m pip install --index-url $index -r requirements.txt
+    if ($Destination -and $HostAgent) {
+        throw '不能同时指定 -Destination 和 -HostAgent。'
+    }
     if ($Destination) {
         Invoke-Python scripts/install_skill.py --destination $Destination
+    } elseif ($HostAgent) {
+        Invoke-Python scripts/install_skill.py --host $HostAgent
     } else {
         Invoke-Python scripts/install_skill.py
     }

@@ -36,6 +36,16 @@ def arguments(sub):
     p=sub.add_parser("import-external-review",help="登记外审缺陷并指派下一轮返工题位")
     p.add_argument("folder",type=Path)
     p.add_argument("reply",type=Path)
+    p=sub.add_parser("run-external-review",help="调用 xAI Grok 或 OpenAI Responses API 执行版本绑定的外部盲审（支持 --dry-run）")
+    p.add_argument("packet",type=Path,help="export-external-review 导出的盲审目录")
+    p.add_argument("output",type=Path,help="外审回执 JSON 输出路径")
+    p.add_argument("--provider",choices=("xai","openai"),default="xai")
+    p.add_argument("--model",help="外部盲审模型（xai 默认 grok-4.7）")
+    p.add_argument("--base-url",help="可选，覆盖默认 https API 地址（如 https://us.api.x.ai/v1）")
+    p.add_argument("--import-to",type=Path,help="可选，回执校验通过后自动导入目标试卷目录")
+    p.add_argument("--timeout",type=int,default=120)
+    p.add_argument("--max-output-tokens",type=int,default=12000)
+    p.add_argument("--dry-run",action="store_true",help="仅校验盲审包隔离性与请求载荷，不发起网络调用")
     for name in ("exam-qa","board-packet","board-score","board-cycle"):
         p=sub.add_parser(name)
         p.add_argument("folder",type=Path)
@@ -90,6 +100,21 @@ def run(root,a):
         from core.external_review import import_reply
 
         result=import_reply(root,a.folder,read_json(a.reply))
+    elif a.command=="run-external-review":
+        from core.external_review_api import run_review
+
+        result=run_review(
+            root,
+            a.packet,
+            a.output,
+            provider=a.provider,
+            model=a.model,
+            base_url=a.base_url,
+            dry_run=a.dry_run,
+            import_to=a.import_to,
+            timeout=a.timeout,
+            max_output_tokens=a.max_output_tokens,
+        )
     else:
         result=review_board.evidence(root,a.folder,recheck_legacy_policy=True,enforce_release=True)["preflight"]
         if a.output:write_new(a.output,result)

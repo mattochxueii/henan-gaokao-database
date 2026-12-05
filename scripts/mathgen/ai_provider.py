@@ -160,9 +160,26 @@ class HostAIProvider:
         return self.document
 
 
+def extract_response_text(envelope):
+    """Extract output_text payload from an OpenAI / xAI Responses API envelope."""
+    text = "".join(
+        part.get("text", "")
+        for item in envelope.get("output", [])
+        for part in item.get("content", [])
+        if part.get("type") == "output_text"
+    )
+    if not text and isinstance(envelope.get("output_text"), str):
+        text = envelope["output_text"]
+    return text
+
+
 class OpenAIProvider:
     name = "openai_responses"
     mode = "ai"
+    api_key_env = "OPENAI_API_KEY"
+    base_url_env = "OPENAI_BASE_URL"
+    default_base_url = "https://api.openai.com/v1"
+    missing_key_message = "未配置OpenAI API密钥，可使用宿主AI候选文件"
 
     def __init__(
         self,
@@ -172,6 +189,7 @@ class OpenAIProvider:
         max_calls=2,
         max_input_chars=40000,
         transport=None,
+        base_url=None,
     ):
         require(model and len(model) < 120, "需要显式配置模型名称")
         self.model = model
@@ -180,12 +198,19 @@ class OpenAIProvider:
         self.max_calls = min(max_calls, 3)
         self.max_input_chars = max_input_chars
         self.transport = transport or urllib.request.urlopen
+        self.base_url = base_url
         self.calls = 0
 
+    def endpoint_url(self):
+        base = (self.base_url or os.environ.get(self.base_url_env) or self.default_base_url).strip().rstrip("/")
+        if not base.startswith("https://"):
+            raise ProviderError("模型 API 地址必须使用 https://")
+        return base if base.endswith("/responses") else base + "/responses"
+
     def propose(self, context, instructions):
-        key = os.environ.get("OPENAI_API_KEY")
+        key = os.environ.get(self.api_key_env)
         if not key:
-            raise ProviderError("未配置OpenAI API密钥，可使用宿主AI候选文件")
+            raise ProviderError(self.missing_key_message)
         prompt = json.dumps(
             {
                 "research_context": context,
@@ -204,7 +229,7 @@ class OpenAIProvider:
         }
         # Key is only sent in the Authorization header. Never log headers or HTTP exception text.
         request = urllib.request.Request(
-            "https://api.openai.com/v1/responses",
+            self.endpoint_url(),
             data=json.dumps(body).encode("utf-8"),
             headers={
                 "Authorization": "Bearer " + key,
@@ -223,12 +248,7 @@ class OpenAIProvider:
                 envelope = json.loads(data)
                 if envelope.get("status") != "completed":
                     raise ProviderError("模型输出未完成")
-                text = "".join(
-                    part.get("text", "")
-                    for item in envelope.get("output", [])
-                    for part in item.get("content", [])
-                    if part.get("type") == "output_text"
-                )
+                text = extract_response_text(envelope)
                 document = json.loads(text)
                 validate_document(document)
                 for question in document["questions"]:
@@ -254,15 +274,63 @@ class OpenAIProvider:
                     ) from None
 
 
-def select_provider(engine, candidates=None, model=None, allow_template_fallback=False):
+class XAIProvider(OpenAIProvider):
+    """xAI Grok Responses API provider (https://api.x.ai/v1/responses)."""
+
+    name = "xai_responses"
+    api_key_env = "XAI_API_KEY"
+    base_url_env = "XAI_BASE_URL"
+    default_base_url = "https://api.x.ai/v1"
+    default_model = "grok-4.7"
+    missing_key_message = "未配置xAI API密钥（XAI_API_KEY），可使用宿主AI候选文件"
+
+    def __init__(
+        self,
+        model=None,
+        timeout=45,
+        max_output_tokens=12000,
+        max_calls=2,
+        max_input_chars=40000,
+        transport=None,
+        base_url=None,
+    ):
+        super().__init__(
+            model or self.default_model,
+            timeout=timeout,
+            max_output_tokens=max_output_tokens,
+            max_calls=max_calls,
+            max_input_chars=max_input_chars,
+            transport=transport,
+            base_url=base_url,
+        )
+
+
+def select_provider(
+    engine,
+    candidates=None,
+    model=None,
+    allow_template_fallback=False,
+    provider=None,
+):
     if engine == "template":
         from .providers import FamilyProvider
 
         return FamilyProvider()
     if candidates:
         return HostAIProvider(candidates)
-    if model and os.environ.get("OPENAI_API_KEY"):
-        return OpenAIProvider(model)
+    if provider == "xai":
+        if os.environ.get("XAI_API_KEY"):
+            return XAIProvider(model)
+    elif provider == "openai":
+        if model and os.environ.get("OPENAI_API_KEY"):
+            return OpenAIProvider(model)
+    elif model:
+        if model.lower().startswith("grok") and os.environ.get("XAI_API_KEY"):
+            return XAIProvider(model)
+        if os.environ.get("OPENAI_API_KEY"):
+            return OpenAIProvider(model)
+        if os.environ.get("XAI_API_KEY"):
+            return XAIProvider(model)
     if allow_template_fallback:
         from .providers import FamilyProvider
 

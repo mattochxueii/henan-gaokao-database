@@ -17,7 +17,7 @@ python3 -m pip install -r requirements.txt
 python3 scripts/install_skill.py
 ~~~
 
-Codex 在项目目录可读取默认安装的 **.agents/skills/gaokao-platform**。Claude Code 可用 **python scripts/install_skill.py --destination .claude/skills**，Gemini CLI 可指定 **.gemini/skills**。Antigravity 等宿主用 **--destination** 指定它实际扫描的技能目录。若宿主版本无法自动识别，在对话中让助手先读取 **skills/gaokao-platform/SKILL.md**。移动仓库后重新运行安装。
+**Grok Build** 会自动读取根目录 **AGENTS.md**，并同时发现 **.grok/skills/gaokao-platform**（运行 `python scripts/install_skill.py --host grok` 或 Windows `.\install.ps1 -HostAgent grok`）与默认的 **.agents/skills/gaokao-platform**。Codex 在项目目录可读取默认安装的 **.agents/skills/gaokao-platform**。Claude Code 可用 **python scripts/install_skill.py --host claude**，Gemini CLI 可用 **--host gemini**。Antigravity 等宿主用 **--destination** 指定它实际扫描的技能目录。若宿主版本无法自动识别，在对话中让助手先读取 **skills/gaokao-platform/SKILL.md**。移动仓库后重新运行安装。
 
 每次 `git pull` 后再运行一次 `python scripts/install_skill.py`。装到自定义目录的，沿用原来的 `--destination`。下表的物理实测没有拉取新版，实际跑的还是 v1.0.1，排查前先确认代码和 Skill 副本都已更新。
 
@@ -70,10 +70,12 @@ python scripts/gaokao_platform.py expert-audit-adjudicate output/paper adjudicat
 
 ~~~bash
 python scripts/gaokao_platform.py export-external-review output/paper output/blind
+# 可选：离线预检或调用 xAI Grok / OpenAI Responses API 执行版本绑定盲审
+python scripts/gaokao_platform.py run-external-review output/blind external-findings.json --provider xai --model grok-4.7 --dry-run
 python scripts/gaokao_platform.py import-external-review output/paper external-findings.json
 ~~~
 
-把 **output/blind** 给另一模型，让它按模板返回逐题缺陷 JSON。导入后沿用原卷 ID，修订对应题位，再启动 **board-cycle**。同科批处理先用 **batch-plan**，随后由 **batch-run** 逐卷核验。
+把 **output/blind** 给另一模型，让它按模板返回逐题缺陷 JSON；配置 `XAI_API_KEY`（或 `OPENAI_API_KEY`）后也可用 `run-external-review --provider xai --model grok-4.7 --import-to output/paper` 自动完成校验与导入（加 `--dry-run` 可零花销离线检查隔离性与载荷）。导入后沿用原卷 ID，修订对应题位，再启动 **board-cycle**。同科批处理先用 **batch-plan**，随后由 **batch-run** 逐卷核验。
 
 新问题可在 **data/qa/anti-patterns.json** 的 **entries** 中加一项。写明唯一 **id**、学科 **subject**、严重度 **fatal** 或 **major**、检查要点 **check** 及反例 **counterexample**。规则自动进入创作与盲审上下文。需要机器阻断的规则还需写校验代码和测试。
 

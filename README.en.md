@@ -26,10 +26,10 @@ That gap is why this repository exists. Instead of asking a model to wing a whol
 
 Two versions matter depending on what you're looking at:
 
-- **`main` (`dacdce3`, active `v2.0.0` development):** holds the 31-province × 9-subject engine, **371 papers / 8,571 questions** across two isolated pools, and the cross-year `topic-paper` assembler.
-- **Latest tagged release (`v1.5.2`):** the earlier Henan 6-subject baseline (**48 papers / 1,297 questions**), which is what [README.md](README.md) currently summarizes.
+- **`main` (active `v2.0.0` development):** holds the 31-province × 9-subject engine, **371 papers / 8,571 questions** across two isolated pools, the cross-year `topic-paper` assembler, and Grok Build / xAI Responses API integration.
+- **Latest tagged release (`v1.5.2`):** the earlier Henan 6-subject baseline (**48 papers / 1,297 questions**).
 
-All numbers below come straight from running `python scripts/gaokao_platform.py coverage` and `python scripts/gaokao_platform.py coverage --include-archive` on `main` (`dacdce3`):
+All numbers below come straight from running `python scripts/gaokao_platform.py coverage` and `python scripts/gaokao_platform.py coverage --include-archive` on `main`:
 
 | Subject | Core corpus (`data/papers/`) | Historical archive (`data/archive/`) | Combined total | Year span | Current status on `main` |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -129,14 +129,15 @@ Three steps to get going:
 
    ```bash
    python3 -m pip install -r requirements.txt
-   python3 scripts/install_skill.py
+   python3 scripts/install_skill.py              # default: .agents/skills/gaokao-platform
+   python3 scripts/install_skill.py --host grok  # Grok Build: .grok/skills/gaokao-platform
    ```
 
-   Codex picks up `.agents/skills/gaokao-platform` automatically. For Claude Code, Gemini CLI, or Antigravity, pass `--destination` (e.g., `--destination .claude/skills` or `--destination .gemini/skills`). Re-run `install_skill.py` after every `git pull`.
+   **Grok Build** reads [`AGENTS.md`](AGENTS.md) at the repo root automatically and discovers both `.grok/skills/gaokao-platform` (`--host grok`, or Windows `.\install.ps1 -HostAgent grok`) and `.agents/skills/gaokao-platform`. **Codex** picks up `.agents/skills/gaokao-platform` automatically. For **Claude Code**, **Gemini CLI**, or **Antigravity**, pass `--host claude`, `--host gemini`, or `--destination <host-skill-dir>`. Re-run `install_skill.py` after every `git pull`.
 
 3. **Prompt your coding agent**
 
-   Open the repo in Codex, Claude Code, Gemini CLI, or Antigravity and ask for one subject at a time (exam outputs are in Chinese, so either an English or Chinese prompt works):
+   Open the repo in **Grok Build**, **Codex**, **Claude Code**, **Gemini CLI**, or **Antigravity** and ask for one subject at a time (exam outputs are in Chinese, so either an English or Chinese prompt works):
 
    > "Use the `gaokao-platform` skill to author an original 2027 Henan New Gaokao Physics mock exam, following the full `authoring-context -> simulate -> exam-qa + board-cycle -> quality-audit -> visual check -> publish` flow."
 
@@ -171,6 +172,27 @@ Every student PDF is checked programmatically against its `.layout.json` receipt
 
 > **Best physics run so far (Run 18, `v1.0.3`):** GPT 6.2 Astra-Max Physics scored **7.7/10** under external blind review with **0 P0**, **15/15** problems matching independent blind solving, and **8.5/10** on diagrams (highest physics diagram score to date). Deductions came down to clustering 35 points around 1D momentum across Q8/Q14/Q15 and single-path scoring rubrics lacking equivalent-method credit.
 
+## Grok Build & xAI Responses API integration
+
+Because this harness stresses long multi-step tool-calling chains, deterministic Python/SymPy/PDF-vector verification, and cross-model blind review, the repo ships first-class **Grok Build** and **xAI Responses API** (`https://api.x.ai/v1/responses`) plumbing with zero extra pip dependencies (Python stdlib `urllib.request`):
+
+- **Grok Build native setup:** repo-root [`AGENTS.md`](AGENTS.md) + `python scripts/install_skill.py --host grok` (installs to `.grok/skills/gaokao-platform`; `.grok/` is gitignored).
+- **Automated cross-model blind review (`run-external-review`):** sends a whitelisted student-only blind packet (programmatically rejecting leaked solution files or tampered PDF hashes) to `https://api.x.ai/v1/responses` (default model `grok-4.7`, overridable with `--model` / `XAI_BASE_URL`), validates the structured JSON receipt, and optionally auto-imports repair slots via `--import-to`:
+
+  ```bash
+  # 1. Dry-run offline (zero API spend): verifies isolation, PDF SHA-256, and request payload
+  python scripts/gaokao_platform.py run-external-review output/blind output/grok-findings.json \
+    --provider xai --model grok-4.7 --dry-run
+
+  # 2. Live execution once XAI_API_KEY is configured (optionally auto-importing into output/mock)
+  python scripts/gaokao_platform.py run-external-review output/blind output/grok-findings.json \
+    --provider xai --model grok-4.7 --import-to output/mock
+  ```
+
+- **Math proposal transport (`XAIProvider`):** [`scripts/mathgen/ai_provider.py`](scripts/mathgen/ai_provider.py) implements `XAIProvider` alongside `OpenAIProvider` and routes `grok*` models automatically when `XAI_API_KEY` is present.
+
+> **Honest verification boundary:** All Grok Build installation paths, `XAIProvider`, blind-packet leak guards, secret-redaction checks, and `run-external-review` round-trips are verified offline via mocked HTTP transports in [`tests/test_grok_integration.py`](tests/test_grok_integration.py) and `--dry-run`. All 19 historical live benchmark runs used other model families — I do not currently have paid xAI API / Ultra credits, so **no live Grok 4.7 or Grok Build score is claimed yet**. Live end-to-end authoring and cross-model blind review with Grok Build & Grok 4.7 is queued as **Benchmark Run 20** as soon as access is available.
+
 ## Command cheatsheet
 
 Run all commands from the repository root as `python scripts/gaokao_platform.py <command> ...`:
@@ -184,6 +206,7 @@ Run all commands from the repository root as `python scripts/gaokao_platform.py 
 | `coverage [--include-archive] [--subject math] [--region 河南]` | Audit 31-province × 9-subject corpus counts, answer/figure rates, and registered gaps |
 | `index output/gaokao.sqlite` | Build a read-only SQLite snapshot (includes archive by default; pass `--no-include-archive` for core only) for fast `topic-paper --index` queries |
 | `export-external-review output/mock output/blind` | Export a version-bound student blind-review packet to hand to a different model family |
+| `run-external-review output/blind output/grok.json --provider xai --model grok-4.7 [--dry-run]` | Run (or offline dry-run) a version-bound blind review over the xAI / OpenAI Responses API (`--import-to` auto-records findings) |
 | `import-external-review output/mock findings.json` | Record external defect JSON and assign locked rewrite slots for the next revision |
 | `expert-audit-export output/paper output/r1 --round 1` | Export Mode A Round 1 (or `--round 2`) PDFs, 200 DPI page images (`--dpi 150..300`), and receipt template |
 | `expert-audit-record output/paper --round 1 r1.json` | Validate and hash-seal Round 1 (or `--round 2`) receipts; Round 2 emits the mandatory revision scope |
@@ -193,6 +216,7 @@ Run all commands from the repository root as `python scripts/gaokao_platform.py 
 
 | Path | What lives here |
 | --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Repository conventions auto-loaded by Grok Build and Codex |
 | [`data/papers/`](data/papers/) | Core authoring corpus (60 papers / 1,737 questions JSON + 310 figure files) |
 | [`data/archive/`](data/archive/) | Historical assembly archive (311 papers / 6,834 questions JSON + 1,781 figure files; isolated from mock DNA) |
 | [`data/national/`](data/national/) | 31-province catalog, exam-series registry, and evidenced annual `exam-uses/` records |

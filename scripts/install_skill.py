@@ -11,6 +11,13 @@ from gaokao import ROOT, dumps, read_json, require
 OFFICIAL_SKILL = "gaokao-platform"
 SKILLS = (OFFICIAL_SKILL,)
 LINK = "database-link.json"
+HOST_DESTINATIONS = {
+    "agents": Path(".agents") / "skills",
+    "codex": Path(".agents") / "skills",
+    "grok": Path(".grok") / "skills",
+    "claude": Path(".claude") / "skills",
+    "gemini": Path(".gemini") / "skills",
+}
 
 
 def install(root, destination, skill_name=OFFICIAL_SKILL):
@@ -41,14 +48,30 @@ def install(root, destination, skill_name=OFFICIAL_SKILL):
     return {"skill_path":str(destination),"database_link_type":link_type,"installed":True}
 
 
+def resolve_destination(root, destination=None, host=None):
+    """Resolve the skill target directory from --destination or --host preset."""
+    if destination is not None and host is not None:
+        raise ValueError("不能同时指定 --destination 和 --host")
+    if destination is not None:
+        target = Path(destination)
+    elif host is not None:
+        require(host in HOST_DESTINATIONS, "未登记的宿主预设")
+        target = Path(root) / HOST_DESTINATIONS[host]
+    else:
+        target = Path(root) / HOST_DESTINATIONS["agents"]
+    if target.name != OFFICIAL_SKILL:
+        target /= OFFICIAL_SKILL
+    return target
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--destination",type=Path,help="宿主技能目录，或以 gaokao-platform 结尾的完整安装路径")
+    parser.add_argument("--host",choices=tuple(HOST_DESTINATIONS),
+                        help="宿主预设目录：agents/codex (.agents/skills)、grok (.grok/skills)、claude (.claude/skills)、gemini (.gemini/skills)")
     args = parser.parse_args(argv)
-    destination = args.destination or ROOT/".agents"/"skills"
-    if destination.name != OFFICIAL_SKILL:
-        destination /= OFFICIAL_SKILL
     try:
+        destination = resolve_destination(ROOT, args.destination, args.host)
         print(dumps(install(ROOT,destination)))
     except (OSError,ValueError) as error:
         parser.exit(1,f"{error}\n")

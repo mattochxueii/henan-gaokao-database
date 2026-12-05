@@ -31,9 +31,10 @@ python3 scripts/install_skill.py
 
 ### Pointing your coding agent at the Skill
 
+- **Grok Build** auto-loads [`AGENTS.md`](../AGENTS.md) at the repo root and discovers both `.grok/skills/gaokao-platform` (run `python scripts/install_skill.py --host grok` or Windows `.\install.ps1 -HostAgent grok`) and the default `.agents/skills/gaokao-platform`.
 - **Codex** reads the default `.agents/skills/gaokao-platform` directory inside the project automatically.
-- **Claude Code:** run `python scripts/install_skill.py --destination .claude/skills`.
-- **Gemini CLI:** run `python scripts/install_skill.py --destination .gemini/skills`.
+- **Claude Code:** run `python scripts/install_skill.py --host claude` (or `--destination .claude/skills`).
+- **Gemini CLI:** run `python scripts/install_skill.py --host gemini` (or `--destination .gemini/skills`).
 - **Antigravity and other hosts:** pass `--destination <host-skill-dir>` pointing to whatever skill directory your host scans. If your host version doesn't auto-discover workspace skills, just open the chat and tell the agent to read [`skills/gaokao-platform/SKILL.md`](../skills/gaokao-platform/SKILL.md) first.
 - If you move the repository to another folder, re-run `install_skill.py` so the database link updates.
 
@@ -176,10 +177,13 @@ Hand only the student PDF to the test-taker; keep the script on the playback dev
 
 ```bash
 python scripts/gaokao_platform.py export-external-review output/paper output/blind
+# Optional: offline dry-run or live xAI Grok / OpenAI Responses API execution
+python scripts/gaokao_platform.py run-external-review output/blind external-findings.json \
+  --provider xai --model grok-4.7 --dry-run
 python scripts/gaokao_platform.py import-external-review output/paper external-findings.json
 ```
 
-Send `output/blind` to a **different model family** and have it fill out the per-question defect JSON template. Once you import `external-findings.json`, keep the same paper ID, rework only the flagged question slots in a new directory, and re-run `board-cycle --previous <original-dir>`.
+Send `output/blind` to a **different model family** and have it fill out the per-question defect JSON template (or automate that step via `run-external-review --provider xai --model grok-4.7 --import-to output/paper` once `XAI_API_KEY` is configured; `--dry-run` checks isolation and payload size offline with zero API spend). Once you import `external-findings.json`, keep the same paper ID, rework only the flagged question slots in a new directory, and re-run `board-cycle --previous <original-dir>`.
 
 For multi-paper batches in the same subject, plan non-overlapping setups/experiments first with `batch-plan`, then execute per-paper verification with `batch-run`.
 
