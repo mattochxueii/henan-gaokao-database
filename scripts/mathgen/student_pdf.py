@@ -813,18 +813,22 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                 else:
                     instructions = science_section_note(q["kind"], groups[q["kind"]], paper.get("partial_credit"),
                                                         exam_policy=policy,subject=paper.get("subject"))
-                section.append(para(instructions, note))
+                section.append(para(instructions, note_keep if practice and humanities_layout else note))
                 md.extend([f"## {label}", "", instructions, ""])
             previous = q["kind"]
+        choice = q["kind"] in ("single_choice", "multiple_choice")
+        material_with_choice = []
         if not solutions and q.get("material") and q["material"] not in seen_materials:
             mat_id = q["material"]
             seen_materials.add(mat_id)
             mat = materials.get(mat_id)
             require(mat is not None, f"题干引用的共享材料缺失：{mat_id}")
-            if section:
+            keep_material = practice and humanities_layout
+            if section and not keep_material:
                 story.extend(section)
                 section = []
-            mat_flowables = []
+            mat_flowables = section if keep_material else []
+            section = []
             if isinstance(mat, str):
                 mat_flowables.extend(block_flowables(mat))
                 md.extend([normalise_prose_triangles(detach_formula_blanks(mat)), ""])
@@ -865,7 +869,9 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                             mfig = path.parent / mfig
                     require(mfig.is_file(), "共享材料图形资源缺失")
                     mimg = bounded_archive_image(mfig, 430 if compact else 290, 120)
-                    if mcaption:
+                    if mcaption and keep_material and choice:
+                        mat_flowables.extend([para(mcaption, note_keep), mimg])
+                    elif mcaption:
                         mat_flowables.append(KeepTogether([para(mcaption, note), mimg]))
                     else:
                         mat_flowables.append(mimg)
@@ -877,9 +883,11 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                         md.append(mcaption)
                     md.extend([f"![材料图]({mrel})", ""])
             if mat_flowables:
-                story.extend(mat_flowables)
-                story.append(Spacer(1, 3))
-        choice = q["kind"] in ("single_choice", "multiple_choice")
+                mat_flowables.append(Spacer(1, 3))
+                if keep_material and choice:
+                    material_with_choice = mat_flowables
+                else:
+                    story.extend(mat_flowables)
         number = f"{q['order']}."
         if not compact or (not choice and not (math_compact and q["kind"] == "fill_in")):
             number += f"（{q['points']}分）"
@@ -1146,7 +1154,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     block = block[2:]
                 story.extend(block)
             else:
-                story.append(KeepTogether(block))
+                story.append(KeepTogether(material_with_choice + block))
             if index + 1 < len(paper["questions"]):
                 story.append(Spacer(1, 5 if solutions else 4))
         elif solutions:

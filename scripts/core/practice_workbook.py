@@ -645,15 +645,13 @@ def _render_archive(root, subject, rows, output, title, minutes, reference, chan
                      "points":item["points"],"reference":provenance})
         require(answer is not None or reasoning,"原题答解空缺")
         if math_or_selective:
-            item["parts"]=[{"label":v.get("label",f"（{i}）") if isinstance(v,dict) else f"（{i}）",
-                            "text":v if isinstance(v,str) else v["text"]}
-                           for i,v in enumerate(q.get("parts") or [],1)]
-            for part, raw in zip(item["parts"], q.get("parts") or []):
-                if isinstance(raw, dict):
-                    part.update({k: raw[k] for k in ("points", "response_area") if k in raw})
-            if not changes:
-                for part in item["parts"]:
-                    part["text"] = archive_math_text(part["text"])
+            item["parts"] = []
+            for i, raw in enumerate(q.get("parts") or [], 1):
+                part = raw if isinstance(raw, dict) else {"text": raw}
+                text = part["text"]
+                item["parts"].append({"label": part.get("label", f"（{i}）"),
+                                      "text": text if changes else archive_math_text(text),
+                                      **{field: part[field] for field in ("points", "response_area") if field in part}})
         questions.append(item)
     section_kinds = dict.fromkeys(item["archive_section"] for item in questions)
     sections = [{"id": key, "title": "一二三四五六七八九十"[i] + "、" + LABELS[key]}

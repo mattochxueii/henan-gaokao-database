@@ -8,6 +8,7 @@ from contextlib import closing
 from core.paper_intake import ERA_CUTOFFS, research
 from core.syllabus_tagging import BANDS, MATH_TOPICS
 from gaokao import require
+from subjects import HUMANITIES
 
 KINDS = ("single_choice", "multiple_choice", "fill_in", "constructed_response")
 LABELS = dict(zip(KINDS, ("单项选择题", "多项选择题", "填空题", "解答题")))
@@ -212,6 +213,13 @@ def select(root, subject, *, year=None, year_from=None, year_to=None, region=Non
     else:
         chosen.sort(key=lambda g: (KINDS.index(kind_of(g[0])), g[0]["year"] * (-1 if sort == "year_desc" else 1)))
     rows = [q for group in chosen for q in group]
+    if subject in HUMANITIES:
+        clusters = {}
+        for q in rows:
+            passage = q.get("passage")
+            key = (kind_of(q), q["paper_id"], passage) if passage else (None, identity(q))
+            clusters.setdefault(key, []).append(q)
+        rows = [q for cluster in clusters.values() for q in cluster]
     audit = {"year_from": start, "year_to": year_to, "year": year, "region": region, "series": series,
              "topic": topic, "kind": kind, "paper_id": paper_id, "question_ids": list(question_ids),
              "mix": quotas, "preset": preset, "sort": sort, "deduplicate": deduplicate,

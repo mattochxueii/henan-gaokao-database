@@ -92,6 +92,12 @@ def _passage_text(value):
     return ""
 
 
+def _syllabus_context(doc, passage):
+    return {"year": doc["year"], "passage_text": _passage_text(passage),
+            "passage_meta": passage if isinstance(passage, dict) else None,
+            "optional_groups": doc.get("optional_groups", [])}
+
+
 def ingest(root, doc, markdown=None, images=None, *, track=False, archive=False, allow_pre_cutoff=False):
     (root / "data/metadata").mkdir(parents=True, exist_ok=True)
     with intake_lock(root):
@@ -179,8 +185,12 @@ def _ingest(root, doc, markdown, images, track, archive, allow_pre_cutoff):
         require(not q.get("passage") or q["passage"] in passages, "缺共享阅读材料")
         require(q.get("position") or q.get("page"), "须提供原题来源定位")
         options = q.get("options", {})
+        raw_passage = passages.get(q.get("passage"))
         if selective:
-            validate_plain_question(q, answer_missing)
+            passage_text = _passage_text(raw_passage)
+            if isinstance(raw_passage, dict) and raw_passage.get("table"):
+                passage_text += " ".join(str(row) for row in raw_passage["table"].get("rows", []))
+            validate_plain_question(q, answer_missing, passage_text)
         elif q["kind"] == "single_choice":
             require(isinstance(options, dict) and len(options) >= 3 and (answer_missing and archive or answer in options)
                     and all(isinstance(o, str) and o.strip() for o in options.values()), "客观题缺选项或答案无效")
@@ -191,8 +201,7 @@ def _ingest(root, doc, markdown, images, track, archive, allow_pre_cutoff):
             q["solution_asset_refs"] = solution_refs
         if (selective or archive) and q.get("requires_figure") and not refs:
             # Shared passage figure may satisfy requires_figure if present on the passage.
-            passage_obj = passages.get(q.get("passage"))
-            if not (isinstance(passage_obj, dict) and passage_obj.get("asset_refs")):
+            if not (isinstance(raw_passage, dict) and raw_passage.get("asset_refs")):
                 q["missing_figure"] = True
         else:
             require(selective or archive or not q.get("requires_figure") or refs, "缺必要图件")
@@ -201,10 +210,6 @@ def _ingest(root, doc, markdown, images, track, archive, allow_pre_cutoff):
                  and not ((archive or selective) and (q.get("missing_figure") or q.get("missing_answer") or
                                          (q.get("missing_points") and not (archive and subject == "math" and q.get("source_points_unreported"))) or q.get("incomplete_text"))),
                  source_and_solution_reviewed=False)
-        if archive or subject in ("physics", "chemistry", "biology"):
-            from core.syllabus_tagging import metadata
-            q.update(metadata(subject, {**q, "passage_text": passages.get(q.get("passage"), "")}, len(numbers)))
-        q["version_sha256"] = fingerprint(q)
         normalized.append(q)
     actual = sum(q["points"] or 0 for q in normalized)
     if "optional_groups" in doc:
@@ -221,6 +226,12 @@ def _ingest(root, doc, markdown, images, track, archive, allow_pre_cutoff):
             grouped.update(nums)
     unknown_points = missing or any(q.get("missing_points") for q in normalized)
     require((archive and unknown_points and doc["points"] is None) or (actual < doc["points"] if unknown_points else actual == doc["points"]), "分值总和不符")
+    for q in normalized:
+        if archive or selective:
+            from core.syllabus_tagging import metadata
+            context = _syllabus_context(doc, passages.get(q.get("passage")))
+            q.update(metadata(subject, {**q, **context}, len(numbers)))
+        q["version_sha256"] = fingerprint(q)
     doc["questions"] = normalized
     doc["content_sha256"] = fingerprint(normalized)
     require(not archive or all(p.endswith(".png") for p in assets), "归档题图须转换为轻量 PNG")
@@ -253,7 +264,8 @@ def research(root, subject, *, year=None, region=None, topic=None, limit=10,
             if ((not include_incomplete and not q.get("usable_for_practice", False))
                     or (verified_only and not q.get("source_and_solution_reviewed"))):
                 continue
-            if topic and not include_archive and not any(topic in str(q.get(field, "")) for field in ("topic", "features", "stem")):
+            if topic and not (include_archive or with_metadata) and not any(
+                    topic in str(q.get(field, "")) for field in ("topic", "features", "stem", "knowledge_tags")):
                 continue
             raw_passage = doc.get("passages", {}).get(q.get("passage"))
             passage_text = _passage_text(raw_passage) if raw_passage is not None else None
@@ -272,7 +284,7 @@ def research(root, subject, *, year=None, region=None, topic=None, limit=10,
                 row.update(paper_title=doc["title"], series_id=doc["series_id"], regions=doc["regions"],
                            archive_tier="archive" if path.is_relative_to(root / ARCHIVE) else "core")
                 if row["archive_tier"] == "core" or not q.get("content_fingerprint"):
-                    row.update(metadata(subject, row, doc["question_count"]))
+                    row.update(metadata(subject, {**row, **_syllabus_context(doc, raw_passage)}, doc["question_count"]))
                 if topic and topic not in row["knowledge_tags"] and topic not in row["stem"]:
                     continue
             result.append(row)

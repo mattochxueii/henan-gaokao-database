@@ -1040,7 +1040,7 @@ class NationalNineSubjectsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "禁止回退套用河南卷"):
                 practice_workbook.authoring_context(ROOT, "physics", region="西藏")
             with self.assertRaisesRegex(ValueError, "禁止回退套用河南卷"):
-                practice_workbook.authoring_context(ROOT, "politics", region="河南")
+                practice_workbook.authoring_context(ROOT, "politics", region="西藏")
             with self.assertRaisesRegex(ValueError, "禁止回退套用河南卷"):
                 practice_workbook.authoring_context(ROOT, "chinese", region="天津")
             code, _, err = _run_cli(["authoring-context", "geography", "--region", "青海", "--output", str(out_ctx)])

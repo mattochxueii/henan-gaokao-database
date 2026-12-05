@@ -101,22 +101,28 @@ def validate_plain_identity(root, doc):
         _validate_structure_against_ref(doc, matched_refs[0])
 
 
-def _validate_combo_options(stem, options):
+def _validate_combo_options(stem, options, passage_text=""):
     cleaned = {k: re.sub(r"[\s、，,]+", "", v) for k, v in options.items()}
     if not all(COMBO_OPTION.fullmatch(v) for v in cleaned.values()):
         return
-    seen_sets = set()
+    # A figure-identification question can offer four individual numbered panels.
+    individual_panels = all(len(value) == 1 for value in cleaned.values())
+    is_permutation = (all(len(value) >= 3 for value in cleaned.values())
+                      and len({frozenset(value) for value in cleaned.values()}) == 1)
+    seen_orders = set()
+    prompts = stem + passage_text
     for key, val in cleaned.items():
-        require(len(val) >= 2 and len(set(val)) == len(val), f"组合选择题选项 {key} 序号重复或不足两项")
+        require((individual_panels or len(val) >= 2) and len(set(val)) == len(val),
+                f"组合选择题选项 {key} 序号重复或不足两项")
         order = [CIRCLED_ORDER.index(ch) for ch in val]
-        require(order == sorted(order), f"组合选择题选项 {key} 须按①②③④升序排列")
-        require(all(ch in stem for ch in val), f"组合选择题选项 {key} 引用了题干未出现的题肢序号")
+        require(is_permutation or order == sorted(order), f"组合选择题选项 {key} 须按①②③④升序排列")
+        require(all(ch in prompts for ch in val), f"组合选择题选项 {key} 引用了题干未出现的题肢序号")
         sig = tuple(order)
-        require(sig not in seen_sets, f"组合选择题选项 {key} 与其他选项重复")
-        seen_sets.add(sig)
+        require(sig not in seen_orders, f"组合选择题选项 {key} 与其他选项重复")
+        seen_orders.add(sig)
 
 
-def validate_plain_question(q, answer_missing):
+def validate_plain_question(q, answer_missing, passage_text=""):
     kind, options = q["kind"], q.get("options", {})
     require(kind in SCIENCE_KINDS and q.get("conflict_severity", "minor") in {"minor", "material"},
             "选考题型或冲突状态无效")
@@ -132,7 +138,7 @@ def validate_plain_question(q, answer_missing):
         require(isinstance(options, dict) and (set(options) == set("ABCD") or q.get("incomplete_text") is True)
                 and all(isinstance(v, str) and v.strip() for v in options.values()), "选考选择题选项不完整")
         if set(options) == set("ABCD") and not q.get("incomplete_text"):
-            _validate_combo_options(q["stem"], options)
+            _validate_combo_options(q["stem"], options, passage_text)
         if not answer_missing:
             key = q["answer"]
             require(isinstance(key, str) and set(key) <= set("ABCD") and len(key) == len(set(key))
