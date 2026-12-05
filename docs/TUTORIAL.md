@@ -1,3 +1,5 @@
+中文 | [English](TUTORIAL.en.md)
+
 # 中文使用教程
 
 ## 安装
