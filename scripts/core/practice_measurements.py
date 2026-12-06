@@ -55,7 +55,7 @@ def required_spaces(subject, q, number):
             parts = q.get("parts")
             if parts:
                 expected = []
-                default_part_pts = q["points"] / len(parts)
+                default_part_pts = (q["points"] / len(parts)) if q.get("points") is not None else None
                 for part in parts:
                     kind, height = humanities_response(
                         subject,

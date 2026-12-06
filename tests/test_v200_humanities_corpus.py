@@ -91,6 +91,28 @@ class HumanitiesCorpusTests(unittest.TestCase):
         self.assertEqual(seen, set(indexed))
         self.assertEqual(core, set(records))
 
+    def test_corpus_explanations_and_answer_part_labels(self):
+        options = re.compile(r"(?s)(?<![A-Za-z0-9])A[.．]\s*.+?B[.．]\s*.+?C[.．]\s*.+?D[.．]\s*\S")
+        for subject in HUMANITIES:
+            for _, paper in paper_intake.documents(ROOT, subject, include_archive=True):
+                for question in paper["questions"]:
+                    with self.subTest(paper=paper["id"], number=question["number"]):
+                        for field in ("stem", "answer", "explanation"):
+                            self.assertNotIn("【答案】", question[field], field)
+                        self.assertNotRegex(question["explanation"], options)
+                        parts = question["parts"]
+                        if question["kind"] == "constructed_response" and len(parts) >= 2:
+                            labels = {int(n) for n in re.findall(r"[（(]\s*(\d+)\s*[）)]", question["answer"])}
+                            self.assertTrue(set(range(1, len(parts) + 1)) <= labels, labels)
+
+    def test_drawing_space_when_source_points_are_missing(self):
+        beijing = read_json(ROOT / "data/papers/geography/2025-cn-bj-geography-selective.json")
+        question = next(q for q in beijing["questions"] if q["number"] == 16)
+        self.assertIsNone(question["points"])
+        spaces = practice_measurements.required_spaces("geography", question, 1)
+        self.assertEqual(len(spaces), 3)
+        self.assertEqual(spaces[2], ("blank", 5.5, 0))
+
     def test_nine_current_dna_profiles(self):
         self.assertEqual(len(SUBJECTS), 9)
         for subject in SUBJECTS:

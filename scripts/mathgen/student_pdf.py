@@ -1079,7 +1079,7 @@ def render(paper, path, solutions=False, *, layout_mode=None):
                     height = 0
                 elif humanities_text:
                     if part_blocks:
-                        default_part_pts = q["points"] / len(part_blocks)
+                        default_part_pts = (q["points"] / len(part_blocks)) if q.get("points") is not None else None
                         for i, part in enumerate(q["parts"]):
                             kind, size = humanities_response(
                                 subject,
